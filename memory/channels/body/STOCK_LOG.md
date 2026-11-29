@@ -89,3 +89,4 @@
 - 2026-11-28 04:20 · 2026-11-28-body-04 added · conf 0.7 · question+win-back-or-lose-number · What happens when your nose runs in the cold?
 - 2026-11-29 02:53 · 2026-11-14-body-03 scheduled → ready · slot on 2026-11-28 missed its window
 - 2026-11-29 02:53 · 2026-11-14-body-03 ready → scheduled · slot 0 on 2026-11-29, episode 16, manual upload
+- 2026-11-29 04:02 · 2026-11-29-body-01 added · conf 0.7 · question+heal-race-number · What happens when you burn your tongue?

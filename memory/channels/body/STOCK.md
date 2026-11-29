@@ -1,5 +1,5 @@
 # STOCK: body (generated from state/stock/body.json; change it with `python -m pipeline.stock`)
-_Updated 2026-11-29 02:53 · ready 29/30 · threshold 0.4 · max age 42 d_
+_Updated 2026-11-29 04:02 · ready 30/30 · threshold 0.4 · max age 42 d_
 
 | id | status | conf | topic | cluster | hook pattern | format | length | made | playbook | research |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -32,5 +32,6 @@ _Updated 2026-11-29 02:53 · ready 29/30 · threshold 0.4 · max age 42 d_
 | 2026-11-28-body-02 | ready | 0.7 | What happens when you get déjà vu? | brain | question+memory-or-decider-number | brain-scan whodunit | 35.2s | 2026-W48 | pb-a66cc658 | research/2026-W46.md |
 | 2026-11-28-body-03 | ready | 0.7 | What happens when you sweat? | sweat | question+stink-or-nothing-number | sniff-test reveal | 35.7s | 2026-W48 | pb-a66cc658 | research/2026-W46.md |
 | 2026-11-28-body-04 | ready | 0.7 | What happens when your nose runs in the cold? | nose | question+win-back-or-lose-number | heat-exchanger explainer | 31.5s | 2026-W48 | pb-a66cc658 | research/2026-W46.md |
+| 2026-11-29-body-01 | ready | 0.7 | What happens when you burn your tongue? | mouth | question+heal-race-number | heal-race explainer | 34.8s | 2026-W48 | pb-a66cc658 | research/2026-W46.md |
 
-Clusters in stock: balance ×1, blood ×1, brain ×2, chest ×1, ears ×1, exercise ×1, eyes ×1, gut ×2, heart ×1, hunger ×1, immune ×1, lungs ×1, muscles ×1, nerves ×1, nose ×2, sitting ×1, skin ×2, sleep ×1, sneeze ×1, sun ×1, sweat ×1, teeth ×1, throat ×1, water ×1, yawn ×1
+Clusters in stock: balance ×1, blood ×1, brain ×2, chest ×1, ears ×1, exercise ×1, eyes ×1, gut ×2, heart ×1, hunger ×1, immune ×1, lungs ×1, mouth ×1, muscles ×1, nerves ×1, nose ×2, sitting ×1, skin ×2, sleep ×1, sneeze ×1, sun ×1, sweat ×1, teeth ×1, throat ×1, water ×1, yawn ×1

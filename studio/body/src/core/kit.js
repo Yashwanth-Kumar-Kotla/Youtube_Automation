@@ -10551,3 +10551,234 @@ export function rnTongueBadge(x, y, s = 1, sc = 1, t = 0, grow = 1) {
   ctx.restore();
   ctx.restore();
 }
+
+
+// ═════════════════════════ BURNED TONGUE SET (2026-11-29 "burn your tongue", prefix bt) ═════════════════════════
+// Mild burn look only: a flat red patch on the tongue tip, pale (singed) taste buds, small schematic blisters elsewhere.
+const BT_STEEL = '#C9CED6', BT_STEEL_D = '#9AA1AD', BT_STEEL_L = '#EEF0F3', BT_SOUP = '#E39A4A', BT_SOUP_D = '#C97C30';
+const BT_BURN = '#E0485C', BT_BUD = '#F7DCE1', BT_BUD_D = '#E4A9B4', BT_OLD = '#CDBDB6', BT_OLD_D = '#AE9C94';
+const btFr = (u) => ((u % 1) + 1) % 1;   // fractional part that also works for negative scene clocks (t - T_LAST)
+
+/** steam: white wavy curls rising from (x, y). t = scene clock (may be negative), n curls spread over `spread` px,
+ *  h = rise height, lean = sideways drift per px risen (0.3 = drifts right). a = alpha */
+export function btSteam(x, y, s = 1, t = 0, a = 1, { n = 3, h = 230, spread = 70, lean = 0, w = 14 } = {}) {
+  if (a <= 0) return;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let k = 0; k < n; k++) {
+    const u = btFr(t * 0.55 + k / n), bx = x + (k - (n - 1) / 2) * spread * s, by = y - u * h * 0.45 * s;
+    ctx.globalAlpha = clamp(a) * Math.sin(Math.PI * u);
+    ctx.beginPath();
+    for (let j = 0; j <= 14; j++) { const yy = by - j * h * 0.04 * s, xx = bx + lean * (y - yy) + Math.sin(j * 0.75 + t * 4.5 + k * 2) * 14 * s; j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+    ctx.strokeStyle = C.white; ctx.lineWidth = w * s; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** steel spoon seen from slightly above: bowl (origin) full of orange soup, handle out to the right and up.
+ *  ~540x110 px at s = 1. soup 0..1 = soup alpha. Returns the handle end [x, y] in canvas px */
+export function btSpoon(x, y, s = 1, { rot = -0.12, soup = 1 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineCap = 'round';
+  line([[70, -6], [430, -40]], BT_STEEL_D, 34); line([[70, -10], [430, -44]], BT_STEEL, 26); line([[160, -22], [400, -44]], BT_STEEL_L, 7);
+  ell(0, 4, 104, 54, BT_STEEL_D); ell(0, 0, 100, 50, BT_STEEL);
+  if (soup > 0) { ctx.globalAlpha = clamp(soup); ell(0, -2, 84, 38, BT_SOUP_D); ell(-2, -5, 80, 33, BT_SOUP); ell(-34, -16, 24, 7, '#F2C08A', -0.1); ctx.globalAlpha = 1; }
+  ell(54, 30, 30, 8, BT_STEEL_L, -0.3);
+  ctx.restore();
+  const c = Math.cos(rot), sn = Math.sin(rot);
+  return [x + (430 * c + 40 * sn) * s, y + (430 * sn - 40 * c) * s];
+}
+
+const BT_FACE_BUDS = [[-17, 80], [1, 86], [18, 79], [-20, 100], [-3, 106], [15, 101], [-12, 124], [6, 128]];
+/** close-up of the hero's face with the tongue sticking out (the hook). Draws heroHead(x, y, s) (face centre = x, y) with an
+ *  open mouth and the pink tongue hanging out, taste-bud dots, a flat red burn patch on the tip (burn 0..1, pulse 0..1 grows
+ *  it for a beat) and one regrowing bud with a tiny yellow sparkle (the rewatch detail, regrow 0..1).
+ *  Returns canvas points { tip, mid, mouth, bud } */
+export function btTongueFace(x, y, s, { eyes = 'wide', brow = 0.7, burn = 1, pulse = 0, regrow = 1, look = 0, t = 0 } = {}) {
+  heroHead(x, y, s, { eyes, brow, look, mouth: 'none' });
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  ell(0, 62, 40, 25, C.mouth); rr(-24, 40, 48, 10, 4); ctx.fillStyle = C.white; ctx.fill();   // open mouth + upper teeth
+  const shape = (k, dy = 0) => { ctx.beginPath(); ctx.moveTo(-29 * k, 58); ctx.lineTo(-34 * k, 112 + dy); ctx.bezierCurveTo(-36 * k, 162 + dy, 36 * k, 162 + dy, 34 * k, 112 + dy); ctx.lineTo(29 * k, 58); ctx.closePath(); };
+  ctx.beginPath(); ctx.moveTo(-40, 66); ctx.quadraticCurveTo(0, 84, 40, 66); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 5; ctx.stroke();   // lower lip line under the tongue root
+  shape(1.12, 4); ctx.fillStyle = C.pinkDark; ctx.fill(); shape(1); ctx.fillStyle = C.pink; ctx.fill();
+  line([[0, 66], [0, 112]], C.pinkDark, 3.5);
+  const bu = clamp(burn), pu = clamp(pulse);
+  if (bu > 0) {
+    ctx.save(); shape(1); ctx.clip();
+    ctx.globalAlpha = bu; ell(0, 146, 30 + 6 * pu, 20 + 5 * pu, mixHex(C.pink, BT_BURN, 0.55)); ell(0, 148, 21 + 5 * pu, 13 + 4 * pu, BT_BURN);
+    ctx.restore();
+  }
+  BT_FACE_BUDS.forEach(([bx, by]) => { const sg = by > 115 ? bu : 0; circle(bx, by, 3.6, sg > 0.5 ? BT_OLD : C.pinkLight); });
+  const rg = clamp(regrow);
+  if (rg > 0) { circle(19, 116, 4.4 * (0.6 + 0.4 * rg), C.pinkLight); circle(18, 115, 1.6, C.white); sparkle4(28, 106, 5.5 * rg, 1, Math.sin(t * 3) * 0.3); }
+  ctx.restore();
+  return { tip: [x, y + 150 * s], mid: [x, y + 100 * s], mouth: [x, y + 62 * s], bud: [x + 19 * s, y + 116 * s] };
+}
+
+/** one taste bud (graphic): an onion-shaped bulb of 5 long cells meeting at a pore on top. ~110x150 px at s = 1, origin =
+ *  bulb centre. old 0..1 = singed (pale grey-brown), fresh 0..1 = little sparkle glint. sc = pop-in */
+export function btBud(x, y, s = 1, { old = 0, fresh = 0, sc = 1, rot = 0 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc);
+  const o = clamp(old), F = mixHex(BT_BUD, BT_OLD, o), D = mixHex(BT_BUD_D, BT_OLD_D, o);
+  ell(0, 4, 58, 76, D); ell(0, 0, 54, 72, F);
+  ctx.strokeStyle = D; ctx.lineWidth = 6;
+  for (const k of [-1, -0.45, 0.45, 1]) { ctx.beginPath(); ctx.moveTo(k * 12, -60); ctx.quadraticCurveTo(k * 50, 0, k * 14, 66); ctx.stroke(); }
+  ell(0, -66, 12, 8, D); ell(-18, -30, 9, 16, C.white + '88', 0.2);
+  if (fresh > 0) sparkle4(40, -50, 18 * clamp(fresh), 1);
+  ctx.restore();
+}
+
+/** x-ray macro of the tongue surface: x-ray film background, pink tissue with a row of 5 mushroom-shaped bumps (papillae),
+ *  each holding a taste bud. heat 0..1 tints the bump caps red (singed), the buds go pale with old 0..1. t = film time.
+ *  Returns the bumps [{ cap: [x, y], bud: [x, y] }] */
+export const BT_PAP = [140, 340, 540, 740, 940].map((cx, i) => ({ cap: [cx, 680 + (i % 2) * 18], bud: [cx, 690 + (i % 2) * 18] }));
+export function btPapillae(t, { heat = 0, old = 0, bob = 0 } = {}) {
+  xray(t);
+  const SURF = 760;
+  ctx.fillStyle = C.pinkDark; ctx.fillRect(-300, SURF + 30, W + 600, H);
+  ctx.beginPath(); ctx.moveTo(-300, SURF + 40); for (let xx = -300; xx <= W + 300; xx += 20) ctx.lineTo(xx, SURF + Math.sin(xx * 0.03) * 8); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();
+  ctx.fillStyle = C.pinkDark; for (let k = 0; k < 9; k++) { ell(60 + k * 125, SURF + 150 + (k % 3) * 60, 34, 12, C.pinkDark); }
+  const h = clamp(heat);
+  BT_PAP.forEach(({ cap: [cx, cy], bud }, i) => {
+    const b = bob * Math.sin(t * 6 + i);
+    rr(cx - 44, cy + 10, 88, SURF - cy + 20, 20); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(cx - 36, cy + 10, 72, SURF - cy + 20, 18); ctx.fillStyle = C.pink; ctx.fill();
+    ell(cx, cy + 4 + b, 90, 76, C.pinkDark); ell(cx, cy + b, 84, 70, C.pink);
+    if (h > 0) { ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy + b, 84, 70, 0, 0, TAU); ctx.clip(); ctx.globalAlpha = h; ell(cx, cy - 58 + b, 96, 44, mixHex(C.pink, BT_BURN, 0.7)); ctx.restore(); }
+    ell(cx - 38, cy - 34 + b, 22, 10, C.pinkLight, -0.5);
+    btBud(bud[0], bud[1] + b, 0.56, { old });
+  });
+  return BT_PAP;
+}
+
+/** falling heat wave (graphic): a red wavy stroke with an ink edge from (x, y0) down to y0 + len * p, arrow head at the end */
+export function btHeatWave(x, y0, len, p, t, a = 1) {
+  if (p <= 0 || a <= 0) return;
+  const P = []; const n = 18;
+  for (let j = 0; j <= n * p; j++) { const yy = y0 + (j / n) * len; P.push([x + Math.sin(j * 0.9 - t * 9) * 18, yy]); }
+  if (P.length < 2) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); line(P, C.ink, 26); line(P, C.red, 14);
+  const e = P[P.length - 1]; ctx.translate(e[0], e[1]); ctx.beginPath(); ctx.moveTo(0, 30); ctx.lineTo(-24, -6); ctx.lineTo(24, -6); ctx.closePath();
+  ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.red; ctx.fill();
+  ctx.restore();
+}
+
+/** giant single bump (papilla) for the re-hook: a pink dome rising from the tongue floor (base y), with a round socket near
+ *  its top where a taste bud sits. w = half width, h = height. Returns the socket centre [x, y] */
+export function btDome(x, base, w = 300, h = 470, t = 0) {
+  ctx.fillStyle = C.pinkDark; ctx.fillRect(-300, base - 10, W + 600, H);
+  ctx.beginPath(); ctx.moveTo(-300, base); for (let xx = -300; xx <= W + 300; xx += 20) ctx.lineTo(xx, base + Math.sin(xx * 0.02 + 1) * 10); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();
+  const dome = (k) => { ctx.beginPath(); ctx.moveTo(x - w * k - 40, base + 4); ctx.bezierCurveTo(x - w * k, base - h * 0.2, x - w * k * 0.95, base - h * k, x, base - h * k); ctx.bezierCurveTo(x + w * k * 0.95, base - h * k, x + w * k, base - h * 0.2, x + w * k + 40, base + 4); ctx.closePath(); };
+  dome(1.03); ctx.fillStyle = C.pinkDark; ctx.fill(); dome(1); ctx.fillStyle = C.pink; ctx.fill();
+  ell(x - w * 0.5, base - h * 0.72, 60, 22, C.pinkLight, -0.6);
+  const sx = x, sy = base - h * 0.58;
+  ell(sx, sy + 6, 92, 112, C.pinkDark); ell(sx, sy, 84, 104, '#B44860');
+  return [sx, sy];
+}
+
+/** conveyor belt (graphic): ink rounded band with grey rollers turning and white dashes sliding by phase (px travelled,
+ *  positive = moving left). Belt top surface at y, from x0 to x1 */
+export function btBelt(x0, x1, y, phase = 0) {
+  rr(x0, y, x1 - x0, 70, 35); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(x0 + 8, y + 8, x1 - x0 - 16, 54, 27); ctx.clip();
+  ctx.fillStyle = '#3A3A44'; ctx.fillRect(x0, y + 8, x1 - x0, 54);
+  for (let xx = x0 - 120 + btFr(-phase / 80) * 80; xx < x1 + 80; xx += 80) line([[xx, y + 14], [xx + 30, y + 14]], C.white, 5);
+  ctx.restore();
+  for (let k = 0; k < 5; k++) { const rx = lerp(x0 + 40, x1 - 40, k / 4); circle(rx, y + 40, 20, BT_STEEL_D); circle(rx, y + 40, 15, BT_STEEL);
+    ctx.save(); ctx.translate(rx, y + 40); ctx.rotate(-phase / 20); line([[-12, 0], [12, 0]], BT_STEEL_D, 4); ctx.restore(); }
+}
+
+/** plain silver coin (no marks or letters), spinning a little (t), white glint. ~150 px at s = 1. sc = pop-in */
+export function btCoin(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  const sq = 0.55 + 0.45 * Math.abs(Math.cos(t * 2.4));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc * sq, s * sc);
+  circle(0, 0, 80, C.ink); circle(0, 0, 72, BT_STEEL_D); circle(0, -4, 70, BT_STEEL); circle(0, -4, 50, BT_STEEL_D); circle(0, -6, 46, BT_STEEL);
+  ell(-30, -38, 16, 8, C.white, -0.6);
+  ctx.restore();
+  if (sc > 0.6) sparkle4(x + 62 * s, y - 62 * s, 22 * s * sc, 1);
+}
+
+/** thought bubble (graphic): white cloud with an ink edge at (x, y), radius r, with two small puffs trailing toward (tx, ty) */
+export function btThought(x, y, r, tx, ty, sc = 1) {
+  if (sc <= 0) return;
+  const P = [[0, 0, 1], [-0.62, 0.12, 0.62], [0.62, 0.1, 0.64], [-0.3, -0.42, 0.62], [0.32, -0.4, 0.6], [0, 0.42, 0.6]];
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  for (const [px, py, pr] of P) circle(px * r, py * r, pr * r * 0.82 + 10, C.ink);
+  for (const [px, py, pr] of P) circle(px * r, py * r, pr * r * 0.82, C.white);
+  ctx.restore();
+  for (const [k, rr2] of [[0.55, 26], [0.8, 16]]) { const px = lerp(x, tx, k), py = lerp(y, ty, k); circle(px, py, (rr2 + 8) * sc, C.ink); circle(px, py, rr2 * sc, C.white); }
+}
+
+/** race mascot (answer race), side view running right. kind 'mouth' = pink tongue-shaped racer (taste-bud dots), 'skin' =
+ *  skin-tone racer with a small white bandage. run 0..1 = leg swing, t = film time. label = tiny two-line text on a white
+ *  bib (['HEALING GENES', 'ALREADY ON']). Origin = feet (ground point). ~180x300 px at s = 1. mood 'n' | 'grin' | 'puff' */
+export function btRacer(x, y, s = 1, { kind = 'mouth', t = 0, run = 1, label = null, sc = 1, mood = 'n' } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const ph = t * 16, sw = Math.sin(ph) * 0.7 * run, bob = Math.abs(Math.cos(ph)) * 10 * run;
+  ctx.translate(0, -bob);
+  for (const k of [1, -1]) { const a = sw * k; line([[0, -70], [Math.sin(a) * 70, -70 + Math.cos(a) * 70]], C.ink, 16); }
+  const MAIN = kind === 'mouth' ? C.pink : C.skin, DARK = kind === 'mouth' ? C.pinkDark : C.skinShade;
+  const body = (k) => { ctx.beginPath(); ctx.moveTo(-78 * k, -70); ctx.lineTo(-78 * k, -230); ctx.bezierCurveTo(-78 * k, -300 * k - 10, 78 * k, -300 * k - 10, 78 * k, -230); ctx.lineTo(78 * k, -70); ctx.quadraticCurveTo(78 * k, -56, 60, -56); ctx.lineTo(-60, -56); ctx.quadraticCurveTo(-78 * k, -56, -78 * k, -70); ctx.closePath(); };
+  ctx.save(); ctx.rotate(0.1 * run);
+  body(1.06); ctx.fillStyle = DARK; ctx.fill(); body(1); ctx.fillStyle = MAIN; ctx.fill();
+  if (kind === 'mouth') { line([[-6, -240], [-6, -170]], C.pinkDark, 6); for (const [bx, by] of [[-46, -250], [-28, -200], [36, -246], [50, -200], [-50, -160]]) circle(bx, by, 7, C.pinkLight); }
+  else { ctx.save(); ctx.translate(-30, -150); ctx.rotate(-0.6); rr(-50, -16, 100, 32, 14); ctx.fillStyle = '#F2E6D8'; ctx.fill(); rr(-16, -16, 32, 32, 6); ctx.fillStyle = '#E2CDB6'; ctx.fill(); ctx.restore(); }
+  for (const ex of [22, 52]) { ell(ex, -232, 9, 12, C.ink); circle(ex + 3, -236, 3.5, C.white); }
+  ctx.strokeStyle = C.mouth; ctx.lineWidth = 7;
+  if (mood === 'grin') { ctx.beginPath(); ctx.moveTo(20, -200); ctx.quadraticCurveTo(40, -182, 62, -202); ctx.stroke(); }
+  else if (mood === 'puff') { ell(42, -196, 9, 11, C.mouth); }
+  else { ctx.beginPath(); ctx.moveTo(24, -198); ctx.lineTo(56, -198); ctx.stroke(); }
+  line([[-60, -150], [-60 - 40 * sw, -110]], DARK, 16);
+  if (label) {
+    rr(-90, -146, 180, 72, 12); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.fillStyle = C.ink; ctx.font = '900 21px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(label[0], 0, -123); ctx.fillText(label[1], 0, -97);
+  }
+  ctx.restore();
+  ctx.restore();
+}
+
+/** checkered finish strip, vertical from y0 to y1 at x (2 columns of squares, sq px) */
+export function btFinish(x, y0, y1, sq = 30) {
+  rr(x - sq - 6, y0 - 6, 2 * sq + 12, y1 - y0 + 12, 8); ctx.fillStyle = C.ink; ctx.fill();
+  for (let r = 0; y0 + r * sq < y1; r++) for (let c = 0; c < 2; c++) { if ((r + c) % 2) continue; ctx.fillStyle = C.white; ctx.fillRect(x - sq + c * sq, y0 + r * sq, sq, Math.min(sq, y1 - y0 - r * sq)); }
+}
+
+/** bare foot, side view pointing right, with the pants leg rising out of the top (leg px tall). Origin = ankle; the sole
+ *  sits at y + 84 s. red 0..1 = flat red patch on the big toe. Returns the big-toe tip [x, y] in canvas px */
+export function btFoot(x, y, s = 1, { red = 0, leg = 700, wig = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  rr(-84, -leg, 168, leg - 40, 30); ctx.fillStyle = C.pants; ctx.fill(); rr(40, -leg, 44, leg - 40, [0, 30, 30, 0]); ctx.fillStyle = C.pantsShade; ctx.fill();
+  rr(-62, -80, 124, 110, 40); ctx.fillStyle = C.skin; ctx.fill();
+  rr(-100, -20, 330, 104, 52); ctx.fill(); circle(-56, 26, 62, C.skin);
+  ctx.beginPath(); ctx.moveTo(-90, 70); ctx.quadraticCurveTo(60, 92, 200, 70); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 12; ctx.stroke();
+  ctx.save(); ctx.translate(222, 22); ctx.rotate(wig);
+  circle(0, 0, 40, C.skin); ell(8, -18, 14, 8, C.white + '66', -0.4); rr(4, -26, 26, 20, 8); ctx.fillStyle = '#F6E3D6'; ctx.fill();
+  if (red > 0) { ctx.globalAlpha = clamp(red); ell(18, 6, 24, 26, mixHex(C.skin, BT_BURN, 0.75)); ctx.globalAlpha = 1; }
+  ctx.restore();
+  for (const [tx, ty, tr] of [[188, -10, 24], [160, -22, 20]]) circle(tx, ty, tr, C.skinShade), circle(tx - 2, ty - 2, tr - 4, C.skin);
+  rr(-90, -96, 180, 30, 14); ctx.fillStyle = C.pantsShade; ctx.fill();
+  ctx.restore();
+  return [x + 262 * s, y + 22 * s];
+}
+
+/** wooden table corner: top slab from x0 to x1 (off to the right) at y, one leg at legX down to the floor y1 */
+export function btTable(x0, x1, y, legX, y1) {
+  rr(legX - 34, y + 40, 68, y1 - y - 40, 10); ctx.fillStyle = WOOD_D; ctx.fill(); rr(legX - 34, y + 40, 46, y1 - y - 40, [10, 0, 0, 10]); ctx.fillStyle = WOOD; ctx.fill();
+  rr(x0, y, x1 - x0, 60, 14); ctx.fillStyle = WOOD_D; ctx.fill(); rr(x0, y, x1 - x0, 44, 14); ctx.fillStyle = WOOD; ctx.fill();
+}
+
+/** next-topic badge (stubbed toe, pain that hits twice): white disc, ink ring, a bare foot whose big toe meets a table leg,
+ *  and two small lightning bolts (b1, b2 0..1 pop them in one after the other). sc = pop-in */
+export function btToeBadge(x, y, s = 1, sc = 1, { b1 = 1, b2 = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 134, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.floor; ctx.fillRect(-150, 80, 300, 100);
+  btTable(44, 220, -70, 76, 84);
+  btFoot(-116, 38, 0.55, { red: 1, leg: 220 });
+  ctx.restore();
+  for (const [b, bx, by, r] of [[b1, -10, -118, -0.2], [b2, 52, -124, 0.25]]) { const k = clamp(b); if (k > 0) lightningBolt(bx, by, 0.19 * (0.6 + 0.4 * k), k, r); }
+  ctx.restore();
+}
