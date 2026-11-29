@@ -22,6 +22,6 @@ skip 2026-11-27-body-04: already in the TikTok inbox
 skip 2026-11-28-body-01: already in the TikTok inbox
 skip 2026-11-28-body-02: already in the TikTok inbox
 skip 2026-11-28-body-03: already in the TikTok inbox
-draft sent 2026-11-28-body-04 -> v_inbox_file~v2.7713531662071793677  (What Happens When Your Nose Runs in the Cold?)
-draft sent 2026-11-29-body-01 -> v_inbox_file~v2.7713531666266048526  (What Happens When You Burn Your Tongue?)
+skip 2026-11-28-body-04: already in the TikTok inbox
+skip 2026-11-29-body-01: already in the TikTok inbox
 35 drafts recorded in state/tiktok_drafts.json
