@@ -95,3 +95,5 @@
 - 2026-11-29 13:33 · 2026-11-29-body-01 conf 0.7 → 0.65 · W48 review: frame 1 is an extreme body-part close-up; this week's extreme close-up opens averaged 50.5% stayed (eyelid 55.1, fingers 47.9, paper cut 48.5; n=3) vs 55.5% for hero-mid-action opens (n=9, excl. heartburn), and the top 3 by views were all hero-mid-action (owner Studio read 2026-11-29). Weak evidence: minor cut. Topic, hook family, length and loop close match the batch norm. (tongue-tip close-up)
 - 2026-11-30 03:54 · 2026-11-14-body-03 scheduled → ready · slot on 2026-11-29 missed its window
 - 2026-11-30 03:54 · 2026-11-14-body-03 ready → scheduled · slot 0 on 2026-11-30, episode 16, manual upload
+- 2026-12-01 10:11 · 2026-11-14-body-03 scheduled → ready · slot on 2026-11-30 missed its window
+- 2026-12-01 10:11 · 2026-11-14-body-03 ready → scheduled · slot 0 on 2026-12-01, episode 16, manual upload
