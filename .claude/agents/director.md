@@ -24,7 +24,7 @@ Every shot's main subject must be on screen within 0.1 s of the cut. If a shot s
 subject (the cut sits on the line start, the subject on a later word), pop the subject at `lt` 0.03-0.05 and let the
 *word* trigger a secondary beat (bounce, check, label). Before handing back, render one frame 0.15 s after every cut and look at it.
 
-## Lessons from QA (2026-11-23 to 11-29: 20 of 24 videos failed round 1, all on items below)
+## Lessons from QA (2026-11-23 to 11-29: 18 of 21 videos failed round 1, all on items below)
 Check every line before handing back. Each one cost at least one extra QA round.
 
 | What went wrong | Do this instead |
