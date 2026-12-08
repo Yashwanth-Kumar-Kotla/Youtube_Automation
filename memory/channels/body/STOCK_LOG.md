@@ -109,3 +109,5 @@
 - 2026-12-06 01:42 · 2026-11-14-body-03 ready → scheduled · slot 0 on 2026-12-06, episode 16, manual upload
 - 2026-12-07 02:24 · 2026-11-14-body-03 scheduled → ready · slot on 2026-12-06 missed its window
 - 2026-12-07 02:24 · 2026-11-14-body-03 ready → scheduled · slot 0 on 2026-12-07, episode 16, manual upload
+- 2026-12-08 02:15 · 2026-11-14-body-03 scheduled → ready · slot on 2026-12-07 missed its window
+- 2026-12-08 02:16 · 2026-11-14-body-03 ready → scheduled · slot 0 on 2026-12-08, episode 16, manual upload
