@@ -1,2 +1,3 @@
 mode: draft  privacy: default  record: True
-35 drafts recorded in state/tiktok_drafts.json
+draft sent 2026-12-11-body-01 -> v_inbox_file~v2.7718129015185328142  (What Happens When You Stub Your Toe? (it hits twice))
+36 drafts recorded in state/tiktok_drafts.json
