@@ -1,0 +1,58 @@
+{
+ "title": "What Happens When You Stub Your Toe?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Stanford Medicine Insights, 'Ouch! Understanding pain, part 1' (2019-12-12, checked 2026-12-11): after an injury the first sensation is 'a sharp pain' carried by 'A-delta fibers' (line 2: 'a sharp, bright zap shoots up'); 'Within a few seconds, the pain ... will begin to feel more like a dull ache', 'caused by a slower-moving signal sent via a different pathway' carried by C fibers (lines 5-6, paying off the burned-tongue tease 'pain that hits twice': 'a few seconds later, the pain hits twice', 'a slow ache on a different nerve road'); the ache 'intensifies when byproducts released from injured cells cause inflammation' (line 6: 'boosted by inflammation'). No nerve speeds given, so none are voiced: https://med.stanford.edu/news/insights/2019/12/ouch-understanding-pain-part-1.html",
+  "Cleveland Clinic, 'Stubbed Toe' (checked 2026-12-11): pain is 'intense, sharp and sudden, occurring the moment you hit your toe' (line 2: 'the instant you hit'); 'your toes contain several nerves and they don't have much fat to cushion them' (line 3); pain that fades within an hour or two usually means no fracture, and if you can walk without limping it's 'most likely' not broken; most stubbed toes improve within minutes or hours (line 7, the answer: 'Gone in an hour or two? Likely not broken.'); get care if the toe looks bent or crooked, or for difficulty walking or putting weight on it, or pain lasting a day or more (line 8: 'Bent toe? Can't bear weight? Get it checked.'): https://my.clevelandclinic.org/health/diseases/24064-stubbed-toe",
+  "BBC Science Focus, 'Why does stubbing your toe hurt so much?' (checked 2026-12-11): 'Toes, like fingers, have lots of nerve endings so they can sense the texture of the ground underfoot and maintain balance'; they sit at 'the end of a long and heavy pendulum – your leg' (line 3: 'lots of nerve endings'; pendulum is a visual idea only): https://www.sciencefocus.com/the-human-body/why-does-stubbing-your-toe-hurt-so-much",
+  "Cleveland Clinic Health Essentials, 'Suspect a Broken Toe? How To Tell and What Not To Do' (checked 2026-12-11): a toe 'pointing in a different direction than your other toes' is 'the most obvious sign that it's a fracture'; also swelling, bruising, inability to bear weight, pain lasting more than a day or two; 'A bruise on the bone can feel similar to a break' (supports line 8 and the myth-fact: pain alone doesn't prove a break): https://health.clevelandclinic.org/suspect-a-broken-toe-how-to-tell-and-what-not-to-do",
+  "Tease (next video, BACKLOG #2 bouncing leg): University of Missouri, Morishima et al. 2016, Am J Physiol Heart Circ Physiol, 'Prolonged sitting-induced leg endothelial dysfunction is prevented by fidgeting', via ScienceDaily 2016-08-04 (no fact voiced in the tease; the video's research lead): https://sciencedaily.com/releases/2016/08/160804141254.htm"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you stub your toe?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *STUB | YOUR *TOE?"
+  },
+  {
+   "text": "Broken bone, or just screaming nerves? Take a guess.",
+   "caps": "*BROKEN BONE | OR JUST *SCREAMING | *NERVES? | TAKE A *GUESS"
+  },
+  {
+   "text": "First, a sharp zap shoots up the instant you hit.",
+   "caps": "FIRST, A *SHARP | *ZAP | SHOOTS *UP | THE *INSTANT | YOU *HIT"
+  },
+  {
+   "text": "Toes have lots of nerve endings and little fat to cushion them.",
+   "caps": "TOES HAVE *LOTS | OF NERVE *ENDINGS | AND LITTLE *FAT | TO *CUSHION THEM"
+  },
+  {
+   "text": "Ever hop around holding your foot, sure the worst is over?",
+   "caps": "EVER *HOP AROUND | HOLDING YOUR *FOOT | SURE THE *WORST | IS *OVER?"
+  },
+  {
+   "text": "But here's the weird part: a few seconds later, the pain hits twice.",
+   "caps": "BUT *HERE'S | THE *WEIRD PART | A FEW *SECONDS | *LATER | THE *PAIN | HITS *TWICE"
+  },
+  {
+   "text": "It's a slow ache on a different nerve road, boosted by inflammation.",
+   "caps": "IT'S A *SLOW | *ACHE | ON A *DIFFERENT | NERVE *ROAD | *BOOSTED BY | *INFLAMMATION"
+  },
+  {
+   "text": "Answer: usually just nerves. Gone in an hour or two? Likely not broken.",
+   "caps": "*ANSWER: USUALLY | JUST *NERVES | *GONE IN | AN *HOUR | OR *TWO? | LIKELY NOT *BROKEN"
+  },
+  {
+   "text": "Bent toe? Can't bear weight? Get it checked.",
+   "caps": "*BENT TOE? | CAN'T BEAR *WEIGHT? | GET IT *CHECKED"
+  },
+  {
+   "text": "Next Body File: that leg bouncing under your desk.",
+   "caps": "NEXT BODY *FILE | THAT LEG *BOUNCING | UNDER YOUR *DESK"
+  }
+ ]
+}

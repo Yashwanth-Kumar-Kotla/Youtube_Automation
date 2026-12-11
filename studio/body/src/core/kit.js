@@ -10782,3 +10782,278 @@ export function btToeBadge(x, y, s = 1, sc = 1, { b1 = 1, b2 = 1 } = {}) {
   for (const [b, bx, by, r] of [[b1, -10, -118, -0.2], [b2, 52, -124, 0.25]]) { const k = clamp(b); if (k > 0) lightningBolt(bx, by, 0.19 * (0.6 + 0.4 * k), k, r); }
   ctx.restore();
 }
+
+// ═════════════════════════ STUBBED TOE SET (2026-12-11 "stub your toe", prefix tb) ═════════════════════════
+// Bare foot macro (side view, plain or x-ray with the two pain "roads"), desk leg, toe cross-section, pain knob, inflammation
+// puffs, the hero hopping on one leg holding his foot, a kitchen, safety icons, a seated leg bouncing under a desk (next topic).
+const TB_NAIL = '#F6E3D6', TB_RED = '#E0485C', TB_FAT = '#F6E3BE', TB_FAT_D = '#E3C98E', TB_ROAD = '#3A3A44', TB_ROAD_D = '#2A2A32';
+const tbFr = (u) => ((u % 1) + 1) % 1;   // fractional part, also for negative scene clocks (t - T_LAST)
+
+/** bare foot, SIDE view pointing right (inner side: the big toe in front). Origin = the big-toe tip; sole at local y +56,
+ *  heel at x ≈ -540, ankle centre (-430, -200); the pants leg leaves the ankle at angle `leg` (rad, -PI/2 = straight up)
+ *  for legLen px. s = scale, rot = turns the whole foot round the toe tip (+ = heel up). red 0..1 = flat red patch on the
+ *  big toe, squash 0..1 = toe squashed by an impact. xr = x-ray look (navy, cyan outline + bones) with the two pain roads:
+ *  road A (thin, bright yellow: the sharp zap) and road B (thick, dim pink; slowLit 0..1 turns it red: the slow ache),
+ *  fast / slow = signal blip positions 0..1 along each road (-1 = none), mesh 0..1 = nerve-ending twigs in the toe tip
+ *  (meshLit 0..1 lights them yellow), roads = false hides the roads, labels = [textA, textB] tiny tags on the roads (the rewatch detail), t = film time.
+ *  Returns { ankle, roadA(u), roadB(u), toe } in canvas px */
+export function tbFoot(x, y, s = 1, { rot = 0, leg = -2.0, legLen = 900, red = 0, squash = 0, xr = false, fast = -1, slow = -1, slowLit = 0, mesh = 0, meshLit = 0, labels = null, t = 0, pants = true, roads = true } = {}) {
+  const A0 = [-430, -200], dir = [Math.cos(leg), Math.sin(leg)], nrm = [-dir[1], dir[0]];
+  const LA = (k, off) => [A0[0] + dir[0] * k + nrm[0] * off, A0[1] + dir[1] * k + nrm[1] * off];
+  const RA = [[-24, -12], [-140, -40], [-300, -104], LA(60, 46), LA(legLen, 46)];
+  const RB = [[-24, 24], [-160, 30], [-330, -20], LA(60, -46), LA(legLen, -46)];
+  const cs = Math.cos(rot), sn = Math.sin(rot);
+  const toC = ([px, py]) => [x + (px * cs + py * sn) * s, y + (-px * sn + py * cs) * s];
+  ctx.save(); ctx.translate(x, y); ctx.rotate(-rot); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const FILL = xr ? C.xnavy : C.skin, SH = xr ? C.xnavy : C.skinShade;
+  // leg (pants, or x-ray navy with the shin bone)
+  const L0 = LA(30, 0), L1 = LA(legLen, 0);
+  if (xr) { line([L0, L1], C.cyan, 234); line([L0, L1], C.xnavy, 220); line([LA(70, 0), L1], C.cyan, 52); line([LA(70, 0), L1], C.xnavy, 30); line([LA(90, 0), L1], C.cyan, 8); }
+  else {
+    const band = (a, b, w, col) => { ctx.beginPath(); ctx.moveTo(a[0] + nrm[0] * w / 2, a[1] + nrm[1] * w / 2); ctx.lineTo(b[0] + nrm[0] * w / 2, b[1] + nrm[1] * w / 2); ctx.lineTo(b[0] - nrm[0] * w / 2, b[1] - nrm[1] * w / 2); ctx.lineTo(a[0] - nrm[0] * w / 2, a[1] - nrm[1] * w / 2); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+    band(LA(0, 0), LA(150, 0), 170, C.skin);
+    if (pants) { band(LA(110, 0), L1, 230, C.pants); band(LA(110, -72), LA(legLen, -72), 86, C.pantsShade); band(LA(110, 0), LA(136, 0), 236, C.pantsShade); }
+  }
+  // foot body
+  const body = () => { ctx.beginPath(); ctx.moveTo(-470, 56); ctx.lineTo(-80, 56); ctx.lineTo(-70, -30); ctx.quadraticCurveTo(-210, -64, -330, -150); ctx.lineTo(-345, -215); ctx.lineTo(-520, -205); ctx.quadraticCurveTo(-560, 40, -470, 56); ctx.closePath(); };
+  if (!xr) { ell(-118, -50, 34, 30, SH); ell(-112, -54, 28, 24, C.skin); }
+  body(); ctx.fillStyle = FILL; ctx.fill(); if (xr) { ctx.lineWidth = 7; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  if (!xr) { ctx.save(); body(); ctx.clip(); ell(-300, 70, 260, 36, SH); ctx.restore(); circle(-430, -150, 24, SH); circle(-433, -154, 18, C.skin); }
+  // big toe (squashes on impact)
+  ctx.save(); ctx.translate(0, 8); ctx.scale(1 - 0.14 * clamp(squash), 1 + 0.06 * clamp(squash)); ctx.translate(-62, 0);
+  if (xr) { ell(0, 0, 62, 52, C.cyan); ell(0, 0, 56, 46, C.xnavy); }
+  else { ell(-4, 4, 62, 52, SH); ell(0, 0, 62, 52, C.skin); ell(14, -36, 34, 14, TB_NAIL, 0.22); ell(4, -42, 14, 5, C.white, 0.2); line([[-58, -30], [-50, 30]], SH, 6); }
+  if (!xr && red > 0) { ctx.save(); ctx.globalAlpha = clamp(red); ell(26, 8, 34, 36, mixHex(C.skin, TB_RED, 0.6)); ell(32, 10, 22, 24, TB_RED); ctx.restore(); }
+  ctx.restore();
+  if (xr) {
+    // bones: heel, ankle, long foot bone, two toe bones
+    ell(-470, -10, 62, 44, C.cyan); ell(-470, -10, 50, 32, C.xnavy); circle(-420, -120, 40, C.cyan);
+    line([[-370, -70], [-150, -14]], C.cyan, 32); line([[-126, -6], [-86, 2]], C.cyan, 28); line([[-66, 6], [-26, 8]], C.cyan, 24);
+    for (const [bx, by] of [[-150, -14], [-86, 2]]) circle(bx, by, 19, C.cyan);
+    line([[-360, -66], [-140, -12]], C.xnavy, 12);
+    // nerve-ending mesh in the tip (seeded twigs off both roads)
+    const m = clamp(mesh);
+    if (m > 0) {
+      ctx.save(); ctx.lineWidth = 4; ctx.strokeStyle = meshLit > 0 ? mixHex(C.cyan, C.yellow, clamp(meshLit)) : C.cyan;
+      const N = 26;
+      for (let i = 0; i < N * m; i++) {
+        const bx = -20 - rnd(i + 3) * 150, by = -26 + rnd(i + 11) * 66, a = rnd(i + 7) * TAU, l = 16 + rnd(i + 5) * 22;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(a) * l, by + Math.sin(a) * l); ctx.lineTo(bx + Math.cos(a + 0.9) * l * 1.5, by + Math.sin(a + 0.9) * l * 1.5); ctx.stroke();
+        circle(bx + Math.cos(a) * l, by + Math.sin(a) * l, 4.5, ctx.strokeStyle);
+      }
+      ctx.restore();
+    }
+    // the two roads: B thick + dim (slow ache), A thin + bright (sharp zap)
+    const sl = clamp(slowLit);
+    if (roads) {
+    line(RB, C.ink, 30); line(RB, mixHex('#7A4A5E', C.red, sl), 22); line(RB, mixHex('#9A6278', '#F0707C', sl), 8);
+    line(RA, C.ink, 14); line(RA, C.yellow, 8);
+    if (fast >= 0 && fast <= 1) { const [px, py] = polyAt(RA, fast); circle(px, py, 24, C.ink); circle(px, py, 17, C.yellow); circle(px - 4, py - 4, 6, C.white); }
+    if (slow >= 0 && slow <= 1) { const [px, py] = polyAt(RB, slow), wb = 1 + 0.08 * Math.sin(t * 7); ell(px, py, 42 * wb, 34 / wb, C.ink); ell(px, py, 34 * wb, 26 / wb, C.red); ell(px - 10, py - 8, 10, 6, '#F0707C'); }
+    if (labels) {
+      ctx.font = '900 34px Inter'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+      [[labels[0], RA, 0.22, -1], [labels[1], RB, 0.2, 1]].forEach(([txt, P, u, sd]) => {
+        if (!txt) return; const [px, py] = polyAt(P, u), w = ctx.measureText(txt).width + 26, ox = px + sd * 0;
+        const oy = py + sd * 52;
+        rr(ox - w / 2, oy - 26, w, 52, 26); ctx.fillStyle = C.ink; ctx.fill(); ctx.fillStyle = C.white; ctx.fillText(txt, ox, oy + 1);
+      });
+    }
+    }
+  }
+  ctx.restore();
+  return { ankle: toC(A0), toe: toC([0, 10]), roadA: (u) => toC(polyAt(RA, u)), roadB: (u) => toC(polyAt(RB, u)) };
+}
+
+/** wooden desk leg: a square post from top to floor (x = centre, w = width), flat wood with one darker side + grain, a
+ *  darker foot cap. Draw the slab with tbDeskTop() */
+export function tbDeskLeg(x, top, floor, w = 120) {
+  rr(x - w / 2, top, w, floor - top, 8); ctx.fillStyle = WOOD_D; ctx.fill();
+  rr(x - w / 2, top, w * 0.66, floor - top, [8, 0, 0, 8]); ctx.fillStyle = WOOD; ctx.fill();
+  ctx.save(); ctx.globalAlpha = 0.5; for (const [gx, y0, y1] of [[0.18, 0.1, 0.45], [0.4, 0.3, 0.8], [0.26, 0.62, 0.95]]) line([[x - w / 2 + w * gx, top + (floor - top) * y0], [x - w / 2 + w * gx, top + (floor - top) * y1]], WOOD_D, 6); ctx.restore();
+  rr(x - w / 2 - 6, floor - 30, w + 12, 30, 6); ctx.fillStyle = WOOD_D; ctx.fill();
+}
+
+/** desk slab from x0 to x1 (run them past the frame for a corner), top edge y, h thick: wood face + darker lip */
+export function tbDeskTop(x0, x1, y, h = 70) {
+  rr(x0, y, x1 - x0, h, 10); ctx.fillStyle = WOOD_D; ctx.fill(); rr(x0, y, x1 - x0, h - 18, 10); ctx.fillStyle = WOOD; ctx.fill();
+  line([[x0 + 30, y + 16], [x0 + 160, y + 16]], '#C98060', 6);
+}
+
+/** floor-level room for the toe shots: cream wall, floor from y = floor with a baseboard (plank lines only above y 1150) */
+export function tbFloorRoom(floor = 1000) {
+  fillAll(C.bg);
+  ctx.fillStyle = C.floor; ctx.fillRect(-300, floor, W + 600, H);
+  ctx.fillStyle = '#D8CFBC'; ctx.fillRect(-300, floor - 16, W + 600, 16);
+  ctx.save(); ctx.globalAlpha = 0.5; for (let k = 0; k < 4 && floor + 60 + k * 90 <= 1150; k++) line([[-300, floor + 60 + k * 90], [W + 300, floor + 60 + k * 90]], '#D8CFBC', 6); ctx.restore();   // plank lines stay above the caption
+}
+
+/** toe cross-section lens (macro inside view): navy x-ray field, skin ring, a THIN pale fat layer, cyan bone in the middle,
+ *  nerve-ending dots just under the skin. fat 0..1 = fat layer highlight (yellow rim flash), press 0..1 = something presses
+ *  in from the right (skin dents, dots light up), lit 0..1 = dots glow yellow. r = lens radius. sc = pop-in */
+export function tbToeSection(x, y, r, { fat = 0, press = 0, lit = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 16, C.ink); ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.xnavy; ctx.fillRect(-r, -r, 2 * r, 2 * r);
+  const R = r * 0.78, dent = 46 * clamp(press) * r / 300;
+  const blob = (k) => { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const a = i / 48 * TAU, c = Math.cos(a); const rr2 = k - (c > 0.6 ? dent * (c - 0.6) / 0.4 : 0); i ? ctx.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2) : ctx.moveTo(Math.cos(a) * rr2, Math.sin(a) * rr2); } ctx.closePath(); };
+  blob(R); ctx.fillStyle = C.skinShade; ctx.fill(); blob(R - 10); ctx.fillStyle = C.skin; ctx.fill();
+  blob(R * 0.78); ctx.fillStyle = TB_FAT_D; ctx.fill(); blob(R * 0.76); ctx.fillStyle = TB_FAT; ctx.fill();
+  blob(R * 0.66); ctx.fillStyle = C.pink; ctx.fill();
+  circle(0, 0, R * 0.42, C.cyan); circle(0, 0, R * 0.3, C.xnavy); circle(0, 0, R * 0.22, C.cyan + '55');
+  if (fat > 0) { ctx.save(); ctx.globalAlpha = clamp(fat); blob(R * 0.72); ctx.lineWidth = R * 0.12; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore(); }
+  const L = clamp(lit);
+  for (let i = 0; i < 22; i++) { const a = i / 22 * TAU + 0.1, d = R * 0.7; const c = Math.cos(a), dd = d - (c > 0.6 ? dent * (c - 0.6) / 0.4 : 0); const px = Math.cos(a) * dd, py = Math.sin(a) * dd;
+    const g = L * (c > 0.2 ? 1 : 0.5) * (0.7 + 0.3 * Math.sin(t * 20 + i));
+    if (g > 0.05) { ctx.save(); ctx.globalAlpha = g * 0.6; circle(px, py, 16, C.yellow); ctx.restore(); }
+    circle(px, py, 8, C.ink); circle(px, py, 5.5, g > 0.3 ? C.yellow : C.cyan); }
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 0, r + 8, 0, TAU); ctx.lineWidth = 18; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.restore();
+}
+
+/** thin cushion pad icon (graphic): a flat pale pad seen from the side, ~260x70 px at s = 1; thin 0..1 squashes it flat.
+ *  sc = pop-in */
+export function tbCushion(x, y, s = 1, thin = 0, sc = 1) {
+  if (sc <= 0) return;
+  const h = lerp(90, 34, clamp(thin));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  rr(-136, -h / 2 - 6, 272, h + 12, (h + 12) / 2); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-130, -h / 2, 260, h, h / 2); ctx.fillStyle = TB_FAT; ctx.fill(); rr(-130, 0, 260, h / 2, [0, 0, h / 2, h / 2]); ctx.fillStyle = TB_FAT_D; ctx.fill();
+  ell(-70, -h * 0.22, 40, Math.max(3, h * 0.1), C.white + 'AA');
+  ctx.restore();
+}
+
+/** pain volume knob (graphic): ink ring, white face, a red arc filled from min to level 0..1, an ink pointer, tick dots
+ *  round the rim; label under it in an ink pill. ~300 px wide at s = 1. sc = pop-in */
+export function tbKnob(x, y, s = 1, level = 0, { sc = 1, label = '' } = {}) {
+  if (sc <= 0) return;
+  const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, an = lerp(a0, a1, clamp(level));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  for (let i = 0; i <= 10; i++) { const a = lerp(a0, a1, i / 10); circle(Math.cos(a) * 150, Math.sin(a) * 150, 7, i / 10 <= level + 1e-6 ? C.red : '#C9C2B5'); }
+  circle(0, 0, 124, C.ink); circle(0, 0, 112, C.white);
+  ctx.beginPath(); ctx.arc(0, 0, 92, a0, a1); ctx.strokeStyle = '#E8E2D6'; ctx.lineWidth = 26; ctx.stroke();
+  if (level > 0) { ctx.beginPath(); ctx.arc(0, 0, 92, a0, an); ctx.strokeStyle = C.red; ctx.lineWidth = 26; ctx.stroke(); }
+  circle(0, 0, 62, '#E8E2D6'); circle(0, 0, 54, C.white);
+  line([[Math.cos(an) * 14, Math.sin(an) * 14], [Math.cos(an) * 70, Math.sin(an) * 70]], C.ink, 16);
+  ell(-40, -64, 26, 10, '#F4F1EA', -0.6);
+  ctx.restore();
+  if (label) pill(label, x, y + (124 + 70) * s * sc, 40 * s * sc, C.ink, C.white, 1);
+}
+
+/** inflammation puff (graphic): a soft red bubble cluster with a light highlight, bobbing with t. r = size, a = pop 0..1 */
+export function tbPuff(x, y, r, t = 0, a = 1) {
+  if (a <= 0) return;
+  const b = Math.sin(t * 5 + x * 0.01) * 0.08;
+  ctx.save(); ctx.translate(x, y); ctx.scale(clamp(a) * (1 + b), clamp(a) * (1 - b));
+  for (const [px, py, k] of [[0, 0, 1], [-0.7, 0.25, 0.62], [0.68, 0.2, 0.66]]) circle(px * r, py * r, k * r + 6, RED_D);
+  for (const [px, py, k] of [[0, 0, 1], [-0.7, 0.25, 0.62], [0.68, 0.2, 0.66]]) circle(px * r, py * r, k * r, C.red);
+  ell(-r * 0.3, -r * 0.35, r * 0.3, r * 0.14, '#F0707C', -0.5);
+  ctx.restore();
+}
+
+/** simple kitchen (FRONT view) behind the hero: cream wall, a white fridge on the left, a wooden counter with cabinets on
+ *  the right, a window, floor from y = floor */
+export function tbKitchen(floor = 1140) {
+  fillAll(C.bg);
+  ctx.fillStyle = C.floor; ctx.fillRect(-300, floor, W + 600, H);
+  ctx.fillStyle = '#D8CFBC'; ctx.fillRect(-300, floor - 14, W + 600, 14);
+  rr(600, 230, 300, 260, 16); ctx.fillStyle = C.white; ctx.fill(); rr(620, 250, 260, 220, 8); ctx.fillStyle = C.sky; ctx.fill();
+  line([[750, 250], [750, 470]], C.white, 14); line([[620, 360], [880, 360]], C.white, 14);
+  rr(720, floor - 330, 520, 330, 0); ctx.fillStyle = WOOD_D; ctx.fill();
+  for (let k = 0; k < 3; k++) { rr(740 + k * 170, floor - 300, 150, 270, 10); ctx.fillStyle = WOOD; ctx.fill(); rr(740 + k * 170 + 60, floor - 270, 30, 10, 5); ctx.fillStyle = WOOD_D; ctx.fill(); }
+  rr(700, floor - 360, 600, 40, 8); ctx.fillStyle = '#E9E2D2'; ctx.fill(); rr(700, floor - 330, 600, 10, 4); ctx.fillStyle = '#C9C2B5'; ctx.fill();
+  fridge(90, floor - 400, 1.05);
+}
+
+/** the hero HOPPING on his left leg, holding his right foot up by the hand (front view, after a stubbed toe). Same frame as
+ *  man(): origin = chest centre, s = scale. hop 0..1 = height of the hop (lifts him 70 px, the floor shadow stays at the feet),
+ *  o = man() face options (eyes, mouth, brow ...). red 0..1 = red patch on the held toe. Feet bare. Returns the held toe [x, y] */
+export function tbHopper(x, y, s = 1, { hop = 0, red = 1, floor = null, armL = null, ...o } = {}) {
+  const lift = 70 * clamp(hop) * s, yy = y - lift;
+  const fl = floor ?? y + 640 * s;
+  ctx.save(); ctx.globalAlpha = 0.22 * (1 - 0.4 * clamp(hop)); ell(x - 67 * s, fl, 90 * s * (1 - 0.25 * clamp(hop)), 18 * s, C.ink); ctx.restore();
+  ctx.save(); ctx.translate(x, yy); ctx.scale(s, s); ctx.lineCap = 'round';
+  // standing (left) leg + bare foot
+  rr(-128, 180, 122, 420, 40); ctx.fillStyle = C.pants; ctx.fill();
+  rr(-112, 590, 92, 40, 16); ctx.fillStyle = C.skin; ctx.fill(); ell(-67, 630, 74, 26, C.skin); for (const k of [-2, -1, 0, 1, 2]) circle(-67 + k * 22, 644 - Math.abs(k) * 3, 12, C.skinShade);
+  ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(-3000, -3000, 6000, 6000); ctx.rect(x - 135 * s, yy + 176 * s, 270 * s, 560 * s); ctx.clip('evenodd');
+  const RH = [182, 232];
+  man({ ...o, x, y: yy, s, arm: { e: [250, 60], h: RH }, armL: armL || { e: [-250, -40], h: [-340, -150] } });
+  ctx.restore();
+  ctx.save(); ctx.translate(x, yy); ctx.scale(s, s); ctx.lineCap = 'round';
+  // raised right leg: thigh out to the knee, shin back up to the held foot
+  line([[60, 230], [170, 420]], C.pantsShade, 128); line([[56, 226], [166, 416]], C.pants, 116);
+  line([[166, 416], [232, 268]], C.pantsShade, 110); line([[166, 416], [226, 268]], C.pants, 100);
+  ctx.save(); ctx.translate(250, 236); ctx.rotate(-0.5);
+  rr(-40, -34, 120, 70, 34); ctx.fillStyle = C.skin; ctx.fill(); ell(82, 0, 34, 32, C.skin); ell(92, -18, 14, 7, TB_NAIL, 0.3);
+  if (red > 0) { ctx.save(); ctx.globalAlpha = clamp(red); ell(98, 4, 22, 22, TB_RED); ctx.restore(); }
+  ctx.restore();
+  ell(RH[0] + 4, RH[1] + 6, 40, 32, C.skinShade); ell(RH[0], RH[1], 36, 28, C.skin);
+  ctx.restore();
+  const tc = Math.cos(-0.5), ts = Math.sin(-0.5);
+  return [x + (250 + 98 * tc) * s, yy + (236 + 98 * ts) * s];
+}
+
+/** safety icon card: white rounded card, ink rim, an icon and a caption pill under it. kind 'bent' = a front-view foot with
+ *  the middle toe bent crooked (red ring), 'weight' = a foot held just above the floor, red X in the gap, red down arrow.
+ *  ~330x330 px at s = 1. hi 0..1 = yellow rim flash. sc = pop-in */
+export function tbSafetyCard(kind, x, y, s = 1, { sc = 1, hi = 0, label = '', labelSize = 38 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (hi > 0) { rr(-185, -185, 370, 370, 52); ctx.fillStyle = C.yellow; ctx.globalAlpha = clamp(hi); ctx.fill(); ctx.globalAlpha = 1; }
+  rr(-170, -170, 340, 340, 44); ctx.fillStyle = C.ink; ctx.fill(); rr(-158, -158, 316, 316, 36); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(-158, -158, 316, 316, 36); ctx.clip();
+  if (kind === 'bent') {
+    const toe = (tx, r, rot) => { ctx.save(); ctx.translate(tx, 0); ctx.rotate(rot); rr(-r - 4, -r * 2.6 - 4, 2 * r + 8, r * 2.6 + 40, r + 4); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-r, -r * 2.6, 2 * r, r * 2.6 + 36, r); ctx.fillStyle = C.skin; ctx.fill(); ell(0, -r * 1.9, r * 0.6, r * 0.42, TB_NAIL); ctx.restore(); };
+    ctx.save(); ctx.translate(0, 10);
+    toe(-66, 30, -0.05); toe(-16, 23, 0); toe(70, 18, 0.04); toe(104, 15, 0.1);
+    rr(-104, 0, 216, 150, [46, 46, 20, 20]); ctx.fillStyle = C.skin; ctx.fill(); rr(60, 0, 52, 150, [0, 46, 20, 0]); ctx.fillStyle = C.skinShade; ctx.fill();
+    toe(28, 21, 0.75);
+    ctx.save(); ctx.translate(28, 0); ctx.rotate(0.75); ctx.beginPath(); ctx.ellipse(0, -34, 44, 62, 0, 0, TAU); ctx.restore();
+    ctx.lineWidth = 12; ctx.strokeStyle = C.red; ctx.stroke();
+    ctx.restore();
+  } else {
+    ctx.fillStyle = C.floor; ctx.fillRect(-158, 96, 316, 62); line([[-158, 96], [158, 96]], C.ink, 8);
+    tbFoot(108, 6, 0.36, { red: 1, leg: -1.75, legLen: 420 });
+    ctx.save(); ctx.lineCap = 'round'; line([[-20, 52], [20, 84]], C.red, 12); line([[20, 52], [-20, 84]], C.red, 12); ctx.restore();
+    ctx.save(); ctx.translate(-104, -110); ctx.beginPath(); ctx.moveTo(-16, -50); ctx.lineTo(16, -50); ctx.lineTo(16, 0); ctx.lineTo(36, 0); ctx.lineTo(0, 42); ctx.lineTo(-36, 0); ctx.lineTo(-16, 0); ctx.closePath(); ctx.fillStyle = C.red; ctx.fill(); ctx.restore();
+  }
+  ctx.restore();
+  ctx.restore();
+  if (label) pill(label, x, y + 220 * s * sc, labelSize * s * sc, C.ink, C.white, 1);
+}
+
+/** seated leg, SIDE view, under a desk (the bouncing-leg tease): the thigh comes in from the left at the knee height, shin down
+ *  to a bare foot (tbFoot, pointing right) resting on the floor. (x, floor) = big-toe tip on the floor, s = scale.
+ *  bounce 0..1 lifts the heel (foot pivots on the toes, knee rises), thighLen = thigh length to the left. Returns { knee, toe } */
+export function tbSitLeg(x, floor, s = 1, { bounce = 0, thighLen = 900, shin = 560 } = {}) {
+  const rot = 0.16 * clamp(bounce);
+  const cs = Math.cos(rot), sn = Math.sin(rot);
+  const ax = x + (-430 * cs + -200 * sn) * s, ay = floor - 56 * s + (430 * sn + -200 * cs) * s;
+  const knee = [ax + 30 * s, ay - shin * s];
+  // thigh (behind the knee cap), shin, then the foot over the shin's cuff
+  line([[knee[0] - thighLen * s, knee[1] - 20 * s], knee], C.pantsShade, 232 * s); line([[knee[0] - thighLen * s, knee[1] - 26 * s], [knee[0], knee[1] - 6 * s]], C.pants, 214 * s);
+  const leg = Math.atan2(knee[1] - ay, knee[0] - ax), len = Math.hypot(knee[0] - ax, knee[1] - ay) / s;
+  tbFoot(x, floor - 56 * s, s, { rot, leg: leg + rot, legLen: len - 20 });
+  circle(knee[0], knee[1], 112 * s, C.pants); ell(knee[0] + 30 * s, knee[1] - 40 * s, 40 * s, 22 * s, '#2B3A5C', -0.4);
+  return { knee, toe: [x, floor - 46 * s] };
+}
+
+/** next-topic badge (the bouncing leg): white disc, ink ring, a desk edge and a seated leg whose knee bounces (t = film time),
+ *  little ink motion ticks over the knee. sc = pop-in */
+export function tbKneeBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 134, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.floor; ctx.fillRect(-150, 92, 300, 80);
+  tbDeskTop(-40, 200, -112, 40); rr(110, -76, 30, 170, 6); ctx.fillStyle = WOOD_D; ctx.fill();
+  const b = 0.5 + 0.5 * Math.sin(t * 22);
+  tbSitLeg(70, 98, 0.2, { bounce: b, thighLen: 700, shin: 520 });
+  ctx.restore();
+  ctx.lineCap = 'round';
+  for (const k of [-1, 0, 1]) line([[-58 + k * 26, -88], [-58 + k * 30, -112]], C.ink, 7);
+  ctx.restore();
+}
