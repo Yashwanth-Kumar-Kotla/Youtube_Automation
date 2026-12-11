@@ -15,6 +15,7 @@ CLI (used by the daily session and the analyst):
   python -m pipeline.stock rework  <ch> <id> "<reason>"
   python -m pipeline.stock ready   <ch> <id> <project_dir> "<what changed>"   (after a rework: replaces the files)
   python -m pipeline.stock retire  <ch> <id> "<reason>"
+  python -m pipeline.stock posted  <ch> <id> "<note>"   mark a video posted outside the publisher (manual upload)
   python -m pipeline.stock expire                       retire everything older than max_age_days (all channels)
   python -m pipeline.stock render  <ch>
 """
@@ -316,6 +317,8 @@ if __name__ == "__main__":
         ready_again(a[1], a[2], a[3], a[4])
     elif cmd == "retire":
         set_status(a[1], a[2], "retired", a[3])
+    elif cmd == "posted":   # posted outside the publisher (e.g. manual upload): posted <ch> <id> "<note>"
+        mark_posted(a[1], a[2], {"posted_note": a[3], "posted_marked": now().isoformat(timespec="minutes")})
     elif cmd == "expire":
         expire()
     elif cmd == "render":
