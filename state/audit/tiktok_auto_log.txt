@@ -1,5 +1,6 @@
 mode: draft  privacy: default  record: True
 skip 2026-12-11-body-01: already in the TikTok inbox
 skip 2026-12-12-body-01: already in the TikTok inbox
-draft sent 2026-12-12-body-02 -> v_inbox_file~v2.7718358998650701837  (What Happens If You Swallow a Spider in Your Sleep?)
-38 drafts recorded in state/tiktok_drafts.json
+skip 2026-12-12-body-02: already in the TikTok inbox
+draft sent 2026-12-12-body-03 -> v_inbox_file~v2.7718360810476750862  (Why Do Bruises Change Color? (Purple, Green, Yellow))
+39 drafts recorded in state/tiktok_drafts.json
