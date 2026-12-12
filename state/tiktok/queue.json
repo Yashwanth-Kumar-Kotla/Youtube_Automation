@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T10:22:37+00:00",
+  "updated": "2026-12-12T10:25:59+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -39,6 +39,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-12-body-03/2026-12-12-body-03.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-12-body-03/2026-12-12-body-03.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-12-body-04",
+      "title": "What Happens If You Go Out With Wet Hair in the Cold?",
+      "caption": "What Happens If You Go Out With Wet Hair in the Cold? #bodyfiles #wethair #commoncold #humanbody #shorts",
+      "length": 33.3,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-12-body-04/2026-12-12-body-04.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-12-body-04/2026-12-12-body-04.mp4",
       "approved": false
     }
   ]
