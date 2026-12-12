@@ -1,0 +1,29 @@
+{
+  "title": "What Happens If You Go Out With Wet Hair in the Cold?",
+  "voice": "am_michael",
+  "speed": 1.15,
+  "lead": 0.4,
+  "outro": 0.9,
+  "gap": 0.24,
+  "music": "bed",
+  "sources": [
+    "Johnson C, Eccles R. 'Acute cooling of the feet and the onset of common cold symptoms.' Family Practice 2005;22(6):608-613, PMID 16286463 (Cardiff Common Cold Centre), abstract checked 2026-12-12 via Oxford Academic: '180 healthy subjects were randomized to receive either a foot chill or control procedure' (lines 3-4: ninety chilled, ninety controls); '13/90 subjects who were chilled reported they were suffering from a cold in the 4/5 days after the procedure compared to 5/90 control subjects (P = 0.047)' (lines 6-7: 'within five days... reported more colds. Thirteen of them, versus five'); symptoms were self-reported, no virology, and 'further studies are needed' (hence 'reported', and 'may' in line 9); mechanism proposed: chilling causes reflex vasoconstriction in the nose/upper airways that may weaken local defences (line 9): https://pubmed.ncbi.nlm.nih.gov/16286463/ and https://academic.oup.com/fampra/article/22/6/608/575733",
+    "Cardiff University press release via EurekAlert, 'Chilly feet can bring on a cold' (2005, checked 2026-12-12): volunteers removed shoes and socks; half had their feet in cold water 'while the others sat with their feet in an empty bowl' (lines 3-4: bare feet in cold water / empty bowl); chilling constricts blood vessels in the nose, and many people carry a mild infection without symptoms that the chill lets 'take hold' (line 9: 'the chill may rouse a hidden virus'). NOT voiced: the release's '20 minutes' / 'ice cold' (not in the abstract, temperature never confirmed) and its '29% vs 9%' (conflicts with the abstract's 13/90 vs 5/90): https://www.eurekalert.org/news-releases/715863",
+    "NHS, 'Common cold' (checked 2026-12-12): 'Colds are caused by viruses and easily spread to other people'; 'Antibiotics only work if you have a bacterial infection, but colds are caused by viruses' (line 8: 'the NHS says colds only come from viruses'; the guess's wrong option 'make'): https://www.nhs.uk/conditions/common-cold/",
+    "Eccles R. 'Acute cooling of the body surface and the common cold.' Rhinology 2002;40(3):109-114, PMID 12357708: inoculation experiments with cold viruses plus cold exposure 'failed to demonstrate any effect of cold exposure on susceptibility to infection'; proposes the nasal-vasoconstriction hypothesis (context for 'wake, not make'; description only): https://pubmed.ncbi.nlm.nih.gov/12357708/",
+    "Tease (next video, BACKLOG #7 hold in a fart): Clare Collins (University of Newcastle), The Conversation, 'Health Check: what happens when you hold in a fart': held-in gas can be 'reabsorbed into the circulation and exhaled in your breath' (line 11: 'Some leaves on your breath'): https://theconversation.com/health-check-what-happens-when-you-hold-in-a-fart-98310 ; Hackensack Meridian Health, 'What Happens if You Hold in Farts?' (2023): gas not passed is absorbed by the bloodstream and breathed out by the lungs: https://hackensackmeridianhealth.org/en/healthu/2023/11/15/what-happens-if-you-hold-in-farts"
+  ],
+  "lines": [
+    { "text": "What happens if you go out with wet hair?", "caps": "WHAT *HAPPENS | IF YOU GO *OUT | WITH WET *HAIR?" },
+    { "text": "Does the chill make a cold, or wake one up? Guess.", "caps": "DOES THE *CHILL | *MAKE A COLD | OR *WAKE ONE UP? GUESS" },
+    { "text": "Cardiff scientists put ninety people's bare feet in cold water.", "caps": "CARDIFF *SCIENTISTS | NINETY PEOPLE'S BARE *FEET | IN COLD *WATER" },
+    { "text": "Ninety more got an empty bowl.", "caps": "NINETY *MORE | GOT AN EMPTY *BOWL" },
+    { "text": "Ever felt that icy drip down your neck?", "caps": "EVER FELT THAT *ICY DRIP | DOWN YOUR *NECK?" },
+    { "text": "But here's the twist: within five days, the chilled group reported more colds.", "caps": "BUT HERE'S THE *TWIST | WITHIN FIVE *DAYS | THE *CHILLED GROUP | REPORTED MORE *COLDS" },
+    { "text": "Thirteen of them, versus five.", "caps": "*THIRTEEN OF THEM | VERSUS *FIVE" },
+    { "text": "Yet the NHS says colds only come from viruses.", "caps": "YET THE *NHS SAYS | COLDS ONLY COME FROM *VIRUSES" },
+    { "text": "Answer: wake. The chill may rouse a hidden virus.", "caps": "ANSWER: *WAKE | THE CHILL MAY *ROUSE | A HIDDEN *VIRUS" },
+    { "text": "Send this to whoever nags about wet hair.", "caps": "*SEND THIS | TO WHOEVER NAGS ABOUT *WET HAIR" },
+    { "text": "Next Body File: hold in a fart. Some leaves on your breath.", "caps": "NEXT BODY *FILE | HOLD IN A *FART | SOME LEAVES ON YOUR *BREATH" }
+  ]
+}

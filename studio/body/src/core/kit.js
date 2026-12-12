@@ -11825,3 +11825,315 @@ export function brWetHeadBadge(x, y, s = 1, sc = 1, t = 0) {
   ctx.restore();
 }
 // ═════════════════════════ END BRUISE SET ═════════════════════════
+
+// ═════════════════════════ WET HAIR SET (2026-12-12-body-4 "wet hair in the cold", prefix wh) ═════════════════════════
+// Doorstep in the snow, the wet-haired hero (drips + neck drip), an x-ray nose window (squeezing vessels, white-cell guards,
+// a napping virus that wakes and multiplies), the Cardiff foot-bowl sitters, tissue piles, a chat phone, the fart-jar tease.
+const WH_WET = '#22160F', WH_WALL = '#E9DCC6', WH_WALL_D = '#D8C8AE', WH_DOOR = '#3D4F6E', WH_DOOR_D = '#2B3A55',
+  WH_GLOW = '#FFE8A3', WH_GLOW_D = '#F2D27A', WH_STEP = '#B9B2A6', WH_WATER_D = '#7EC3E0', WH_ICE = '#EAF6FB',
+  WH_GAS = '#BFE3B4', WH_GAS_D = '#8FC79A', WH_WOOD = '#C8955E', WH_WOOD_D = '#A87A48', WH_GLASS = '#DDF1F8';
+
+/** DOORSTEP (real world, winter): sky + snowy yard (rnWinterBg, ground y), a cream house wall on the left (siding lines)
+ *  with an open front door: white trim, warm-lit hallway (coat hook + towel), the slate door leaf swung inward on the left,
+ *  snow piled on the lintel. Opening x0..x1, top y top. Draw rnSnow + the hero after it */
+export function whDoorstep({ ground = 1010, x0 = 70, x1 = 400, top = 140, wallR = 470 } = {}) {
+  rnWinterBg(ground, 1);
+  ctx.fillStyle = WH_WALL_D; ctx.fillRect(-300, -300, wallR + 300 + 14, H + 600);
+  ctx.fillStyle = WH_WALL; ctx.fillRect(-300, -300, wallR + 300, H + 600);
+  for (let y = -40; y < H; y += 74) line([[-300, y], [wallR, y]], WH_WALL_D, 6);
+  // trim + hallway
+  rr(x0 - 34, top - 34, x1 - x0 + 68, H, 10); ctx.fillStyle = C.white; ctx.fill();
+  ctx.fillStyle = WH_GLOW; ctx.fillRect(x0, top, x1 - x0, H);
+  ctx.fillStyle = WH_GLOW_D; ctx.fillRect(x0, top, x1 - x0, 46); ctx.fillRect(x1 - 40, top, 40, H);
+  // coat hook + towel in the hall
+  const hx = x0 + (x1 - x0) * 0.62, hy = top + 300;
+  rr(hx - 40, hy - 14, 80, 20, 8); ctx.fillStyle = WH_WOOD_D; ctx.fill();
+  rr(hx - 58, hy, 116, 230, [10, 10, 18, 18]); ctx.fillStyle = C.pinkLight; ctx.fill();
+  rr(hx - 58, hy + 150, 116, 24, 0); ctx.fillStyle = C.white; ctx.fill(); rr(hx + 20, hy, 38, 230, [0, 10, 18, 0]); ctx.fillStyle = C.pink; ctx.fill();
+  // door leaf swung in (seen edge-on-ish on the left of the opening)
+  ctx.beginPath(); ctx.moveTo(x0, top); ctx.lineTo(x0 + 96, top + 40); ctx.lineTo(x0 + 96, H + 300); ctx.lineTo(x0, H + 300); ctx.closePath(); ctx.fillStyle = WH_DOOR; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x0 + 70, top + 30); ctx.lineTo(x0 + 96, top + 40); ctx.lineTo(x0 + 96, H + 300); ctx.lineTo(x0 + 70, H + 300); ctx.closePath(); ctx.fillStyle = WH_DOOR_D; ctx.fill();
+  circle(x0 + 52, top + 560, 16, '#C99A1E'); circle(x0 + 50, top + 557, 11, C.yellow);
+  // snow on the lintel + a wall lamp
+  rr(x0 - 50, top - 62, x1 - x0 + 100, 34, 17); ctx.fillStyle = RN_SNOW_D; ctx.fill(); rr(x0 - 46, top - 70, x1 - x0 + 92, 30, 15); ctx.fillStyle = C.white; ctx.fill();
+}
+
+// neck-drip path (man local coords): hair tip by the right ear → jaw → side of the neck → collar
+const WH_DRIP = [[100, -332], [92, -296], [52, -262], [40, -232], [44, -206]];
+const whPath = (P, u) => {
+  const L = []; let tot = 0; for (let i = 1; i < P.length; i++) { const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); L.push(d); tot += d; }
+  let k = clamp(u) * tot; for (let i = 0; i < L.length; i++) { if (k <= L[i]) { const f = k / L[i]; return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)]; } k -= L[i]; }
+  return P[P.length - 1].slice();
+};
+export const WH_HUG = { e: [196, -6], h: [-58, -96] };   // right forearm across the chest (cold hug)
+
+/** the WET-HAIRED hero: man() with soaked dark hair (clumped tips, wet shine), drops falling from the fringe and side locks,
+ *  one fat drip sliding down the right side of his neck. o = man() options plus: shiver 0..1 (jitter), drip = neck-drip
+ *  position 0..1 (-1 = auto loop on t), drips 0..1 (falling hair drops), t = film time.
+ *  Returns { nose, mouth, drip, head } in canvas px */
+export function whWetHero(o) {
+  const s = o.s || 1, t = o.t || 0, sh = clamp(o.shiver ?? 0);
+  const jx = sh * (Math.sin(t * 47) * 3.2 + Math.sin(t * 29) * 1.6) * s;
+  const x = o.x + jx, y = o.y;
+  man({ arm: WH_HUG, armL: WH_HUG, mouth: 'flat', ...o, x, y, hairCol: WH_WET, browCol: C.hair });
+  const P = (px, py) => [x + px * s, y + py * s];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // clumped wet tips (head coords: centre at y -350)
+  ctx.fillStyle = WH_WET;
+  for (const [tx, ty, w, l] of [[-100, -344, 14, 26], [-90, -366, 12, 18], [100, -344, 14, 26], [92, -368, 12, 18], [-56, -398, 14, 14], [-20, -424, 13, 12], [30, -422, 13, 12], [70, -414, 12, 12]]) {
+    ctx.beginPath(); ctx.moveTo(tx - w, ty - 6); ctx.lineTo(tx + w, ty - 6); ctx.lineTo(tx + (tx > 0 ? 2 : -2), ty + l); ctx.closePath(); ctx.fill();
+  }
+  // extra wet shine streaks
+  for (const [a, b] of [[[-70, -440], [-30, -458]], [[40, -458], [76, -440]]]) line([a, b], 'rgba(255,255,255,0.55)', 7);
+  ctx.restore();
+  // falling hair drops (fringe + side locks), pure function of t
+  const dr = clamp(o.drips ?? 1);
+  if (dr > 0) for (const [k, hx, hy] of [[0, -100, -318], [1, 102, -318], [2, -60, -380], [3, 36, -392]]) {
+    const u = (t * 0.9 + k * 0.29) % 1, fall = u < 0.35 ? 0 : (u - 0.35) / 0.65;
+    const dx = hx * s, dy = hy * s + (fall * fall) * 260 * s;
+    if (k >= 2 && fall > 0.25) continue;   // front drops vanish into the fringe/face line quickly
+    drop(x + dx, y + dy, 0.22 * s * (u < 0.35 ? 0.4 + u * 1.7 : 1), 0, dr * (u < 0.35 ? 1 : 1 - fall));
+  }
+  // the neck drip
+  const du = o.drip == null || o.drip < 0 ? (t * 0.42) % 1 : clamp(o.drip);
+  const [ddx, ddy] = whPath(WH_DRIP, du);
+  const tr = [];
+  for (let k = 0; k <= 8; k++) { const q = du * k / 8; tr.push(whPath(WH_DRIP, q)); }
+  if (du > 0.02) { ctx.save(); ctx.globalAlpha = 0.5; line(tr.map(([a, b]) => P(a, b)), WH_WATER_D, 4 * s); ctx.restore(); }
+  const dropA = Math.min(1, (1 - du) * 6);
+  drop(x + ddx * s, y + ddy * s, 0.3 * s, 0.15, dropA);
+  return { nose: P(4, -320), mouth: P(0, -274), drip: P(ddx, ddy), head: P(0, -350) };
+}
+
+/** a napping cold virus (graphic): soft green blob with knobbed spikes; asleep = closed arcs + tiny "z"; wake 0..1 opens
+ *  the eyes (dots) with a cheeky grin and makes it wiggle. ~200 px at s = 1. sc = pop-in, t = film time */
+export function whVirusNap(x, y, s = 1, { wake = 0, t = 0, sc = 1, z = true } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  const wk = clamp(wake);
+  ctx.save(); ctx.translate(x + wk * Math.sin(t * 22) * 5 * s, y + Math.sin(t * 2.2) * 4 * s * (1 - wk)); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  const br = 1 + 0.04 * Math.sin(t * 2.2) * (1 - wk);
+  for (let i = 0; i < 9; i++) { const a = i * TAU / 9 + t * 0.4 * wk, r1 = 66 * br, r2 = 98 * br; line([[Math.cos(a) * r1, Math.sin(a) * r1], [Math.cos(a) * r2, Math.sin(a) * r2]], GERM_D, 12); circle(Math.cos(a) * r2, Math.sin(a) * r2, 14, GERM_D); circle(Math.cos(a) * r2, Math.sin(a) * r2, 8, GERM_L); }
+  ell(0, 0, 80 * br, 76 * br, GERM_D); ell(-4, -4, 73 * br, 69 * br, GERM); ell(-28, -36, 22, 10, GERM_L, -0.6);
+  if (wk < 0.5) {
+    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 26, -4, 13, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); }
+    ell(0, 30, 8, 6, C.ink);
+  } else {
+    for (const sd of [-1, 1]) { circle(sd * 26, -4, 15, C.white); circle(sd * 26 + 2, -2, 8, C.ink); }
+    ctx.beginPath(); ctx.moveTo(-26, 24); ctx.quadraticCurveTo(0, 48, 26, 24); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke();
+  }
+  ctx.restore();
+  if (z && wk < 0.5) {
+    const u = (t * 0.7) % 1; ctx.save(); ctx.globalAlpha = (1 - wk * 2) * Math.sin(Math.PI * u);
+    ctx.font = `900 ${Math.round(46 * s)}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white;
+    ctx.fillText('z', x + (80 + 30 * u) * s, y - (90 + 50 * u) * s); ctx.restore();
+  }
+}
+
+/** X-RAY NOSE WINDOW (lens, x-ray navy): cyan outline of the nose (bridge, wings, nostrils), two red blood vessels running
+ *  across the lining with white-cell guards (white discs with dot eyes) riding along, and a tiny virus napping between them.
+ *  squeeze 0..1 narrows the vessels (and slows/thins the guards); wake 0..1 wakes the virus; multiply 0..1 pops 3 copies
+ *  out of it; chill 0..1 = snowflakes drift across the window. r = lens radius, sc = pop-in, t = film time.
+ *  Returns the virus centre [x, y] (canvas px, at sc = 1) */
+export const WH_NAP = [52, -16];
+export function whNoseWindow(x, y, r, { squeeze = 0, wake = 0, multiply = 0, chill = 0, sc = 1, t = 0 } = {}) {
+  const k = r / 300, sq = clamp(squeeze);
+  lens(x, y, r, sc, () => {
+    ctx.save(); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // nose outline: bridge down to the tip, wings, nostrils
+    ctx.globalAlpha = 0.9; ctx.strokeStyle = C.cyan; ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.moveTo(-70, -320); ctx.bezierCurveTo(-80, -160, -150, 40, -190, 150); ctx.quadraticCurveTo(-230, 230, -150, 250);
+    ctx.quadraticCurveTo(-90, 262, -50, 236); ctx.quadraticCurveTo(0, 262, 50, 236); ctx.quadraticCurveTo(90, 262, 150, 250);
+    ctx.quadraticCurveTo(230, 230, 190, 150); ctx.bezierCurveTo(150, 40, 80, -160, 70, -320); ctx.stroke();
+    ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(-92, 206, 46, 22, -0.2, 0, TAU); ctx.ellipse(92, 206, 46, 22, 0.2, 0, TAU); ctx.stroke();
+    ctx.globalAlpha = 0.35; ctx.fillStyle = C.cyan; ctx.beginPath(); ctx.moveTo(0, -300); ctx.lineTo(0, 200); ctx.lineWidth = 6; ctx.stroke(); ctx.globalAlpha = 1;
+    // vessels
+    const ves = (y0, ph) => { const P = []; for (let px = -330; px <= 330; px += 30) P.push([px, y0 + Math.sin(px * 0.012 + ph) * 18]); return P; };
+    const V = [ves(-130, 0.4), ves(90, 2.2)], w = lerp(46, 18, sq), pulse = 1 + 0.08 * Math.sin(t * 7) * (1 - sq);
+    V.forEach((P) => { line(P, '#8E1E2C', (w + 10) * pulse); line(P, C.red, w * pulse); line(P.map(([a, b]) => [a, b - w * 0.22]), '#E85A68', Math.max(3, w * 0.22)); });
+    // guards riding the vessels (fewer + slower when squeezed)
+    const n = 4;
+    V.forEach((P, vi) => {
+      for (let i = 0; i < n; i++) {
+        if (sq > 0 && i >= Math.round(n * (1 - 0.75 * sq))) continue;
+        const u = ((t * lerp(0.22, 0.08, sq) + i / n + vi * 0.13) % 1), px = lerp(-330, 330, u), py = P[0][1] + Math.sin(px * 0.012 + (vi ? 2.2 : 0.4)) * 18 - (vi ? 0 : 0);
+        const gr = lerp(30, 22, sq);
+        circle(px, py, gr + 5, C.ink); circle(px, py, gr, C.white); circle(px - 8, py - 4, 4.5, C.ink); circle(px + 8, py - 4, 4.5, C.ink);
+      }
+    });
+    // chill flakes
+    const ch = clamp(chill);
+    if (ch > 0) for (let i = 0; i < 7; i++) { const u = (t * 0.35 + i / 7) % 1, fx = lerp(-320, 320, u), fy = -260 + rnd(i + 5) * 520; ctx.save(); ctx.globalAlpha = ch * Math.sin(Math.PI * u); snowflake(fx, fy, 26, C.white, 7, t + i); ctx.restore(); }
+    // the virus (and its copies)
+    const m = clamp(multiply);
+    if (m > 0) [[-150, -10], [190, -40], [-20, 190]].forEach(([cx, cy], i) => {
+      const q = clamp(m * 1.6 - i * 0.3); if (q <= 0) return;
+      whVirusNap(lerp(WH_NAP[0], cx, q), lerp(WH_NAP[1], cy, q), 0.36, { wake: 1, t: t + i, sc: q, z: false });
+    });
+    whVirusNap(WH_NAP[0], WH_NAP[1], 0.42, { wake, t, z: true });
+    ctx.restore();
+  }, C.xnavy);
+  return [x + WH_NAP[0] * k * sc, y + WH_NAP[1] * k * sc];
+}
+
+/** front-view white plastic bowl, centred on (x, y) = rim centre, w px wide. part 'back' = inner rim + water surface,
+ *  'front' = the bowl body (covers the feet below the rim). water 0..1 (cold water: ice-blue surface, ripples, ice cubes),
+ *  ripple 0..1 = extra rings, t = film time */
+export function whBowl(x, y, w, part = 'back', { water = 1, ripple = 0, t = 0 } = {}) {
+  const h = w * 0.13;
+  if (part === 'back') {
+    ell(x, y, w / 2, h, C.gumEdge); ell(x, y + 3, w / 2 - 12, h - 7, water > 0 ? WH_WATER_D : '#D9D2C4');
+    if (water > 0) {
+      ctx.save(); ctx.beginPath(); ctx.ellipse(x, y + 5, w / 2 - 14, h - 9, 0, 0, TAU); ctx.clip();
+      ell(x, y + 6, w / 2 - 16, h - 11, C.sky);
+      for (let i = 0; i < 3; i++) { const u = (t * 0.6 + i / 3) % 1; ctx.save(); ctx.globalAlpha = (1 - u) * (0.6 + 0.4 * clamp(ripple)); ctx.beginPath(); ctx.ellipse(x, y + 6, (w / 2 - 20) * (0.3 + 0.7 * u), (h - 12) * (0.3 + 0.7 * u), 0, 0, TAU); ctx.lineWidth = 4; ctx.strokeStyle = C.white; ctx.stroke(); ctx.restore(); }
+      ctx.restore();
+    }
+  } else {
+    ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x + w / 2, y); ctx.lineTo(x + w * 0.38, y + w * 0.36); ctx.quadraticCurveTo(x, y + w * 0.42, x - w * 0.38, y + w * 0.36); ctx.closePath();
+    ctx.fillStyle = C.white; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x + w * 0.22, y); ctx.lineTo(x + w / 2, y); ctx.lineTo(x + w * 0.38, y + w * 0.36); ctx.quadraticCurveTo(x + w * 0.3, y + w * 0.38, x + w * 0.18, y + w * 0.4); ctx.closePath(); ctx.fillStyle = C.gumEdge; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x, y, w / 2, h, 0, 0, Math.PI); ctx.lineWidth = 10; ctx.strokeStyle = C.white; ctx.stroke();
+    if (water > 0) for (const [ix, iy, rt] of [[-0.18, -0.2, 0.3], [0.2, -0.1, -0.4]]) {
+      const bob = Math.sin(t * 3 + ix * 9) * 3, cx = x + ix * w, cy = y + iy * h + bob, c = w * 0.06;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rt); rr(-c, -c * 0.7, 2 * c, 1.4 * c, 5); ctx.fillStyle = WH_ICE; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = WH_WATER_D; ctx.stroke(); ctx.restore();
+    }
+  }
+}
+
+/** a SEATED volunteer (front view, flat): head, shirt, lap on the bench at y = seat, trouser legs rolled up, bare shins and
+ *  feet going down into a whBowl on the floor. s = 1: ~740 px tall (head top seat-370, bowl bottom seat+375).
+ *  o: col (shirt), hair, dip 0..1 (feet lower from above the bowl into it), water 0..1, shiver 0..1, sniff 0..1 (red nose
+ *  + flat mouth), eyes 'n'|'wide'|'closed', wiggle 0..1 (toes/feet bob), t, bowl (false = no bowl, feet on the floor) */
+export function whSitter(x, seat, s = 1, { col = C.shirt, hair = C.hair, dip = 1, water = 1, shiver = 0, sniff = 0, eyes = 'n', wiggle = 0, t = 0, bowl = true, mouth = null } = {}) {
+  const jx = clamp(shiver) * Math.sin(t * 45 + x) * 3;
+  ctx.save(); ctx.translate(x + jx, seat); ctx.scale(s, s); ctx.lineCap = 'round';
+  const shade = mixHex(col, C.ink, 0.18), lift = (1 - clamp(dip)) * 110, BW = 250, BY = 312;
+  if (bowl) whBowl(0, BY, BW, 'back', { water, t });
+  // shins + feet
+  for (const sd of [-1, 1]) {
+    const fx = sd * 44, wob = clamp(wiggle) * Math.sin(t * 16 + sd) * 8, fy = BY + 14 - lift + wob;
+    rr(fx - 26, 150, 52, fy - 150, 22); ctx.fillStyle = C.skin; ctx.fill();
+    if (sd > 0) { rr(fx + 6, 150, 20, fy - 150, [0, 22, 22, 0]); ctx.fillStyle = C.skinShade; ctx.fill(); }
+    ell(fx + sd * 6, fy + 6, 42, 26, C.skin); for (let k = 0; k < 4; k++) circle(fx + sd * (-18 + k * 13), fy + 22, 8, C.skinShade);
+  }
+  if (bowl) whBowl(0, BY, BW, 'front', { water, t });
+  // trousers (rolled to the knee) + lap
+  for (const sd of [-1, 1]) { rr(sd * 44 - 36, 0, 72, 160, 24); ctx.fillStyle = C.pants; ctx.fill(); rr(sd * 44 - 38, 136, 76, 30, 12); ctx.fillStyle = '#2B3A5C'; ctx.fill(); }
+  rr(-96, -26, 192, 70, 26); ctx.fillStyle = C.pants; ctx.fill(); rr(30, -26, 66, 70, [0, 26, 26, 0]); ctx.fillStyle = C.pantsShade; ctx.fill();
+  // torso + arms (hands on the knees)
+  rr(-84, -236, 168, 230, [56, 56, 14, 14]); ctx.fillStyle = col; ctx.fill(); rr(34, -236, 50, 230, [0, 56, 14, 0]); ctx.fillStyle = shade; ctx.fill();
+  for (const sd of [-1, 1]) { line([[sd * 86, -200], [sd * 98, -90], [sd * 70, 10]], C.skin, 34); line([[sd * 86, -206], [sd * 94, -150]], col, 44); circle(sd * 68, 16, 22, C.skin); }
+  // neck + head
+  rr(-20, -262, 40, 36, 10); ctx.fillStyle = C.skinShade; ctx.fill();
+  ell(0, -322, 70, 56, hair); ell(0, -300, 64, 68, C.skin); ctx.save(); ctx.beginPath(); ctx.ellipse(0, -300, 64, 68, 0, 0, TAU); ctx.clip(); ell(0, -364, 76, 40, hair); ctx.restore();
+  for (const sd of [-1, 1]) {
+    if (eyes === 'closed') { ctx.beginPath(); ctx.arc(sd * 22, -300, 9, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.stroke(); }
+    else { const kk = eyes === 'wide' ? 1.3 : 1; ell(sd * 22, -300, 7 * kk, 9 * kk, C.ink); circle(sd * 22 + 2.5, -303, 2.6, C.white); }
+  }
+  const sn = clamp(sniff);
+  ctx.save(); ctx.globalAlpha = 0.3; ell(-38, -278, 12, 7, C.pink); ell(38, -278, 12, 7, C.pink); ctx.restore();
+  ell(0, -284, 9, 8, sn > 0 ? mixHex(C.skinShade, C.red, 0.55 * sn) : C.skinShade);
+  const m = mouth || (sn > 0.5 ? 'flat' : clamp(shiver) > 0.3 ? 'wavy' : 'smile');
+  ctx.strokeStyle = C.mouth; ctx.lineWidth = 6; ctx.beginPath();
+  if (m === 'smile') { ctx.moveTo(-14, -264); ctx.quadraticCurveTo(0, -254, 14, -264); }
+  else if (m === 'o') { ctx.ellipse(0, -260, 9, 11, 0, 0, TAU); }
+  else if (m === 'wavy') { for (let i = 0; i <= 6; i++) { const px = -18 + i * 6, py = -262 + (i % 2 ? -4 : 4); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } }
+  else { ctx.moveTo(-13, -262); ctx.lineTo(13, -262); }
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** a pile of tissues growing upward from (x, y) (pile base), n = how many (fractional = the top one popping in), s = scale.
+ *  Tissues fan left/right as they stack. Returns the pile's top y */
+export function whTissuePile(x, y, s = 1, n = 0) {
+  const full = Math.floor(n), part = n - full;
+  let top = y;
+  for (let i = 0; i < Math.ceil(n); i++) {
+    const k = i < full ? 1 : eobWH(part), py = y - 40 * s - i * 62 * s, px = x + (i % 2 ? 1 : -1) * 18 * s + Math.sin(i * 2.1) * 10 * s;
+    if (k > 0) tissue(px, py, 0.7 * s * k, (i % 2 ? 0.12 : -0.1));
+    top = py - 60 * s;
+  }
+  return top;
+}
+const eobWH = (t) => { const c1 = 1.70158, c3 = c1 + 1; t = clamp(t); return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+/** CHAT PHONE (front, big): ink phone, white screen, slate header with a stern contact avatar (navy cap, yellow badge,
+ *  frown) and the name; one grey incoming bubble; an outgoing video card (thumbnail: snowflake + drop + play) that slides up
+ *  in at slide 0..1; a "SENT ✓" tag at sent 0..1; ring 0..1 = yellow ring round the name. ~560x980 px at s = 1, origin = centre */
+export function whChatPhone(x, y, s = 1, { name = 'WET HAIR POLICE', slide = 1, sent = 0, ring = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-280, -490, 560, 980, 70); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-250, -456, 500, 912, 46); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(-250, -456, 500, 912, 46); ctx.clip();
+  ctx.fillStyle = WH_DOOR; ctx.fillRect(-250, -456, 500, 170);
+  // avatar
+  circle(-170, -366, 52, C.white); circle(-170, -366, 46, C.skin);
+  ctx.beginPath(); ctx.moveTo(-216, -380); ctx.quadraticCurveTo(-170, -440, -124, -380); ctx.closePath(); ctx.fillStyle = C.pants; ctx.fill();
+  rr(-222, -390, 104, 16, 8); ctx.fillStyle = C.pantsShade; ctx.fill(); circle(-170, -404, 9, C.yellow);
+  for (const sd of [-1, 1]) { circle(-170 + sd * 16, -360, 5, C.ink); line([[-170 + sd * 26, -376], [-170 + sd * 8, -370]], C.ink, 5); }
+  line([[-182, -336], [-158, -336]], C.mouth, 5);
+  ctx.font = '900 34px Inter'; ctx.letterSpacing = '1px'; ctx.fillStyle = C.white; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(name, -100, -366); ctx.letterSpacing = '0px';
+  // incoming bubble (abstract lines)
+  rr(-220, -240, 300, 90, 40); ctx.fillStyle = '#E4E1DA'; ctx.fill();
+  line([[-190, -206], [30, -206]], '#B9B2A6', 12); line([[-190, -178], [-40, -178]], '#B9B2A6', 12);
+  // outgoing video card
+  const sl = clamp(slide);
+  if (sl > 0) {
+    const cy = lerp(520, 40, eobWH(sl));
+    rr(-60, cy - 150, 290, 300, 34); ctx.fillStyle = C.shirt; ctx.fill();
+    rr(-40, cy - 130, 250, 200, 22); ctx.fillStyle = C.sky; ctx.fill();
+    snowflake(20, cy - 60, 40, C.white, 9, 0.3); drop(150, cy - 40, 0.7, 0, 1);
+    circle(85, cy - 30, 40, C.red); ctx.beginPath(); ctx.moveTo(72, cy - 52); ctx.lineTo(104, cy - 30); ctx.lineTo(72, cy - 8); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill();
+    line([[-30, cy + 104], [150, cy + 104]], C.white, 12);
+  }
+  ctx.restore();
+  ctx.restore();
+  if (ring > 0) hiRing(x + 10 * s * sc, y - 366 * s * sc, 228 * s * sc, 70 * s * sc, ring);
+  if (sent > 0) { pill('SENT', x + 60 * s * sc, y + 250 * s * sc, 40 * s, C.yellow, C.ink, eobWH(sent) * sc); checkMark(x + 190 * s * sc, y + 250 * s * sc, 0.55 * s, eobWH(sent) * sc); }
+}
+
+/** a cute GAS PUFF buddy (graphic, tease): pale-green round cloud with a shy face (puffed cheeks, squeezed eyes when held,
+ *  pink blush). squeeze 0..1 squashes it + eyes '> <'; t = film time (wobble). ~260 px at s = 1. sc = pop-in */
+export function whGasBuddy(x, y, s = 1, { squeeze = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const q = clamp(squeeze);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc * (1 + 0.12 * q + 0.03 * Math.sin(t * 9)), s * sc * (1 - 0.1 * q - 0.03 * Math.sin(t * 9)));
+  const B = [[-70, 10, 70], [0, -30, 86], [72, 8, 68], [-30, 50, 62], [40, 52, 62]];
+  for (const [bx, by, r] of B) circle(bx, by + 6, r + 6, WH_GAS_D);
+  for (const [bx, by, r] of B) circle(bx, by, r, WH_GAS);
+  ell(-30, -80, 30, 13, C.white + '88', -0.3);
+  ctx.lineCap = 'round';
+  if (q > 0.4) for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 34 + sd * 12, -10); ctx.lineTo(sd * 34 - sd * 8, 0); ctx.lineTo(sd * 34 + sd * 12, 10); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); }
+  else for (const sd of [-1, 1]) { ell(sd * 32, 0, 10, 13, C.ink); circle(sd * 32 + 3, -4, 3.5, C.white); }
+  ctx.save(); ctx.globalAlpha = 0.5; ell(-62, 30, 18, 10, C.pink); ell(62, 30, 18, 10, C.pink); ctx.restore();
+  ell(0, 34, 12, 8, C.mouth);
+  ctx.restore();
+}
+
+/** glass JAR with a cork lid (tease prop), the gas buddy held inside. lid 0..1 = the cork pressed down (0 = hovering above);
+ *  squeeze 0..1 passed to the buddy; t = film time. ~360x460 px at s = 1, origin = jar centre. sc = pop-in */
+export function whGasJar(x, y, s = 1, { lid = 1, squeeze = 0.5, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  rr(-170, -170, 340, 380, 60); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-156, -156, 312, 352, 50); ctx.fillStyle = WH_GLASS; ctx.fill();
+  whGasBuddy(0, 30, 0.95, { squeeze, t });
+  ctx.save(); ctx.globalAlpha = 0.7; rr(-130, -120, 26, 220, 13); ctx.fillStyle = C.white; ctx.fill(); rr(-92, -120, 12, 120, 6); ctx.fill(); ctx.restore();
+  rr(-130, -206, 260, 56, 18); ctx.fillStyle = C.ink; ctx.fill(); rr(-118, -196, 236, 36, 12); ctx.fillStyle = WH_GLASS; ctx.fill();
+  const ly = lerp(-330, -236, eobWH(lid)) + Math.sin(t * 14) * 3 * clamp(squeeze);
+  rr(-96, ly - 40, 192, 84, 20); ctx.fillStyle = CORK_D; ctx.fill(); rr(-96, ly - 40, 192, 70, 20); ctx.fillStyle = CORK; ctx.fill();
+  for (const [cx, cy] of [[-50, ly - 14], [10, ly - 2], [56, ly - 20]]) circle(cx, cy, 6, CORK_D);
+  ctx.restore();
+}
+
+/** next-topic badge (hold in a fart): white disc, ink ring, the little cork jar with the gas buddy. sc = pop-in */
+export function whFartBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  whGasJar(0, 22, 0.42, { lid: 1, squeeze: 0.6, t });
+  ctx.restore();
+}
+// ═════════════════════════ END WET HAIR SET ═════════════════════════

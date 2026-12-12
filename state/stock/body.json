@@ -2780,6 +2780,50 @@
    "branch": "stock/body/2026-12-12-body-03",
    "history": [],
    "description": "Send this to your clumsiest friend.\nA bruise is blood trapped under your skin from broken blood vessels. It turns purple as that blood loses oxygen, then cleanup cells break the hemoglobin down into green biliverdin and then yellow bilirubin. Most bruises fade within two weeks (Cleveland Clinic). See a doctor for bruising that lasts more than two weeks, frequent large bruises or bruises you can't explain.\nNext Body File: does going out with wet hair in winter give you a cold? Scientists chilled people's feet to find out.\nFollow Body Files for a new one every day.\n#bodyfiles #bruise #humanbody #science #shorts\n\nSources:\nCleveland Clinic, Bruises: https://my.clevelandclinic.org/health/diseases/15235-bruises\nThe Scientist, What Makes Bruises Change Color Over Time?: https://www.the-scientist.com/what-makes-bruises-change-color-over-time-73383\nThe Blood Project / ASH Curiosity Collection, Curiosity Card #6: https://www.thebloodproject.com/curiosity-card-6/\nLanglois et al. 2015, Heme oxygenase-1 and -2 expression in bruises, Forensic Sci Med Pathol: https://pubmed.ncbi.nlm.nih.gov/25772118/\nCleveland Clinic, Macrophages: https://my.clevelandclinic.org/health/body/macrophages\nIndiana Public Media, A Moment of Science, Green Bruises: https://www.ipm.org/show/amomentofscience/2019-09-13/green-bruises\nJohnson & Eccles 2005, Family Practice (next video): https://pubmed.ncbi.nlm.nih.gov/16286463/"
+  },
+  "2026-12-12-body-04": {
+   "title": "What Happens If You Go Out With Wet Hair in the Cold?",
+   "hashtags": [
+    "#bodyfiles",
+    "#wethair",
+    "#commoncold",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many times has someone warned you about going out with wet hair? Give a number. And your guess before the reveal: does the chill A) make a cold or B) wake one up?",
+   "series": "Body Files",
+   "topic": "What happens if you go outside with wet hair in the cold?",
+   "experiment_arm": "SHARE-CLOSE-A (EXPERIMENTS queued test #1 / PERFORMANCE_REVIEW directive 11, video 2 of 5) + len-33-35 + loop-close",
+   "experiment_note": "Share-driving spoken close, video 2 of 5: line 10 'Send this to whoever nags about wet hair.' names a specific person; the description's first line repeats it. The tease stays the last line. Not a myth-fact opener (TEST 11 complete): the myth is framed as a make-or-wake guess, no MYTH stamp. Measure shares per video at 7 days vs the same week's others; target 1+.",
+   "teases": "What happens if you hold in a fart?",
+   "topic_cluster": "immune",
+   "topic_source": "backlog #5 (top of Up next): mandatory (next_topic_must_be), promised by the bruise video (work/2026-12-12-body-3) with 'Next Body File: wet hair in winter. Scientists chilled people's feet.'; the Cardiff foot-chill trial is paid off in lines 3-7. Felt by nearly everyone (and the warning heard by nearly everyone); winter calendar fit. Cluster immune (fever is public; nothing immune in stock)",
+   "hook_pattern": "question+make-or-wake-guess",
+   "format": "two-bowl trial + virus twist (setup, result, then why the result doesn't mean the cold made the cold)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Frame 1: the hero steps out of his front door into a snowy morning, hair soaking wet, a fat drip sliding down the back of his neck, mid-shiver, frosty breath puff; a small x-ray cyan window on his nose shows the blood vessels inside squeezing narrow. Guess pills 'A MAKE' / 'B WAKE' pop small and secondary on line 2 (never the main subject). Line 3: hard cut to a lab bench, a row of bare feet lowering into bowls of water with floating ice-blue ripples, a tiny 'CARDIFF' sign. Line 4: the next row of feet sits in empty bowls (a '90 | 90' split label). Line 5 (relatable): extreme macro of the cold drip running down the back of the hero's neck, his shoulders jerk up. Line 6 (re-hook, clear visual change): a calendar strip flips five days; tissues start popping up over the chilled row. Line 7: two tally columns count up, 13 vs 5 (numerals on screen only). Line 8: zoom into a nose in x-ray; a crowd of tiny virus blobs, an 'NHS: colds are caused by viruses' label. Line 9 (answer): one virus blob was already napping in the nose lining; the vessels squeeze, the white-cell guards thin out, the blob wakes and multiplies; pill B gets the check; one 'COMMENT A OR B' pill for ~1 s, never voiced; follow pill animates in here (past 70%). Line 10 (share): the hero holds up his phone, a 'SENT' bubble to a contact labelled 'WET HAIR POLICE'. Line 11 (tease + loop): the hero, back on the doorstep, exhales a big frosty breath cloud (the 'leaves on your breath' visual), and the camera lands on the exact frame-1 doorstep shot. Distinct from recent videos: no myth stamp, no spider POV, no colour timeline, no split-leg lab; this is a two-bowl trial with a twist.",
+   "safety": "Schematic only, no illness imagery beyond tissues. Hedged: 'reported more colds' (self-reported symptoms, no virology), 'may rouse' (the nasal-vasoconstriction mechanism is the authors' hypothesis). NHS virus line voiced so the video doesn't claim cold weather causes colds. Not voiced: the water temperature and '20 minutes' (press release only, not in the abstract), the press release's 29%/9% (conflicts with the abstract's 13/90 vs 5/90), 'wet hair' specifically was never tested (the trial chilled feet; framed as 'the chill'). No medical advice, no remedies, no antibiotics advice.",
+   "engagement": {
+    "guess": "A make a cold vs B wake one up (answer: B, wake. NHS: colds are caused by viruses, so the chill can't make one; Johnson & Eccles 2005 and the Cardiff release: chilling may constrict nasal blood vessels and let a virus already present take hold. Wrong option A is ruled out by the NHS line.)",
+    "relatable": "Ever felt that icy drip down your neck?",
+    "rehook_line": 6,
+    "answer_line": 9,
+    "answer_word_position": "99 words by whitespace: 9+11+10+6+8+13+5+9 = 71 before the answer, then 9+8+11. The answer starts at word 72 = 71.7% (71/99 spoken before it). Relatable starts at word 37 (37%), re-hook at word 45 (45%). Two lines follow the answer (share close, tease). If it voices over 35.5 s: cut 'of them' (line 7) and 'the NHS says' stays; answer then 69/97 = 71.1%. If under 33 s: line 4 becomes 'Ninety more got an empty bowl instead.' (72/100 = 72%).",
+    "rewatch_detail": "In the answer shot, the napping virus blob in the nose lining was already visible (tiny, labelled 'ALREADY HERE') in the frame-1 x-ray window on the hero's nose; the lab bowls carry a small 'FAMILY PRACTICE 2005' label.",
+    "loop": "The tease ends on 'breath' as the hero on the doorstep exhales a frosty breath cloud; the camera lands on the exact frame-1 wet-hair doorstep shot, so the replay's 'What happens if you go out with wet hair?' starts on the same image."
+   },
+   "id": "2026-12-12-body-04",
+   "channel": "body",
+   "made_at": "2026-12-12T04:25-06:00",
+   "made_week": "2026-W50",
+   "playbook_version": "pb-419d8afe",
+   "research_file": "research/2026-W49.md",
+   "length": 33.3,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-12-body-04",
+   "history": [],
+   "description": "Send this to whoever nags you about wet hair.\nColds are caused by viruses (NHS), not by weather. But in a Cardiff Common Cold Centre trial, 13 of 90 people whose bare feet were chilled in cold water reported a cold within 4-5 days, versus 5 of 90 who sat with an empty bowl. The researchers think chilling narrows blood vessels in your nose, which may let a virus you already carry take hold. It was a small trial of self-reported symptoms, and earlier virus-inoculation studies found no effect of cold exposure on infection.\nNext Body File: what happens if you hold in a fart? Some of it may leave on your breath.\nFollow Body Files for a new one every day.\n#bodyfiles #wethair #commoncold #humanbody #shorts\n\nSources:\nJohnson & Eccles 2005, Acute cooling of the feet and the onset of common cold symptoms, Family Practice: https://pubmed.ncbi.nlm.nih.gov/16286463/\nCardiff University press release (EurekAlert): https://www.eurekalert.org/news-releases/715863\nNHS, Common cold: https://www.nhs.uk/conditions/common-cold/\nEccles 2002, Acute cooling of the body surface and the common cold, Rhinology: https://pubmed.ncbi.nlm.nih.gov/12357708/\nThe Conversation, Health Check: what happens when you hold in a fart (next video): https://theconversation.com/health-check-what-happens-when-you-hold-in-a-fart-98310"
   }
  }
 }

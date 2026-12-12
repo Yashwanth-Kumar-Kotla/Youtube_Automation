@@ -1,5 +1,5 @@
 # STOCK: body (generated from state/stock/body.json; change it with `python -m pipeline.stock`)
-_Updated 2026-12-12 04:22 · ready 4/30 · threshold 0.4 · max age 42 d_
+_Updated 2026-12-12 04:25 · ready 5/30 · threshold 0.4 · max age 42 d_
 
 | id | status | conf | topic | cluster | hook pattern | format | length | made | playbook | research |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -7,5 +7,6 @@ _Updated 2026-12-12 04:22 · ready 4/30 · threshold 0.4 · max age 42 d_
 | 2026-12-12-body-01 | ready | 0.7 | What happens when you can't stop bouncing your leg? Is it bad? | fidget | question+good-or-bad-verdict | split-leg experiment (one leg taps, one stays still) | 34.2s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
 | 2026-12-12-body-02 | ready | 0.7 | What happens if you swallow a spider in your sleep? | sleep | question+myth-pov-guess | spider's-eye myth-bust (the bedroom seen from the spider's side) | 35.3s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
 | 2026-12-12-body-03 | ready | 0.7 | What happens when you get a bruise? Why does it turn purple, then green, then yellow? | blood | question+rot-or-eaten-culprit-guess | colour-stage timeline whodunit (purple, green, yellow, then the culprit reveal) | 33.4s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
+| 2026-12-12-body-04 | ready | 0.7 | What happens if you go outside with wet hair in the cold? | immune | question+make-or-wake-guess | two-bowl trial + virus twist (setup, result, then why the result doesn't mean the cold made the cold) | 33.3s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
 
-Clusters in stock: blood ×1, fidget ×1, nerves ×1, sleep ×1
+Clusters in stock: blood ×1, fidget ×1, immune ×1, nerves ×1, sleep ×1
