@@ -147,3 +147,4 @@
 - 2026-12-11 12:55 · 2026-11-29-body-01 posted · conf 0.65 · {'posted_note': 'owner confirmed 2026-12-11: live on YouTube, verified in Studio (Muse scheduler upload, Nov 18-30)', 'posted_marked': '2026-12-11T12:55-06:00'}
 - 2026-12-11 12:55 · 2026-11-14-body-03 scheduled → retired · owner confirmed 2026-12-11: no stock file/branch, never posted
 - 2026-12-11 13:22 · 2026-12-11-body-01 added · conf 0.7 · question+myth-verdict · What happens when you stub your toe?
+- 2026-12-12 04:01 · 2026-12-12-body-01 added · conf 0.7 · question+good-or-bad-verdict · What happens when you can't stop bouncing your leg? Is it bad?

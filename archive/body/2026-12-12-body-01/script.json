@@ -1,0 +1,58 @@
+{
+ "title": "What Happens When You Can't Stop Bouncing Your Leg?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "University of Missouri via ScienceDaily, 'Fidgeting may benefit your health' (2016-08-04, checked 2026-12-12), on Morishima, Restaino, Walsh, Kanaley, Fadel & Padilla 2016, Am J Physiol Heart Circ Physiol 311(1): H177, 'Prolonged sitting-induced leg endothelial dysfunction is prevented by fidgeting', doi 10.1152/ajpheart.00297.2016: '11 healthy young men and women' (line 2: 'eleven people'); 'three hours of sitting' (lines 2 and 5: 'three hours'); participants fidgeted one leg, 'tapping one foot for one minute and then resting it for four minutes', while the other leg stayed still (line 3: 'One foot tapped on and off. The other stayed perfectly still.'); they measured 'the popliteal -- an artery in the lower leg' (line 6); the fidgeting leg had 'a significant increase in blood flow' while the stationary leg had 'a reduction in blood flow' (line 7, the answer: 'Tapping kept blood flowing; the still leg's flow dropped.'). Caveat from the article, put in the description, not voiced: fidgeting 'is not a substitute for walking and exercise'. The ~250 taps/min figure is not voiced: https://www.sciencedaily.com/releases/2016/08/160804141254.htm",
+  "Cleveland Clinic, 'Popliteal Artery' (checked 2026-12-12): the popliteal artery runs from the lower thigh to the upper calf, behind the knee (line 6: 'the artery behind each knee'): https://my.clevelandclinic.org/health/body/22708-popliteal-artery",
+  "NHS, 'Restless legs syndrome' (checked 2026-12-12): 'a condition where you have a strong urge to move your legs, usually when resting at night'; symptoms 'usually worse at night when resting and can affect your sleep'; see a GP if 'it's stopping you sleep' (line 8: 'Restless legs that wreck your sleep? See a doctor.'): https://www.nhs.uk/conditions/restless-legs-syndrome/",
+  "University of Leeds news, 'If you're sitting down, don't sit still, new research suggests' (2015-09-23, checked 2026-12-12) + ScienceDaily 2015-09-23 + Europe PMC abstract of Hagger-Johnson et al., 'Sitting Time, Fidgeting, and All-Cause Mortality in the UK Women's Cohort Study', Am J Prev Med 2016 (PMID 26416340): 12,778 women followed about 12 years; sitting 7+ h/day vs under 5 h was linked to higher all-cause mortality only in the low-fidgeting group, no increased risk in the middle and high groups; observational, self-reported fidgeting. Description only (supports option B; not voiced to keep the answer past 70%): https://www.leeds.ac.uk/news-health/news/article/3758/if-you-re-sitting-down-don-t-sit-still-new-research-suggests",
+  "Tease (next video, BACKLOG #3 spider, TEST 11 arm-A candidate): Scientific American, 'Do People Really Swallow 8 Spiders a Year While They Sleep?' (fact or fiction: false; Rod Crawford, Burke Museum: 'A sleeping person is not something a spider would willingly approach'). The tease voices only the myth's claim, marked 'supposedly': https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-sleeping/"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you can't stop bouncing your leg?",
+   "caps": "WHAT *HAPPENS | WHEN YOU CAN'T *STOP | BOUNCING YOUR *LEG?"
+  },
+  {
+   "text": "Bad habit, or secretly good for you? Take a guess.",
+   "caps": "*BAD HABIT | OR *SECRETLY | *GOOD FOR YOU? | TAKE A *GUESS"
+  },
+  {
+   "text": "Scientists sat eleven people down for three hours.",
+   "caps": "*SCIENTISTS SAT | *ELEVEN PEOPLE | DOWN FOR THREE *HOURS"
+  },
+  {
+   "text": "One foot tapped on and off. The other stayed still.",
+   "caps": "ONE FOOT *TAPPED | ON AND *OFF | THE *OTHER | STAYED *STILL"
+  },
+  {
+   "text": "Ever had someone grab your knee to make it stop?",
+   "caps": "EVER HAD *SOMEONE | GRAB YOUR *KNEE | TO MAKE IT *STOP?"
+  },
+  {
+   "text": "But here's the weird part: after three hours, the legs weren't equal.",
+   "caps": "BUT *HERE'S | THE *WEIRD PART | AFTER THREE *HOURS | THE LEGS WEREN'T *EQUAL"
+  },
+  {
+   "text": "Then they measured the artery behind each knee.",
+   "caps": "THEN THEY *MEASURED | THE *ARTERY | BEHIND EACH *KNEE"
+  },
+  {
+   "text": "Answer: secretly good. Tapping kept blood flowing; the still leg's flow dropped.",
+   "caps": "*ANSWER: | SECRETLY *GOOD | *TAPPING KEPT | BLOOD *FLOWING | THE *STILL LEG'S | FLOW *DROPPED"
+  },
+  {
+   "text": "Restless legs that wreck your sleep? See a doctor.",
+   "caps": "*RESTLESS LEGS | THAT WRECK YOUR *SLEEP? | SEE A *DOCTOR"
+  },
+  {
+   "text": "Next Body File: the eight spiders you supposedly swallow asleep.",
+   "caps": "NEXT BODY *FILE | THE EIGHT *SPIDERS | YOU *SUPPOSEDLY | *SWALLOW ASLEEP"
+  }
+ ]
+}

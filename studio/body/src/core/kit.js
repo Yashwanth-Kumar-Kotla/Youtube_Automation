@@ -11057,3 +11057,169 @@ export function tbKneeBadge(x, y, s = 1, sc = 1, t = 0) {
   for (const k of [-1, 0, 1]) line([[-58 + k * 26, -88], [-58 + k * 30, -112]], C.ink, 7);
   ctx.restore();
 }
+
+// ═════════════════════════ BOUNCING LEG SET (2026-12-12 "can't stop bouncing your leg", prefix bl) ═════════════════════════
+// X-ray seated leg (same geometry as tbSitLeg) with the artery behind the knee and flowing blood cells, an artery strip,
+// motion ticks, a coworker's hand grabbing a knee from the right, a night bedroom, a side-view bed whose sleeper's foot
+// bounces under the blanket, a cute cartoon spider on a thread and the spider next-topic badge.
+const BL_ART = '#E0485C', BL_ART_HI = '#F59AA6', BL_DIM = '#7A4A5E', BL_DIM_HI = '#9A6278';
+const BL_SLEEVE = '#5BAE6A', BL_SLEEVE_D = '#4A9558', BL_NIGHT = '#33405A', BL_NIGHT_D = '#2A3550', BL_NFLOOR = '#4A5470';
+const blFr = (u) => ((u % 1) + 1) % 1;
+
+/** artery strip along a polyline pts (canvas px): ink rim, red tube, a lighter core line, light blood cells drifting from the
+ *  first point to the last. w = tube width, flow = speed (1 ≈ 300 px/s, 0 = still), dim 0..1 = dull purple and fewer,
+ *  slower-looking cells (poor flow), thin 0..1 narrows the tube, pump 0..1 = a pulse swell (pass a beat), t = film time */
+export function blArtery(pts, { w = 26, flow = 1, dim = 0, thin = 0, pump = 0, t = 0, cells = true } = {}) {
+  const ww = w * (1 - 0.45 * clamp(thin)) * (1 + 0.16 * clamp(pump));
+  const d = clamp(dim);
+  line(pts, C.ink, ww + 10);
+  line(pts, mixHex(BL_ART, BL_DIM, d), ww);
+  line(pts, mixHex(BL_ART_HI, BL_DIM_HI, d), ww * 0.28);
+  if (!cells) return;
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const gap = Math.max(18, w * 2.4) * (1 + 1.2 * d), n = Math.max(2, Math.floor(L / gap));
+  const off = t * 300 * flow / L;
+  for (let i = 0; i < n; i++) {
+    const [px, py] = polyAt(pts, blFr(i / n + off));
+    circle(px, py, ww * 0.34 + 3, C.ink); circle(px, py, ww * 0.34, mixHex(BL_ART_HI, BL_DIM_HI, d));
+  }
+}
+
+/** Catmull-Rom smoothing of a polyline (n samples per segment), for curved tubes */
+export function blSmooth(P, n = 8) {
+  const out = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    for (let k = 0; k < n; k++) {
+      const u = k / n, u2 = u * u, u3 = u2 * u;
+      out.push([0, 1].map((j) => 0.5 * (2 * p1[j] + (-p0[j] + p2[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * u3)));
+    }
+  }
+  out.push(P[P.length - 1]);
+  return out;
+}
+
+/** x-ray SEATED leg, side view, foot pointing right (same geometry and options as tbSitLeg): navy leg with a cyan rim,
+ *  femur + kneecap + shin bone, the calf muscle (cyan outline, it twitches with pump) on the back of the shin, and the
+ *  red popliteal artery curving under the thigh, through the soft spot behind the knee and down the calf with blood cells.
+ *  (x, floor) = big-toe tip on the floor, s = scale, bounce 0..1 lifts the heel. flow / dim / thin / pump go to blArtery.
+ *  Returns { knee, pit (the soft spot behind the knee), ankle } in canvas px */
+export function blLegX(x, floor, s = 1, { bounce = 0, thighLen = 900, shin = 560, flow = 1, dim = 0, thin = 0, pump = 0, t = 0 } = {}) {
+  const rot = 0.16 * clamp(bounce), cs = Math.cos(rot), sn = Math.sin(rot);
+  const ax = x + (-430 * cs + -200 * sn) * s, ay = floor - 56 * s + (430 * sn + -200 * cs) * s;
+  const knee = [ax + 30 * s, ay - shin * s];
+  const hip = [knee[0] - thighLen * s, knee[1] - 20 * s];
+  // shin + foot (x-ray foot, no pain roads)
+  const leg = Math.atan2(knee[1] - ay, knee[0] - ax), len = Math.hypot(knee[0] - ax, knee[1] - ay) / s;
+  tbFoot(x, floor - 56 * s, s, { rot, leg: leg + rot, legLen: len - 20, xr: true, roads: false, t });
+  // thigh band + rounded knee (one navy shape with a cyan rim)
+  line([hip, knee], C.cyan, 234 * s); circle(knee[0], knee[1] - 4 * s, 120 * s, C.cyan);
+  line([hip, knee], C.xnavy, 220 * s); circle(knee[0], knee[1] - 4 * s, 113 * s, C.xnavy);
+  const dx = (ax - knee[0]) / (len * s), dy = (ay - knee[1]) / (len * s);   // shin direction (knee to ankle)
+  const P = (u, off) => [knee[0] + dx * len * s * u - dy * off * s, knee[1] + dy * len * s * u + dx * off * s];   // off > 0 = toward the back (left)
+  line([P(0.12, 0), P(1, 0)], C.xnavy, 216 * s);                    // hide the shin rim inside the knee
+  // bones: femur ending in a round condyle, shin bone top, kneecap at the front
+  line([[hip[0], hip[1] - 4 * s], [knee[0] - 30 * s, knee[1] - 12 * s]], C.cyan, 46 * s);
+  ell(knee[0] - 14 * s, knee[1] - 8 * s, 58 * s, 50 * s, C.cyan);
+  line([P(0.13, -6), P(0.92, -6)], C.cyan, 40 * s); ell(P(0.12, -6)[0], P(0.12, -6)[1], 56 * s, 26 * s, C.cyan);
+  line([[hip[0], hip[1] - 4 * s], [knee[0] - 34 * s, knee[1] - 12 * s]], C.xnavy, 16 * s); line([P(0.18, -6), P(0.88, -6)], C.xnavy, 12 * s);
+  ell(knee[0] + 86 * s, knee[1] - 10 * s, 24 * s, 42 * s, C.cyan, -0.25);
+  // calf muscle on the back of the shin
+  const mc = P(0.42, 66), tw = 1 + 0.12 * clamp(pump);
+  ctx.save(); ctx.translate(mc[0], mc[1]); ctx.rotate(Math.atan2(dy, dx));
+  ctx.beginPath(); ctx.ellipse(0, 0, 150 * s / tw, 50 * s * tw, 0, 0, TAU); ctx.fillStyle = C.cyan + '30'; ctx.fill(); ctx.lineWidth = 6 * s; ctx.strokeStyle = C.cyan; ctx.stroke();
+  for (const k of [-0.4, 0.4]) { ctx.beginPath(); ctx.moveTo(-110 * s / tw, k * 36 * s * tw); ctx.quadraticCurveTo(0, k * 56 * s * tw, 110 * s / tw, k * 36 * s * tw); ctx.lineWidth = 3 * s; ctx.stroke(); }
+  ctx.restore();
+  // popliteal artery: under the thigh, through the soft spot behind the knee, down the calf
+  const pit = [knee[0] - 96 * s, knee[1] + 66 * s];
+  const path = blSmooth([[hip[0], hip[1] + 62 * s], [knee[0] - 300 * s, knee[1] + 58 * s], [knee[0] - 170 * s, knee[1] + 62 * s], pit, P(0.3, 90), P(0.62, 84), P(0.86, 66)], 10);
+  blArtery(path, { w: 24 * s, flow, dim, thin, pump, t });
+  return { knee, pit, ankle: [ax, ay] };
+}
+
+/** three short ink motion ticks (the bounce), fanned around (x, y) on the side `dir` (1 = right, -1 = left). a = alpha */
+export function blTicks(x, y, s = 1, a = 1, dir = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.lineCap = 'round';
+  for (const k of [-1, 0, 1]) line([[x + dir * 0 * s, y + k * 46 * s], [x + dir * 52 * s, y + k * 62 * s]], C.ink, 12 * s);
+  ctx.restore();
+}
+
+/** a coworker's hand (side view) reaching in from the RIGHT in a green sleeve that runs off to the right; the fingers curl
+ *  down over something as grip 0..1 closes (thumb on top). Origin = the knuckles. s = scale (~260 px hand at 1), rot (rad) */
+export function blGrabHand(x, y, s = 1, { grip = 0, rot = 0 } = {}) {
+  const g = clamp(grip);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rr(170, -78, 900, 156, 46); ctx.fillStyle = BL_SLEEVE; ctx.fill(); rr(170, 20, 900, 58, [0, 0, 46, 46]); ctx.fillStyle = BL_SLEEVE_D; ctx.fill();
+  rr(150, -84, 46, 168, 18); ctx.fillStyle = BL_SLEEVE_D; ctx.fill();
+  rr(40, -56, 140, 112, 40); ctx.fillStyle = C.skin; ctx.fill();
+  // fingers (back to front), each two segments that curl down with grip
+  for (const [fy, k] of [[-30, 0.9], [-6, 1], [18, 0.96], [40, 0.82]]) {
+    const a1 = Math.PI - g * 1.0, a2 = Math.PI - g * 2.1, l1 = 86 * k, l2 = 70 * k;
+    const p1 = [0, fy], p2 = [p1[0] + Math.cos(a1) * l1, p1[1] + Math.sin(a1) * l1], p3 = [p2[0] + Math.cos(a2) * l2, p2[1] + Math.sin(a2) * l2];
+    line([p1, p2, p3], C.skinShade, 44); line([p1, p2, p3], C.skin, 36);
+  }
+  rr(-30, -64, 130, 128, 50); ctx.fillStyle = C.skin; ctx.fill();
+  line([[30, -50], [-40, -86], [-96, -92]], C.skinShade, 46); line([[30, -50], [-40, -86], [-96, -92]], C.skin, 38);
+  ell(10, -40, 26, 10, C.white + '55', -0.3);
+  ctx.restore();
+}
+
+/** night bedroom background: dim blue wall, a window with a crescent moon and stars (top left), floor from y = floor */
+export function blBedroom(floor = 1110, t = 0) {
+  fillAll(BL_NIGHT);
+  ctx.fillStyle = BL_NFLOOR; ctx.fillRect(-300, floor, W + 600, H); ctx.fillStyle = BL_NIGHT_D; ctx.fillRect(-300, floor - 14, W + 600, 14);
+  rr(80, 200, 330, 380, 18); ctx.fillStyle = '#5A6680'; ctx.fill(); rr(100, 220, 290, 340, 10); ctx.fillStyle = C.navy; ctx.fill();
+  circle(300, 320, 50, C.gum); circle(322, 304, 46, C.navy);
+  for (const [sx, sy, k] of [[150, 280, 0], [190, 470, 1], [330, 500, 2], [150, 400, 3]]) circle(sx, sy, 5 + 1.5 * Math.sin(t * 3 + k), C.gum);
+  ctx.fillStyle = '#5A6680'; ctx.fillRect(238, 220, 14, 340); ctx.fillRect(100, 384, 290, 14);
+}
+
+/** side-view bed (headboard left) with the hero asleep in it; his foot makes a bump under the blanket at the right end that
+ *  lifts with bounce 0..1 (the leg that won't stop). face = heroHead options (default asleep). Origin = mattress top centre,
+ *  ~800 px wide at s = 1, legs reach y + 190 s. Returns the foot bump top [x, y] in canvas px */
+export function blSleepBed(x, y, s = 1, { bounce = 0, face = { eyes: 'closed', mouth: 'flat' }, breathe = 0 } = {}) {
+  bed(x, y, s, { sleeper: face, breathe });
+  const b = clamp(bounce), fx = 300, fy = -78 - 34 * b;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(150, -40); ctx.quadraticCurveTo(220, -60, fx - 50, fy + 6); ctx.quadraticCurveTo(fx + 10, fy - 50, fx + 60, fy + 4);
+  ctx.quadraticCurveTo(fx + 90, -30, 395, -20); ctx.lineTo(395, 40); ctx.lineTo(150, 40); ctx.closePath(); ctx.fillStyle = BLANKET; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-110, 60); ctx.lineTo(395, 60); ctx.lineTo(395, 30); ctx.lineTo(-110, 30); ctx.closePath(); ctx.fillStyle = BLANKET_D; ctx.fill();
+  ell(fx - 10, fy - 6, 26, 9, C.white + '88', -0.3);
+  ctx.restore();
+  return [x + fx * s, y + (fy - 26) * s];
+}
+
+/** cute cartoon spider (graphic, not gross): round ink body with a lighter belly patch, big white eyes with dots, a small
+ *  smile, eight bent legs that wiggle with t, hanging from a thin thread that starts at y = top (null = no thread).
+ *  ~150 px wide at s = 1, origin = body centre. sc = pop-in */
+export function blSpider(x, y, s = 1, { t = 0, top = null, sc = 1, look = 0 } = {}) {
+  if (sc <= 0) return;
+  if (top != null) { ctx.save(); ctx.globalAlpha = 0.9; line([[x, top], [x, y - 40 * s * sc]], C.white, 4); ctx.restore(); }
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) {
+    const w = Math.sin(t * 9 + i * 1.3 + (sd > 0 ? 0.6 : 0)) * 0.12, a = (-0.55 + i * 0.36 + w);
+    const k = [sd * 34 * Math.cos(a), 30 * Math.sin(a)], m = [sd * (78 + 6 * i) * Math.cos(a - 0.5), 64 * Math.sin(a - 0.5) - 26], e = [sd * (98 + 4 * i) * Math.cos(a + 0.2), 70 * Math.sin(a + 0.25) + 30];
+    line([k, m, e], C.ink, 11);
+  }
+  circle(0, -34, 26, C.ink);
+  circle(0, 8, 46, C.ink); ell(0, 26, 24, 16, '#3A3A44');
+  for (const sd of [-1, 1]) { circle(sd * 18 + look * 4, -6, 15, C.white); circle(sd * 18 + look * 8, -4, 7, C.ink); circle(sd * 18 + look * 8 - 2, -7, 2.5, C.white); }
+  ctx.beginPath(); ctx.arc(0, 16, 12, 0.2, Math.PI - 0.2); ctx.lineWidth = 4; ctx.strokeStyle = C.white; ctx.stroke();
+  ctx.restore();
+}
+
+/** next-topic badge (the spider): white disc, ink ring, a little spider swinging on its thread and a yellow "?" (t = film
+ *  time). sc = pop-in */
+export function blSpiderBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 134, 0, TAU); ctx.clip();
+  const sw = Math.sin(t * 2.4) * 0.18, px = Math.sin(sw) * 150, py = -134 + Math.cos(sw) * 150;
+  line([[0, -140], [px, py - 30]], C.ink, 4);
+  ctx.restore();
+  blSpider(px, py, 0.62, { t, look: 0 });
+  ctx.restore();
+  pill('?', x + 104 * s * sc, y - 86 * s * sc, 40 * s * sc, C.yellow, C.ink, 1);
+}
