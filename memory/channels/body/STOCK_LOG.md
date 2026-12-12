@@ -148,3 +148,4 @@
 - 2026-12-11 12:55 · 2026-11-14-body-03 scheduled → retired · owner confirmed 2026-12-11: no stock file/branch, never posted
 - 2026-12-11 13:22 · 2026-12-11-body-01 added · conf 0.7 · question+myth-verdict · What happens when you stub your toe?
 - 2026-12-12 04:01 · 2026-12-12-body-01 added · conf 0.7 · question+good-or-bad-verdict · What happens when you can't stop bouncing your leg? Is it bad?
+- 2026-12-12 04:14 · 2026-12-12-body-02 added · conf 0.7 · question+myth-pov-guess · What happens if you swallow a spider in your sleep?

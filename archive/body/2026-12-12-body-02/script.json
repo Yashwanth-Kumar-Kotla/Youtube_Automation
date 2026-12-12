@@ -1,0 +1,61 @@
+{
+ "title": "What Happens If You Swallow a Spider in Your Sleep?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Scientific American, 'Fact or Fiction?: People Swallow 8 Spiders a Year While They Sleep' (2014-04-15, checked 2026-12-12): the eight-a-year claim is 'not true. Not even close.' (line 3 voices only the myth: 'You've heard it: we swallow eight spiders a year.'); spiders usually don't enter beds because there is no prey there, unless there are bed bugs (line 4: 'Spiders follow bugs, and most beds have none.'); a sleeping person breathes, has a beating heart and perhaps snores, creating vibrations that warn spiders of danger; Rod Crawford, arachnid curator at the Burke Museum: 'Vibrations are a big slice of spiders' sensory universe' (lines 7-8); Crawford: 'A sleeping person is not something a spider would willingly approach' (line 9, the answer: 'Spiders won't willingly come near.'): https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-sleeping/",
+  "Burke Museum (Seattle), Spider Myths, 'You swallow spiders in your sleep' by curator Rod Crawford (checked 2026-12-12): a 'very widespread urban legend'; 'No such case is on formal record anywhere in scientific or medical literature' (line 10: 'And science has never recorded a single case.'); the author is 'unconvinced that a spider would visit a huge breathing monster and enter its mouth' (option B wording in line 2: 'breathing monster'); groggy people recalled brushing away something they took for a spider, with no evidence kept (supports the relatable line 5 framing). The myth's origin is not established on the page, so no origin story is voiced: https://www.burkemuseum.org/static/spidermyth/myths/whileyousleep.html",
+  "Burke Museum, Spider Myths, 'weird' myths list (checked 2026-12-12): lists 'You swallow an average of four live spiders in your sleep each year' as false (the number varies by telling; the video voices the popular eight from the Scientific American headline): https://burkemuseum.org/static/spidermyth/myths/weird.html",
+  "Tease (next video, BACKLOG #6 bruise): Cleveland Clinic, 'Bruises' (checked 2026-12-12): bruises start red or purplish; 'As the area heals, the bruise may turn a lighter shade of brown, green or yellow'; 'Most bruises fade away within two weeks'. Green-then-yellow order also in MedlinePlus/Medical News Today timelines (days 5-10): https://my.clevelandclinic.org/health/diseases/15235-bruises"
+ ],
+ "lines": [
+  {
+   "text": "What happens if you swallow a spider in your sleep?",
+   "caps": "WHAT *HAPPENS | IF YOU *SWALLOW | A *SPIDER | IN YOUR *SLEEP?"
+  },
+  {
+   "text": "Your mouth, to a spider: cozy cave, or breathing monster? Take a guess.",
+   "caps": "YOUR *MOUTH | TO A *SPIDER | COZY *CAVE | OR BREATHING *MONSTER? | TAKE A *GUESS"
+  },
+  {
+   "text": "You've heard it: we swallow eight spiders a year.",
+   "caps": "YOU'VE *HEARD IT | WE SWALLOW *EIGHT | *SPIDERS A YEAR"
+  },
+  {
+   "text": "Spiders follow bugs, and most beds have none.",
+   "caps": "SPIDERS FOLLOW *BUGS | AND MOST *BEDS | HAVE *NONE"
+  },
+  {
+   "text": "Ever woken up sure something crawled on your face?",
+   "caps": "EVER *WOKEN UP | SURE SOMETHING *CRAWLED | ON YOUR *FACE?"
+  },
+  {
+   "text": "But here's the weird part: sleepers are loud.",
+   "caps": "BUT *HERE'S | THE *WEIRD PART | SLEEPERS ARE *LOUD"
+  },
+  {
+   "text": "Your heartbeat, breathing and snoring send vibrations,",
+   "caps": "YOUR *HEARTBEAT | BREATHING AND *SNORING | SEND *VIBRATIONS"
+  },
+  {
+   "text": "and that's how spiders sense danger.",
+   "caps": "AND THAT'S *HOW | SPIDERS SENSE *DANGER"
+  },
+  {
+   "text": "Answer: breathing monster. Spiders won't willingly come near.",
+   "caps": "ANSWER: BREATHING *MONSTER | SPIDERS WON'T *WILLINGLY | COME *NEAR"
+  },
+  {
+   "text": "And science has never recorded a single case.",
+   "caps": "AND *SCIENCE | HAS NEVER *RECORDED | A SINGLE *CASE"
+  },
+  {
+   "text": "Next Body File: why bruises turn purple, green, then yellow.",
+   "caps": "NEXT BODY *FILE | WHY *BRUISES | TURN *PURPLE | GREEN THEN *YELLOW"
+  }
+ ]
+}

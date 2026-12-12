@@ -2692,6 +2692,50 @@
    "branch": "stock/body/2026-12-12-body-01",
    "history": [],
    "description": "Send this to the friend whose knee never stops under the table.\nIn a University of Missouri study, 11 people sat for three hours while tapping one foot on and off: blood flow in the tapping leg's artery behind the knee went up, while the still leg's went down. A UK study of over 12,000 women found long sitting was linked to higher risk only in those who barely fidgeted. It's a small lab study and an observational one, and fidgeting is no substitute for walking or exercise. A strong urge to move your legs at night that stops you sleeping can be restless legs syndrome: the NHS says see a GP.\nNext Body File: what happens if you swallow a spider in your sleep? The famous eight-a-year claim.\nFollow Body Files for a new one every day.\n#bodyfiles #fidgeting #legbouncing #humanbody #shorts\n\nSources:\nUniversity of Missouri fidgeting study (Morishima et al. 2016, Am J Physiol Heart Circ Physiol) via ScienceDaily: https://www.sciencedaily.com/releases/2016/08/160804141254.htm\nUniversity of Leeds, If you're sitting down, don't sit still (Hagger-Johnson et al., Am J Prev Med 2016): https://www.leeds.ac.uk/news-health/news/article/3758/if-you-re-sitting-down-don-t-sit-still-new-research-suggests\nCleveland Clinic, Popliteal Artery: https://my.clevelandclinic.org/health/body/22708-popliteal-artery\nNHS, Restless legs syndrome: https://www.nhs.uk/conditions/restless-legs-syndrome/\nScientific American, Do People Really Swallow 8 Spiders a Year While They Sleep? (next video): https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-sleeping/"
+  },
+  "2026-12-12-body-02": {
+   "title": "What Happens If You Swallow a Spider in Your Sleep?",
+   "hashtags": [
+    "#bodyfiles",
+    "#spiders",
+    "#sleep",
+    "#mythbusting",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many times have you woken up sure a bug just crawled on your face? Give a number. And your guess before the reveal: to a spider, is your open mouth A) a cozy cave or B) a breathing monster?",
+   "series": "Body Files",
+   "topic": "What happens if you swallow a spider in your sleep?",
+   "experiment_arm": "TEST11-A myth-fact",
+   "experiment_note": "TEST 11 arm A, video 3 of 3 (the last arm-A video; after this the queued share-close test opens on the next stocked video, per EXPERIMENTS). Line 1 stays the 'What happens...' question; frame 1 stamps the MYTH ('8 SPIDERS A YEAR?') on the felt moment; the FACT (spiders avoid sleepers, zero recorded cases) lands at 73% of words, never in line 2. Hook family differs from both neighbours: stubbed toe was question+myth-verdict (true/false on the myth) and leg bouncing was question+good-or-bad-verdict; this one asks the guess from the spider's point of view (cave vs monster), so the viewer judges the spider's behaviour, not the myth's truth. The myth number (eight) is voiced in line 3 as the claim, not in line 2.",
+   "teases": "What happens when you get a bruise? Why does it turn purple, then green, then yellow?",
+   "topic_cluster": "sleep",
+   "topic_source": "backlog #1: mandatory (next_topic_must_be), promised by the leg-bouncing video (work/2026-12-12-body-1) with 'Next Body File: the eight spiders you supposedly swallow asleep.'; the tease voiced only the myth's claim, so the verdict was still open. Designated TEST 11 arm-A candidate. Cluster sleep: snooze posted 11-28, cap 2",
+   "hook_pattern": "question+myth-pov-guess",
+   "format": "spider's-eye myth-bust (the bedroom seen from the spider's side)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Spider's-eye myth-bust, no number in line 2. Frame 1: the sleeping hero in bed, big, mouth wide open mid-snore, a tiny cute (not gross) cartoon spider hanging on a thread above his face; a red stamp 'MYTH? 8 SPIDERS A YEAR' slams on; guess pills 'A COZY CAVE' / 'B BREATHING MONSTER' pop in secondary on line 2 (never the main subject). Line 3: a counter ticking up to 8 tiny spider icons marching toward the mouth, each one tagged 'SUPPOSEDLY'. Line 4: switch to the spider's point of view: the bed is a huge empty white desert, no bugs, a tiny 'NO PREY' sign. Line 5 (relatable): the hero jolts awake slapping his cheek, nothing there. Line 6 (re-hook, clear visual change): hard cut to x-ray cyan, zoom into the sleeping chest: heart and lungs glowing. Line 7: ripple rings spread out from heart, chest and snoring mouth across the mattress like an earthquake map. Line 8: the spider's legs pick up the ripples, little warning bars light red on each leg. Line 9 (answer): from the spider's view the hero's face becomes a giant rumbling breathing monster; the spider zips back up its thread; pill B gets the check; one 'COMMENT A OR B' pill for ~1 s, never voiced. Line 10: a medical-journal stack with a big '0 CASES' tag (Burke Museum). Line 11 (tease + loop): the hero rolls over in his sleep and his shin bumps the bedframe; a purple-to-green-to-yellow bruise swatch flashes; he settles back mouth open and the camera returns to the exact frame-1 shot (the spider hanging above his open mouth). Distinct from recent videos: no lab experiment, no pain timeline, no true/false stamp verdict, no split screen.",
+   "safety": "Light tone, no bug-gross close-ups (cartoon spider). No medical advice needed: nothing harmful is described. Not voiced: the myth's origin (disputed; the 1993 magazine-column story is only in secondary sources and the Burke page does not confirm an origin), the Snapple-cap mention, 'Crawford hears of a spider leg in someone's mouth once or twice a year' (an anecdote, would muddy the answer), and SciAm's 'a strictly random event' hedge (the voiced line 10 is the Burke Museum's literal 'no case on formal record', which stays true). The Burke 'weird myths' list gives the myth as four a year; the video voices the well-known eight as 'You've heard it', framed as a claim.",
+   "engagement": {
+    "guess": "A cozy cave vs B breathing monster (answer: B; Scientific American: a sleeper's breathing, heartbeat and snoring create vibrations that warn spiders of danger, and Burke Museum curator Rod Crawford: 'A sleeping person is not something a spider would willingly approach'; the Burke page itself calls a sleeper 'a huge breathing monster'. A is the myth's implied premise, which both sources reject.)",
+    "relatable": "Ever woken up sure something crawled on your face?",
+    "rehook_line": 6,
+    "answer_line": 9,
+    "answer_word_position": "100 words by whitespace: 10+14+9+8+9+9+8+6 = 73 before the answer, then 8+8+11. The answer starts at word 74 = 73.0% (73/100 spoken before it). Relatable starts at word 42 (41%), re-hook at word 51 (50%). Two lines follow the answer (extra fact, tease). Short words mostly (the 104-word leg-bouncing script is the closest comparison). If it voices over 35.5 s, cut 'open' (line 2) and 'all' (line 7): answer then at 71/98 = 72.4%. If under 33 s, write 'all send out vibrations' in line 7 and 'most beds have none to eat' in line 4 (answer then at 76/103 = 73.8%).",
+    "rewatch_detail": "In frame 1 the spider's thread visibly trembles each time the hero breathes out (the answer hidden in plain sight before line 7 explains it), and a book on the nightstand has a tiny spine label 'BURKE MUSEUM: 0 CASES ON RECORD'.",
+    "loop": "The tease ends on 'yellow' as the hero settles back to sleep after bumping his shin; the camera returns to the exact frame-1 shot of the spider hanging over his open mouth, so the replay's 'What happens if you swallow a spider in your sleep?' lands on the same image."
+   },
+   "id": "2026-12-12-body-02",
+   "channel": "body",
+   "made_at": "2026-12-12T04:14-06:00",
+   "made_week": "2026-W50",
+   "playbook_version": "pb-419d8afe",
+   "research_file": "research/2026-W49.md",
+   "length": 35.3,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-12-body-02",
+   "history": [],
+   "description": "Send this to the friend who still believes the eight-spiders-a-year thing.\nThe Burke Museum's spider curator calls it an urban legend: no case of a sleeping person swallowing a spider is on formal record in scientific or medical literature. A sleeper's heartbeat, breathing and snoring send out vibrations that warn spiders off, and beds usually have no bugs for them to hunt.\nNext Body File: why a bruise turns purple, then green, then yellow.\nFollow Body Files for a new one every day.\n#bodyfiles #spiders #sleep #mythbusting #shorts\n\nSources:\nScientific American, Fact or Fiction?: People Swallow 8 Spiders a Year While They Sleep: https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-sleeping/\nBurke Museum, Spider Myths: You swallow spiders in your sleep (Rod Crawford): https://www.burkemuseum.org/static/spidermyth/myths/whileyousleep.html\nCleveland Clinic, Bruises (next video): https://my.clevelandclinic.org/health/diseases/15235-bruises"
   }
  }
 }

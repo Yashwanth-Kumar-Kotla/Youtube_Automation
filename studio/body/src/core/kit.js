@@ -11223,3 +11223,201 @@ export function blSpiderBadge(x, y, s = 1, sc = 1, t = 0) {
   ctx.restore();
   pill('?', x + 104 * s * sc, y - 86 * s * sc, 40 * s * sc, C.yellow, C.ink, 1);
 }
+
+// ═════════════════════════ SPIDER MYTH SET (2026-12-12 "swallow a spider in your sleep", prefix sp) ═════════════════════════
+// Night bedroom (window top right, wall shelf with a tiny "BURKE MUSEUM: 0 CASES ON RECORD" book spine top left), a
+// close-up-safe bed (no legs, short headboard, side rail) with the hero asleep, mouth open and snoring, a cute cartoon spider
+// on a thread that trembles on each exhale (rewatch detail), ripple rings, a cute fly, a signpost, a white mattress
+// "desert", a side-view shin with a bruise and the bruise next-topic badge. Copies of blBedroom / blSleepBed / blSpider ideas
+// under sp names so the BOUNCING LEG SET and this set merge into studio without colliding.
+const SP_NIGHT = '#33405A', SP_NIGHT_D = '#2A3550', SP_FLOOR = '#4A5470', SP_FRAME = '#5A6680', SP_SHELF = '#7A5A3A', SP_SHELF_D = '#5A4030';
+const SP_PURPLE = '#7A4A8E', SP_GREEN = '#8DB255', SP_YELLOW = '#E2C84E', SP_SKIN_HI = '#F2CDB5';
+const SP_BOOKS = [['#D9614F', 46], ['#3A7BD5', 38], ['#5BAE6A', 52]];
+
+/** night bedroom background: dim blue wall, window with crescent moon + stars at the top right, a wall shelf at the top left
+ *  with three books (the middle one lies flat with the tiny spine label "BURKE MUSEUM: 0 CASES ON RECORD"), floor from y =
+ *  floor. shelf = false hides the shelf. t = film time (stars twinkle) */
+export function spBedroom(floor = 1150, t = 0, { shelf = true, window: win = true } = {}) {
+  fillAll(SP_NIGHT);
+  ctx.fillStyle = SP_FLOOR; ctx.fillRect(-300, floor, W + 600, H); ctx.fillStyle = SP_NIGHT_D; ctx.fillRect(-300, floor - 14, W + 600, 14);
+  if (win) {
+    rr(700, 150, 300, 330, 18); ctx.fillStyle = SP_FRAME; ctx.fill(); rr(718, 168, 264, 294, 10); ctx.fillStyle = C.navy; ctx.fill();
+    circle(900, 250, 44, C.gum); circle(920, 236, 40, C.navy);
+    for (const [sx, sy, k] of [[760, 220, 0], [790, 400, 1], [930, 420, 2], [770, 320, 3]]) circle(sx, sy, 5 + 1.5 * Math.sin(t * 3 + k), C.gum);
+    ctx.fillStyle = SP_FRAME; ctx.fillRect(843, 168, 14, 294); ctx.fillRect(718, 308, 264, 14);
+  }
+  if (shelf) {
+    ctx.save(); ctx.translate(0, 30);
+    rr(50, 318, 380, 26, 6); ctx.fillStyle = SP_SHELF; ctx.fill(); rr(50, 334, 380, 10, [0, 0, 6, 6]); ctx.fillStyle = SP_SHELF_D; ctx.fill();
+    for (const bx of [90, 390]) { rr(bx - 8, 344, 16, 34, 4); ctx.fillStyle = SP_SHELF_D; ctx.fill(); }
+    // two standing books + one lying flat (spine facing us, the label)
+    rr(80, 196, 46, 122, 6); ctx.fillStyle = SP_BOOKS[0][0]; ctx.fill(); rr(80, 216, 46, 10, 2); ctx.fillStyle = C.white + '88'; ctx.fill();
+    rr(132, 222, 38, 96, 6); ctx.fillStyle = SP_BOOKS[1][0]; ctx.fill(); rr(132, 240, 38, 8, 2); ctx.fillStyle = C.white + '88'; ctx.fill();
+    rr(178, 270, 236, 48, 7); ctx.fillStyle = C.gum; ctx.fill(); rr(178, 270, 236, 10, [7, 7, 0, 0]); ctx.fillStyle = C.white; ctx.fill();
+    rr(186, 282, 220, 30, 4); ctx.fillStyle = SP_BOOKS[2][0]; ctx.fill();
+    ctx.save(); ctx.font = '900 11px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white;
+    ctx.fillText('BURKE MUSEUM: 0 CASES ON RECORD', 296, 298); ctx.restore();
+    rr(196, 238, 34, 32, 6); ctx.fillStyle = C.pot; ctx.fill(); ell(213, 230, 30, 14, C.leaf); ell(200, 218, 12, 20, C.leaf, -0.5); ell(226, 216, 12, 22, C.leaf, 0.5);
+    ctx.restore();
+  }
+}
+
+/** close-up-safe bed (same look as bed(): headboard left, pillow, blue blanket) with NO legs: a short headboard and a wooden
+ *  side rail end at local y 110 (so at s = 2.6, y = 860 nothing reaches below y 1146). face = heroHead options for the
+ *  sleeper (mouth is replaced by the snoring mouth), open 0..1 = how wide the mouth is open, breathe 0..1 lifts the blanket,
+ *  foot 0..1 (optional) = a foot bump under the blanket's right end lifts/kicks right; legs = true draws the full-height
+ *  headboard + legs like bed() (for wide shots). Returns { head, mouth, foot } in canvas px */
+export function spBed(x, y, s = 1, { face = { eyes: 'closed' }, open = 0.7, breathe = 0, foot = null, legs = false, sleeper = true } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (legs) for (const lx of [-380, 350]) { rr(lx, 60, 30, 130, 8); ctx.fillStyle = WOOD_D; ctx.fill(); }
+  const hb = legs ? 490 : 410;
+  rr(-420, -300, 60, hb, 22); ctx.fillStyle = WOOD; ctx.fill(); rr(-420, -300, 22, hb, [22, 0, 0, 22]); ctx.fillStyle = WOOD_D; ctx.fill();
+  rr(370, -90, 40, legs ? 280 : 200, 16); ctx.fillStyle = WOOD; ctx.fill();
+  rr(-370, -10, 760, 100, 24); ctx.fillStyle = C.white; ctx.fill(); rr(-370, 60, 760, 30, [0, 0, 24, 24]); ctx.fillStyle = C.gumEdge; ctx.fill();
+  if (!legs) { rr(-372, 84, 764, 26, 10); ctx.fillStyle = WOOD; ctx.fill(); rr(-372, 100, 764, 10, [0, 0, 10, 10]); ctx.fillStyle = WOOD_D; ctx.fill(); }
+  rr(-355, -95, 200, 90, 40); ctx.fillStyle = C.white; ctx.fill(); ell(-280, -70, 60, 16, C.gum);
+  const R = -Math.PI / 2 + 0.12, HS = 0.62, o = clamp(open);
+  if (sleeper) {
+    heroHead(-215, -95, HS, { ...face, mouth: 'none' }, R);
+    // snoring mouth (head coords: heroHead origin is 12 units above the face centre)
+    ctx.save(); ctx.translate(-215, -95); ctx.rotate(R); ctx.scale(HS, HS); ctx.translate(0, -12);
+    ell(0, 80, 17 + 6 * o, 10 + 20 * o, C.mouth); ell(0, 86 + 12 * o, 10 + 3 * o, 3 + 5 * o, C.pink);
+    ctx.restore();
+  }
+  const b = breathe * 14;
+  ctx.beginPath(); ctx.moveTo(-170, 40); ctx.lineTo(-170, -40); ctx.bezierCurveTo(-120, -120 - b, 120, -120 - b, 200, -60); ctx.bezierCurveTo(300, -50, 370, -40, 395, -20); ctx.lineTo(395, 60); ctx.closePath();
+  ctx.fillStyle = BLANKET; ctx.fill();
+  let fp = null;
+  if (foot != null) {
+    const f = clamp(foot), fx = 280 + 50 * f, fy = -78 - 20 * f;
+    ctx.beginPath(); ctx.moveTo(150, -40); ctx.quadraticCurveTo(220, -60, fx - 50, fy + 6); ctx.quadraticCurveTo(fx + 10, fy - 50, fx + 60, fy + 4);
+    ctx.quadraticCurveTo(fx + 90, -30, 395, -20); ctx.lineTo(395, 40); ctx.lineTo(150, 40); ctx.closePath(); ctx.fillStyle = BLANKET; ctx.fill();
+    ell(fx - 10, fy - 6, 26, 9, C.white + '88', -0.3);
+    fp = [x + (fx + 40) * s, y + (fy - 10) * s];
+  }
+  rr(-170, -48, 60, 108, [20, 0, 0, 20]); ctx.fillStyle = C.white; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-110, 60); ctx.lineTo(395, 60); ctx.lineTo(395, 30); ctx.lineTo(-110, 30); ctx.closePath(); ctx.fillStyle = BLANKET_D; ctx.fill();
+  ctx.restore();
+  const m = [-68 * Math.sin(R) * HS, 68 * Math.cos(R) * HS];
+  return { head: [x - 215 * s, y - 95 * s], mouth: [x + (-215 + m[0]) * s, y + (-95 + m[1]) * s], foot: fp };
+}
+
+/** cute cartoon spider (graphic, not gross): round ink body, lighter belly patch, big white eyes with dots, a small smile,
+ *  eight bent legs that wiggle with t, hanging from a thin white thread that starts at y = top (null = no thread).
+ *  tremble 0..1 shakes the thread sideways (the sleeper's breath reaching it), alert 0..1 lights a red bar on each leg tip
+ *  and widens the eyes (danger sensed), look -1..1 shifts the pupils, lookY -1..1 up/down. ~210 px wide at s = 1, origin =
+ *  body centre. sc = pop-in */
+export function spSpider(x, y, s = 1, { t = 0, top = null, sc = 1, look = 0, lookY = 0, tremble = 0, alert = 0 } = {}) {
+  if (sc <= 0) return;
+  const tr = clamp(tremble), al = clamp(alert);
+  if (top != null) {
+    const y1 = y - 40 * s * sc, pts = [];
+    for (let i = 0; i <= 16; i++) { const u = i / 16; pts.push([x + Math.sin(u * Math.PI) * Math.sin(t * 46 + u * 9) * 9 * tr, lerp(top, y1, u)]); }
+    ctx.save(); ctx.globalAlpha = 0.9; line(pts, C.white, 4); ctx.restore();
+  }
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const legs = [];
+  for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) {
+    const w = Math.sin(t * 9 + i * 1.3 + (sd > 0 ? 0.6 : 0)) * 0.12 + al * Math.sin(t * 40 + i) * 0.05, a = (-0.55 + i * 0.36 + w);
+    const k = [sd * 34 * Math.cos(a), 30 * Math.sin(a)], m = [sd * (78 + 6 * i) * Math.cos(a - 0.5), 64 * Math.sin(a - 0.5) - 26], e = [sd * (98 + 4 * i) * Math.cos(a + 0.2), 70 * Math.sin(a + 0.25) + 30];
+    line([k, m, e], C.ink, 11); legs.push([m, e]);
+  }
+  if (al > 0) for (const [m, e] of legs) { const q = [lerp(m[0], e[0], 0.45), lerp(m[1], e[1], 0.45)]; ctx.save(); ctx.globalAlpha = al; line([q, e], C.red, 9); ctx.restore(); }
+  circle(0, -34, 26, C.ink);
+  circle(0, 8, 46, C.ink); ell(0, 26, 24, 16, '#3A3A44');
+  const er = 15 + 4 * al, pr = 7 - 2 * al;
+  for (const sd of [-1, 1]) { circle(sd * 18 + look * 4, -6, er, C.white); circle(sd * 18 + look * 8, -4 + lookY * 6, pr, C.ink); circle(sd * 18 + look * 8 - 2, -7 + lookY * 6, 2.5, C.white); }
+  if (al > 0.5) { ell(0, 20, 8, 10, C.white); }
+  else { ctx.beginPath(); ctx.arc(0, 16, 12, 0.2, Math.PI - 0.2); ctx.lineWidth = 4; ctx.strokeStyle = C.white; ctx.stroke(); }
+  ctx.restore();
+}
+
+/** ripple rings spreading from (x, y): n rings, each grows from r0 to r0 + reach and fades. p = phase driver (pass film time
+ *  * speed), a = overall alpha, col = ring colour, sy = vertical squash (0.4 = rings lying flat on a mattress) */
+export function spRipples(x, y, p, { n = 3, r0 = 30, reach = 300, a = 1, col = C.white, w = 10, sy = 1 } = {}) {
+  if (a <= 0) return;
+  for (let i = 0; i < n; i++) {
+    const u = (((p + i / n) % 1) + 1) % 1, r = r0 + reach * u;
+    ctx.save(); ctx.globalAlpha = clamp(a) * (1 - u) * Math.min(1, u * 6);
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * sy, 0, 0, TAU); ctx.lineWidth = w; ctx.strokeStyle = col; ctx.stroke(); ctx.restore();
+  }
+}
+
+/** cute little fly (prey): ink body, two pale wings flapping with t, white eyes. ~110 px wide at s = 1. sc = pop-in */
+export function spFly(x, y, s = 1, { t = 0, sc = 1, flip = false } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc * (flip ? -1 : 1), s * sc);
+  const fl = Math.sin(t * 40) * 0.35;
+  for (const sd of [-1, 1]) { ctx.save(); ctx.translate(-6, -18); ctx.rotate(sd * (0.5 + fl) - Math.PI / 2 * 0.3); ell(sd * 6, -26, 18, 34, C.sky + 'DD', sd * 0.4); ctx.restore(); }
+  ell(0, 0, 40, 26, C.ink); circle(34, -4, 20, C.ink);
+  for (const k of [-1, 1]) { circle(40 + k * 7, -10, 8, C.white); circle(43 + k * 7, -9, 3.5, C.ink); }
+  for (const lx of [-16, 0, 16]) line([[lx, 20], [lx - 6, 36]], C.ink, 6);
+  ctx.restore();
+}
+
+/** wooden signpost with a white board and ink text (e.g. "NO BUGS"). Origin = foot of the post. ~h 330 px at s = 1. sc = pop */
+export function spSign(text, x, y, s = 1, sc = 1, rot = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc);
+  rr(-14, -230, 28, 230, 8); ctx.fillStyle = WOOD; ctx.fill(); rr(4, -230, 10, 230, [0, 8, 8, 0]); ctx.fillStyle = WOOD_D; ctx.fill();
+  ctx.font = '900 56px Inter'; ctx.letterSpacing = '2px';
+  const w = ctx.measureText(text).width + 70;
+  rr(-w / 2 - 8, -330, w + 16, 116, 18); ctx.fillStyle = C.ink; ctx.fill(); rr(-w / 2, -322, w, 100, 12); ctx.fillStyle = C.white; ctx.fill();
+  ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, -270);
+  ctx.letterSpacing = '0px'; ctx.restore();
+}
+
+/** the spider's-eye bed: a huge white quilted mattress plain to the horizon (y = hy) under the night wall, pillow hills far
+ *  away on the left. Fills the frame */
+export function spMattress(hy = 640) {
+  fillAll(SP_NIGHT);
+  ctx.beginPath(); ctx.moveTo(-300, hy + 30); ctx.quadraticCurveTo(-60, hy - 130, 220, hy - 60); ctx.quadraticCurveTo(380, hy - 150, 560, hy + 10); ctx.lineTo(-300, hy + 10); ctx.closePath(); ctx.fillStyle = C.gum; ctx.fill();
+  ctx.fillStyle = C.white; ctx.fillRect(-300, hy, W + 600, H);
+  ctx.save(); ctx.strokeStyle = C.gumEdge; ctx.lineWidth = 5;
+  for (let i = 1; i < 9; i++) { const y = hy + Math.pow(i / 8, 1.8) * 900; ctx.globalAlpha = 0.5 + 0.4 * i / 8; ctx.beginPath(); ctx.moveTo(-300, y); ctx.lineTo(W + 300, y); ctx.stroke(); }
+  for (let i = -6; i <= 6; i++) { ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.moveTo(540 + i * 40, hy); ctx.lineTo(540 + i * 420, hy + 1300); ctx.stroke(); }
+  ctx.restore();
+}
+
+const spBruiseCol = (stage) => (stage <= 1 ? mixHex('#C9566E', SP_PURPLE, clamp(stage)) : stage <= 2 ? mixHex(SP_PURPLE, SP_GREEN, stage - 1) : mixHex(SP_GREEN, SP_YELLOW, clamp(stage - 2)));
+
+/** side-view shin (skin, from the knee on the left to the foot on the right, pyjama shorts hem at the knee) with a soft oval
+ *  bruise on the front of the shin. stage 0 = fresh red, 1 = purple, 2 = green, 3 = yellow (blends between), bruise 0..1 = how
+ *  visible. ~900 px long at s = 1, origin = bruise centre. Returns the bruise centre */
+export function spShin(x, y, s = 1, { stage = 1, bruise = 1 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  // foot (right) + leg band
+  ell(420, 60, 120, 60, C.skin); ell(470, 40, 70, 46, C.skin);
+  rr(-560, -90, 1000, 180, 90); ctx.fillStyle = C.skin; ctx.fill();
+  rr(-560, 40, 1000, 50, [0, 0, 90, 90]); ctx.fillStyle = C.skinShade; ctx.fill();
+  ell(-60, -60, 260, 12, SP_SKIN_HI);
+  // shorts hem on the left
+  rr(-620, -130, 160, 260, 40); ctx.fillStyle = C.pants; ctx.fill(); rr(-480, -130, 20, 260, 6); ctx.fillStyle = C.pantsShade; ctx.fill();
+  const b = clamp(bruise);
+  if (b > 0) {
+    ctx.save(); ctx.globalAlpha = 0.85 * b; ell(0, -10, 120, 70, spBruiseCol(stage), -0.08); ctx.globalAlpha = 0.6 * b; ell(-10, -14, 70, 40, spBruiseCol(stage + 0.25), -0.08); ctx.restore();
+  }
+  ctx.restore();
+  return [x, y - 10 * s];
+}
+
+/** round bruise colour swatch (ink ring). stage as in spShin; lit 0..1 pops it from a grey placeholder to the colour. sc = pop */
+export function spSwatch(x, y, r, stage, lit = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc * (1 + 0.12 * Math.sin(Math.PI * clamp(lit))), sc * (1 + 0.12 * Math.sin(Math.PI * clamp(lit))));
+  circle(0, 0, r + 9, C.ink); circle(0, 0, r, mixHex(C.gumEdge, spBruiseCol(stage), clamp(lit)));
+  ell(-r * 0.35, -r * 0.4, r * 0.28, r * 0.14, C.white + '66', -0.6);
+  ctx.restore();
+}
+
+/** next-topic badge (the bruise): white disc, ink ring, a little shin with a bruise whose colour follows stage (1 purple,
+ *  2 green, 3 yellow). ~300 px wide at s = 1. sc = pop-in */
+export function spBruiseBadge(x, y, s = 1, sc = 1, stage = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 134, 0, TAU); ctx.clip();
+  spShin(20, 20, 0.36, { stage, bruise: 1 });
+  ctx.restore();
+  ctx.restore();
+}
