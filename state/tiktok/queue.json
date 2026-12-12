@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T10:15:18+00:00",
+  "updated": "2026-12-12T10:22:37+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -29,6 +29,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-12-body-02/2026-12-12-body-02.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-12-body-02/2026-12-12-body-02.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-12-body-03",
+      "title": "Why Do Bruises Change Color? (Purple, Green, Yellow)",
+      "caption": "Why Do Bruises Change Color? (Purple, Green, Yellow) #bodyfiles #bruise #humanbody #science #shorts",
+      "length": 33.4,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-12-body-03/2026-12-12-body-03.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-12-body-03/2026-12-12-body-03.mp4",
       "approved": false
     }
   ]
