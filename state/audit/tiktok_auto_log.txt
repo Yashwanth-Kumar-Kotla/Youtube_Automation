@@ -1,4 +1,5 @@
 mode: draft  privacy: default  record: True
 skip 2026-12-11-body-01: already in the TikTok inbox
-draft sent 2026-12-12-body-01 -> v_inbox_file~v2.7718355702246443022  (What Happens When You Can't Stop Bouncing Your Leg?)
-37 drafts recorded in state/tiktok_drafts.json
+skip 2026-12-12-body-01: already in the TikTok inbox
+draft sent 2026-12-12-body-02 -> v_inbox_file~v2.7718358998650701837  (What Happens If You Swallow a Spider in Your Sleep?)
+38 drafts recorded in state/tiktok_drafts.json
