@@ -1,0 +1,31 @@
+{
+  "title": "Why Do Bruises Change Color? (Purple, Green, Yellow)",
+  "voice": "am_michael",
+  "speed": 1.15,
+  "lead": 0.4,
+  "outro": 0.9,
+  "gap": 0.24,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, 'Bruises' (checked 2026-12-12): 'Broken blood vessels cause bruises to form on your skin'; blood leaks 'like a cracked pipe' and pools under the skin with no open wound (lines 3-4); bruises 'may appear red or purplish at first' (line 4); 'As the area heals, the bruise may turn a lighter shade of brown, green or yellow' (lines 6-7); 'Most bruises fade away within two weeks without treatment' (line 7: 'mostly within two weeks'); call a provider for bruising that lasts more than two weeks, frequent large bruises or unexplained bruising (description only): https://my.clevelandclinic.org/health/diseases/15235-bruises",
+    "The Scientist, 'What Makes Bruises Change Color Over Time?' (checked 2026-12-12, citing Wegiel & Otterbein 2012 Front Pharmacol and StatPearls): the hemoglobin in the pooled red blood cells 'deoxygenates, imparting a black and blue hue' (line 4: 'turning purple as it loses oxygen'); 'Enzymes within the immune cells start to break down hemoglobin into a green colored pigment called biliverdin', which is 'further metabolized into a yellow tinged waste product called bilirubin' (line 9, the answer): https://www.the-scientist.com/what-makes-bruises-change-color-over-time-73383",
+    "The Blood Project (W. Aird), ASH Curiosity Collection, Curiosity Card #6 (checked 2026-12-12): 'A bruise starts out purple'; 'Scavenger cells break down heme from spilled blood into green biliverdin, then yellow bilirubin' (line 9: 'Cleanup cells turn the blood green, then yellow'; the guess answer 'eaten'); colour 'cannot reliably reveal a bruise's age' (why no day count is voiced): https://www.thebloodproject.com/curiosity-card-6/ ; and 'Bruises' page: RBCs rupture, heme becomes biliverdin (green) via heme oxygenase, then bilirubin (yellow) via biliverdin reductase, iron stored as hemosiderin (brown), by tissue macrophages: https://www.thebloodproject.com/bruises/",
+    "Langlois NE, Olds K, Ross C, Byard RW. 'Heme oxygenase-1 and heme oxygenase-2 expression in bruises.' Forensic Sci Med Pathol 2015;11(4):482-487, PMID 25772118 (primary paper): heme oxygenase starts hemoglobin breakdown in a bruise, producing biliverdin that is reduced to bilirubin; HO-1 expression is strong in macrophages; the delay before yellow may partly reflect macrophages having to be recruited to the site (rewatch detail / description only): https://pubmed.ncbi.nlm.nih.gov/25772118/",
+    "Cleveland Clinic, 'Macrophages' (checked 2026-12-12): macrophages clean up dead, aging or damaged cells and cellular debris (supports 'eaten' / 'cleanup cells'): https://my.clevelandclinic.org/health/body/macrophages",
+    "Indiana University / Indiana Public Media, A Moment of Science, 'Green Bruises' (2019-09-13): green bruises are 'the work of another chemical called biliverdin'; yellow 'is caused by the yellow-brown chemical bilirubin': https://www.ipm.org/show/amomentofscience/2019-09-13/green-bruises",
+    "Tease (next video, BACKLOG #5 wet hair in the cold): Johnson C, Eccles R. 'Acute cooling of the feet and the onset of common cold symptoms.' Family Practice 2005;22(6):608-613, PMID 16286463 (Cardiff Common Cold Centre): 180 healthy volunteers randomized to a foot chill or control; 13/90 chilled vs 5/90 controls reported a cold within 4-5 days (line 11: 'Scientists chilled people's feet.'): https://pubmed.ncbi.nlm.nih.gov/16286463/"
+  ],
+  "lines": [
+    { "text": "What happens when you get a bruise?", "caps": "WHAT *HAPPENS | WHEN YOU *GET | A *BRUISE?" },
+    { "text": "When it turns green, is your blood rotting, or being eaten? Guess.", "caps": "WHEN IT *TURNS | *GREEN | IS YOUR *BLOOD | *ROTTING, OR | BEING *EATEN? | *GUESS" },
+    { "text": "The hit breaks blood vessels under your skin,", "caps": "THE HIT *BREAKS | BLOOD *VESSELS | UNDER YOUR *SKIN" },
+    { "text": "and blood pools, turning purple as it loses oxygen.", "caps": "AND BLOOD *POOLS | TURNING *PURPLE | AS IT *LOSES | *OXYGEN" },
+    { "text": "Ever found one with no clue where it came from?", "caps": "EVER *FOUND ONE | WITH NO *CLUE | *WHERE IT | CAME *FROM?" },
+    { "text": "But here's the weird part: days later, it turns green.", "caps": "BUT *HERE'S | THE *WEIRD PART | DAYS *LATER | IT TURNS *GREEN" },
+    { "text": "Then yellow, then gone, mostly within two weeks.", "caps": "THEN *YELLOW | THEN *GONE | MOSTLY *WITHIN | *TWO WEEKS" },
+    { "text": "So what's doing that?", "caps": "SO *WHAT'S | DOING *THAT?" },
+    { "text": "Answer: eaten. Cleanup cells turn the blood green, then yellow.", "caps": "ANSWER: *EATEN | CLEANUP *CELLS | TURN THE *BLOOD | *GREEN | THEN *YELLOW" },
+    { "text": "Send this to your clumsiest friend.", "caps": "*SEND THIS | TO YOUR *CLUMSIEST | *FRIEND" },
+    { "text": "Next Body File: wet hair in winter. Scientists chilled people's feet.", "caps": "NEXT BODY *FILE | WET *HAIR | IN *WINTER | *SCIENTISTS CHILLED | PEOPLE'S *FEET" }
+  ]
+}

@@ -11421,3 +11421,407 @@ export function spBruiseBadge(x, y, s = 1, sc = 1, stage = 1) {
   ctx.restore();
   ctx.restore();
 }
+
+
+// ═════════════════════════ BRUISE SET (2026-12-12 "what happens when you get a bruise", prefix br) ═════════════════════════
+// Side-view walking hero (shorts, bare feet, optional towel round the neck + wet hair), side-view coffee table with a book,
+// the hero front view in shorts (bare shins), x-ray skin cross-section with a cracking vessel + pooling blood, the cartoon
+// bruise colour patch (red → purple → green → yellow → gone), cute cleanup cells (macrophages), pigment blobs, calendar
+// page + two-week strip, phone chat (SENT), frosty winter window, ice-cube foot icon, wet-hair next badge.
+const BR_HAIR_WET = '#2A1E17', BR_BLOOD = '#B83A55', BR_RBC = '#D62839', BR_RBC_D = '#A81E2D', BR_PURP = '#7B4A8C', BR_PURP_D = '#5C3370',
+  BR_GREEN = '#86B05E', BR_GREEN_D = '#668F44', BR_YEL = '#E8C75A', BR_YEL_D = '#CFA93E', BR_TOWEL = '#BFE3F2', BR_TOWEL_D = '#9DCBE0',
+  BR_WOOD = '#B5653F', BR_WOOD_D = '#9A5333', BR_WOOD_L = '#C97A52', BR_ICE = '#D8F0F8', BR_ICE_D = '#9DCBE0', BR_MAC = '#F7F4EE', BR_MAC_D = '#DCD3E6';
+const brSeg = (t, a, b) => clamp((t - a) / ((b - a) || 1e-6));
+
+/** bruise colours by stage (0 fresh red, 1 purple, 2 green, 3 yellow, 4 gone): returns [fill, dark] */
+export function brStageCol(stage) {
+  const S = [[BR_RBC, BR_RBC_D], [BR_PURP, BR_PURP_D], [BR_GREEN, BR_GREEN_D], [BR_YEL, BR_YEL_D], [C.skin, C.skinShade]];
+  const s = clamp(stage, 0, 4), i = Math.min(3, Math.floor(s)), k = s - i;
+  return [mixHex(S[i][0], S[i + 1][0], k), mixHex(S[i][1], S[i + 1][1], k)];
+}
+
+/** the cartoon bruise patch on skin (flat blob, no wound): rx x ry px, stage 0..4 (see brStageCol; 4 = faded to skin),
+ *  while it turns the rim leads the core by up to `lead` stages (a green rim round a purple core), a = alpha, seed = shape, rot */
+export function brBruise(x, y, rx, ry, stage, { a = 1, lead = 0.35, seed = 1, rot = 0 } = {}) {
+  if (a <= 0 || rx <= 0) return;
+  const fade = clamp(4 - stage);   // fades out on the way to "gone"
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = clamp(a) * Math.min(1, fade * 1.4);
+  const blob = (k) => { ctx.beginPath(); for (let i = 0; i <= 40; i++) { const an = i / 40 * TAU; const r = 1 + 0.09 * Math.sin(an * 3 + seed) + 0.06 * Math.sin(an * 5 + seed * 2.3); const px = Math.cos(an) * rx * k * r, py = Math.sin(an) * ry * k * r; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); };
+  const fr = stage - Math.floor(stage), rim = brStageCol(Math.min(4, stage + lead * Math.sin(Math.PI * fr))), core = brStageCol(stage);
+  blob(1); ctx.fillStyle = mixHex(rim[0], C.skin, 0.25); ctx.fill();
+  blob(0.78); ctx.fillStyle = core[0]; ctx.fill();
+  ctx.save(); ctx.translate(rx * 0.08, ry * 0.06); blob(0.42); ctx.fillStyle = core[1]; ctx.fill(); ctx.restore();
+  ell(-rx * 0.34, -ry * 0.36, rx * 0.16, ry * 0.08, C.white + '44', -0.4);
+  ctx.restore();
+}
+
+/** a red blood cell disc (flat, darker dimple). col = fill (BR_RBC default; pass brStageCol(1)[0] for purple), rot */
+export function brRBC(x, y, r, col = BR_RBC, rot = 0, a = 1) {
+  if (a <= 0 || r <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(rot);
+  ell(0, 0, r * 1.08, r * 0.78, mixHex(col, C.ink, 0.25)); ell(0, 0, r, r * 0.7, col); ell(0, 0, r * 0.45, r * 0.28, mixHex(col, C.ink, 0.22));
+  ell(-r * 0.45, -r * 0.3, r * 0.2, r * 0.08, C.white + '55', -0.3);
+  ctx.restore();
+}
+
+/** pigment blob (graphic): a soft round drop of colour with an ink rim + glint; label = tiny ink tag under it (the pigment
+ *  name, e.g. "BILIVERDIN"), size = label font px. sc = pop-in */
+export function brPigment(x, y, r, col, { label = '', size = 22, sc = 1, dark = null } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 5, C.ink); circle(0, 0, r, col); circle(r * 0.18, r * 0.2, r * 0.5, dark || mixHex(col, C.ink, 0.18)); circle(-r * 0.32, -r * 0.34, r * 0.22, C.white + 'AA');
+  if (label) { ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '1px'; const w = ctx.measureText(label).width + size * 0.8, h = size * 1.45;
+    rr(-w / 2, r + 10, w, h, h / 2); ctx.fillStyle = C.ink; ctx.fill(); ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, 0, r + 10 + h / 2 + 1); ctx.letterSpacing = '0px'; }
+  ctx.restore();
+}
+
+/** COFFEE TABLE, SIDE view: wooden top slab from x (left end, the corner the shin hits) running len px to the right, top
+ *  surface at floor - 230*s; two square legs, a lower shelf, a book lying on top with its spine to camera (spine text =
+ *  the rewatch gag, e.g. "HEME OXYGENASE"). Returns the corner [x, topY] */
+export function brTable(x, floor, s = 1, { len = 900, book = '', bookX = 240, shake = 0 } = {}) {
+  const top = floor - 230 * s, th = 40 * s;
+  ctx.save(); ctx.translate(shake, 0);
+  for (const lx of [x + 34 * s, x + len - 90 * s]) { rr(lx, top + th - 4, 56 * s, floor - top - th + 4, 6); ctx.fillStyle = BR_WOOD_D; ctx.fill(); rr(lx, top + th - 4, 36 * s, floor - top - th + 4, [6, 0, 0, 6]); ctx.fillStyle = BR_WOOD; ctx.fill(); }
+  rr(x + 20 * s, floor - 80 * s, len - 40 * s, 22 * s, 6); ctx.fillStyle = BR_WOOD_D; ctx.fill();
+  rr(x, top, len, th, 10 * s); ctx.fillStyle = BR_WOOD_D; ctx.fill(); rr(x, top, len, th - 14 * s, [10 * s, 10 * s, 0, 0]); ctx.fillStyle = BR_WOOD; ctx.fill();
+  line([[x + 30 * s, top + 10 * s], [x + 180 * s, top + 10 * s]], BR_WOOD_L, 6 * s);
+  if (book) {
+    const bw = 330 * s, bh = 58 * s, bx = x + bookX * s, by = top - bh;
+    rr(bx - 6 * s, by + 6 * s, bw + 12 * s, bh - 6 * s, 6 * s); ctx.fillStyle = '#E9E2D2'; ctx.fill();   // page block
+    rr(bx, by, bw, bh, 8 * s); ctx.fillStyle = C.red; ctx.fill(); rr(bx, by + bh - 12 * s, bw, 12 * s, [0, 0, 8 * s, 8 * s]); ctx.fillStyle = RED_D; ctx.fill();
+    rr(bx + 14 * s, by + 8 * s, 10 * s, bh - 22 * s, 4); ctx.fillStyle = C.yellow; ctx.fill(); rr(bx + bw - 24 * s, by + 8 * s, 10 * s, bh - 22 * s, 4); ctx.fill();
+    ctx.font = `900 ${Math.round(25 * s)}px Inter`; ctx.letterSpacing = '1px'; ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(book, bx + bw / 2, by + bh / 2 - 4 * s); ctx.letterSpacing = '0px';
+  }
+  ctx.restore();
+  return [x + shake, top];
+}
+
+// side-view hero geometry (s = 1, origin = hip joint, facing right)
+const BR_TL = 240, BR_SL = 250;
+const brLegPts = (ha, ka) => { const k = [Math.sin(ha) * BR_TL, Math.cos(ha) * BR_TL], sa = ha - ka; return { knee: k, ankle: [k[0] + Math.sin(sa) * BR_SL, k[1] + Math.cos(sa) * BR_SL], sa }; };
+/** where the ankle of a leg lands (local, s = 1) for hip angle ha + knee bend ka (rad): to plant a foot on the floor */
+export const brAnkle = (ha, ka) => brLegPts(ha, ka).ankle;
+
+function brLeg(ha, ka, far, footAng, bruise, t) {
+  const { knee, ankle, sa } = brLegPts(ha, ka);
+  const PS = far ? C.pantsShade : C.pants, SK = far ? C.skinShade : C.skin, SKD = far ? '#C48A6C' : C.skinShade;
+  const hem = [knee[0] * 0.62, knee[1] * 0.62];
+  // bare shin + knee
+  line([hem, knee], SK, 92); circle(knee[0], knee[1], 47, SK);
+  line([knee, ankle], SKD, 82); line([[knee[0] + Math.cos(sa) * 8, knee[1] - Math.sin(sa) * 8], [ankle[0] + Math.cos(sa) * 8, ankle[1] - Math.sin(sa) * 8]], SK, 70);
+  // bare foot (heel at the ankle, toes forward)
+  ctx.save(); ctx.translate(ankle[0], ankle[1]); ctx.rotate(-footAng);
+  rr(-42, -22, 150, 58, [26, 30, 26, 22]); ctx.fillStyle = SKD; ctx.fill(); rr(-42, -26, 146, 54, [26, 30, 26, 22]); ctx.fillStyle = SK; ctx.fill();
+  ell(96, 12, 20, 15, SK); ell(104, 2, 9, 5, far ? '#E3CFC0' : '#F6E3D6', 0.2);
+  ctx.restore();
+  // shorts leg
+  line([[0, 0], hem], PS, 132);
+  ctx.save(); ctx.translate(hem[0], hem[1]); ctx.rotate(-ha); rr(-66, -14, 132, 16, 6); ctx.fillStyle = far ? '#141B30' : C.pantsShade; ctx.fill(); ctx.restore();
+  // bruise on the front of the shin (near leg only)
+  if (bruise && !far) {
+    const u = 0.28, bx = knee[0] + (ankle[0] - knee[0]) * u + Math.cos(sa) * 18, by = knee[1] + (ankle[1] - knee[1]) * u - Math.sin(sa) * 18;
+    brBruise(bx, by, 26 * (bruise.size ?? 1), 40 * (bruise.size ?? 1), bruise.stage ?? 1, { a: bruise.a ?? 1, rot: -sa, seed: 3 });
+  }
+  return { knee, ankle, sa };
+}
+
+/** the hero, SIDE view facing right, standing/walking in shorts with bare feet. Origin = hip joint; head top ≈ -590, a foot
+ *  planted with brAnkle(): ankle y + 36 = sole. o = { nh, nk, fh, fk: near/far leg hip angle (rad, + = forward) + knee bend,
+ *  nf, ff foot angles (rad, + = toes up), lean (rad, + = forward), na / fa = near / far upper-arm angle (rad, + = forward),
+ *  ne / fe = elbow bend, eyes 'n' | 'wide' | 'squeeze' | 'closed', mouth 'flat' | 'o' | 'grit' | 'smile', brow 0..1,
+ *  towel (bool: pale-blue towel round the neck), wet 0..1 (dark wet hair + drips, needs t), bruise { stage, a, size } on the
+ *  near shin, t = film/scene time }. Returns screen points { shin (front of the near shin, the impact point), bruise, head,
+ *  nearFoot, farFoot, hand } */
+export function brWalker(x, y, s = 1, o = {}) {
+  const { nh = 0.1, nk = 0.1, fh = -0.1, fk = 0.1, nf = 0, ff = 0, lean = 0, na = 0.1, fa = -0.1, ne = 0.4, fe = 0.4, eyes = 'n', mouth = 'flat', brow = 0, towel = false, wet = 0, bruise = null, t = 0 } = o;
+  const P = (p) => [x + p[0] * s, y + p[1] * s];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const arm = (a, e, far) => {
+    const SH = [6, -300], E = [SH[0] + Math.sin(a) * 150, SH[1] + Math.cos(a) * 150], ea = a + e, Hd = [E[0] + Math.sin(ea) * 140, E[1] + Math.cos(ea) * 140];
+    const SK = far ? C.skinShade : C.skin, SH1 = far ? '#26559E' : C.shirtShade, SH2 = far ? C.shirtShade : C.shirt;
+    line([SH, E], SK, 44); line([E, Hd], SK, 40);
+    line([SH, [lerp(SH[0], E[0], 0.5), lerp(SH[1], E[1], 0.5)]], SH1, 72); line([SH, [lerp(SH[0], E[0], 0.45), lerp(SH[1], E[1], 0.45)]], SH2, 64);
+    circle(Hd[0], Hd[1], 30, far ? '#C48A6C' : C.skinShade); circle(Hd[0] - 2, Hd[1] - 2, 27, SK);
+    return Hd;
+  };
+  // far side: arm + leg
+  ctx.save(); ctx.rotate(lean); arm(fa, fe, true); ctx.restore();
+  brLeg(fh, fk, true, ff, null, t);
+  // torso (tipped round the hip) + head
+  ctx.save(); ctx.rotate(lean);
+  rr(-80, -345, 160, 360, [64, 64, 26, 26]); ctx.fillStyle = C.shirt; ctx.fill();
+  rr(-80, -345, 52, 360, [64, 0, 0, 26]); ctx.fillStyle = C.shirtShade; ctx.fill();
+  ell(0, 6, 92, 44, C.pants);   // shorts seat
+  rr(-26, -392, 52, 72, 16); ctx.fillStyle = C.skin; ctx.fill();
+  ctx.save(); ctx.translate(6, -385); ctx.rotate(lean * 0.4); ctx.translate(0, -100);
+  const HC = wet > 0 ? mixHex(C.hair, BR_HAIR_WET, clamp(wet)) : C.hair;
+  ell(0, 0, 98, 104, C.skin);
+  ctx.beginPath(); ctx.ellipse(-8, -24, 104, 86, 0, Math.PI * 0.82, Math.PI * 2.04); ctx.quadraticCurveTo(40, -60, -30, -40); ctx.quadraticCurveTo(-70, -10, -98, 30); ctx.closePath(); ctx.fillStyle = HC; ctx.fill();
+  if (wet > 0) { for (const [hx, hy, l] of [[-92, 26, 34], [-70, 40, 26], [40, -62, 22]]) { ctx.beginPath(); ctx.moveTo(hx - 10, hy - 6); ctx.quadraticCurveTo(hx, hy + l, hx + 8, hy - 4); ctx.closePath(); ctx.fillStyle = HC; ctx.fill(); } }
+  ctx.beginPath(); ctx.moveTo(-50, -98); ctx.quadraticCurveTo(10, -116, 60, -90); ctx.strokeStyle = wet > 0 ? '#7FA9C0' : C.hairHi; ctx.lineWidth = 9; ctx.stroke();
+  ell(-26, 12, 20, 27, C.skin); ell(-24, 12, 9, 14, C.skinShade);
+  ctx.beginPath(); ctx.moveTo(92, -6); ctx.quadraticCurveTo(128, 30, 120, 40); ctx.quadraticCurveTo(110, 50, 94, 44); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill();
+  ell(104, 44, 8, 4, C.skinShade);
+  const bw = brow * 12;
+  if (eyes === 'wide') { ell(58, -14, 15, 19, C.white); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke(); circle(63, -12, 9, C.ink); circle(66, -16, 3.5, C.white); }
+  else if (eyes === 'squeeze') { ctx.beginPath(); ctx.moveTo(46, -30); ctx.lineTo(72, -16); ctx.lineTo(46, -2); ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke(); }
+  else if (eyes === 'closed') { ctx.beginPath(); ctx.arc(58, -14, 12, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); }
+  else { ell(60, -12, 10, 13, C.ink); circle(63, -16, 3.5, C.white); }
+  ctx.beginPath(); if (eyes === 'squeeze') { ctx.moveTo(36, -38); ctx.quadraticCurveTo(58, -46, 82, -56); } else { ctx.moveTo(36, -42 - bw); ctx.quadraticCurveTo(58, -54 - bw, 80, -46 - bw); }
+  ctx.strokeStyle = HC; ctx.lineWidth = 11; ctx.stroke();
+  ctx.globalAlpha = 0.3; ell(46, 28, 22, 13, C.pink); ctx.globalAlpha = 1;
+  ctx.strokeStyle = C.mouth; ctx.lineWidth = 8; ctx.beginPath();
+  if (mouth === 'smile') { ctx.moveTo(66, 70); ctx.quadraticCurveTo(84, 80, 96, 66); ctx.stroke(); }
+  else if (mouth === 'o') { ell(86, 74, 14, 19, C.mouth); ell(86, 84, 8, 5, C.pink); }
+  else if (mouth === 'grit') { rr(60, 60, 44, 26, 8); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.mouth; ctx.stroke(); line([[82, 61], [82, 85]], C.mouth, 4); line([[61, 73], [103, 73]], C.mouth, 4); }
+  else { ctx.moveTo(70, 74); ctx.lineTo(96, 72); ctx.stroke(); }
+  if (wet > 0) for (let k = 0; k < 3; k++) { const u = ((t * 0.9 + k * 0.37) % 1 + 1) % 1, dx = [-96, -60, 30][k], dy = [40, 60, -70][k]; drop(dx, dy + u * 110, 0.32, 0, clamp(wet) * Math.min(1, (1 - u) * 4, u * 8)); }
+  ctx.restore();
+  if (towel) {   // towel round the neck: a band over the shoulders + one end hanging down the chest
+    rr(-70, -372, 150, 52, 24); ctx.fillStyle = BR_TOWEL_D; ctx.fill(); rr(-66, -376, 142, 44, 22); ctx.fillStyle = BR_TOWEL; ctx.fill();
+    rr(34, -360, 50, 210, [14, 14, 18, 18]); ctx.fillStyle = BR_TOWEL_D; ctx.fill(); rr(30, -364, 46, 204, [14, 14, 18, 18]); ctx.fillStyle = BR_TOWEL; ctx.fill();
+    for (const yy of [-200, -184]) line([[32, yy], [74, yy]], C.white, 6);
+  }
+  ctx.restore();
+  // near side: leg (+ bruise) then arm
+  const L = brLeg(nh, nk, false, nf, bruise, t);
+  ctx.save(); ctx.rotate(lean); const Hd = arm(na, ne, false); ctx.restore();
+  ctx.restore();
+  const { knee, ankle, sa } = L, u = 0.28;
+  const sh = P([knee[0] + (ankle[0] - knee[0]) * u + Math.cos(sa) * 42, knee[1] + (ankle[1] - knee[1]) * u - Math.sin(sa) * 42]);
+  const bz = P([knee[0] + (ankle[0] - knee[0]) * u + Math.cos(sa) * 18, knee[1] + (ankle[1] - knee[1]) * u - Math.sin(sa) * 18]);
+  const cl = Math.cos(lean), sl = Math.sin(lean), rot = ([px, py]) => [px * cl - py * sl, px * sl + py * cl];
+  const fa2 = brLegPts(fh, fk).ankle;
+  return { shin: sh, bruise: bz, head: P(rot([6, -485])), nearFoot: P([ankle[0] + 40, ankle[1] + 36]), farFoot: P([fa2[0] + 40, fa2[1] + 36]), hand: P(rot(Hd)) };
+}
+
+/** the hero FRONT view in shorts with bare shins + bare feet: man() with the trouser legs cut at the knee. All man() options
+ *  pass through (keep both hands above local y 390). bruise { stage, a } = patch on the screen-left shin (his right leg).
+ *  Feet soles at local y ≈ 652. Returns the bruise centre (screen) */
+export function brShortsMan(o) {
+  const s = o.s || 1, x = o.x, y = o.y;
+  ctx.save(); ctx.beginPath(); ctx.rect(-3000, -3000, 6000, 6000); ctx.rect(x - 136 * s, y + 392 * s, 272 * s, 400 * s); ctx.clip('evenodd');
+  man(o); ctx.restore();
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  for (const cx of [-67, 67]) {
+    rr(cx - 44, 380, 88, 250, [10, 10, 30, 30]); ctx.fillStyle = C.skin; ctx.fill();
+    if (cx > 0) { rr(cx + 14, 380, 30, 250, [0, 10, 30, 0]); ctx.fillStyle = C.skinShade; ctx.fill(); }
+    ell(cx, 636, 66, 24, C.skinShade); ell(cx, 632, 62, 22, C.skin);
+    for (const k of [-2, -1, 0, 1, 2]) circle(cx + k * 20, 644 - Math.abs(k) * 3, 10, C.skinShade);
+    rr(cx - 61, 372, 122, 24, [0, 0, 14, 14]); ctx.fillStyle = C.pantsShade; ctx.fill();
+  }
+  ctx.restore();
+  const bx = x - 64 * s, by = y + 470 * s;
+  if (o.bruise) brBruise(bx, by, 30 * s, 40 * s, o.bruise.stage ?? 1, { a: o.bruise.a ?? 1, seed: 5 });
+  return [bx, by];
+}
+
+/** X-RAY skin cross-section (inside view, navy): skin band on top (the sealed "lid"), a blood vessel (cyan wall, red cells
+ *  flowing right) below. (x, y) = centre, w x h px. o = { crack 0..1 (the vessel's top wall splits open like a pipe at cx),
+ *  leak 0..1 (cells spill out of the crack and pool between vessel and skin), purple 0..1 (the pooled cells darken red →
+ *  purple), o2 0..1 (white "O2" bubbles float up off the pooled cells and fade), lid 0..1 (yellow outline flash on the skin
+ *  band), tint 0..1 (the pool shows through the skin band as a bruise tint), flow (cell speed), t, cx = crack x offset,
+ *  frame (bool, default true: the cyan box outline; false for a full-screen view), bub = O2 bubble radius px (21) }.
+ *  Returns screen points { crack, pool, skin } */
+export function brXSkin(x, y, w, h, o = {}) {
+  const { crack = 0, leak = 0, purple = 0, o2 = 0, lid = 0, tint = 0.6, flow = 1, t = 0, cx = 0, frame = true, bub = 21 } = o;
+  ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.save(); ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h); ctx.clip();
+  ctx.fillStyle = C.xnavy; ctx.fillRect(-w / 2, -h / 2, w, h);
+  const sTop = -h / 2 + h * 0.08, sBot = sTop + h * 0.2, vy = h * 0.2, vr = h * 0.1;
+  const pr = clamp(leak), pc = brStageCol(clamp(purple))[0], pcD = brStageCol(clamp(purple))[1];
+  const poolY = (sBot + vy - vr) / 2 + 6, prx = w * 0.36 * Math.sqrt(pr), pry = Math.min((vy - vr - sBot) * 0.5, h * 0.14) * Math.sqrt(pr);
+  // skin band (the lid) with a wavy base
+  ctx.beginPath(); ctx.moveTo(-w / 2 - 10, sTop); ctx.lineTo(w / 2 + 10, sTop); ctx.lineTo(w / 2 + 10, sBot);
+  for (let i = 0; i <= 24; i++) { const px = w / 2 - i * w / 24; ctx.lineTo(px, sBot + Math.sin(i * 1.3) * 10); } ctx.closePath();
+  ctx.fillStyle = C.skin; ctx.fill(); ctx.fillStyle = C.skinShade; ctx.fillRect(-w / 2, sTop, w, 12);
+  if (pr > 0 && tint > 0) { ctx.save(); ctx.globalAlpha = 0.55 * tint * pr; ell(cx, (sTop + sBot) / 2 + 10, prx * 0.95, (sBot - sTop) * 0.42, pc); ctx.restore(); }
+  ctx.fillStyle = '#F6E3D6'; ctx.fillRect(-w / 2, sTop - 1, w, 3);
+  if (lid > 0) { ctx.save(); ctx.globalAlpha = clamp(lid); ctx.lineWidth = 12; ctx.strokeStyle = C.yellow; ctx.strokeRect(-w / 2 + 14, sTop + 4, w - 28, sBot - sTop + 8); ctx.restore(); }
+  // vessel (cyan wall, pink-red inside, cells drifting)
+  const cr = clamp(crack), gap = 70 * cr;
+  rr(-w / 2 - 40, vy - vr, w + 80, 2 * vr, vr); ctx.fillStyle = BR_BLOOD; ctx.fill();
+  const N = Math.round(w / 70);
+  for (let i = 0; i < N; i++) { const u = ((i / N + t * 0.12 * flow + rnd(i + 3) * 0.05) % 1 + 1) % 1, px = -w / 2 - 40 + u * (w + 80), py = vy + (rnd(i + 9) - 0.5) * vr * 0.9; brRBC(px, py, vr * 0.42, BR_RBC, rnd(i) * 2 - 1); }
+  ctx.lineWidth = 12; ctx.strokeStyle = C.cyan;
+  ctx.beginPath(); ctx.moveTo(-w / 2 - 40, vy + vr); ctx.lineTo(w / 2 + 40, vy + vr); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-w / 2 - 40, vy - vr); ctx.lineTo(cx - gap / 2, vy - vr); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + gap / 2, vy - vr); ctx.lineTo(w / 2 + 40, vy - vr); ctx.stroke();
+  if (cr > 0) {   // jagged broken ends bent up
+    ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(cx - gap / 2, vy - vr); ctx.lineTo(cx - gap / 2 + 12, vy - vr - 22 * cr); ctx.lineTo(cx - gap / 2 + 4, vy - vr - 34 * cr); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + gap / 2, vy - vr); ctx.lineTo(cx + gap / 2 - 14, vy - vr - 26 * cr); ctx.lineTo(cx + gap / 2 - 2, vy - vr - 40 * cr); ctx.stroke();
+  }
+  // the pool (between vessel and skin), cells inside darken with `purple`
+  if (pr > 0) {
+    ctx.save(); ctx.globalAlpha = 0.9; ell(cx, poolY, prx, pry, mixHex(BR_BLOOD, pcD, clamp(purple))); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(cx - gap / 2, vy - vr); ctx.quadraticCurveTo(cx, poolY + pry * 0.6, cx + gap / 2, vy - vr); ctx.closePath(); ctx.fillStyle = mixHex(BR_BLOOD, pcD, clamp(purple)); ctx.fill();
+    const M = Math.round(16 * pr);
+    for (let i = 0; i < M; i++) { const an = rnd(i + 21) * TAU, rk = Math.sqrt(rnd(i + 31)) * 0.82; const px = cx + Math.cos(an) * prx * rk + Math.sin(t * 2 + i) * 3, py = poolY + Math.sin(an) * pry * rk;
+      brRBC(px, py, Math.min(vr * 0.4, 12 + pry * 0.3), mixHex(BR_RBC, pc, clamp(purple * (0.7 + 0.6 * rnd(i + 41)))), rnd(i + 51) * 3); }
+    // spill stream from the crack
+    if (cr > 0.2) for (let i = 0; i < 3; i++) { const u = ((t * 1.4 + i / 3) % 1 + 1) % 1; brRBC(cx + (i - 1) * 14, lerp(vy - vr + 6, poolY, u), vr * 0.32, mixHex(BR_RBC, pc, clamp(purple)), u * 3, Math.min(1, (1 - u) * 5) * clamp(leak * 3)); }
+  }
+  // O2 bubbles drifting up off the pool
+  if (o2 > 0 && pr > 0) {
+    ctx.font = `900 ${Math.round(bub * 1.05)}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < 7; i++) { const u = ((t * 0.55 + rnd(i + 61)) % 1 + 1) % 1, bx = cx + (rnd(i + 71) - 0.5) * prx * 2.2 + Math.sin(t * 3 + i) * 10, by = poolY - pry * 0.3 + (rnd(i + 81) - 0.5) * pry - u * (poolY - sBot + 20) * 0.9 + u * 0;
+      const a = clamp(o2) * Math.min(1, u * 6, (1 - u) * 3); if (a <= 0) continue;
+      const side = rnd(i + 91) > 0.5 ? 1 : -1, bx2 = bx + side * u * prx * 0.9;
+      ctx.save(); ctx.globalAlpha = a; circle(bx2, by + u * pry * 0.6, bub, C.white); circle(bx2, by + u * pry * 0.6, bub * 0.78, C.sky); ctx.fillStyle = C.ink; ctx.fillText('O2', bx2, by + u * pry * 0.6 + 1); ctx.restore(); }
+  }
+  ctx.restore();
+  if (frame) { ctx.lineWidth = 10; ctx.strokeStyle = C.cyan; ctx.strokeRect(-w / 2, -h / 2, w, h); }
+  ctx.restore();
+  return { crack: [x + cx, y + vy - vr], pool: [x + cx, y + poolY], skin: [x, y + (sTop + sBot) / 2], vessel: [x, y + vy] };
+}
+
+/** plain skin close-up field (fills the frame): skin with a few fine hairs + pores (for the bruise macro shots) */
+export function brSkinField() {
+  fillAll(C.skin);
+  for (let i = 0; i < 26; i++) { const px = rnd(i + 101) * W, py = rnd(i + 111) * H, a = rnd(i + 121) * 0.8 - 0.4;
+    if (rnd(i + 131) > 0.5) line([[px, py], [px + Math.sin(a) * 34, py - Math.cos(a) * 34]], C.skinShade, 4); else circle(px, py, 4, C.skinShade); }
+}
+
+/** CLEANUP CELL (macrophage), cute: a wobbly pale blob with pseudopod bumps, dot eyes + highlight, rosy cheeks, a mouth.
+ *  r = body radius px. o = { gulp 0..1 (mouth opens wide), chew 0..1, look (-1..1 eyes left/right), t (wobble), sc pop-in,
+ *  full = colour of something swallowed (shows faint inside, null = none), dir = 1 facing right / -1 left, happy (smile) } */
+export function brMacro(x, y, r, o = {}) {
+  const { gulp = 0, chew = 0, look = 0, t = 0, sc = 1, full = null, dir = 1, happy = true, seed = 1 } = o;
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc * dir, sc); ctx.lineJoin = 'round';
+  const body = (k) => { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const an = i / 48 * TAU; const rr2 = r * k * (1 + 0.12 * Math.sin(an * 4 + t * 3 + seed) + 0.07 * Math.sin(an * 7 - t * 2 + seed * 2) + (Math.cos(an) > 0.8 ? 0.12 * gulp : 0)); const px = Math.cos(an) * rr2, py = Math.sin(an) * rr2 * 0.92; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); };
+  body(1.07); ctx.fillStyle = C.ink; ctx.fill();
+  body(1); ctx.fillStyle = BR_MAC_D; ctx.fill();
+  ctx.save(); ctx.translate(-r * 0.06, -r * 0.06); body(0.9); ctx.fillStyle = BR_MAC; ctx.fill(); ctx.restore();
+  if (full) { ctx.save(); ctx.globalAlpha = 0.55; brRBC(-r * 0.3, r * 0.38, r * 0.26, full, 0.4); ctx.restore(); }
+  circle(-r * 0.2, -r * 0.5, r * 0.06, C.white);
+  // face (eyes up, mouth to the front)
+  const ex = r * 0.14 + look * r * 0.05;
+  for (const sd of [-1, 1]) { ell(ex + sd * r * 0.2, -r * 0.18, r * 0.075, r * 0.1, C.ink); circle(ex + sd * r * 0.2 + r * 0.025, -r * 0.22, r * 0.03, C.white); }
+  ctx.save(); ctx.globalAlpha = 0.45; for (const sd of [-1, 1]) ell(ex + sd * r * 0.34, r * 0.02, r * 0.09, r * 0.05, C.pink); ctx.restore();
+  const g = clamp(gulp);
+  if (g > 0.05) { ell(r * 0.2, r * 0.18, r * (0.14 + 0.16 * g), r * (0.06 + 0.22 * g), C.mouth); ell(r * 0.2, r * (0.24 + 0.12 * g), r * 0.1 * (0.5 + g), r * 0.05 * (0.5 + g), C.pink); }
+  else if (chew > 0) ell(r * 0.2, r * 0.16, r * 0.12, r * (0.02 + 0.05 * Math.abs(Math.sin(chew * 12))), C.mouth);
+  else { ctx.beginPath(); if (happy) { ctx.moveTo(r * 0.06, r * 0.1); ctx.quadraticCurveTo(r * 0.2, r * 0.24, r * 0.34, r * 0.1); } else { ctx.moveTo(r * 0.08, r * 0.16); ctx.lineTo(r * 0.32, r * 0.16); } ctx.strokeStyle = C.mouth; ctx.lineWidth = Math.max(4, r * 0.05); ctx.lineCap = 'round'; ctx.stroke(); }
+  ctx.restore();
+}
+
+/** blob SILHOUETTE (graphic): a dark wobbly macrophage shape with no face (the mystery suspects inside the bruise). a = alpha */
+export function brSilhouette(x, y, r, t = 0, a = 1, seed = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.globalAlpha = clamp(a);
+  ctx.beginPath(); for (let i = 0; i <= 40; i++) { const an = i / 40 * TAU; const rr2 = r * (1 + 0.14 * Math.sin(an * 4 + t * 3 + seed) + 0.08 * Math.sin(an * 7 - t * 2.2 + seed)); const px = Math.cos(an) * rr2, py = Math.sin(an) * rr2 * 0.9; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath();
+  ctx.fillStyle = C.ink; ctx.fill();
+  ctx.restore();
+}
+
+/** wall calendar page (graphic): white card, red header with two ink rings, a 7 x 2 grid of day boxes (two weeks).
+ *  flip >= 0: pages tearing off (each whole number = one page gone; the fraction slides the top page up-left, fading).
+ *  marks 0..14 = day boxes crossed in red. ~460x420 px at s = 1. sc = pop-in */
+export function brCalPage(x, y, s = 1, { flip = 0, marks = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  const page = (m) => {
+    rr(-230, -200, 460, 410, 30); ctx.fillStyle = C.ink; ctx.fill(); rr(-222, -192, 444, 394, 24); ctx.fillStyle = C.white; ctx.fill();
+    rr(-222, -192, 444, 96, [24, 24, 0, 0]); ctx.fillStyle = C.red; ctx.fill();
+    for (let i = 0; i < 14; i++) { const cx = -186 + (i % 7) * 62, cy = -40 + Math.floor(i / 7) * 108; rr(cx - 24, cy - 30, 48, 74, 10); ctx.fillStyle = '#EFEAE0'; ctx.fill();
+      if (i < m) { line([[cx - 16, cy - 16], [cx + 16, cy + 26]], C.red, 9); line([[cx + 16, cy - 16], [cx - 16, cy + 26]], C.red, 9); } }
+  };
+  page(marks);
+  const f = flip - Math.floor(flip);
+  if (f > 0.001 && f < 0.6) { ctx.save(); ctx.translate(-300 * f, -150 * f); ctx.rotate(-0.35 * f); ctx.globalAlpha = 1 - f / 0.6; page(Math.max(0, marks - 1)); ctx.restore(); }
+  for (const bx of [-110, 110]) { rr(bx - 14, -232, 28, 74, 14); ctx.fillStyle = C.ink; ctx.fill(); }
+  ctx.restore();
+}
+
+/** two-week strip (graphic): 14 small day squares in a row inside an ink bar; prog 0..1 fills them left to right (pale →
+ *  ink tick), a yellow marker rides the front. w = total width. sc = pop-in */
+export function brWeekStrip(x, y, w, prog = 0, { sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  const bw = w / 14, h = bw * 1.25;
+  rr(-w / 2 - 14, -h / 2 - 14, w + 28, h + 28, 22); ctx.fillStyle = C.ink; ctx.fill();
+  for (let i = 0; i < 14; i++) { const cx = -w / 2 + bw * (i + 0.5), on = clamp(prog * 14 - i);
+    rr(cx - bw * 0.4, -h / 2, bw * 0.8, h, 8); ctx.fillStyle = on > 0.5 ? C.yellow : C.white; ctx.fill();
+    if (on > 0.5) line([[cx - bw * 0.18, 0], [cx - bw * 0.03, h * 0.18], [cx + bw * 0.2, -h * 0.2]], C.ink, 6); }
+  ctx.restore();
+}
+
+/** phone chat (screen to camera): ink body, white screen, header with an avatar + contact name (e.g. "CLUMSIEST FRIEND"),
+ *  a blue message bubble holding a mini video card (the bruise colours) that slides up from the bottom on send 0..1, and a
+ *  small "SENT" tick tag under it from sent 0..1. ~420x800 px at s = 1, origin = centre. tap 0..1 = the send button lit */
+export function brPhoneChat(x, y, s = 1, { name = 'CLUMSIEST FRIEND', send = 0, sent = 0, tap = 0, sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-215, -405, 430, 810, 64); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-192, -370, 384, 740, 40); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(-192, -370, 384, 740, 40); ctx.clip();
+  rr(-192, -370, 384, 130, 0); ctx.fillStyle = '#EFEAE0'; ctx.fill();
+  circle(-130, -300, 40, C.yellow); circle(-130, -312, 15, C.ink); ell(-130, -280, 24, 13, C.ink);
+  ctx.font = '900 27px Inter'; ctx.fillStyle = C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(name, -78, -300);
+  // message bubble (slides up on send)
+  const sp = clamp(send), by = lerp(420, 30, sp);
+  if (sp > 0) {
+    rr(-40, by - 150, 210, 250, 30); ctx.fillStyle = C.shirt; ctx.fill();
+    rr(-24, by - 134, 178, 160, 18); ctx.fillStyle = C.skin; ctx.fill();
+    brBruise(65, by - 54, 54, 46, 1 + 2 * ((t * 0.5) % 1), { seed: 2 });
+    ctx.beginPath(); ctx.moveTo(48, by - 76); ctx.lineTo(48, by - 32); ctx.lineTo(86, by - 54); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill();
+    rr(-24, by + 42, 140, 16, 8); ctx.fillStyle = '#7FAAE6'; ctx.fill(); rr(-24, by + 70, 96, 14, 7); ctx.fill();
+  }
+  const st = clamp(sent);
+  if (st > 0) { ctx.save(); ctx.globalAlpha = st; ctx.font = '900 30px Inter'; ctx.textAlign = 'right'; ctx.fillStyle = C.ink; ctx.fillText('SENT', 120, by + 140); line([[132, by + 140], [146, by + 152], [170, by + 124]], C.leaf, 8); ctx.restore(); }
+  // input bar + send button
+  rr(-172, 288, 270, 60, 30); ctx.fillStyle = '#EFEAE0'; ctx.fill();
+  circle(140, 318, 34 * (1 + 0.15 * clamp(tap)), tap > 0.3 ? C.yellow : C.shirt);
+  ctx.beginPath(); ctx.moveTo(124, 302); ctx.lineTo(160, 318); ctx.lineTo(124, 334); ctx.lineTo(130, 318); ctx.closePath(); ctx.fillStyle = tap > 0.3 ? C.ink : C.white; ctx.fill();
+  ctx.restore();
+  ctx.restore();
+}
+
+/** FROSTY WINTER WINDOW (real world): white frame with an ink edge, pale winter sky, snowflakes drifting down (t), frost
+ *  growing in from the corners (frost 0..1), sill under it. (x, y) = centre, w x h px */
+export function brFrostWindow(x, y, w, h, { frost = 0, t = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y);
+  rr(-w / 2 - 26, -h / 2 - 26, w + 52, h + 52, 20); ctx.fillStyle = C.ink; ctx.fill(); rr(-w / 2 - 18, -h / 2 - 18, w + 36, h + 36, 14); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(-w / 2, -h / 2, w, h, 8); ctx.clip();
+  ctx.fillStyle = '#A9C9DC'; ctx.fillRect(-w / 2, -h / 2, w, h);
+  ell(-w * 0.2, h / 2, w * 0.6, h * 0.16, C.white); ell(w * 0.35, h / 2 + 10, w * 0.5, h * 0.14, '#EEF6FA');
+  for (let i = 0; i < 16; i++) { const u = ((t * 0.18 + rnd(i + 141)) % 1 + 1) % 1, px = -w / 2 + rnd(i + 151) * w + Math.sin(t * 1.5 + i) * 12, py = -h / 2 - 20 + u * (h + 40); snowflake(px, py, 10 + rnd(i + 161) * 8, C.white, 4, t * 0.5 + i); }
+  const f = clamp(frost);
+  if (f > 0) for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) for (let k = 0; k < 5; k++) { const r = (60 + rnd(k + 171 + sx * 3 + sy) * 70) * f; circle(sx * w / 2 - sx * k * 34 * f, sy * h / 2 - sy * (rnd(k + 181) * 40) * f, r, '#EEF6FA'); }
+  ctx.restore();
+  line([[0, -h / 2], [0, h / 2]], C.white, 18); line([[-w / 2, 0], [w / 2, 0]], C.white, 18);
+  rr(-w / 2 - 50, h / 2 + 20, w + 100, 34, 10); ctx.fillStyle = '#E4DCCB'; ctx.fill(); rr(-w / 2 - 50, h / 2 + 44, w + 100, 10, [0, 0, 10, 10]); ctx.fillStyle = '#C9C2B5'; ctx.fill();
+  ctx.restore();
+}
+
+/** ICE-CUBE FOOT icon (graphic): a pale ice cube (ink edge, white glints) with a small bare foot frozen inside + a snowflake
+ *  at its corner. ~240 px at s = 1. sc = pop-in, t = film time (slight wobble) */
+export function brIceFoot(x, y, s = 1, { sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(0.06 * Math.sin(t * 3)); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-120, -110, 240, 220, 36); ctx.fillStyle = C.ink; ctx.fill(); rr(-110, -100, 220, 200, 30); ctx.fillStyle = BR_ICE; ctx.fill();
+  rr(-110, 30, 220, 70, [0, 0, 30, 30]); ctx.fillStyle = BR_ICE_D; ctx.fill();
+  // foot (side view, toes right)
+  rr(-70, -10, 140, 50, [22, 26, 22, 18]); ctx.fillStyle = C.skin; ctx.fill(); rr(-62, -78, 54, 90, 22); ctx.fill(); ell(62, 18, 18, 14, C.skin);
+  ctx.save(); ctx.globalAlpha = 0.35; rr(-110, -100, 220, 200, 30); ctx.fillStyle = BR_ICE; ctx.fill(); ctx.restore();
+  line([[-84, -76], [-40, -76]], C.white, 12); line([[-84, -50], [-64, -50]], C.white, 10);
+  snowflake(110, -100, 34, C.white, 8, t); snowflake(110, -100, 30, BR_ICE_D, 5, t);
+  ctx.restore();
+}
+
+/** next-topic badge (wet hair in winter): white disc + ink ring, the hero's head with dark wet hair and drips falling,
+ *  a snowflake beside it. ~300 px at s = 1. sc = pop-in, t = film time */
+export function brWetHeadBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 134, 0, TAU); ctx.clip();
+  heroHead(-10, -10, 0.82, { hairCol: BR_HAIR_WET, eyes: 'wide', mouth: 'o', brow: 0.6 });
+  for (let k = 0; k < 3; k++) { const u = ((t * 0.9 + k * 0.33) % 1 + 1) % 1; drop(-90 + k * 80, -40 + u * 120, 0.3, 0, Math.min(1, (1 - u) * 4, u * 8)); }
+  ctx.restore();
+  snowflake(100, -96, 36, C.ink, 13, t * 0.6); snowflake(100, -96, 36, C.sky, 7, t * 0.6);
+  ctx.restore();
+}
+// ═════════════════════════ END BRUISE SET ═════════════════════════
