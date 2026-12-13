@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T10:10:40+00:00",
+  "updated": "2026-12-13T10:23:05+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -69,6 +69,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-13-body-02/2026-12-13-body-02.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-13-body-02/2026-12-13-body-02.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-13-body-03",
+      "title": "What Does Your Blood Type Actually Mean?",
+      "caption": "What Does Your Blood Type Actually Mean? #bodyfiles #bloodtype #onegative #humanbody #shorts",
+      "length": 33.4,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-13-body-03/2026-12-13-body-03.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-13-body-03/2026-12-13-body-03.mp4",
       "approved": false
     }
   ]
