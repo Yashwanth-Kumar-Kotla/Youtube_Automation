@@ -2824,6 +2824,50 @@
    "branch": "stock/body/2026-12-12-body-04",
    "history": [],
    "description": "Send this to whoever nags you about wet hair.\nColds are caused by viruses (NHS), not by weather. But in a Cardiff Common Cold Centre trial, 13 of 90 people whose bare feet were chilled in cold water reported a cold within 4-5 days, versus 5 of 90 who sat with an empty bowl. The researchers think chilling narrows blood vessels in your nose, which may let a virus you already carry take hold. It was a small trial of self-reported symptoms, and earlier virus-inoculation studies found no effect of cold exposure on infection.\nNext Body File: what happens if you hold in a fart? Some of it may leave on your breath.\nFollow Body Files for a new one every day.\n#bodyfiles #wethair #commoncold #humanbody #shorts\n\nSources:\nJohnson & Eccles 2005, Acute cooling of the feet and the onset of common cold symptoms, Family Practice: https://pubmed.ncbi.nlm.nih.gov/16286463/\nCardiff University press release (EurekAlert): https://www.eurekalert.org/news-releases/715863\nNHS, Common cold: https://www.nhs.uk/conditions/common-cold/\nEccles 2002, Acute cooling of the body surface and the common cold, Rhinology: https://pubmed.ncbi.nlm.nih.gov/12357708/\nThe Conversation, Health Check: what happens when you hold in a fart (next video): https://theconversation.com/health-check-what-happens-when-you-hold-in-a-fart-98310"
+  },
+  "2026-12-13-body-01": {
+   "title": "What Happens If You Hold In a Fart?",
+   "hashtags": [
+    "#bodyfiles",
+    "#guthealth",
+    "#digestion",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many times have you held one in today? Give a number. And your guess before the reveal: is a fart mostly A) air you swallowed or B) gas made by gut bacteria?",
+   "series": "Body Files",
+   "topic": "What happens if you hold in a fart?",
+   "experiment_arm": "SHARE-CLOSE-A (EXPERIMENTS queued test #1 / PERFORMANCE_REVIEW directive 11, video 3 of 5) + len-33-35 + loop-close",
+   "experiment_note": "Share-driving spoken close, video 3 of 5: line 10 'Send this to whoever blames the dog.' names a specific person; the description's first line repeats it. The tease stays the last line. Measure shares per video at 7 days vs the same week's others; target 1+.",
+   "teases": "What happens when your teeth chatter in the cold?",
+   "topic_cluster": "gut",
+   "topic_source": "backlog #7 (top of Up next): mandatory (next_topic_must_be), promised by the wet-hair video (work/2026-12-12-body-4) with 'Next Body File: hold in a fart. Some leaves on your breath.'; the breath detail is paid off in lines 6-7 (Hackensack/Ligresti + The Conversation/Collins). Felt by nearly everyone. Cluster gut: no gut video in stock (stomach growls and gum are public)",
+   "hook_pattern": "question+swallowed-or-made-source-guess",
+   "format": "round-trip trace (where the held gas goes: pressure, bloat, blood, lungs, breath; then where it came from)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Frame 1: the hero stands rigid in a packed, silent elevator, eyes wide, knees pressed together mid-clench; a small x-ray cyan window on his belly shows one fat gas bubble pushing against the end of the gut. Guess pills 'A SWALLOWED AIR' / 'B GUT BACTERIA' pop small and secondary on line 2 (never the main subject). Line 3 (relatable): the elevator floor counter ticks slowly, a neighbour glances over, the hero smiles too hard. Line 4: x-ray zoom, the bubble squeezed by a clenching ring, a pressure gauge needle rising. Line 5: the hero's belly puffs out like a balloon, a faint green queasy tint on his face. Line 6 (re-hook, clear visual change): dive through the gut wall in x-ray; tiny gas bubbles slip into a red blood vessel. Line 7: the bubbles ride the bloodstream up to the lungs, and the hero exhales a little breath cloud in the elevator (pays off the wet-hair tease's breath cloud). Line 8: the elevator doors open; a cartoon 'pfft' sound-burst word escapes as he steps out (no visual gas cloud, keep it tasteful). Line 9 (answer): inside the large intestine, cartoon bacteria munching food crumbs and burping out bubbles; a tiny air bubble from the mouth looks small beside them; pill B gets the check; one 'COMMENT A OR B' pill for ~1 s, never voiced; follow pill animates in (past 70%). Line 10 (share): the hero's phone sends a message to a contact labelled 'BLAMES THE DOG'; a dog on screen looks offended. Line 11 (tease + loop): the hero is back in the same silent elevator, now shivering in a winter coat, teeth chattering; the camera lands on the exact frame-1 elevator framing. Distinct from recent videos: no lab trial, no colour timeline, no POV myth-bust; this is a round-trip trace through the body.",
+   "safety": "Clinical, funny, family-safe: no gas clouds, no bathroom imagery, no sounds beyond a cartoon 'pfft' word. Hedged: 'you might feel queasy' (source: can lead to bloating or nausea), 'bacteria, usually' (Better Health: swallowed air is usually a minor cause). Not voiced: the diverticulitis question (Collins says the research isn't clear), gas composition numbers (one 10-person study), food advice. NHS see-a-GP criteria in the description only. No medical advice; the narrator is a curious friend.",
+   "engagement": {
+    "guess": "A swallowed air vs B gas from gut bacteria (answer: B, usually. Cleveland Clinic: bacteria in the large intestine ferment food and make gas, and everyone swallows air when they talk, drink or eat; Better Health Channel: air-swallowing is usually a minor cause of flatulence. Both options are real sources of gas, sourced by Cleveland Clinic, NIDDK and NHS)",
+    "relatable": "Ever held one through a silent elevator ride?",
+    "rehook_line": 6,
+    "answer_line": 9,
+    "answer_word_position": "95 words by whitespace: 8+10+8+5+8+12+9+8 = 68 before the answer, then 9+7+11. The answer starts at word 69 = 71.6% (68/95 spoken before it). Relatable starts at word 19 (19%), re-hook at word 40 (41%). Two lines follow the answer (share close, tease). If it voices over 35.5 s: line 6 becomes 'But here's the weird part: some slips into your blood,' (answer then 66/93 = 71.0%). If under 33 s: line 8 becomes 'Hold on too long, and the rest escapes anyway.' (69/96 = 71.9%).",
+    "rewatch_detail": "In frame 1's x-ray belly window, tiny cartoon bacteria are already visible next to the bubble (labelled 'GUT BACTERIA' in small text), so the answer was on screen from the first second; in the line-9 gut scene, a tiny label reads 'SULFUR: SMALL AMOUNT, MOST OF THE SMELL' (Better Health).",
+    "loop": "The tease ends on 'warm you' as the hero, shivering with chattering teeth, stands in the same silent elevator; the camera lands on the exact frame-1 elevator shot, so the replay's 'What happens if you hold in a fart?' starts on the same image."
+   },
+   "id": "2026-12-13-body-01",
+   "channel": "body",
+   "made_at": "2026-12-13T04:02-06:00",
+   "made_week": "2026-W50",
+   "playbook_version": "pb-419d8afe",
+   "research_file": "research/2026-W49.md",
+   "length": 33.1,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-13-body-01",
+   "history": [],
+   "description": "Send this to whoever always blames the dog.\nHeld-in gas doesn't just vanish: some of it is absorbed into your bloodstream and breathed out by your lungs (Hackensack Meridian Health, The Conversation). Most fart gas is usually made by bacteria in your large intestine fermenting food; swallowed air is usually a minor cause (Cleveland Clinic, Better Health Channel). Passing gas up to 25 times a day is considered normal (NIDDK). Holding it in can bloat you, but a gastroenterologist says it isn't harmful. See a GP if a stomach ache or bloating won't go away or keeps coming back (NHS).\nNext Body File: what happens when your teeth chatter in the cold? Your jaw shakes to warm you.\nFollow Body Files for a new one every day.\n#bodyfiles #guthealth #digestion #humanbody #shorts\n\nSources:\nHackensack Meridian Health, What Happens if You Hold in Farts?: https://hackensackmeridianhealth.org/en/healthu/2023/11/15/what-happens-if-you-hold-in-farts\nThe Conversation (Clare Collins), Health Check: what happens when you hold in a fart: https://theconversation.com/health-check-what-happens-when-you-hold-in-a-fart-98310\nCleveland Clinic, Flatulence: https://my.clevelandclinic.org/health/symptoms/flatulence\nBetter Health Channel, Flatulence: https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/flatulence\nNIDDK, Symptoms & Causes of Gas in the Digestive Tract: https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes\nNHS, Farting (flatulence): https://www.nhs.uk/symptoms/flatulence/\nCleveland Clinic, Chills (next video): https://my.clevelandclinic.org/health/symptoms/21476-chills"
   }
  }
 }

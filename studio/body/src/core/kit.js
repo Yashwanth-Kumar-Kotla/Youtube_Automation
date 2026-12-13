@@ -12137,3 +12137,377 @@ export function whFartBadge(x, y, s = 1, sc = 1, t = 0) {
   ctx.restore();
 }
 // ═════════════════════════ END WET HAIR SET ═════════════════════════
+
+
+// ═════════════════════════ HELD FART SET (2026-12-13-body-1 "hold in a fart", prefix hf) ═════════════════════════
+// Family-safe: no gas clouds, no bathroom. Gas = pale-blue gasBubble()s, gut bacteria = cute round green bugs.
+const HF_STEEL = '#C9CED3', HF_STEEL_D = '#B3BAC1', HF_STEEL_L = '#DDE1E5', HF_SIDE = '#A9B0B8', HF_SIDE_D = '#959DA6',
+  HF_FLOOR = '#8E959C', HF_FLOOR_D = '#7A8188', HF_RAIL = '#E8EBEE', HF_HALL = '#E9DCC6', HF_HALL_D = '#D8C8AE',
+  HF_COAT = '#C8734A', HF_COAT_D = '#A85E3A', HF_COAT_L = '#DE9468', HF_COLON = '#D4637C', HF_COLON_D = '#A3304A',
+  HF_LUMEN = '#B83A55', HF_BUG = '#5BAE6A', HF_BUG_D = '#468F55', HF_BUG_L = '#8ED19A', HF_BLOOD = '#B83A55';
+const hfEio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const hfEob = (t) => { const c1 = 1.70158, c3 = c1 + 1; t = clamp(t); return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+/** ELEVATOR interior, facing the back wall: brushed-steel back wall with panel seams and a handrail, darker side walls in
+ *  perspective (button panel on the right one), grey floor, ceiling light strip, and an ink floor indicator (white digit +
+ *  arrow) at the top centre. o = { x0, x1 (back-wall edges), top (ceiling line), floorY (back-wall bottom), floor (number
+ *  shown), ding 0..1 (indicator flashes a yellow rim), indicator (false = no indicator box) }. Fills past the frame edges */
+export function hfElevator({ x0 = 130, x1 = 950, top = 250, floorY = 1150, floor = 3, ding = 0, indicator = true } = {}) {
+  ctx.fillStyle = HF_SIDE_D; ctx.fillRect(-300, -300, W + 600, H + 600);
+  // floor (perspective trapezoid widening to the bottom)
+  ctx.beginPath(); ctx.moveTo(x0, floorY); ctx.lineTo(x1, floorY); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fillStyle = HF_FLOOR; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x0, floorY); ctx.lineTo(x1, floorY); ctx.lineTo(x1 + 30, floorY + 26); ctx.lineTo(x0 - 30, floorY + 26); ctx.closePath(); ctx.fillStyle = HF_FLOOR_D; ctx.fill();
+  // ceiling
+  ctx.beginPath(); ctx.moveTo(x0, top); ctx.lineTo(x1, top); ctx.lineTo(W + 300, -300); ctx.lineTo(-300, -300); ctx.closePath(); ctx.fillStyle = HF_STEEL_L; ctx.fill();
+  rr(x0 + 120, top - 70, x1 - x0 - 240, 34, 17); ctx.fillStyle = C.white; ctx.fill();
+  // side walls
+  for (const sd of [-1, 1]) {
+    const xe = sd < 0 ? x0 : x1, xo = sd < 0 ? -300 : W + 300;
+    ctx.beginPath(); ctx.moveTo(xe, top); ctx.lineTo(xo, top - 330); ctx.lineTo(xo, floorY + 450); ctx.lineTo(xe, floorY); ctx.closePath(); ctx.fillStyle = HF_SIDE; ctx.fill();
+    line([[xe, top], [xe, floorY]], HF_SIDE_D, 8);
+  }
+  // button panel on the right wall
+  ctx.beginPath(); ctx.moveTo(x1 + 40, top + 280); ctx.lineTo(x1 + 110, top + 250); ctx.lineTo(x1 + 110, top + 640); ctx.lineTo(x1 + 40, top + 620); ctx.closePath(); ctx.fillStyle = HF_STEEL_D; ctx.fill();
+  for (let k = 0; k < 5; k++) { const by = top + 320 + k * 62; ell(x1 + 76, by, 15, 19, C.ink); ell(x1 + 76, by, 9, 12, k === 1 ? C.white : HF_STEEL_L); }
+  // back wall
+  ctx.fillStyle = HF_STEEL; ctx.fillRect(x0, top, x1 - x0, floorY - top);
+  const pw = (x1 - x0) / 3;
+  for (let k = 1; k < 3; k++) line([[x0 + pw * k, top + 10], [x0 + pw * k, floorY - 10]], HF_STEEL_D, 6);
+  for (let k = 0; k < 3; k++) { ctx.fillStyle = HF_STEEL_L; ctx.fillRect(x0 + pw * k + 26, top + 30, 16, floorY - top - 60); }
+  // handrail
+  rr(x0 + 10, top + (floorY - top) * 0.58, x1 - x0 - 20, 22, 11); ctx.fillStyle = HF_STEEL_D; ctx.fill();
+  rr(x0 + 10, top + (floorY - top) * 0.58 - 4, x1 - x0 - 20, 16, 8); ctx.fillStyle = HF_RAIL; ctx.fill();
+  // floor indicator (top centre)
+  const ix = (x0 + x1) / 2, iy = top - 120;
+  if (indicator) hfIndicator(ix, iy, 1, { floor, ding });
+  return { indicator: [ix, iy], panel: [x1 + 76, top + 382] };
+}
+
+/** elevator floor indicator: ink rounded box, white up-arrow + digit. ding 0..1 = a yellow rim flash. ~260x120 px at s = 1 */
+export function hfIndicator(x, y, s = 1, { floor = 3, ding = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  if (ding > 0) { ctx.save(); ctx.globalAlpha = clamp(ding); rr(-146, -72, 292, 144, 34); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
+  rr(-130, -56, 260, 112, 26); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-116, -42, 232, 84, 18); ctx.fillStyle = '#26303C'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-70, -22); ctx.lineTo(-40, 18); ctx.lineTo(-100, 18); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill();
+  ctx.font = '900 72px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white;
+  ctx.fillText(String(Math.floor(floor)), 40, 5);
+  ctx.restore();
+}
+
+/** gritted / chattering teeth in a man()'s LOCAL coords (draw inside the man's transform): a white teeth bar with a zig-zag
+ *  bite line. chatter 0..1 = the jaw jitters (t = film time); wide 0..1 = a wider grimace */
+function hfTeethLocal(chatter = 0, t = 0, wide = 1) {
+  const j = Math.sin(t * 42) * 4 * clamp(chatter), hw = 26 + 10 * wide;
+  rr(-hw, -292, hw * 2, 30 + Math.abs(j), 8); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.mouth; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-hw, -277 + j * 0.5); const n = 8; for (let i = 1; i <= n; i++) ctx.lineTo(-hw + i * hw * 2 / n, -277 + j * 0.5 + (i % 2 ? -5 : 5)); ctx.stroke();
+  for (const k of [-0.5, 0, 0.5]) line([[k * hw, -290], [k * hw, -266]], C.gumEdge, 3);
+}
+
+/** the HERO in a winter PUFFER COAT (rust-orange, quilted, zip, collar). o = man() options plus:
+ *  coat [col, shade, light] (default rust; pass another set for a neighbour), bloat 0..1 (belly balloons out, coat strains),
+ *  teeth 0..1 (mouth = gritted teeth; > 0 replaces o.mouth), chatter 0..1 (teeth jitter), shiver 0..1 (body jitter), t = film
+ *  time, longLegs = pants run on 1200 px below the hips (feet off-frame). Arms follow o.arm / o.armL (coat sleeves + mittens-free hands drawn over them).
+ *  Returns { belly, head, mouth } in canvas px */
+export function hfCoatMan(o) {
+  const s = o.s || 1, t = o.t || 0, sh = clamp(o.shiver || 0), b = clamp(o.bloat || 0);
+  const jx = sh * (Math.sin(t * 47) * 3.2 + Math.sin(t * 29) * 1.6) * s;
+  const x = o.x + jx, y = o.y;
+  const [col, shade, light] = o.coat || [HF_COAT, HF_COAT_D, HF_COAT_L];
+  const useTeeth = (o.teeth || 0) > 0;
+  const ll = o.longLegs === true ? 1200 : (o.longLegs || 0);
+  if (ll > 0) {   // legs run on below the frame (no feet under the caption); a number = extra length in px (grow it smoothly)
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = C.pants; ctx.fillRect(-128, 400, 122, 220 + ll); ctx.fillRect(6, 400, 122, 220 + ll); ctx.fillStyle = C.pantsShade; ctx.fillRect(6, 400, 40, 220 + ll);
+    ctx.restore();
+  }
+  man({ ...o, x, y, mouth: useTeeth ? 'none' : o.mouth });
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // coat body
+  const body = (k) => { ctx.beginPath(); ctx.moveTo(-60 * k, -226); ctx.quadraticCurveTo(-176 * k, -222, -182 * k, -120); ctx.lineTo(-196 * k, 340); ctx.quadraticCurveTo(0, 362, 196 * k, 340);
+    ctx.lineTo(182 * k, -120); ctx.quadraticCurveTo(176 * k, -222, 60 * k, -226); ctx.closePath(); };
+  body(1.03); ctx.fillStyle = shade; ctx.fill(); body(1); ctx.fillStyle = col; ctx.fill();
+  ctx.save(); body(1); ctx.clip(); ctx.beginPath(); ctx.moveTo(110, -240); ctx.quadraticCurveTo(84, 60, 120, 380); ctx.lineTo(260, 380); ctx.lineTo(260, -240); ctx.closePath(); ctx.fillStyle = shade; ctx.fill();
+  for (let qy = -130; qy < 340; qy += 78) { ctx.beginPath(); ctx.moveTo(-200, qy); ctx.quadraticCurveTo(0, qy + 16, 200, qy); ctx.strokeStyle = shade; ctx.lineWidth = 7; ctx.stroke(); }
+  ctx.restore();
+  // belly bloat (balloon)
+  if (b > 0) {
+    const rx = 120 + 90 * b, ry = 100 + 70 * b, cy = 110;
+    ell(6, cy + 6, rx + 8, ry + 8, shade); ell(0, cy, rx, ry, shade); ell(-rx * 0.12, cy - ry * 0.04, rx * 0.9, ry * 0.95, col);
+    ctx.save(); ctx.beginPath(); ctx.ellipse(0, cy, rx, ry, 0, 0, TAU); ctx.clip();
+    for (const k of [-0.45, 0, 0.45]) { ctx.beginPath(); ctx.ellipse(0, cy + k * ry, rx * 1.02, ry * 0.32, 0, 0.1 * Math.PI, 0.9 * Math.PI); ctx.strokeStyle = shade; ctx.lineWidth = 6; ctx.stroke(); }
+    ctx.restore();
+    ell(-rx * 0.42, cy - ry * 0.45, rx * 0.22, ry * 0.12, light, -0.5);
+  }
+  // zip + collar
+  line([[0, -214], [0, b > 0 ? 10 - 40 * b : 340]], shade, 8);
+  if (b > 0) line([[0, 110 + (100 + 70 * b) * 0.9], [0, 340]], shade, 8);
+  rr(-74, -244, 148, 46, 22); ctx.fillStyle = shade; ctx.fill(); rr(-68, -244, 136, 36, 18); ctx.fillStyle = col; ctx.fill();
+  // sleeves + hands over the arms
+  for (const sd of [-1, 1]) {
+    const pose = sd > 0 ? (o.arm || ARM.down) : (o.armL || ARM.down);
+    const sh0 = [150 * sd, -176], e = [pose.e[0] * sd, pose.e[1]], h = [pose.h[0] * sd, pose.h[1]], wr = [lerp(e[0], h[0], 0.74), lerp(e[1], h[1], 0.74)];
+    line([sh0, e, wr], shade, 84); line([sh0, e, wr], col, 72);
+    line([[sh0[0] - sd * 6, sh0[1] + 10], [lerp(sh0[0], e[0], 0.8) - sd * 10, lerp(sh0[1], e[1], 0.8)]], light, 12);
+    circle(wr[0], wr[1], 40, shade);
+    const ang = Math.atan2(h[1] - e[1], h[0] - e[0]);
+    ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang); ell(6, 0, 36, 30, C.skinShade); ell(4, -2, 32, 26, C.skin); ctx.restore();
+  }
+  if (useTeeth) hfTeethLocal(o.chatter || 0, t, 1);
+  ctx.restore();
+  const P = (px, py) => [x + px * s, y + py * s];
+  return { belly: P(0, 110), head: P(0, -350), mouth: P(0, -278), chest: P(0, -60) };
+}
+
+/** x-ray BELLY WINDOW (lens): ink + cyan ring, navy inside, the end of the large intestine (pink tube bending down) with one
+ *  fat gas bubble pressed against a squeezed muscle ring, and two tiny cute bacteria behind it (the rewatch detail).
+ *  squeeze 0..1 = ring clamps + bubble squashes; grow 0..1 = bubble swells; t = film time. sc = pop-in. Returns the
+ *  canvas point of the bacteria (for a label) */
+export function hfBellyLens(x, y, r, { t = 0, squeeze = 0.6, grow = 0, sc = 1 } = {}) {
+  const k = r / 100;
+  const bugAt = [x - 62 * k * sc, y - 34 * k * sc];
+  if (sc <= 0 || r <= 0) return { bugs: bugAt };
+  ctx.save(); ctx.translate(x, y); ctx.scale(k * sc, k * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, 118, C.ink); circle(0, 0, 108, C.cyan); circle(0, 0, 98, C.xnavy);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 98, 0, TAU); ctx.clip();
+  const P = [[-150, -26], [-60, -34], [8, -20], [44, 20], [50, 80], [50, 160]];
+  line(P, HF_COLON_D, 86); line(P, HF_COLON, 72); line(P, HF_LUMEN, 34);
+  // muscle ring near the bottom
+  const q = clamp(squeeze);
+  for (const dy of [62, 80]) { rr(4, dy - 6 - 2 * q, 92, 12 + 4 * q, 6); ctx.fillStyle = C.pinkDark; ctx.fill(); }
+  // bacteria behind the bubble
+  hfBug(-62, -34, 0.16, { t, sc: 1 }); hfBug(-108, -24, 0.13, { t: t + 1.3, sc: 1 });
+  // the fat bubble pressing on the ring
+  const R = 26 * (1 + 0.25 * clamp(grow)) * (1 + 0.04 * Math.sin(t * 6));
+  ctx.save(); ctx.translate(40, 28); ctx.scale(1 + 0.18 * q, 1 - 0.12 * q); gasBubble(0, 0, R, 1); ctx.restore();
+  ctx.restore();
+  ell(-46, -62, 26, 10, C.white + '55', -0.6);
+  ctx.restore();
+  return { bugs: bugAt };
+}
+
+/** a CUTE gut bacterium (graphic): round green blob with a lighter belly patch, tiny bumps, dot eyes, rosy cheeks.
+ *  munch 0..1 = mouth chomping (open/close on t), burp 0..1 = a small gas bubble puffs up out of its mouth (loops on t).
+ *  ~200 px at s = 1, origin = centre. sc = pop-in, flip = face left */
+export function hfBug(x, y, s = 1, { t = 0, munch = 0, burp = 0, sc = 1, flip = false, happy = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  const bob = Math.sin(t * 5) * 4;
+  ctx.save(); ctx.translate(x, y + bob * s); ctx.scale(s * sc * (flip ? -1 : 1), s * sc); ctx.lineCap = 'round';
+  for (let k = 0; k < 10; k++) { const a = k * TAU / 10 + t * 0.6; circle(Math.cos(a) * 92, Math.sin(a) * 84, 14, HF_BUG_D); }
+  ell(0, 4, 96, 88, HF_BUG_D); ell(-4, 0, 90, 82, HF_BUG); ell(-30, -40, 30, 14, HF_BUG_L, -0.5);
+  ell(10, 36, 46, 28, HF_BUG_L);
+  for (const ex of [-12, 34]) { ell(ex, -16, 11, 14, C.ink); circle(ex + 3, -21, 4, C.white); }
+  ctx.save(); ctx.globalAlpha = 0.45; ell(-34, 8, 14, 8, C.pink); ell(62, 8, 14, 8, C.pink); ctx.restore();
+  const m = clamp(munch) * (0.5 + 0.5 * Math.sin(t * 16));
+  if (m > 0.08) { ell(12, 22, 18, 6 + 14 * m, C.mouth); ell(12, 26 + 6 * m, 9, 4 * m, C.pink); }
+  else { ctx.beginPath(); ctx.moveTo(-2, 18); ctx.quadraticCurveTo(12, 28 + 4 * happy, 26, 18); ctx.strokeStyle = C.mouth; ctx.lineWidth = 6; ctx.stroke(); }
+  ctx.restore();
+  if (burp > 0) {
+    const u = ((t * 0.8) % 1 + 1) % 1, dir = flip ? -1 : 1;
+    gasBubble(x + dir * (24 + 60 * u) * s * sc, y + (10 - 150 * u) * s * sc, (10 + 26 * u) * s * sc, clamp(burp) * Math.min(1, (1 - u) * 4, u * 8));
+  }
+}
+
+/** PRESSURE dial (graphic): ink rim, white face, a track sky → pink → red (red = too much), ticks, ink needle at level
+ *  0..1 (0 = left, 1 = deep in the red). ~360 px at s = 1. sc = pop-in */
+export function hfGauge(x, y, s = 1, { level = 0.2, sc = 1, t = 0 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'butt';
+  const A0 = Math.PI * 0.8, A1 = Math.PI * 2.2;
+  circle(0, 0, 180, C.ink); circle(0, 0, 160, C.white);
+  for (const [a, b, c] of [[0, 0.45, C.sky], [0.45, 0.7, C.pinkLight], [0.7, 1, C.red]]) { ctx.beginPath(); ctx.arc(0, 0, 124, lerp(A0, A1, a), lerp(A0, A1, b)); ctx.strokeStyle = c; ctx.lineWidth = 32; ctx.stroke(); }
+  for (let i = 0; i <= 10; i++) { const an = lerp(A0, A1, i / 10); line([[Math.cos(an) * 92, Math.sin(an) * 92], [Math.cos(an) * (i % 5 ? 104 : 112), Math.sin(an) * (i % 5 ? 104 : 112)]], C.ink, i % 5 ? 5 : 9); }
+  const lv = clamp(level) + (level > 0.7 ? 0.015 * Math.sin(t * 50) : 0);
+  ctx.save(); ctx.rotate(lerp(A0, A1, lv)); rr(-14, -11, 134, 22, 11); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore();
+  circle(0, 0, 26, C.ink); circle(0, 0, 11, C.gumEdge);
+  ctx.restore();
+}
+
+/** GUT END close-up (macro, fills the frame): a fat pink intestine tube coming in from the left at height y, ending at a
+ *  clenched muscle ring (x = rx); one big gas bubble is trapped against the ring. clench 0..1 = the ring squeezes shut
+ *  (thicker bands, smaller opening); grow 0..1 = the bubble swells and the tube bulges round it; t = film time.
+ *  Returns { bubble: [x, y, r], ring: [x, y] } */
+export function hfGutEnd(y, t, { clench = 0, grow = 0, rx = 820, w = 400 } = {}) {
+  const q = clamp(clench), g = clamp(grow), bx = rx - 190 - 30 * g, R = 120 + 50 * g + 4 * Math.sin(t * 5);
+  const H2 = w / 2, L = w * 0.33;
+  const bulge = (x) => Math.exp(-Math.pow((x - bx) / 220, 2)) * (R + 40 - L) * 1.0;
+  const taper = (x) => (x > rx - 60 ? clamp((x - (rx - 60)) / 120) : 0);
+  const outer = (x) => (H2 + bulge(x) * 0.9) * (1 - 0.35 * taper(x) * (0.6 + 0.4 * q));
+  const inner = (x) => (L + bulge(x)) * (1 - (0.55 + 0.4 * q) * taper(x));
+  const band = (hh, col, x1 = rx + 60) => { ctx.beginPath(); for (let x = -320; x <= x1; x += 10) { const py = y - hh(x) + Math.sin(x * 0.01 + t) * 6; x === -320 ? ctx.moveTo(x, py) : ctx.lineTo(x, py); }
+    for (let x = x1; x >= -320; x -= 10) ctx.lineTo(x, y + hh(x) + Math.sin(x * 0.01 + t) * 6); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+  band((x) => outer(x) + 14, C.pinkDark); band(outer, C.pink); band((x) => inner(x) + 12, C.pinkDark); band(inner, HF_LUMEN);
+  // wall highlight
+  ctx.save(); ctx.globalAlpha = 0.6; ctx.beginPath(); for (let x = -300; x <= rx - 100; x += 10) { const py = y - outer(x) + 26 + Math.sin(x * 0.01 + t) * 6; x === -300 ? ctx.moveTo(x, py) : ctx.lineTo(x, py); } ctx.strokeStyle = C.pinkLight; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+  // muscle ring: two pairs of thick bands top + bottom pinching the end
+  const ry0 = y + Math.sin(rx * 0.01 + t) * 6, open = lerp(L * 0.5, 14, q);
+  for (const sg of [-1, 1]) for (const dx of [-20, 20]) {
+    rr(rx + dx - 18, sg < 0 ? ry0 - H2 - 10 : ry0 + open, 36, H2 + 10 - open, 18); ctx.fillStyle = MUSCLE_D; ctx.fill();
+    rr(rx + dx - 12, sg < 0 ? ry0 - H2 : ry0 + open + 4, 18, H2 - open - 6, 9); ctx.fillStyle = C.pinkDark; ctx.fill();
+  }
+  // the trapped bubble
+  const by = y + Math.sin(bx * 0.01 + t) * 6;
+  ctx.save(); ctx.translate(bx, by); ctx.scale(1 + 0.06 * q, 1 - 0.05 * q); gasBubble(0, 0, R, 1); ctx.restore();
+  for (const [ox, oy, r] of [[-R - 70, -40, 26], [-R - 130, 30, 18]]) gasBubble(bx + ox + Math.sin(t * 3 + r) * 6, by + oy, r, 1);
+  return { bubble: [bx, by, R], ring: [rx, ry0] };
+}
+
+/** GUT WALL lens (x-ray dive, re-hook): big cyan-ringed lens; inside, top = the gut channel (dark pink) with gas bubbles,
+ *  middle = the pink gut wall with rounded bumps, bottom = a red blood vessel with red cells drifting right.
+ *  slip 0..1 = three small bubbles squeeze down through the wall into the vessel; ride 0..1 = then drift right with the blood.
+ *  t = film time, sc = pop-in. Returns { wall: [x, y] } */
+export function hfWallLens(x, y, R, { t = 0, slip = 0, ride = 0, sc = 1 } = {}) {
+  if (sc <= 0 || R <= 0) return { wall: [x, y] };
+  const k = R / 400;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k * sc, k * sc); ctx.lineCap = 'round';
+  circle(0, 0, 440, C.ink); circle(0, 0, 420, C.cyan); circle(0, 0, 400, C.xnavy);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 400, 0, TAU); ctx.clip();
+  ctx.fillStyle = HF_LUMEN; ctx.fillRect(-400, -400, 800, 330);
+  for (const [bx, by, r, ph] of [[-220, -230, 46, 0], [-60, -290, 30, 1], [120, -220, 54, 2], [260, -300, 34, 3]]) gasBubble(bx + Math.sin(t * 2 + ph) * 10, by + Math.cos(t * 2.4 + ph) * 8, r, 1);
+  // wall with bumps
+  ctx.fillStyle = C.pinkDark; ctx.fillRect(-400, -90, 800, 230);
+  ctx.beginPath(); ctx.moveTo(-420, -60); for (let i = 0; i <= 8; i++) { const bx = -400 + i * 100; ctx.quadraticCurveTo(bx - 50, -150, bx, -60); } ctx.lineTo(400, 130); ctx.lineTo(-420, 130); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();
+  for (let i = 0; i < 8; i++) ell(-350 + i * 100, -96, 16, 8, C.pinkLight, 0);
+  // vessel
+  ctx.fillStyle = HF_COLON_D; ctx.fillRect(-400, 130, 800, 26); ctx.fillStyle = HF_BLOOD; ctx.fillRect(-400, 156, 800, 260);
+  for (let i = 0; i < 9; i++) { const cx = ((rnd(i + 7) * 1100 + t * 140) % 1100) - 550, cy = 220 + rnd(i + 30) * 140; ctx.save(); ctx.translate(cx, cy); ctx.rotate(rnd(i) - 0.5); ell(0, 0, 50, 32, RBC_D); ell(0, 0, 44, 26, RBC); ell(0, 0, 18, 10, RBC_D); ctx.restore(); }
+  // slipping bubbles
+  for (let i = 0; i < 3; i++) {
+    const u = clamp(slip * 1.3 - i * 0.15), sx = -150 + i * 150;
+    if (u <= 0) continue;
+    const py = lerp(-150, 250, hfEio(u)), rad = lerp(28, 20, u), px = sx + clamp(ride) * 700 + (u >= 1 ? 0 : 0);
+    gasBubble(px, py, rad, 1);
+    if (u > 0.2 && u < 0.8) ell(px, -60, 30 * Math.sin(Math.PI * u), 8, C.pinkLight);
+  }
+  ctx.restore();
+  ell(-170, -300, 80, 22, C.white + '44', -0.6);
+  ctx.restore();
+  return { wall: [x, y - 20 * k] };
+}
+
+/** INSIDE THE LARGE INTESTINE (macro background C-style): deep pink with soft darker blobs, arched wall folds top and bottom,
+ *  little food crumbs drifting. t = film time */
+export function hfColonBg(t) {
+  fillAll(HF_COLON);
+  for (let i = 0; i < 7; i++) circle(rnd(i + 70) * W, rnd(i + 80) * H, 120 + rnd(i + 90) * 140, C.stomachFold);
+  for (const [yy, dir] of [[120, 1], [1240, -1]]) for (let k = -1; k < 6; k++) {
+    const cx = k * 240 + 120 + Math.sin(t * 0.6 + k) * 8;
+    ctx.beginPath(); ctx.ellipse(cx, yy, 150, 90, 0, dir > 0 ? 0 : Math.PI, dir > 0 ? Math.PI : TAU); ctx.fillStyle = HF_COLON_D; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx, yy - dir * 12, 136, 76, 0, dir > 0 ? 0 : Math.PI, dir > 0 ? Math.PI : TAU); ctx.fillStyle = C.pinkDark; ctx.fill();
+  }
+}
+
+/** a food crumb (brown, darker edge, light speck). ~60 px at s = 1. bitten 0..1 shrinks it */
+export function hfCrumb(x, y, s = 1, rot = 0, bitten = 0) {
+  const k = s * (1 - 0.7 * clamp(bitten)); if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  ell(0, 3, 34, 26, FOODB_D); ell(-2, 0, 30, 22, FOODB); ell(-10, -8, 9, 5, '#E0A45E', -0.5);
+  ctx.restore();
+}
+
+/** CHAT PHONE (front, big) for the share close: ink phone, white screen, slate header with a plain contact avatar (round
+ *  face, short hair, raised brow) and the name; one grey incoming bubble; an outgoing video card (thumbnail: belly window
+ *  with a gas bubble + play) that slides up at slide 0..1; "SENT" tag + check at sent 0..1; ring 0..1 = yellow ring round
+ *  the name. ~560x980 px at s = 1, origin = centre */
+export function hfChatPhone(x, y, s = 1, { name = 'BLAMES THE DOG', slide = 1, sent = 0, ring = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-280, -490, 560, 980, 70); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-250, -456, 500, 912, 46); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(-250, -456, 500, 912, 46); ctx.clip();
+  ctx.fillStyle = '#3E4A5C'; ctx.fillRect(-250, -456, 500, 170);
+  circle(-190, -366, 50, C.white); circle(-190, -366, 44, C.skin);
+  ctx.beginPath(); ctx.moveTo(-232, -372); ctx.quadraticCurveTo(-190, -428, -148, -372); ctx.quadraticCurveTo(-190, -396, -232, -372); ctx.closePath(); ctx.fillStyle = C.hair; ctx.fill();
+  for (const sd of [-1, 1]) circle(-190 + sd * 15, -360, 5, C.ink);
+  line([[-212, -384], [-198, -380]], C.ink, 5); line([[-182, -386], [-168, -392]], C.ink, 5);
+  ctx.beginPath(); ctx.moveTo(-202, -342); ctx.quadraticCurveTo(-188, -334, -176, -344); ctx.strokeStyle = C.mouth; ctx.lineWidth = 5; ctx.stroke();
+  ctx.font = '900 34px Inter'; ctx.letterSpacing = '1px'; ctx.fillStyle = C.white; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(name, -126, -366); ctx.letterSpacing = '0px';
+  rr(-220, -240, 300, 90, 40); ctx.fillStyle = '#E4E1DA'; ctx.fill();
+  line([[-190, -206], [30, -206]], '#B9B2A6', 12); line([[-190, -178], [-40, -178]], '#B9B2A6', 12);
+  const sl = clamp(slide);
+  if (sl > 0) {
+    const cy = lerp(520, 40, hfEob(sl));
+    rr(-60, cy - 150, 290, 300, 34); ctx.fillStyle = C.shirt; ctx.fill();
+    rr(-40, cy - 130, 250, 200, 22); ctx.fillStyle = C.xnavy; ctx.fill();
+    circle(30, cy - 30, 62, C.cyan); circle(30, cy - 30, 54, C.xnavy); line([[-10, cy - 70], [40, cy - 50], [50, cy + 10]], HF_COLON, 26);
+    gasBubble(38, cy - 34, 16, 1);
+    circle(150, cy - 30, 38, C.red); ctx.beginPath(); ctx.moveTo(138, cy - 52); ctx.lineTo(170, cy - 30); ctx.lineTo(138, cy - 8); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill();
+    line([[-30, cy + 104], [150, cy + 104]], C.white, 12);
+  }
+  ctx.restore();
+  ctx.restore();
+  if (ring > 0) hiRing(x + 12 * s * sc, y - 366 * s * sc, 250 * s * sc, 70 * s * sc, ring);
+  if (sent > 0) { pill('SENT', x + 60 * s * sc, y + 250 * s * sc, 40 * s, C.yellow, C.ink, hfEob(sent) * sc); checkMark(x + 190 * s * sc, y + 250 * s * sc, 0.55 * s, hfEob(sent) * sc); }
+}
+
+/** the OFFENDED DOG: thDog() sitting, plus brows slanting down to the middle (offended), side-eye pupils and two small ink
+ *  "huff" ticks by its head. offend 0..1 (brows + huff), look -1..1, t = film time (tail wag). Same origin/scale as thDog */
+export function hfDog(x, y, s = 1, { offend = 0, look = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  thDog(x, y, s, { t, look, sc });
+  const of = clamp(offend); if (of <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.translate(0, -84); ctx.lineCap = 'round';
+  ctx.globalAlpha = of;
+  for (const sd of [-1, 1]) line([[sd * 62, -58], [sd * 18, -44]], C.ink, 9);
+  for (const [a, r] of [[-2.5, 120], [-0.64, 120]]) line([[Math.cos(a) * r, -10 + Math.sin(a) * r], [Math.cos(a) * (r + 40), -10 + Math.sin(a) * (r + 40)]], C.ink, 10);
+  ctx.restore();
+}
+
+/** CHATTERING TEETH (graphic, next-episode tease): a cartoon set of front teeth (pink gums, white teeth, darker bite gap)
+ *  whose jaw clacks open/closed with chatter 0..1 (t = film time), small ink shake ticks either side and two snowflakes.
+ *  ~420x300 px at s = 1, origin = centre. sc = pop-in */
+export function hfChatterTeeth(x, y, s = 1, { chatter = 1, t = 0, sc = 1, flakes = true } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  const ch = clamp(chatter), open = ch * (0.5 + 0.5 * Math.sin(t * 34)) * 34, jx = ch * Math.sin(t * 47) * 5;
+  ctx.save(); ctx.translate(x + jx, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  for (const sg of [-1, 1]) {
+    const oy = sg * (open / 2 + 4);
+    ctx.save(); ctx.translate(0, oy);
+    ctx.beginPath(); ctx.moveTo(-200, 0); ctx.quadraticCurveTo(-210, sg * 130, 0, sg * 140); ctx.quadraticCurveTo(210, sg * 130, 200, 0); ctx.closePath(); ctx.fillStyle = C.pinkDark; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-186, 0); ctx.quadraticCurveTo(-194, sg * 118, 0, sg * 126); ctx.quadraticCurveTo(194, sg * 118, 186, 0); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();
+    for (let i = 0; i < 6; i++) { const tx = -150 + i * 60, th = (i === 2 || i === 3 ? 76 : 64);
+      rr(tx - 26, sg < 0 ? -th : 0, 52, th, sg < 0 ? [10, 10, 16, 16] : [16, 16, 10, 10]); ctx.fillStyle = C.gumEdge; ctx.fill();
+      rr(tx - 26, sg < 0 ? -th : 0, 44, th - 6, sg < 0 ? [10, 10, 14, 14] : [14, 14, 10, 10]); ctx.fillStyle = C.white; ctx.fill(); }
+    ctx.restore();
+  }
+  ctx.restore();
+  if (flakes) { snowflake(x - 250 * s * sc, y - 150 * s * sc, 40 * s * sc, C.white, 10 * s, t * 0.5); snowflake(x + 260 * s * sc, y + 130 * s * sc, 32 * s * sc, C.white, 9 * s, -t * 0.4); }
+  shakeLines(x, y, 240 * s * sc, 110 * s * sc, t, ch, 12 * s);
+}
+
+/** next-topic badge (chattering teeth): white disc, ink ring, a small chattering-teeth set. sc = pop-in */
+export function hfTeethBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.sky);
+  ctx.restore();
+  hfChatterTeeth(x, y, 0.5 * s * sc, { chatter: 1, t, flakes: false });
+}
+
+/** ELEVATOR DOORS from the landing (warm hallway wall): steel frame, a dark gap, two steel doors sliding apart with open
+ *  0..1; inside() is called clipped to the opening (draw the elevator + people there); indicator above. o = { cx, top,
+ *  bottom (= landing floor line), hw (opening half-width), floor, ding }. Fills past the frame */
+export function hfDoors(open, inside, { cx = 540, top = 300, bottom = 1150, hw = 330, floor = 1, ding = 0 } = {}) {
+  ctx.fillStyle = HF_HALL; ctx.fillRect(-300, -300, W + 600, H + 600);
+  for (let x = -300; x < W + 300; x += 150) ctx.fillRect(x, -300, 0, 0);
+  ctx.fillStyle = HF_HALL_D; ctx.fillRect(-300, bottom, W + 600, H + 300); ctx.fillStyle = '#C9B796'; ctx.fillRect(-300, bottom, W + 600, 14);
+  rr(cx - hw - 50, top - 50, hw * 2 + 100, bottom - top + 50, [24, 24, 0, 0]); ctx.fillStyle = HF_SIDE_D; ctx.fill();
+  rr(cx - hw - 36, top - 36, hw * 2 + 72, bottom - top + 36, [16, 16, 0, 0]); ctx.fillStyle = HF_STEEL_D; ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.rect(cx - hw, top, hw * 2, bottom - top); ctx.clip();
+  ctx.fillStyle = HF_SIDE_D; ctx.fillRect(cx - hw, top, hw * 2, bottom - top);
+  if (inside) inside();
+  const o = hfEio(clamp(open)), dw = hw * (1 - o);
+  for (const sd of [-1, 1]) {
+    const x0 = sd < 0 ? cx - hw : cx + hw - dw;
+    ctx.fillStyle = HF_STEEL; ctx.fillRect(x0, top, dw, bottom - top);
+    ctx.fillStyle = HF_STEEL_L; ctx.fillRect(x0 + (sd < 0 ? 30 : dw - 46), top + 30, 16, bottom - top - 60);
+    if (dw > 4) line([[sd < 0 ? x0 + dw : x0, top], [sd < 0 ? x0 + dw : x0, bottom]], HF_STEEL_D, 6);
+  }
+  ctx.restore();
+  hfIndicator(cx, top - 130, 0.9, { floor, ding });
+  // call button
+  rr(cx - hw - 150, top + 380, 70, 130, 16); ctx.fillStyle = HF_STEEL_D; ctx.fill(); ell(cx - hw - 115, top + 445, 20, 24, C.ink); ell(cx - hw - 115, top + 445, 12, 15, C.white);
+}
+// ═════════════════════════ END HELD FART SET ═════════════════════════

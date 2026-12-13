@@ -1,0 +1,64 @@
+{
+ "title": "What Happens If You Hold In a Fart?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Hackensack Meridian Health, 'What Happens if You Hold in Farts?' (2023-11-15, checked 2026-12-13), quoting Rosario Ligresti MD, chief of gastroenterology, Hackensack University Medical Center: 'Gas that is not passed will be absorbed by the bloodstream and ultimately breathed out by the lungs' (lines 6-7: sneaks into your blood, rides to your lungs, leaves on your breath); 'Holding gas in can be uncomfortable due to intestinal distension, leading to bloating or nausea' (line 5: bloats, might feel queasy); 'it ultimately is not harmful, but also not recommended' (description only): https://hackensackmeridianhealth.org/en/healthu/2023/11/15/what-happens-if-you-hold-in-farts",
+  "Clare Collins (University of Newcastle), The Conversation, 'Health Check: what happens when you hold in a fart' (2018-09-09, checked 2026-12-13): 'Trying to hold it in leads to a build up of pressure and major discomfort' (line 4: the pressure builds); 'some gas reabsorbed into the circulation and exhaled in your breath' (lines 6-7, pays off the wet-hair tease 'Some leaves on your breath'); 'Holding on too long means the build up of intestinal gas will eventually escape via an uncontrollable fart' (line 8: the rest escapes anyway): https://theconversation.com/health-check-what-happens-when-you-hold-in-a-fart-98310",
+  "Cleveland Clinic, 'Flatulence' (checked 2026-12-13): 'Healthy bacteria in your large intestine ferment your food and make gas as a byproduct' (line 9: they brew it from your food; guess option B); 'Everyone swallows air when they talk, drink or eat' (guess option A); 'you can pass gas as many as 25 times a day' (description); see a provider for flatulence with belly pain or diarrhea (description): https://my.clevelandclinic.org/health/symptoms/flatulence",
+  "Better Health Channel (Victoria State Government), 'Flatulence' (checked 2026-12-13): air-swallowing 'is usually a minor cause of flatulence'; fermentation by bowel bacteria 'produces gas as a by-product' (line 9: 'Answer: bacteria, usually', hedged because the source says 'usually'); sulphur compounds in very small quantities make most of the odour (rewatch detail only): https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/flatulence",
+  "NIDDK (NIH), 'Symptoms & Causes of Gas in the Digestive Tract' (checked 2026-12-13): swallowed air 'may move into your intestines and pass through your anus'; 'Bacteria in the large intestine help break down carbohydrates and create gas'; 'passing gas up to 25 times a day' is considered normal: https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes",
+  "NHS, 'Farting (flatulence)' (checked 2026-12-13): 'Excessive or smelly farts can be caused when you swallow air or eat foods that are difficult to digest'; see a GP if a stomach ache or bloating will not go away or keeps coming back (description only): https://www.nhs.uk/symptoms/flatulence/",
+  "Tease (next video, BACKLOG #8 teeth chatter in the cold): Cleveland Clinic, 'Chills': shivering makes your muscles contract and relax, which warms up your body (line 11: 'Your jaw shakes to warm you'): https://my.clevelandclinic.org/health/symptoms/21476-chills ; Live Science, 'Why do we shiver when we're cold?' (citing Oregon Health & Science University researchers): shivering contractions can make your jaw muscles twitch, 'making your teeth chatter': https://livescience.com/32475-why-do-we-shiver-when-cold.html"
+ ],
+ "lines": [
+  {
+   "text": "What happens if you hold in a fart?",
+   "caps": "WHAT *HAPPENS | IF YOU *HOLD | IN A *FART?"
+  },
+  {
+   "text": "Is it swallowed air, or gas from gut bacteria? Guess.",
+   "caps": "IS IT *SWALLOWED | AIR, OR *GAS | FROM *GUT | *BACTERIA? GUESS"
+  },
+  {
+   "text": "Ever held one through a long, silent elevator ride?",
+   "caps": "EVER *HELD ONE | THROUGH A *LONG, | *SILENT ELEVATOR | *RIDE?"
+  },
+  {
+   "text": "Clench, and the pressure in your gut builds.",
+   "caps": "*CLENCH, AND | THE *PRESSURE | IN YOUR *GUT | *BUILDS"
+  },
+  {
+   "text": "Your belly bloats, and you might even feel queasy.",
+   "caps": "YOUR BELLY *BLOATS | AND YOU *MIGHT | EVEN FEEL *QUEASY"
+  },
+  {
+   "text": "But here's the weird part: some of it sneaks into your blood,",
+   "caps": "*BUT HERE'S | THE WEIRD *PART | *SOME OF IT | *SNEAKS INTO | YOUR *BLOOD"
+  },
+  {
+   "text": "rides to your lungs, and leaves on your breath.",
+   "caps": "*RIDES TO | YOUR *LUNGS | AND *LEAVES | ON YOUR *BREATH"
+  },
+  {
+   "text": "Hold on too long, and the rest escapes anyway.",
+   "caps": "*HOLD ON | TOO *LONG | AND THE *REST | *ESCAPES ANYWAY"
+  },
+  {
+   "text": "Answer: bacteria, usually. They brew it from your food.",
+   "caps": "ANSWER: *BACTERIA, USUALLY | THEY *BREW IT | FROM YOUR *FOOD"
+  },
+  {
+   "text": "Send this to whoever blames the dog.",
+   "caps": "*SEND THIS | TO *WHOEVER | BLAMES THE *DOG"
+  },
+  {
+   "text": "Next Body File: chattering teeth. Your jaw shakes to warm you.",
+   "caps": "NEXT BODY *FILE | *CHATTERING TEETH | YOUR *JAW SHAKES | TO *WARM YOU"
+  }
+ ]
+}
