@@ -7,5 +7,5 @@ skip 2026-12-12-body-04: already in the TikTok inbox
 skip 2026-12-13-body-01: already in the TikTok inbox
 skip 2026-12-13-body-02: already in the TikTok inbox
 skip 2026-12-13-body-03: already in the TikTok inbox
-draft sent 2026-12-13-body-04 -> v_inbox_file~v2.7718871864659904525  (What Happens When You Get a Splinter?)
+skip 2026-12-13-body-04: already in the TikTok inbox
 44 drafts recorded in state/tiktok_drafts.json
