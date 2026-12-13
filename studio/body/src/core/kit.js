@@ -12511,3 +12511,334 @@ export function hfDoors(open, inside, { cx = 540, top = 300, bottom = 1150, hw =
   rr(cx - hw - 150, top + 380, 70, 130, 16); ctx.fillStyle = HF_STEEL_D; ctx.fill(); ell(cx - hw - 115, top + 445, 20, 24, C.ink); ell(cx - hw - 115, top + 445, 12, 15, C.white);
 }
 // ═════════════════════════ END HELD FART SET ═════════════════════════
+
+// ═════════════════════════ CHATTERING TEETH SET (2026-12-13-body-2 "teeth chatter in the cold", prefix ch) ═════════════════════════
+// Night bus stop (sky + city lights, glass shelter, timetable board that flips to DELAYED, bench), the scarf hero with
+// chattering teeth, an x-ray jaw window (jaw bones, teeth, the masseter firing), a skin-vessel lens, frost creeping in from
+// the frame edges, flat muscle spindles that fire, a 1X..5X heat meter, the hypothalamus spot + brain inset, a scarf-wrapped
+// chat avatar, the blood-drop tease (drop, type tags, badge).
+const CH_SKY = '#26365C', CH_SKY_D = '#1E2B4A', CH_CITY = '#18223B', CH_WIN = '#FFE8A3', CH_GLASS = '#4F6C96', CH_GLASS_HI = '#6886B0',
+  CH_POST = '#3D4F6E', CH_POST_D = '#2B3A55', CH_WOOD = '#C8955E', CH_WOOD_D = '#A87A48', CH_SCARF = '#E0A040', CH_SCARF_D = '#C8862E',
+  CH_ORANGE = '#F08A3C', CH_ORANGE_D = '#C8642A', CH_BLOOD_D = '#A51F2E', CH_BLOOD_HI = '#F06A78', CH_HYPO_D = '#C99A1E', CH_AIR = '#DCEFF7',
+  CH_DERM = '#F2CDB5', CH_SNOW_D = '#D5E6EF';
+
+/** NIGHT SKY (real world, winter night): flat navy sky, a darker upper band, fixed stars, a far city silhouette with warm
+ *  windows standing on the horizon, white snow ground from y = ground (ground > H = none). city = horizon y of the skyline */
+export function chNightBg(ground = 1150, { city = 980, stars = 1 } = {}) {
+  ctx.fillStyle = CH_SKY; ctx.fillRect(-300, -300, W + 600, H + 600);
+  ctx.fillStyle = CH_SKY_D; ctx.fillRect(-300, -300, W + 600, 520);
+  if (stars > 0) for (let i = 0; i < 26; i++) { const sx = -200 + rnd(i + 41) * (W + 400), sy = -200 + rnd(i + 57) * (city - 380); circle(sx, sy, 3 + rnd(i + 3) * 4, C.white + 'B0'); }
+  if (city < H) {
+    const B = [[-300, 220], [-170, 300], [-40, 180], [60, 360], [190, 240], [320, 420], [450, 200], [560, 320], [690, 260], [800, 380], [930, 230], [1040, 300], [1160, 260], [1280, 340]];
+    ctx.fillStyle = CH_CITY;
+    B.forEach(([bx, bh], i) => { const w = (B[i + 1] ? B[i + 1][0] : bx + 140) - bx + 2; ctx.fillRect(bx, city - bh, w, H + 300); });
+    B.forEach(([bx, bh], i) => { const w = (B[i + 1] ? B[i + 1][0] : bx + 140) - bx;
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) { if (rnd(i * 31 + r * 7 + c) < 0.55) continue; const wy = city - bh + 34 + r * 52; if (wy > city - 20) continue; ctx.fillStyle = CH_WIN; ctx.fillRect(bx + 20 + c * (w - 40) / 3, wy, 18, 24); } });
+  }
+  if (ground < H) { ctx.fillStyle = C.white; ctx.fillRect(-300, ground, W + 600, H + 300); ctx.fillStyle = CH_SNOW_D; ctx.fillRect(-300, ground, W + 600, 12); }
+}
+
+/** BUS SHELTER (back view of the stop): a dark-framed glass back panel x0..x1 from roof y top down to y floor (light glass
+ *  with two diagonal glints), end posts, a roof slab with a snow cap above top. Draw the bench, board and hero after it */
+export function chShelter(x0, x1, top, floor) {
+  ctx.fillStyle = CH_GLASS; ctx.fillRect(x0, top, x1 - x0, floor - top);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, top, x1 - x0, floor - top); ctx.clip();
+  ctx.fillStyle = CH_GLASS_HI;
+  for (const gx of [x0 + 80, x0 + (x1 - x0) * 0.62]) { ctx.beginPath(); ctx.moveTo(gx, floor); ctx.lineTo(gx + 70, floor); ctx.lineTo(gx + 70 + (floor - top) * 0.45, top); ctx.lineTo(gx + (floor - top) * 0.45, top); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+  ctx.fillStyle = CH_POST_D; ctx.fillRect(x0, floor - 26, x1 - x0, 26);
+  for (const px of [x0, x1]) { ctx.fillStyle = CH_POST_D; ctx.fillRect(px - 20, top, 40, floor - top + 40); ctx.fillStyle = CH_POST; ctx.fillRect(px - 20, top, 26, floor - top + 40); }
+  rr(x0 - 70, top - 60, x1 - x0 + 140, 70, 14); ctx.fillStyle = CH_POST_D; ctx.fill(); rr(x0 - 70, top - 60, x1 - x0 + 140, 50, 14); ctx.fillStyle = CH_POST; ctx.fill();
+  rr(x0 - 80, top - 96, x1 - x0 + 160, 44, 22); ctx.fillStyle = CH_SNOW_D; ctx.fill(); rr(x0 - 76, top - 104, x1 - x0 + 152, 38, 19); ctx.fillStyle = C.white; ctx.fill();
+}
+
+/** TIMETABLE BOARD (graphic prop on the shelter glass): ink frame, white face, slate header with "BUS", three rows of
+ *  abstract times (dots + grey bars) and a status strip at the bottom that flips (delayed 0..1, flips edge-on at 0.5) from a
+ *  green bar to a red "DELAYED" strip. ~320x430 px at s = 1, origin = centre. sc = pop-in */
+export function chBoard(x, y, s = 1, { delayed = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-160, -215, 320, 430, 26); ctx.fillStyle = C.ink; ctx.fill(); rr(-146, -201, 292, 402, 16); ctx.fillStyle = C.white; ctx.fill();
+  rr(-146, -201, 292, 84, [16, 16, 0, 0]); ctx.fillStyle = CH_POST; ctx.fill();
+  ctx.font = '900 54px Inter'; ctx.letterSpacing = '6px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText('BUS', 0, -157); ctx.letterSpacing = '0px';
+  for (let r = 0; r < 3; r++) { const ry = -76 + r * 62; circle(-112, ry, 13, C.yellow); line([[-80, ry], [-10, ry]], C.gumEdge, 16); line([[30, ry], [110, ry]], C.gumEdge, 16); }
+  const d = clamp(delayed), k = Math.abs(Math.cos(Math.PI * d));
+  ctx.save(); ctx.translate(0, 140); ctx.scale(1, Math.max(0.02, k));
+  if (d < 0.5) { rr(-128, -40, 256, 80, 14); ctx.fillStyle = C.leaf; ctx.fill(); line([[-90, 0], [90, 0]], C.white, 16); }
+  else { rr(-136, -44, 272, 88, 14); ctx.fillStyle = C.red; ctx.fill(); ctx.font = '900 46px Inter'; ctx.letterSpacing = '2px'; ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('DELAYED', 0, 3); ctx.letterSpacing = '0px'; }
+  ctx.restore();
+  ctx.restore();
+}
+
+/** bus-stop BENCH (front view): wooden seat (two slats, darker lower edge) from x0 to x1 with its top at y seat, two dark
+ *  metal legs down to seat + 150 s */
+export function chBench(x0, x1, seat, s = 1) {
+  for (const lx of [x0 + 60 * s, x1 - 60 * s]) { ctx.fillStyle = CH_POST_D; ctx.fillRect(lx - 14 * s, seat, 28 * s, 150 * s); }
+  rr(x0, seat, x1 - x0, 34 * s, 10 * s); ctx.fillStyle = CH_WOOD_D; ctx.fill(); rr(x0, seat, x1 - x0, 24 * s, 10 * s); ctx.fillStyle = CH_WOOD; ctx.fill();
+  rr(x0 + 10 * s, seat - 70 * s, x1 - x0 - 20 * s, 30 * s, 10 * s); ctx.fillStyle = CH_WOOD_D; ctx.fill(); rr(x0 + 10 * s, seat - 70 * s, x1 - x0 - 20 * s, 22 * s, 10 * s); ctx.fillStyle = CH_WOOD; ctx.fill();
+  rr(x0, seat - 8 * s, x1 - x0, 10 * s, 5 * s); ctx.fillStyle = C.white; ctx.fill();   // a line of snow on the seat
+}
+
+/** head-local chattering teeth (used by chHero): dark open mouth, upper + lower white tooth rows; the lower row bounces
+ *  (gap 0..1); clack ticks flash at the corners while the rows meet */
+function chTeeth(gap, a = 1) {
+  const g = 4 + 18 * clamp(gap);
+  ell(0, 74 + g / 2, 44, 18 + g / 2, C.mouth);
+  rr(-38, 56, 76, 20, 7); ctx.fillStyle = C.white; ctx.fill();
+  rr(-34, 76 + g, 68, 18, 7); ctx.fillStyle = C.white; ctx.fill();
+  for (const tx of [-19, 0, 19]) { line([[tx, 59], [tx, 73]], C.gumEdge, 4); line([[tx, 79 + g], [tx, 91 + g]], C.gumEdge, 4); }
+  if (gap < 0.3 && a > 0) { ctx.save(); ctx.globalAlpha = a; for (const sd of [-1, 1]) for (const [dx, dy] of [[62, 56], [70, 78], [62, 100]]) line([[sd * dx, dy], [sd * (dx + 22), dy + (dy - 78) * 0.6]], C.ink, 7); ctx.restore(); }
+}
+
+/** the CHATTERING hero: man() (hands tucked in the armpits, arms hugging) with a mustard scarf, rosy nose and chattering
+ *  teeth. o = man() options plus: shiver 0..1 (body jitter), chatter 0..1 (teeth bounce; the clack ticks show), t = film
+ *  time, scarf (default true). Returns { mouth, head, cheek (screen-right jaw muscle), jaw (screen-left jaw angle), brain, chin } in canvas px */
+export function chHero(o) {
+  const s = o.s || 1, t = o.t || 0, sh = clamp(o.shiver ?? 1), ch = clamp(o.chatter ?? 1);
+  const jx = sh * (Math.sin(t * 47) * 3.2 + Math.sin(t * 29) * 1.6) * s;
+  const x = o.x + jx, y = o.y;
+  man({ arm: WH_HUG, armL: WH_HUG, stuffy: 0.8, eyes: 'n', brow: 0.5, ...o, x, y, mouth: 'none' });
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (o.scarf !== false) {
+    rr(-92, -228, 184, 58, 29); ctx.fillStyle = CH_SCARF_D; ctx.fill(); rr(-88, -232, 176, 48, 24); ctx.fillStyle = CH_SCARF; ctx.fill();
+    for (const sx of [-50, 0, 50]) line([[sx, -226], [sx, -190]], CH_SCARF_D, 8);
+    rr(36, -196, 50, 90, 14); ctx.fillStyle = CH_SCARF_D; ctx.fill(); rr(36, -196, 40, 84, 14); ctx.fillStyle = CH_SCARF; ctx.fill();
+    for (const fx of [44, 58, 72]) line([[fx, -122], [fx, -104]], CH_SCARF_D, 6);
+  }
+  ctx.translate(0, -350);
+  const gap = ch * (0.5 + 0.5 * Math.sin(t * 38));
+  chTeeth(gap, ch);
+  ctx.restore();
+  const P = (px, py) => [x + px * s, y + py * s];
+  return { mouth: P(0, -276), head: P(0, -350), cheek: P(78, -282), jaw: P(-84, -262), brain: P(-10, -420), chin: P(0, -226) };
+}
+
+/** X-RAY JAW WINDOW (lens, x-ray navy): side view of the jaw facing right: cyan cheekbone + upper jaw with 5 teeth, the
+ *  lower jaw (mandible) hinged at the ear joint with its 5 teeth, bouncing open and shut with chatter 0..1; the big chewing
+ *  muscle (masseter, pink spindle with stripes) from the cheekbone down to the jaw angle. fire 0..1 = the muscle bunches and
+ *  flickers with yellow spark ticks (also auto-twitches on t with chatter). r = lens radius, sc = pop-in, t = film time.
+ *  Returns the muscle centre [x, y] (canvas px) */
+export function chJawWindow(x, y, r, { chatter = 1, fire = 0, sc = 1, t = 0 } = {}) {
+  const k = r / 300, ch = clamp(chatter), open = ch * (0.5 + 0.5 * Math.sin(t * 38)), MC = [-70, 10];
+  lens(x, y, r, sc, () => {
+    ctx.save(); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // skull: cheekbone, eye socket rim, upper jaw + teeth
+    ctx.strokeStyle = C.cyan; ctx.lineWidth = 14; ctx.globalAlpha = 0.9;
+    ctx.beginPath(); ctx.moveTo(-230, -150); ctx.quadraticCurveTo(-40, -190, 150, -150); ctx.stroke();
+    ctx.beginPath(); ctx.arc(110, -250, 90, 0.2 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-20, -130); ctx.quadraticCurveTo(80, -70, 250, -60); ctx.stroke();
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < 5; i++) { const tx = 40 + i * 44; rr(tx - 17, -62, 34, 50, 10); ctx.fillStyle = C.cyan; ctx.fill(); rr(tx - 11, -56, 22, 30, 7); ctx.fillStyle = '#BFF2FA'; ctx.fill(); }
+    // lower jaw hinged at the joint J
+    const J = [-200, -120], ang = -0.16 * open;
+    ctx.save(); ctx.translate(J[0], J[1]); ctx.rotate(-ang); ctx.translate(-J[0], -J[1]);
+    ctx.strokeStyle = C.cyan; ctx.lineWidth = 16;
+    ctx.beginPath(); ctx.moveTo(J[0], J[1]); ctx.lineTo(-215, 120); ctx.quadraticCurveTo(-205, 175, -140, 170); ctx.lineTo(220, 150); ctx.quadraticCurveTo(260, 120, 250, 40); ctx.stroke();
+    ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-170, 120); ctx.quadraticCurveTo(-100, 40, 20, 26); ctx.lineTo(240, 30); ctx.stroke();
+    circle(J[0], J[1], 22, C.cyan);
+    for (let i = 0; i < 5; i++) { const tx = 40 + i * 44; rr(tx - 17, -6, 34, 46, 10); ctx.fillStyle = C.cyan; ctx.fill(); rr(tx - 11, 0, 22, 28, 7); ctx.fillStyle = '#BFF2FA'; ctx.fill(); }
+    ctx.restore();
+    // masseter (drawn over the bones, lateral)
+    const fr = clamp(fire), tw = ch * Math.max(0, Math.sin(t * 38)) * 0.5, f2 = Math.max(fr, tw);
+    const jit = f2 > 0.3 ? Math.sin(t * 61) * 4 * f2 : 0;
+    ctx.save(); ctx.translate(MC[0] + jit, MC[1]); ctx.rotate(-0.32);
+    const L = 150 - 16 * f2, Wm = 60 + 22 * f2;
+    ell(0, 0, Wm + 10, L + 10, MUSCLE_D); ell(0, 0, Wm, L, C.pink);
+    ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, Wm, L, 0, 0, TAU); ctx.clip();
+    for (let yy = -L; yy < L; yy += 26 - 6 * f2) line([[-Wm, yy], [Wm, yy + 18]], MUSCLE_D, 6);
+    ctx.restore();
+    ell(-Wm * 0.35, -L * 0.45, Wm * 0.25, L * 0.22, C.pinkLight);
+    ctx.restore();
+    if (f2 > 0.25) { ctx.save(); ctx.globalAlpha = clamp((f2 - 0.25) * 2);
+      for (let i = 0; i < 6; i++) { const an = i * TAU / 6 + 0.4, ph = (Math.sin(t * 23 + i * 2) + 1) / 2, r0 = 150 + ph * 14;
+        const px = MC[0] + Math.cos(an) * r0 * 0.75, py = MC[1] + Math.sin(an) * r0;
+        line([[px - 12, py - 14], [px + 4, py], [px - 6, py + 4], [px + 12, py + 16]], C.yellow, 9); }
+      ctx.restore(); }
+    ctx.restore();
+  }, C.xnavy);
+  return [x + (MC[0] * k) * sc, y + (MC[1] * k) * sc];
+}
+
+/** SKIN VESSEL LENS (cross-section, side view): cold pale-blue air on top with drifting snowflakes, the skin band, the
+ *  dermis below and one red vessel running across it carrying red cells. squeeze 0..1 narrows the vessel (inward ink arrows
+ *  while it squeezes) and fades the orange heat squiggles leaving the skin surface (heat kept in). r = lens radius,
+ *  sc = pop-in, t = film time */
+export function chSkinLens(x, y, r, { squeeze = 0, sc = 1, t = 0 } = {}) {
+  const k = r / 300, sq = clamp(squeeze);
+  lens(x, y, r, sc, () => {
+    ctx.save(); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.fillStyle = CH_AIR; ctx.fillRect(-320, -320, 640, 640);
+    for (let i = 0; i < 5; i++) { const u = (t * 0.25 + i / 5) % 1; snowflake(-260 + u * 520, -250 + rnd(i + 3) * 80, 20, C.white, 6, t + i); }
+    const sY = (px) => -110 + Math.sin(px * 0.02) * 6;
+    ctx.beginPath(); ctx.moveTo(-320, 320); for (let px = -320; px <= 320; px += 16) ctx.lineTo(px, sY(px)); ctx.lineTo(320, 320); ctx.closePath(); ctx.fillStyle = C.skinShade; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-320, 320); for (let px = -320; px <= 320; px += 16) ctx.lineTo(px, sY(px) + 14); ctx.lineTo(320, 320); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill();
+    ctx.fillStyle = CH_DERM; ctx.fillRect(-320, -40, 640, 400);
+    // heat squiggles leaving the surface (fade as the vessel squeezes)
+    const ha = 1 - sq;
+    if (ha > 0.02) for (let i = 0; i < 4; i++) { const u = (t * 0.8 + i / 4) % 1, hx = -210 + i * 140, hy = -130 - u * 120;
+      ctx.save(); ctx.globalAlpha = ha * Math.sin(Math.PI * u); ctx.beginPath(); for (let j = 0; j <= 8; j++) { const py = hy - j * 9, px = hx + Math.sin(j * 1.1 + t * 7 + i) * 12; j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+      ctx.strokeStyle = CH_ORANGE_D; ctx.lineWidth = 18; ctx.stroke(); ctx.strokeStyle = CH_ORANGE; ctx.lineWidth = 10; ctx.stroke(); ctx.restore(); }
+    // vessel
+    const vy = 90, w = lerp(96, 34, sq) * (1 + 0.04 * Math.sin(t * 7) * (1 - sq));
+    const P = []; for (let px = -330; px <= 330; px += 30) P.push([px, vy + Math.sin(px * 0.01 + 0.6) * 16]);
+    line(P, '#8E1E2C', w + 14); line(P, C.red, w); line(P.map(([a, b]) => [a, b - w * 0.24]), '#E85A68', Math.max(4, w * 0.2));
+    const nC = 5; for (let i = 0; i < nC; i++) { const u = (t * lerp(0.3, 0.12, sq) + i / nC) % 1, px = lerp(-330, 330, u), py = vy + Math.sin(px * 0.01 + 0.6) * 16;
+      ctx.save(); ctx.translate(px, py); ell(0, 0, w * 0.32 + 4, w * 0.24 + 3, '#8E1E2C'); ell(0, 0, w * 0.32, w * 0.24, '#E85A68'); ctx.restore(); }
+    // squeeze arrows
+    if (sq > 0.05 && sq < 0.98) { ctx.save(); ctx.globalAlpha = Math.sin(Math.PI * sq) * 1.4 > 1 ? 1 : Math.sin(Math.PI * sq) * 1.4;
+      for (const ax of [-150, 150]) for (const sd of [-1, 1]) { const ay = vy + sd * (w / 2 + 60); line([[ax, ay + sd * 40], [ax, ay]], C.ink, 14);
+        ctx.beginPath(); ctx.moveTo(ax - 22, ay + sd * 4); ctx.lineTo(ax + 22, ay + sd * 4); ctx.lineTo(ax, ay - sd * 24); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill(); }
+      ctx.restore(); }
+    ctx.restore();
+  }, CH_AIR);
+}
+
+/** FROST creeping in from all four frame edges (screen px): jagged white ice bands with a pale-blue inner edge, depth
+ *  p 0..1 (0 = none, 1 = ~190 px), little snowflake glyphs in the corners. t = film time (slight shimmer) */
+export function chFrost(p, t = 0) {
+  const q = clamp(p); if (q <= 0) return;
+  const D = 190 * q;
+  const band = (len, depth) => {   // along x from -60 to len + 60, frost hanging down from y 0
+    ctx.beginPath(); ctx.moveTo(-200, -200); ctx.lineTo(-200, depth);
+    for (let i = 0, x = -60; x <= len + 60; i++, x += 46) { const d = depth * (0.55 + 0.45 * rnd(i + 5)) + (i % 2 ? depth * 0.35 : 0); ctx.lineTo(x, d); }
+    ctx.lineTo(len + 200, depth); ctx.lineTo(len + 200, -200); ctx.closePath();
+  };
+  const E = [[0, 0, 0, W], [W, H, Math.PI, W], [0, H, -Math.PI / 2, H], [W, 0, Math.PI / 2, H]];
+  for (const pass of [0, 1]) for (const [ex, ey, rot, len] of E) {
+    ctx.save(); ctx.translate(ex, ey); ctx.rotate(rot);
+    band(len, pass ? D * 0.8 : D); ctx.fillStyle = pass ? C.white : CH_SNOW_D; ctx.fill();
+    ctx.restore();
+  }
+  ctx.save(); ctx.globalAlpha = clamp(q * 1.5);
+  for (const [cx, cy] of [[70, 70], [W - 70, 70], [70, H - 70], [W - 70, H - 70]]) snowflake(cx, cy, 44 * q, CH_SNOW_D, 10, t * 0.3);
+  ctx.restore();
+}
+
+/** a flat MUSCLE spindle (graphic, for the x-ray hero): pink spindle with a darker rim and diagonal stripes, length len,
+ *  width w, rotated rot, centred at (x, y). fire 0..1 = it bunches (shorter, fatter), jitters and gets a yellow rim with
+ *  spark ticks. t = film time */
+export function chMuscle(x, y, len, w, rot = 0, { fire = 0, t = 0 } = {}) {
+  const f = clamp(fire), j = f > 0.2 ? Math.sin(t * 57 + x) * 4 * f : 0;
+  const L = len / 2 * (1 - 0.12 * f), R = w / 2 * (1 + 0.3 * f);
+  ctx.save(); ctx.translate(x + j, y); ctx.rotate(rot);
+  if (f > 0.15) ell(0, 0, R + 16, L + 16, C.yellow);
+  ell(0, 0, R + 7, L + 7, MUSCLE_D); ell(0, 0, R, L, C.pink);
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, R, L, 0, 0, TAU); ctx.clip();
+  for (let yy = -L; yy < L; yy += 18) line([[-R, yy], [R, yy + 12]], MUSCLE_D, 4);
+  ctx.restore();
+  ell(-R * 0.35, -L * 0.4, R * 0.25, L * 0.2, C.pinkLight);
+  if (f > 0.15) { ctx.save(); ctx.globalAlpha = f; for (const sd of [-1, 1]) for (const k of [-0.4, 0.4]) { const px = sd * (R + 30), py = k * L;
+    line([[px, py - 12], [px + sd * 10, py], [px - sd * 2, py + 2], [px + sd * 14, py + 14]], C.yellow, 7); } ctx.restore(); }
+  ctx.restore();
+}
+
+/** HEAT METER (graphic): an upright gauge, ink frame, white tube, orange fill rising to `level` (1..5 = 1X..5X, fractional
+ *  ok), tick marks with "1X".."5X" labels on the left, a flame on top that grows with the level. ~200x760 px at s = 1,
+ *  origin = centre. hi = index (1..5) of a mark to ring yellow (0 = none). Returns the fill top y (canvas px) */
+export function chHeatMeter(x, y, s = 1, { level = 1, t = 0, sc = 1, hi = 0 } = {}) {
+  const H0 = 300, lv = clamp((level - 0) / 5);
+  if (sc <= 0) return y;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-56, -H0 - 20, 112, 2 * H0 + 40, 56); ctx.fillStyle = C.ink; ctx.fill(); rr(-42, -H0 - 6, 84, 2 * H0 + 12, 42); ctx.fillStyle = C.white; ctx.fill();
+  const fy = H0 - lv * 2 * H0;
+  ctx.save(); rr(-42, -H0 - 6, 84, 2 * H0 + 12, 42); ctx.clip();
+  ctx.fillStyle = CH_ORANGE_D; ctx.fillRect(-42, fy, 84, H0 * 2 + 20); ctx.fillStyle = CH_ORANGE; ctx.fillRect(-42, fy, 60, H0 * 2 + 20);
+  ctx.fillStyle = C.yellow; ctx.fillRect(-42, fy, 84, 10);
+  ctx.restore();
+  ctx.font = '900 44px Inter'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let i = 1; i <= 5; i++) { const my = H0 - (i / 5) * 2 * H0; line([[-56, my], [-80, my]], C.ink, 8);
+    if (hi === i) { rr(-200, my - 32, 108, 64, 32); ctx.fillStyle = C.yellow; ctx.fill(); }
+    ctx.fillStyle = hi === i ? C.ink : C.white; ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round';
+    if (hi !== i) ctx.strokeText(i + 'X', -96, my + 2); ctx.fillText(i + 'X', -96, my + 2); }
+  // flame on top
+  const fl = 0.35 + 0.65 * lv, wob = Math.sin(t * 14) * 6 * fl;
+  ctx.save(); ctx.translate(0, -H0 - 26);
+  const flame = (kk, col) => { ctx.beginPath(); ctx.moveTo(-50 * kk * fl, 0); ctx.quadraticCurveTo(-58 * kk * fl, -70 * kk * fl, wob, -130 * kk * fl); ctx.quadraticCurveTo(58 * kk * fl, -70 * kk * fl, 50 * kk * fl, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+  flame(1.12, C.ink); flame(1, C.red); flame(0.6, C.yellow);
+  ctx.restore();
+  ctx.restore();
+  return y + fy * s * sc;
+}
+
+/** the HYPOTHALAMUS spot (graphic): a small almond (yellow, darker rim, ink edge) with a tiny dial needle on it; glow 0..1 =
+ *  pulsing flat yellow rings round it. ~70x50 px at s = 1. t = film time */
+export function chHypo(x, y, s = 1, { glow = 0, t = 0, level = 0.3 } = {}) {
+  const g = clamp(glow);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (g > 0) for (let i = 0; i < 2; i++) { const u = (t * 1.2 + i / 2) % 1; ctx.save(); ctx.globalAlpha = g * (1 - u); ctx.beginPath(); ctx.ellipse(0, 0, 44 + 46 * u, 32 + 34 * u, 0, 0, TAU); ctx.lineWidth = 8; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore(); }
+  ell(0, 0, 44, 32, C.ink); ell(0, 0, 37, 25, CH_HYPO_D); ell(-3, -3, 32, 20, C.yellow);
+  const an = lerp(Math.PI * 1.15, Math.PI * 1.85, clamp(level));
+  line([[0, 8], [Math.cos(an) * 22, 8 + Math.sin(an) * 22]], C.ink, 6); circle(0, 8, 6, C.ink);
+  ctx.restore();
+}
+
+/** BRAIN INSET (small lens, x-ray navy): the pink brain() with the hypothalamus spot glowing on its underside (the
+ *  "thermostat" inside the head). r = lens radius, glow 0..1, sc = pop-in, t = film time */
+export function chBrainInset(x, y, r, { glow = 0.6, sc = 1, t = 0, level = 0.3 } = {}) {
+  const k = r / 300;
+  lens(x, y, r, sc, () => {
+    ctx.save(); ctx.scale(k, k);
+    brain(0, -10, 0.86, { t });
+    chHypo(-6, 92, 1.5, { glow, t, level });
+    ctx.restore();
+  }, C.xnavy);
+}
+
+/** chat AVATAR of the always-freezing friend: round sky-blue disc, a face peeking out between a red beanie and three
+ *  stacked scarves (mustard, red, blue), worried eyes. r = disc radius. Ink ring */
+export function chScarfAvatar(x, y, r) {
+  const k = r / 100;
+  ctx.save(); ctx.translate(x, y);
+  circle(0, 0, r + 8, C.ink);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip(); ctx.scale(k, k);
+  ctx.fillStyle = C.sky; ctx.fillRect(-110, -110, 220, 220);
+  ell(0, 120, 110, 70, C.pants);
+  ell(0, -4, 58, 62, C.skin);
+  ell(0, -46, 66, 44, C.red); rr(-70, -40, 140, 22, 10); ctx.fillStyle = '#A81E2D'; ctx.fill(); circle(0, -92, 16, C.white);
+  for (const sd of [-1, 1]) { ell(sd * 20, -6, 7, 9, C.ink); circle(sd * 20 + 2, -9, 2.6, C.white); line([[sd * 8, -22], [sd * 30, -18]], C.ink, 5); }
+  const sc3 = [[CH_SCARF, CH_SCARF_D, 22], [C.red, '#A81E2D', 50], [C.shirt, C.shirtShade, 78]];
+  for (const [c1, c2, yy] of sc3) { rr(-84, yy - 16, 168, 34, 17); ctx.fillStyle = c2; ctx.fill(); rr(-84, yy - 16, 168, 26, 13); ctx.fillStyle = c1; ctx.fill(); }
+  ctx.restore();
+  ctx.restore();
+}
+
+/** cute BLOOD DROP (graphic): red teardrop (tip up), darker rim, white glint, dot eyes + small smile. Origin = the round
+ *  body's centre (bottom at y + 70 s). squash 0..1 flattens it onto its bottom (landing); sc = pop-in */
+export function chBloodDrop(x, y, s = 1, { sc = 1, squash = 0, face = true, rot = 0 } = {}) {
+  if (sc <= 0) return;
+  const q = clamp(squash);
+  ctx.save(); ctx.translate(x, y + 70 * s); ctx.rotate(rot); ctx.scale(s * sc * (1 + 0.32 * q), s * sc * (1 - 0.3 * q)); ctx.translate(0, -70);
+  const shape = (g) => { ctx.beginPath(); ctx.moveTo(0, -150 - g); ctx.bezierCurveTo(30 + g, -90, 70 + g, -40, 70 + g, 4); ctx.arc(0, 4, 70 + g, 0, Math.PI); ctx.bezierCurveTo(-70 - g, -40, -30 - g, -90, 0, -150 - g); ctx.closePath(); };
+  shape(10); ctx.fillStyle = C.ink; ctx.fill(); shape(0); ctx.fillStyle = CH_BLOOD_D; ctx.fill();
+  ctx.save(); shape(0); ctx.clip(); ell(-10, -6, 70, 74, C.red); ctx.restore();
+  ell(-30, -40, 14, 26, CH_BLOOD_HI, 0.35);
+  if (face) { for (const sd of [-1, 1]) { ell(sd * 22, 6, 8, 11, C.ink); circle(sd * 22 + 3, 2, 3, C.white); }
+    ctx.beginPath(); ctx.moveTo(-14, 30); ctx.quadraticCurveTo(0, 42, 14, 30); ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.stroke(); }
+  ctx.restore();
+}
+
+/** blood-type TAG (graphic): white tag with an ink rim, a punched hole on the left, big red letters ("A", "B", "AB", "O").
+ *  glow 0..1 = a yellow rim round it. size = text px. sc = pop-in. Origin = centre */
+export function chTypeTag(text, x, y, size = 60, { sc = 1, glow = 0, rot = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
+  ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px';
+  const tw = ctx.measureText(text).width, w = tw + size * 1.5, h = size * 1.45;
+  if (glow > 0) { ctx.save(); ctx.globalAlpha = clamp(glow); rr(-w / 2 - 18, -h / 2 - 18, w + 36, h + 36, 26); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
+  rr(-w / 2 - 7, -h / 2 - 7, w + 14, h + 14, 20); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, 14); ctx.fillStyle = C.white; ctx.fill();
+  circle(-w / 2 + size * 0.38, 0, size * 0.13, C.ink);
+  ctx.fillStyle = C.red; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, size * 0.2, size * 0.05);
+  ctx.letterSpacing = '0px'; ctx.restore();
+}
+
+/** next-topic badge (blood types): white disc, ink ring, the blood drop with a small "O" tag. sc = pop-in */
+export function chBloodBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  chBloodDrop(-14, 10, 0.8, { face: true });
+  chTypeTag('O', 74, 62, 44, { rot: 0.12 });
+  ctx.restore();
+}
+// ═════════════════════════ END CHATTERING TEETH SET ═════════════════════════

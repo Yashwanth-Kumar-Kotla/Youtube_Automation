@@ -152,3 +152,4 @@
 - 2026-12-12 04:22 · 2026-12-12-body-03 added · conf 0.7 · question+rot-or-eaten-culprit-guess · What happens when you get a bruise? Why does it turn purple, then green, then yellow?
 - 2026-12-12 04:25 · 2026-12-12-body-04 added · conf 0.7 · question+make-or-wake-guess · What happens if you go outside with wet hair in the cold?
 - 2026-12-13 04:02 · 2026-12-13-body-01 added · conf 0.7 · question+swallowed-or-made-source-guess · What happens if you hold in a fart?
+- 2026-12-13 04:10 · 2026-12-13-body-02 added · conf 0.7 · question+who-gives-the-order-guess · What happens when your teeth chatter in the cold?

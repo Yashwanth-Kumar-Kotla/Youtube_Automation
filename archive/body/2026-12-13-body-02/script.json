@@ -1,0 +1,60 @@
+{
+ "title": "What Happens When Your Teeth Chatter in the Cold?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Shaun F. Morrison (Oregon Health & Science University), 'Central neural control of thermoregulation and brown adipose tissue', Autonomic Neuroscience 2016;196:14-24, PMC4846468 (checked 2026-12-13): cold-defense effectors are 'recruited in order of increasing energy costs': behaviour, cutaneous vasoconstriction, piloerection, then thermogenesis in skeletal muscle (shivering) and brown fat (line 4: cheap tricks first, skin vessels squeeze, goosebumps); 'Shivering thermogenesis is the last cold-defense mechanism to be activated' (line 5: 'Still cold?' then shivering); 'During the rapid, repeated skeletal muscle contractions of shivering, thermogenesis arises primarily from' inefficient energy use (line 5: fast, tiny bursts; line 6 re-hook: the shaking is a furnace; line 7: the wasted effort becomes heat); skin thermal input 'reaches the hypothalamic preoptic area', where warm-sensitive neurons regulate shivering (line 8 answer): https://pmc.ncbi.nlm.nih.gov/articles/PMC4846468",
+  "Osilla, Marsidi, Shumway, Sharma, 'Physiology, Temperature Regulation', StatPearls, NCBI Bookshelf NBK507838 (via search excerpts, checked 2026-12-13): 'The human body's thermostat is the hypothalamic thermoregulatory center, which, more specifically, is located in the preoptic area of the hypothalamus'; activating the primary motor center in the posterior hypothalamus causes skeletal muscle contraction and shivering (line 8: 'Its thermostat, the hypothalamus, flips the switch'): https://www.ncbi.nlm.nih.gov/books/NBK507838/",
+  "Eyolfson, Tikuisis, Xu, Weseen, Giesbrecht, 'Measurement and prediction of peak shivering intensity in humans', Eur J Appl Physiol 2001;84(1-2):100-106 (abstract via Europe PMC, checked 2026-12-13): 15 people in cold water; 'The Shivpeak corresponded to 4.9 (SD 0.8) times the resting metabolism' (line 7: 'up to five times your resting burn'); StatPearls (NBK538294) likewise: shivering can raise basal metabolic rate by as much as 5 to 6 times: https://pubmed.ncbi.nlm.nih.gov/11394237/",
+  "Cleveland Clinic, 'Chills' (checked 2026-12-13): 'Shivering causes your muscles to contract and relax, which warms up your body'; chills can come with 'chattering teeth (your jaw feels like it's rattling, sometimes with your teeth bumping together)' (line 5: even in your jaw; lines 5-6 pay off the fart video's tease 'Your jaw shakes to warm you'); see a provider for chills with a temperature over 104 F or under 95 F (description only): https://my.clevelandclinic.org/health/symptoms/21476-chills",
+  "Healthline, 'Teeth Chattering' (medically reviewed by Elaine K. Luo MD, 2019, checked 2026-12-13): muscles that may involuntarily tense include 'those in your face and jaw'; 'Your jaw twitches and spasms when these muscles contract and relax'; 'This rapid muscle movement helps warm up your body tissues'; 'Teeth chattering that happens when you're not cold may need your attention' (description only): https://www.healthline.com/health/teeth-chattering",
+  "LiveScience via NBC News, 'Scientists discover how brain triggers shivering' (2007-12-18, checked 2026-12-13): OHSU's Kazuhiro Nakamura (Nature Neuroscience) traced the pathway from the skin to the brain's preoptic area, 'which decides when the body should start shivering' (line 8; guess answer = brain): https://www.nbcnews.com/news/amp/wbna22314146 ; Live Science, 'Why do we shiver when we're cold?' (citing OHSU): shivering contractions can make the jaw muscles twitch, 'making your teeth chatter': https://livescience.com/32475-why-do-we-shiver-when-cold.html",
+  "Tease (next video, BACKLOG #10 blood type): NHS Blood and Transplant, 'What makes O negative universal?': O negative blood 'can be given to anyone safely in an emergency' (red cells) (line 10: 'One can go to almost anyone', hedged): https://www.blood.co.uk/news-and-campaigns/the-donor/latest-stories/what-makes-o-negative-universal/ ; American Red Cross, 'O Blood Type': O negative is the universal blood type: https://www.redcrossblood.org/donate-blood/blood-types/o-blood-type.html"
+ ],
+ "lines": [
+  {
+   "text": "What happens when your teeth chatter in the cold?",
+   "caps": "WHAT *HAPPENS WHEN | YOUR *TEETH CHATTER | IN THE *COLD?"
+  },
+  {
+   "text": "Who gives the order: your jaw, or your brain? Guess.",
+   "caps": "WHO *GIVES | THE *ORDER: | YOUR *JAW, OR | YOUR *BRAIN? GUESS"
+  },
+  {
+   "text": "Ever had your teeth clack at a bus stop?",
+   "caps": "EVER *HAD | YOUR TEETH *CLACK | AT A *BUS STOP?"
+  },
+  {
+   "text": "First, cheap tricks: skin vessels squeeze, goosebumps pop.",
+   "caps": "FIRST, *CHEAP TRICKS | SKIN VESSELS *SQUEEZE | *GOOSEBUMPS POP"
+  },
+  {
+   "text": "Still cold? Muscles fire in tiny bursts, even your jaw.",
+   "caps": "STILL *COLD? | *MUSCLES FIRE | IN TINY *BURSTS | EVEN YOUR *JAW"
+  },
+  {
+   "text": "But here's the weird part: all that shaking is a furnace.",
+   "caps": "*BUT HERE'S | THE *WEIRD PART | ALL THAT *SHAKING | IS A *FURNACE"
+  },
+  {
+   "text": "The wasted effort becomes heat, up to five times your resting burn.",
+   "caps": "THE *WASTED EFFORT | BECOMES *HEAT | UP TO *FIVE | *TIMES YOUR | RESTING *BURN"
+  },
+  {
+   "text": "Answer: your brain. Its thermostat, the hypothalamus, flips the switch.",
+   "caps": "ANSWER: YOUR *BRAIN | ITS *THERMOSTAT | THE *HYPOTHALAMUS | *FLIPS THE SWITCH"
+  },
+  {
+   "text": "Send this to whoever's always freezing.",
+   "caps": "*SEND THIS | TO *WHOEVER'S | ALWAYS *FREEZING"
+  },
+  {
+   "text": "Next Body File: blood types. One can go to almost anyone.",
+   "caps": "NEXT BODY *FILE | *BLOOD TYPES | *ONE CAN GO | TO ALMOST *ANYONE"
+  }
+ ]
+}
