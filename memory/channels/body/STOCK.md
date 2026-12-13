@@ -1,5 +1,5 @@
 # STOCK: body (generated from state/stock/body.json; change it with `python -m pipeline.stock`)
-_Updated 2026-12-13 04:10 · ready 7/30 · threshold 0.4 · max age 42 d_
+_Updated 2026-12-13 04:22 · ready 8/30 · threshold 0.4 · max age 42 d_
 
 | id | status | conf | topic | cluster | hook pattern | format | length | made | playbook | research |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10,5 +10,6 @@ _Updated 2026-12-13 04:10 · ready 7/30 · threshold 0.4 · max age 42 d_
 | 2026-12-12-body-04 | ready | 0.7 | What happens if you go outside with wet hair in the cold? | immune | question+make-or-wake-guess | two-bowl trial + virus twist (setup, result, then why the result doesn't mean the cold made the cold) | 33.3s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
 | 2026-12-13-body-01 | ready | 0.7 | What happens if you hold in a fart? | gut | question+swallowed-or-made-source-guess | round-trip trace (where the held gas goes: pressure, bloat, blood, lungs, breath; then where it came from) | 33.1s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
 | 2026-12-13-body-02 | ready | 0.7 | What happens when your teeth chatter in the cold? | temperature | question+who-gives-the-order-guess | cold-defense ladder (cheap tricks first, then the muscle furnace, then who pulled the switch) | 34.6s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
+| 2026-12-13-body-03 | ready | 0.7 | What does your blood type actually mean? | blood | question+letter-pick-guess | name-tag decoder (letters explained as tags, then the plasma guards, then who can go to anyone) | 33.4s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
 
-Clusters in stock: blood ×1, fidget ×1, gut ×1, immune ×1, nerves ×1, sleep ×1, temperature ×1
+Clusters in stock: blood ×2, fidget ×1, gut ×1, immune ×1, nerves ×1, sleep ×1, temperature ×1

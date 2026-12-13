@@ -12842,3 +12842,321 @@ export function chBloodBadge(x, y, s = 1, sc = 1) {
   ctx.restore();
 }
 // ═════════════════════════ END CHATTERING TEETH SET ═════════════════════════
+
+// ═════════════════════════ BLOOD TYPE SET (2026-12-13-body-3 "what does your blood type actually mean?", prefix bg) ═════════════════════════
+// Fingertip macro (mirrored pcFinger, pad up) with a prick dot, a tiny cartoon blood bead and an optional wood splinter
+// (slides in / is pushed back out); red blood cells with cute faces wearing name-tag stickers (A blue, B green, + yellow,
+// dashed empty slots); a cyan-ringed plasma lens of tagged cells; the yellow plasma river; Y-shaped antibody guards; a clinic
+// form with an empty BLOOD TYPE box + pen; a blood bag; a police-lineup wall; a small air-ambulance helicopter; a splinter
+// + splinter next badge; a chat phone with a blood-bead video card; a cell "pop" puff (schematic fragments, no gore).
+const BG_PLASMA = '#F6E3A1', BG_PLASMA_D = '#EBCF79', BG_PLASMA_L = '#FBF0C8', BG_RBC_D = '#A81E2D', BG_WALL = '#E9E4D8',
+  BG_GUARD = '#1F2A44', BG_GUARD_L = '#33405A', BG_TAGCOL = { A: '#3A7BD5', B: '#5BAE6A', '+': '#FFD43B' };
+const bgEob = (t) => { const c1 = 1.70158, c3 = c1 + 1; t = clamp(t); return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+/** fingertip macro, seen from the PAD side (palm up, no nail): the tip points up-left and the finger runs off down-right
+ *  along ang (rad, e.g. 0.38). Tip cap centre (x, y), radius 105*s. Abstract fingerprint loops on the pad, flat shade along
+ *  the lower edge, knuckle creases. o = { bead (local radius px of a tiny blood bead sitting on the top edge near the tip,
+ *  0 = none), prick 0..1 (tiny dark prick dot), splinter: null | { k 0..1 (how far it has slid in), out 0..1 (pushed back
+ *  out, then flips away upward and fades out by out 0.8), len = local length (default 130), at = local x of the entry point on the top edge (default 300) }, push 0..1
+ *  (white skin-push arrows beside the splinter), t, len }. Local frame: +x toward the knuckle, -y = the top (pad) edge.
+ *  Returns { bead: [x, y, r] (screen) | null, map(lx, ly) → screen point } */
+export function bgFinger(x, y, s, ang, { bead = 0, prick = 0, splinter = null, push = 0, t = 0, len = 1400 } = {}) {
+  const R = 105, ca = Math.cos(ang), sa = Math.sin(ang);
+  const map = (lx, ly) => [x + (lx * ca - ly * sa) * s, y + (lx * sa + ly * ca) * s];
+  const local = () => { ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); };
+  ctx.save(); local();
+  pcFingerPath(R, len); ctx.fillStyle = C.skin; ctx.fill();
+  ctx.save(); pcFingerPath(R, len); ctx.clip();
+  ctx.fillStyle = C.skinShade; ctx.fillRect(-R - 10, R * 0.58, len + 20, R);
+  ell(-R * 0.1, R * 0.7, R * 0.85, R * 0.26, C.skinShade);
+  ctx.globalAlpha = 0.6; ctx.lineCap = 'round';
+  for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.ellipse(R * 0.25, -R * 0.08, 26 + k * 20, 18 + k * 15, -0.15, Math.PI * 0.15, Math.PI * 1.85); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 6; ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  rr(R * 0.4, -R * 0.86, 260, 14, 7); ctx.fillStyle = '#F0C9AE'; ctx.fill();
+  ctx.restore();
+  for (const kx of [430, 460]) { ctx.beginPath(); ctx.moveTo(kx, -R * 0.95); ctx.quadraticCurveTo(kx + 16, -R * 0.4, kx, R * 0.2); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.stroke(); }
+  ctx.restore();
+  const PX = 40;   // prick / bead spot (local x on the top edge)
+  if (prick > 0) { ctx.save(); local(); ctx.globalAlpha = clamp(prick); circle(PX, -R + 3, 6, BG_RBC_D); ctx.restore(); }
+  if (splinter) {
+    const at = splinter.at ?? 300, k = clamp(splinter.k ?? 1), out = clamp(splinter.out ?? 0), Ls = splinter.len ?? 130;
+    const d = [-0.8, 0.6], depth = Ls * 0.5 * k * (1 - Math.min(1, out * 1.6));
+    const fx = at + d[0] * depth, fy = -R + d[1] * depth;                    // front (sharp) end
+    const fly = clamp((out - 0.55) / 0.45), lift = 60 * Math.min(1, out * 1.8) + 520 * fly * fly;
+    const a = 1 - clamp((out - 0.65) / 0.15);
+    ctx.save(); local();
+    const sliv = () => { ctx.save(); ctx.translate(fx - 600 * fly * fly, fy - lift); ctx.rotate(Math.atan2(d[1], d[0]) + Math.PI - fly * 1.6); bgSplinterShape(Ls); ctx.restore(); };
+    if (a > 0) {
+      ctx.globalAlpha = a;
+      ctx.save(); pcFingerPath(R, len); ctx.clip(); ctx.globalAlpha = 0.4 * a; sliv(); ctx.restore();       // under the skin: faint
+      ctx.save(); ctx.beginPath(); ctx.rect(-3000, -3000, 6000, 6000); ctx.moveTo(0, R); ctx.arc(0, 0, R, Math.PI / 2, Math.PI * 1.5); ctx.lineTo(len, -R * 1.08); ctx.lineTo(len, R * 1.08); ctx.closePath(); ctx.clip('evenodd'); sliv(); ctx.restore();   // outside: solid
+    }
+    if (push > 0) {
+      ctx.globalAlpha = clamp(push); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (const dx of [-80, 80]) { const ax = at + dx - 60; line([[ax, -R + 70], [ax, -R + 14]], C.white, 12); ctx.beginPath(); ctx.moveTo(ax - 16, -R + 34); ctx.lineTo(ax, -R + 12); ctx.lineTo(ax + 16, -R + 34); ctx.strokeStyle = C.white; ctx.lineWidth = 12; ctx.stroke(); }
+    }
+    ctx.restore();
+  }
+  let out = null;
+  if (bead > 0) {
+    const r = bead * s, base = map(PX, -R + 4), nx = sa, ny = -ca;   // top-edge normal on screen
+    const bx = base[0] + nx * r * 0.78, by = base[1] + ny * r * 0.78;
+    ctx.save(); ctx.translate(bx, by); ctx.rotate(ang);
+    ell(0, 0, r * 1.06, r * 1.02, BG_RBC_D); ell(0, 0, r, r * 0.96, C.red);
+    ell(-r * 0.05, r * 0.55, r * 0.7, r * 0.3, BG_RBC_D + '66');
+    ctx.restore();
+    ell(bx - r * 0.38, by - r * 0.4, r * 0.24, r * 0.15, C.white + 'CC', -0.6); circle(bx + r * 0.3, by - r * 0.52, r * 0.07, C.white + 'AA');
+    out = [bx, by, r];
+  }
+  return { bead: out, map };
+}
+
+/** the wood sliver itself (local, along +x from the sharp end at 0 to the blunt end at Ls) */
+function bgSplinterShape(Ls = 190) {
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Ls * 0.25, -8); ctx.lineTo(Ls, -12); ctx.lineTo(Ls + 6, 0); ctx.lineTo(Ls, 13); ctx.lineTo(Ls * 0.3, 8); ctx.closePath();
+  ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = BR_WOOD; ctx.fill();
+  line([[Ls * 0.3, 2], [Ls * 0.95, 3]], BR_WOOD_D, 4); line([[Ls * 0.45, -5], [Ls * 0.9, -7]], BR_WOOD_L, 3);
+}
+
+/** standalone splinter (graphic), sharp end at (x, y) pointing along rot + PI (rot 0 = body to the right). ~200 px at s = 1 */
+export function bgSplinter(x, y, s = 1, rot = 0, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); bgSplinterShape(190); ctx.restore();
+}
+
+/** name-tag sticker (graphic): ink rim, white card, coloured top band (A blue, B green, + yellow, else ink) and the letter.
+ *  ~94x110 px at s = 1, origin = centre. dashed = an EMPTY slot (dashed ink outline only, no card) */
+export function bgTag(text, x, y, s = 1, { rot = 0, sc = 1, dashed = false, a = 1 } = {}) {
+  if (sc <= 0 || a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc);
+  if (dashed) {
+    rr(-42, -50, 84, 100, 14); ctx.setLineDash([14, 10]); ctx.lineWidth = 7; ctx.strokeStyle = C.ink + 'AA'; ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore(); return;
+  }
+  rr(-47, -55, 94, 110, 18); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-41, -49, 82, 98, 13); ctx.fillStyle = C.white; ctx.fill();
+  rr(-41, -49, 82, 28, [13, 13, 0, 0]); ctx.fillStyle = BG_TAGCOL[text] || C.ink; ctx.fill();
+  circle(0, -35, 5, C.white);
+  ctx.font = `900 ${text.length > 1 ? 40 : 58}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink;
+  ctx.fillText(text, 0, 16);
+  ctx.restore();
+}
+
+/** a red blood cell with a cute face (flat disc, darker rim, dimple) wearing name tags on its top edge.
+ *  o = { tags: ['A', 'B'] (slots 0, 1), rh: '+' (slot 2) | null, empty: [slot indexes drawn as dashed empty tags],
+ *  tagSc: [sc0, sc1, sc2] pop-ins, face: 'n' | 'wide' | 'worry' | 'smug' | 'happy' | null, look -1..1, rot, sc, t }.
+ *  The tags reach ~1.25 r above the centre. Returns { slot(i) → [x, y] screen centre of tag slot i } */
+export function bgCell(x, y, r, { tags = [], rh = null, empty = [], tagSc = [1, 1, 1], face = 'n', look = 0, rot = 0, sc = 1, t = 0 } = {}) {
+  const SL = [[-0.55, -0.74, -0.18], [0.1, -0.88, 0.04], [0.7, -0.58, 0.28]], ts = r / 160;
+  const slot = (i) => { const [sx, sy] = SL[i]; const c = Math.cos(rot), s2 = Math.sin(rot); return [x + (sx * r * c - sy * r * s2) * sc, y + (sx * r * s2 + sy * r * c) * sc]; };
+  if (sc <= 0) return { slot };
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
+  ell(0, 0, r * 1.07, r * 0.95, BG_RBC_D); ell(0, 0, r, r * 0.88, C.red);
+  ell(0, r * 0.08, r * 0.6, r * 0.46, '#C21F31');
+  ell(-r * 0.5, -r * 0.46, r * 0.22, r * 0.09, C.white + '55', -0.5);
+  if (face) {
+    const lx = look * r * 0.06, ey = r * 0.02, ex = r * 0.22, er = r * 0.075;
+    ctx.lineCap = 'round';
+    if (face === 'smug') { for (const sd of [-1, 1]) { line([[sd * ex - er * 1.3 + lx, ey], [sd * ex + er * 1.3 + lx, ey]], C.ink, r * 0.05); } }
+    else if (face === 'happy') { for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * ex + lx, ey + er * 0.6, er * 1.2, Math.PI * 1.15, Math.PI * 1.85); ctx.strokeStyle = C.ink; ctx.lineWidth = r * 0.05; ctx.stroke(); } }
+    else for (const sd of [-1, 1]) {
+      const big = face === 'wide' ? 1.5 : 1;
+      if (face === 'wide') ell(sd * ex + lx, ey, er * 1.6, er * 1.8, C.white);
+      ell(sd * ex + lx * 1.4, ey, er * big * 0.85, er * big, C.ink); circle(sd * ex + lx * 1.4 + er * 0.3, ey - er * 0.35, er * 0.32, C.white);
+    }
+    if (face === 'worry') for (const sd of [-1, 1]) line([[sd * ex - sd * er * 1.4, ey - er * 2.6], [sd * ex + sd * er * 1.2, ey - er * 1.9]], C.ink, r * 0.04);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = r * 0.045;
+    const my = r * 0.24;
+    if (face === 'wide') { ell(lx, my + r * 0.02, r * 0.07, r * 0.09, C.mouth); }
+    else if (face === 'worry') { ctx.beginPath(); ctx.moveTo(-r * 0.12 + lx, my + r * 0.03); ctx.quadraticCurveTo(-r * 0.04 + lx, my - r * 0.03, lx, my + r * 0.01); ctx.quadraticCurveTo(r * 0.06 + lx, my + r * 0.05, r * 0.12 + lx, my - r * 0.01); ctx.stroke(); }
+    else if (face === 'smug') { ctx.beginPath(); ctx.moveTo(-r * 0.1 + lx, my); ctx.quadraticCurveTo(r * 0.05 + lx, my + r * 0.07, r * 0.15 + lx, my - r * 0.06); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.arc(lx, my - r * 0.06, r * 0.11, Math.PI * 0.2, Math.PI * 0.8); ctx.stroke(); }
+  }
+  ctx.restore();
+  for (const i of empty) { const [sx, sy] = slot(i); bgTag('', sx, sy, ts * sc, { rot: rot + SL[i][2], dashed: true }); }
+  tags.forEach((tg, i) => { const [sx, sy] = slot(i); bgTag(tg, sx, sy, ts * sc, { rot: rot + SL[i][2], sc: tagSc[i] ?? 1 }); });
+  if (rh) { const [sx, sy] = slot(2); bgTag(rh, sx, sy, ts * sc, { rot: rot + SL[2][2], sc: tagSc[2] ?? 1 }); }
+  return { slot };
+}
+
+/** cyan-ringed lens (inside view) of yellow plasma with four drifting tagged red cells: A, B, A+B and one BARE cell (the
+ *  O-negative rewatch detail). r = radius px, t = scene clock (periodic drift), sc = pop-in, ring 0..1 = yellow flash ring */
+export function bgLens(x, y, r, { t = 0, sc = 1, ring = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 22, C.ink); circle(0, 0, r + 12, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+  ctx.fillStyle = BG_PLASMA; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+  for (let i = 0; i < 5; i++) rr(-r + rnd(i + 3) * r * 1.4 + Math.sin(t * 0.9 + i) * 10, -r * 0.85 + i * r * 0.42, r * 0.5, 12, 6), (ctx.fillStyle = BG_PLASMA_L), ctx.fill();
+  const P = [[-0.42, -0.3, ['A'], []], [0.42, -0.36, ['B'], []], [-0.36, 0.46, ['A', 'B'], []], [0.44, 0.44, [], [0, 1, 2]]];
+  P.forEach(([px, py, tg, em], i) => bgCell(px * r + Math.sin(t * 1.3 + i * 1.7) * r * 0.03, py * r + Math.cos(t * 1.1 + i) * r * 0.03, r * 0.24, { tags: tg, empty: em, face: 'n', rot: Math.sin(t * 0.9 + i) * 0.08 }));
+  ctx.restore();
+  ctx.restore();
+  if (ring > 0) hiRing(x, y, (r + 44) * sc, (r + 44) * sc, ring);
+}
+
+/** inside a vessel: the yellow PLASMA river (flat pale amber, lighter streaks flowing right) between pink vessel walls (top
+ *  edge at `top`, bottom wall from `bot` down). t = scene clock, speed = streak speed */
+export function bgPlasma(t, { top = 160, bot = 1150, speed = 1 } = {}) {
+  fillAll(BG_PLASMA);
+  for (let i = 0; i < 12; i++) {
+    const w = 160 + rnd(i + 1) * 160, span = W + 600, x = ((rnd(i + 7) * span + t * 90 * speed * (0.6 + rnd(i + 3))) % span) - 300;
+    rr(x, top + 40 + rnd(i + 11) * (bot - top - 80), w, 20, 10); ctx.fillStyle = i % 3 ? BG_PLASMA_L : BG_PLASMA_D; ctx.fill();
+  }
+  ctx.fillStyle = C.pinkDark; ctx.fillRect(-300, -300, W + 600, top + 300); ctx.fillStyle = C.pink; ctx.fillRect(-300, -300, W + 600, top + 286);
+  ctx.fillStyle = C.pinkDark; ctx.fillRect(-300, bot, W + 600, H + 600); ctx.fillStyle = C.pink; ctx.fillRect(-300, bot + 14, W + 600, H + 600);
+  for (let i = 0; i < 8; i++) { ell(((i * 167 + t * 20 * speed) % (W + 300)) - 150, top - 70 - (i % 2) * 40, 44, 16, C.pinkLight); ell(((i * 191 + 60 + t * 20 * speed) % (W + 300)) - 150, bot + 80 + (i % 2) * 50, 44, 16, C.pinkLight); }
+}
+
+/** Y-shaped antibody GUARD (graphic): navy Y with an ink rim, pincers at both arm tips (grab 0..1 closes them), a round face
+ *  at the fork. mood 'n' | 'angry' | 'puzzled'. ~260x300 px at s = 1, origin = the fork (face centre); arms point up
+ *  (rot turns it). look -1..1 moves the pupils. sc = pop-in */
+export function bgGuard(x, y, s = 1, { rot = 0, grab = 0, mood = 'n', look = 0, lookY = 0, sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const arms = [[[0, 0], [0, 150]], [[0, 0], [-82, -96]], [[0, 0], [82, -96]]];
+  for (const P of arms) line(P, C.ink, 58);
+  const op = 0.75 * (1 - clamp(grab)) + 0.12;
+  for (const sd of [-1, 1]) {
+    ctx.save(); ctx.translate(sd * 82, -96); ctx.rotate(sd * 0.7);
+    for (const k of [-1, 1]) { const a = -Math.PI / 2 + k * op; line([[0, 0], [Math.cos(a) * 50, Math.sin(a) * 50]], C.ink, 30); }
+    for (const k of [-1, 1]) { const a = -Math.PI / 2 + k * op; line([[0, 0], [Math.cos(a) * 50, Math.sin(a) * 50]], BG_GUARD, 16); }
+    ctx.restore();
+  }
+  for (const P of arms) line(P, BG_GUARD, 40);
+  line([[-10, 20], [-10, 140]], BG_GUARD_L, 9); line([[-14, -14], [-74, -84]], BG_GUARD_L, 9);
+  circle(0, 0, 56, C.ink); circle(0, 0, 49, BG_GUARD); ell(-20, -26, 14, 7, C.white + '44', -0.5);
+  const lx = look * 6, ly = lookY * 5;
+  for (const sd of [-1, 1]) { ell(sd * 18, -2, 13, 15, C.white); circle(sd * 18 + lx, 0 + ly, 7, C.ink); }
+  ctx.strokeStyle = C.white; ctx.lineWidth = 7;
+  if (mood === 'angry') for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 32, -26); ctx.lineTo(sd * 6, -16); ctx.stroke(); }
+  if (mood === 'puzzled') { ctx.beginPath(); ctx.moveTo(-30, -26); ctx.lineTo(-6, -22); ctx.stroke(); ctx.beginPath(); ctx.arc(18, -24, 12, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
+  if (mood === 'puzzled') { ell(2, 30, 7, 8, C.white); }
+  else { ctx.beginPath(); ctx.moveTo(-12, 30 + (mood === 'angry' ? 4 : 0)); ctx.quadraticCurveTo(0, mood === 'angry' ? 22 : 36, 12, 30 + (mood === 'angry' ? 4 : 0)); ctx.stroke(); }
+  ctx.restore();
+}
+
+/** clinic form on a clipboard (brown board, white sheet): grey abstract rows, "BLOOD TYPE" label + an empty ink box.
+ *  q 0..1 = a big red "?" pops in the box. ~440x580 px at s = 1. Returns the box centre (screen) */
+export function bgForm(x, y, s = 1, { q = 0, sc = 1, rot = 0 } = {}) {
+  const box = [x + 0 * s * sc, y + 150 * s * sc];
+  if (sc <= 0) return box;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc);
+  rr(-220, -290, 440, 580, 30); ctx.fillStyle = BR_WOOD_D; ctx.fill(); rr(-220, -290, 432, 572, 30); ctx.fillStyle = BR_WOOD; ctx.fill();
+  rr(-180, -232, 360, 486, 12); ctx.fillStyle = C.white; ctx.fill();
+  rr(-80, -316, 160, 70, 18); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-80, -316, 160, 26, [18, 18, 0, 0]); ctx.fillStyle = C.gum; ctx.fill();
+  for (let i = 0; i < 3; i++) { rr(-140, -180 + i * 62, 70, 16, 8); ctx.fillStyle = '#B9B2A6'; ctx.fill(); rr(-50, -172 + i * 62, 190, 6, 3); ctx.fillStyle = C.gumEdge; ctx.fill(); }
+  ctx.font = '900 44px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.letterSpacing = '1px';
+  ctx.fillText('BLOOD TYPE', 0, 44); ctx.letterSpacing = '0px';
+  rr(-120, 90, 240, 120, 16); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  if (q > 0) { ctx.save(); ctx.translate(0, 152); ctx.scale(bgEob(q), bgEob(q)); ctx.font = '900 104px Inter'; ctx.fillStyle = C.red; ctx.fillText('?', 0, 4); ctx.restore(); }
+  ctx.restore();
+  return box;
+}
+
+/** ballpoint pen (prop): tip at (x, y), body running up along rot (0 = straight up). ~250 px at s = 1 */
+export function bgPen(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-15, -46); ctx.lineTo(15, -46); ctx.lineTo(0, 0); ctx.closePath(); ctx.fillStyle = C.gumEdge; ctx.fill();
+  circle(0, -4, 5, C.ink);
+  rr(-17, -250, 34, 210, 14); ctx.fillStyle = C.shirt; ctx.fill(); rr(-17, -250, 12, 210, [14, 0, 0, 14]); ctx.fillStyle = C.shirtShade; ctx.fill();
+  rr(-19, -262, 38, 40, 12); ctx.fillStyle = C.ink; ctx.fill(); rr(12, -250, 8, 90, 4); ctx.fill();
+  ctx.restore();
+}
+
+/** blood bag (flat): pale bag with a hanger hole, red blood inside, a white label with `label` text, two ports + a short tube.
+ *  ~270x420 px at s = 1, origin = bag centre. sc = pop-in, swing = small sway (rad) */
+export function bgBloodBag(x, y, s = 1, { label = '?', sc = 1, swing = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y - 190 * s * sc); ctx.rotate(swing); ctx.translate(0, 190 * s * sc); ctx.scale(s * sc, s * sc);
+  rr(-140, -170, 280, 340, 56); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-130, -160, 260, 320, 48); ctx.fillStyle = C.gum; ctx.fill();
+  ctx.save(); rr(-130, -160, 260, 320, 48); ctx.clip(); ctx.fillStyle = BG_RBC_D; ctx.fillRect(-140, -96, 280, 270); ctx.fillStyle = C.red; ctx.fillRect(-140, -84, 280, 270); ctx.restore();
+  ell(-80, -40, 14, 60, C.white + '55');
+  circle(0, -188, 22, C.gumEdge); circle(0, -188, 11, C.bg);
+  rr(-82, -40, 164, 130, 16); ctx.fillStyle = C.white; ctx.fill();
+  ctx.font = `900 ${label.length > 2 ? 58 : 84}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(label, 0, 28);
+  for (const px of [-50, 50]) { rr(px - 14, 162, 28, 44, 6); ctx.fillStyle = C.gumEdge; ctx.fill(); }
+  ctx.beginPath(); ctx.moveTo(-50, 204); ctx.quadraticCurveTo(-60, 250, -20, 262); ctx.strokeStyle = C.red; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.restore();
+}
+
+/** police-lineup wall (real world): pale wall with ink height lines (no numbers) and a floor from `floor` down */
+export function bgLineupWall(floor = 1080) {
+  fillAll(BG_WALL);
+  ctx.save(); ctx.globalAlpha = 0.28;
+  for (let y = floor - 90, i = 0; y > 150; y -= 90, i++) { ctx.fillStyle = C.ink; ctx.fillRect(-300, y - (i % 2 ? 3 : 5), W + 600, i % 2 ? 6 : 10); }
+  ctx.restore();
+  ctx.fillStyle = C.floor; ctx.fillRect(-300, floor, W + 600, H + 600); ctx.fillStyle = '#D6CDB9'; ctx.fillRect(-300, floor, W + 600, 14);
+}
+
+/** small air-ambulance helicopter (graphic, facing left): yellow body with an ink rim, sky window, green cross on a white
+ *  disc, tail boom, skids, rotor blur (t). ~280x170 px at s = 1. sc = pop-in */
+export function bgHeli(x, y, s = 1, { t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  rr(40, -22, 150, 26, 12); ctx.fillStyle = C.ink; ctx.fill(); rr(44, -18, 142, 18, 9); ctx.fillStyle = C.yellow; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(170, -12); ctx.lineTo(196, -60); ctx.lineTo(212, -60); ctx.lineTo(200, -4); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+  line([[-60, 70], [70, 70]], C.ink, 10); line([[-30, 40], [-36, 70]], C.ink, 8); line([[40, 40], [46, 70]], C.ink, 8);
+  ell(0, 0, 96, 58, C.ink); ell(0, 0, 88, 50, C.yellow);
+  ctx.beginPath(); ctx.moveTo(-84, -4); ctx.quadraticCurveTo(-70, -44, -26, -44); ctx.lineTo(-26, -4); ctx.closePath(); ctx.fillStyle = C.sky; ctx.fill();
+  circle(26, 4, 26, C.white); rr(19, -14, 14, 36, 3); ctx.fillStyle = C.leaf; ctx.fill(); rr(8, -3, 36, 14, 3); ctx.fill();
+  line([[0, -58], [0, -74]], C.ink, 12);
+  const bl = 150 * (0.55 + 0.45 * Math.abs(Math.sin(t * 25)));
+  line([[-bl, -78], [bl, -78]], C.ink, 10);
+  ctx.restore();
+}
+
+/** round "next" badge: white disc + ink ring with a mini fingertip and a splinter in it. ~200 px at s = 1. sc = pop-in */
+export function bgSplinterBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.rotate(Math.sin(t * 3) * 0.04);
+  circle(0, 0, 100, C.ink); circle(0, 0, 88, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 88, 0, TAU); ctx.clip();
+  ctx.save(); ctx.rotate(-0.5); rr(-50, -40, 200, 140, 60); ctx.fillStyle = C.skin; ctx.fill(); rr(-50, 50, 200, 50, [0, 0, 60, 60]); ctx.fillStyle = C.skinShade; ctx.fill(); ctx.restore();
+  ctx.restore();
+  bgSplinter(-20, -10, 0.5, -0.5 + Math.PI * 1.15);
+  ctx.restore();
+}
+
+/** CHAT PHONE (front): ink phone, white screen, navy header with a friend avatar (skin, brown hair, "?" brows) + the name; one
+ *  grey incoming bubble; an outgoing video card (a red bead + an A tag + play) that slides up at slide 0..1; SENT ✓ at sent
+ *  0..1; ring 0..1 = yellow ring round the name. ~560x980 px at s = 1, origin = centre */
+export function bgChatPhone(x, y, s = 1, { name = 'NO IDEA', slide = 1, sent = 0, ring = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-280, -490, 560, 980, 70); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-250, -456, 500, 912, 46); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(-250, -456, 500, 912, 46); ctx.clip();
+  ctx.fillStyle = C.pants; ctx.fillRect(-250, -456, 500, 170);
+  circle(-170, -366, 52, C.white); circle(-170, -360, 44, C.skin); ell(-170, -392, 44, 22, C.pot);
+  for (const sd of [-1, 1]) circle(-170 + sd * 15, -356, 5, C.ink);
+  line([[-180, -336], [-160, -336]], C.mouth, 5);
+  ctx.font = '900 40px Inter'; ctx.letterSpacing = '1px'; ctx.fillStyle = C.white; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(name, -100, -366); ctx.letterSpacing = '0px';
+  rr(-220, -240, 300, 90, 40); ctx.fillStyle = '#E4E1DA'; ctx.fill();
+  line([[-190, -206], [30, -206]], '#B9B2A6', 12); line([[-190, -178], [-40, -178]], '#B9B2A6', 12);
+  const sl = clamp(slide);
+  if (sl > 0) {
+    const cy = lerp(520, 40, bgEob(sl));
+    rr(-60, cy - 150, 290, 300, 34); ctx.fillStyle = C.shirt; ctx.fill();
+    rr(-40, cy - 130, 250, 200, 22); ctx.fillStyle = BG_PLASMA; ctx.fill();
+    circle(40, cy - 30, 46, BG_RBC_D); circle(40, cy - 30, 40, C.red); ell(26, cy - 46, 10, 6, C.white + 'CC', -0.6);
+    bgTag('A', 150, cy - 40, 0.62, { rot: 0.15 });
+    line([[-30, cy + 104], [150, cy + 104]], C.white, 12);
+  }
+  ctx.restore();
+  ctx.restore();
+  if (ring > 0) hiRing(x + 10 * s * sc, y - 366 * s * sc, 228 * s * sc, 70 * s * sc, ring);
+  if (sent > 0) { pill('SENT', x + 60 * s * sc, y + 250 * s * sc, 40 * s, C.yellow, C.ink, bgEob(sent) * sc); checkMark(x + 190 * s * sc, y + 250 * s * sc, 0.55 * s, bgEob(sent) * sc); }
+}
+
+/** a cell "pop" (schematic, no gore): 8 round red fragments fly out from (x, y) and fade, plus a white ring. p 0..1 */
+export function bgPop(x, y, r, p) {
+  if (p <= 0 || p >= 1) return;
+  const e = 1 - Math.pow(1 - p, 3);
+  ctx.save(); ctx.globalAlpha = 1 - p;
+  ctx.beginPath(); ctx.arc(x, y, r * (0.6 + 0.9 * e), 0, TAU); ctx.lineWidth = 16 * (1 - p) + 2; ctx.strokeStyle = C.white; ctx.stroke();
+  for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + 0.3, d = r * (0.3 + 1.1 * e); circle(x + Math.cos(a) * d, y + Math.sin(a) * d, r * 0.16 * (1 - 0.5 * p), i % 2 ? C.red : BG_RBC_D); }
+  ctx.restore();
+}
+// ═════════════════════════ END BLOOD TYPE SET ═════════════════════════

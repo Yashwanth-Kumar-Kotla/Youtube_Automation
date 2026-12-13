@@ -1,0 +1,66 @@
+{
+ "title": "What Does Your Blood Type Actually Mean?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "NHS Blood and Transplant, 'What makes O negative universal?' (checked 2026-12-13): 'Individuals with blood type A have A antigens, while those with blood type B have B antigens'; 'If you have the Rh D antigen, your blood type is positive'; O negative red cells have 'no A or B antigens and no Rh D antigen', so the blood 'can be given to anyone safely in an emergency', 'That's why air ambulances carry it on board'; if a patient has antibodies against an antigen in a transfusion, 'their antibodies will attack those foreign blood cells and break them down' (lines 2, 4-6, 8-10; pays off the teeth video's tease 'One can go to almost anyone'): https://www.blood.co.uk/news-and-campaigns/the-donor/latest-stories/what-makes-o-negative-universal/",
+  "NHS, 'Blood groups' (checked 2026-12-13): A has A antigens and anti-B antibodies in the plasma, B has B antigens and anti-A, O has neither antigen but both antibodies, AB has both antigens and no antibodies; RhD antigen present = RhD positive, absent = RhD negative; 'In most cases, O RhD negative blood (O-) can safely be given to anyone' (line 2 'almost anyone'; line 8: your plasma attacks the A or B tags you lack; line 10 answer). Anti-RhD antibodies are not natural (they follow transfusion or pregnancy), so line 8 names only A and B: https://www.nhs.uk/tests-and-treatments/blood-groups/",
+  "Cleveland Clinic, 'Blood Types' (checked 2026-12-13): 'Antigens are markers, like a nametag, which let your immune system know if a specific antigen belongs in your body' (line 4 'name tags'); the Rh factor is 'a protein' (line 6 'one more tag'); 'A universal donor is someone with O negative (O-) blood'; AB positive is the universal recipient (red cells; description only): https://my.clevelandclinic.org/health/articles/21213-blood-types",
+  "American Red Cross, 'O Blood Type' (via search excerpts, checked 2026-12-13): 'The universal red cell donor has Type O negative blood'; 'O negative blood type can only receive O negative blood'; 'only 7% of the population have type O negative blood' (description only): https://www.redcrossblood.org/donate-blood/blood-types/o-blood-type.html",
+  "Tease (next video, BACKLOG #11 splinter): Cleveland Clinic health essentials, 'How to remove a splinter and when to call the doctor': 'Very small, shallow splinters that aren't causing discomfort may work their way out on their own as your skin naturally sheds' (https://health.clevelandclinic.org/how-to-remove-a-splinter-and-when-to-call-the-doctor); ASSH (American Society for Surgery of the Hand), 'Ask a Doctor: Splinters, Slivers, and Foreign Bodies': a superficial foreign body 'can potentially come out on its own... it eventually spits, in which the skin pushes it out as it grows' (line 12 'Your skin can spit them out'): https://assh.org/handcare/blog/ask-a-doctor-splinters-slivers-and-foreign-bodies"
+ ],
+ "lines": [
+  {
+   "text": "What does your blood type actually mean?",
+   "caps": "WHAT DOES *YOUR | *BLOOD TYPE | ACTUALLY *MEAN?"
+  },
+  {
+   "text": "One type can go to almost anyone. O, or AB? Guess.",
+   "caps": "ONE *TYPE | CAN *GO | TO ALMOST *ANYONE | *O, OR AB? | *GUESS"
+  },
+  {
+   "text": "Ever been asked your blood type and had no clue?",
+   "caps": "EVER BEEN *ASKED | YOUR BLOOD *TYPE | AND HAD *NO | *CLUE?"
+  },
+  {
+   "text": "Your red cells wear tiny name tags.",
+   "caps": "YOUR RED *CELLS | WEAR *TINY | NAME *TAGS"
+  },
+  {
+   "text": "Tag A means type A, tag B means type B.",
+   "caps": "TAG *A | MEANS TYPE *A | TAG *B | MEANS TYPE *B"
+  },
+  {
+   "text": "Both? You're AB. Neither? You're O.",
+   "caps": "BOTH? YOU'RE *AB | NEITHER? YOU'RE *O"
+  },
+  {
+   "text": "Plus or minus? That's one more tag.",
+   "caps": "PLUS OR *MINUS? | THAT'S *ONE | MORE *TAG"
+  },
+  {
+   "text": "But here's the twist: your plasma attacks A or B tags you lack.",
+   "caps": "*BUT HERE'S | THE *TWIST | YOUR PLASMA *ATTACKS | *A OR B | TAGS YOU *LACK"
+  },
+  {
+   "text": "Get the wrong type? It's war.",
+   "caps": "GET THE *WRONG | TYPE? IT'S *WAR"
+  },
+  {
+   "text": "Answer: O negative. None of those tags to attack.",
+   "caps": "ANSWER: *O NEGATIVE | *NONE OF THOSE | TAGS TO *ATTACK"
+  },
+  {
+   "text": "Send this to whoever doesn't know their type.",
+   "caps": "*SEND THIS | TO *WHOEVER | DOESN'T *KNOW | THEIR *TYPE"
+  },
+  {
+   "text": "Next Body File: splinters. Your skin can spit them out.",
+   "caps": "NEXT BODY *FILE | *SPLINTERS | YOUR *SKIN | CAN *SPIT | THEM *OUT"
+  }
+ ]
+}
