@@ -1,0 +1,59 @@
+{
+ "title": "What Happens When You Get a Splinter?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic health essentials, 'How to remove a splinter and when to call the doctor' (checked 2026-12-13): 'Common culprits include organic sources, like wood and thorns, or shards of inorganic materials, like glass or metal' (line 2 options); 'Very small, shallow splinters that aren't causing discomfort may work their way out on their own as your skin naturally sheds' (lines 4-5, pays off the blood-type video's tease 'Your skin can spit them out'); organic splinters 'can become infected more easily than something like glass or metal' (line 8 answer); see a doctor if the splinter is deep or hard to reach, under a fingernail or near the eye, or shows signs of infection ('redness, swelling or pus'), or if tetanus shots aren't up to date (line 9 + description): https://health.clevelandclinic.org/how-to-remove-a-splinter-and-when-to-call-the-doctor",
+  "Cleveland Clinic, 'Skin' (checked 2026-12-13): 'These new cells replace the approximately 40,000 old skin cells that your body sheds every day'; 'You have new skin every 30 days' (line 5 'about forty thousand cells a day'): https://my.clevelandclinic.org/health/body/10978-skin",
+  "Seattle Children's Hospital, 'Skin Foreign Object (Sliver)' (checked 2026-12-13): 'Tiny, pain-free slivers near the skin surface can be left in. They will slowly work their way out with normal shedding of the skin'; 'Sometimes, the body also will reject them by forming a little pimple' (line 6 re-hook 'build a tiny pimple and spit it out', hedged 'can'): https://www.seattlechildrens.org/conditions/a-z/skin-foreign-object",
+  "ASSH (American Society for Surgery of the Hand), 'Ask a Doctor: Splinters, Slivers, and Foreign Bodies' (via search excerpts, page did not render on fetch, checked 2026-12-13): a superficial foreign body can come out on its own, which the article calls 'spitting'; deeper ones can sit for years and are either worked out or walled off by tissue (lines 6-7): https://assh.org/handcare/blog/ask-a-doctor-splinters-slivers-and-foreign-bodies",
+  "American Family Physician 2003;67(12):2557, 'Splinter Removal' (PubMed 12825845, checked 2026-12-13): wood splinters 'are considered highly inflammatory, whereas glass, metal, and plastic are relatively inert materials'; Table 1: wood = severe reaction, 'infection, inflammatory reaction from oils and resins', metal/uncontaminated glass = mild reaction, encapsulation; retained splinters can become 'encapsulated by granulomatous or scar tissue' (line 7 'walled off by tissue', line 8 answer 'wood'): https://www.aafp.org/pubs/afp/issues/2003/0615/p2557.html",
+  "Tease (next video, BACKLOG #12 stop blinking): NHS, 'Dry eyes' (checked 2026-12-13): dry eye symptoms include eyes that are 'more watery than normal'; more likely if 'you look at computer screens for a long time without a break' (line 10 'Dry eyes can water'): https://www.nhs.uk/conditions/dry-eyes/ ; UCLA Health, 'What causes dry eye': 'A normal blink rate is between 12 and 15 blinks per minute. This rate is greatly reduced the longer a person looks at a digital screen, causing eyes to dry' (description): https://www.uclahealth.org/news/article/what-causes-dry-eye-and-what-can-be-done-prevent-it"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you get a splinter?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *GET | A *SPLINTER?"
+  },
+  {
+   "text": "Wood or glass: which is worse to leave in? Guess.",
+   "caps": "WOOD OR *GLASS? | WHICH IS *WORSE | TO *LEAVE IN? | *GUESS"
+  },
+  {
+   "text": "Ever grabbed an old railing and felt that sting?",
+   "caps": "EVER *GRABBED | AN OLD *RAILING | AND *FELT | THAT *STING?"
+  },
+  {
+   "text": "A tiny, shallow one may work its way out on its own,",
+   "caps": "A *TINY | *SHALLOW ONE | MAY *WORK | ITS WAY *OUT | ON ITS *OWN"
+  },
+  {
+   "text": "carried out as your skin sheds about forty thousand cells a day.",
+   "caps": "*CARRIED OUT | AS YOUR *SKIN | *SHEDS ABOUT | FORTY *THOUSAND | *CELLS A DAY"
+  },
+  {
+   "text": "But here's the wild part: your body can build a tiny pimple and spit it out.",
+   "caps": "*BUT HERE'S | THE *WILD PART | YOUR *BODY | CAN *BUILD | A TINY *PIMPLE | AND *SPIT | IT *OUT"
+  },
+  {
+   "text": "Deeper ones can get walled off by tissue instead.",
+   "caps": "*DEEPER ONES | CAN GET *WALLED | OFF BY *TISSUE | *INSTEAD"
+  },
+  {
+   "text": "Answer: wood. It's more likely to inflame and get infected.",
+   "caps": "ANSWER: *WOOD | IT'S MORE *LIKELY | TO *INFLAME | AND GET *INFECTED"
+  },
+  {
+   "text": "Deep, under a nail, or infected? See a doctor.",
+   "caps": "*DEEP, UNDER | A *NAIL | OR *INFECTED? | SEE A *DOCTOR"
+  },
+  {
+   "text": "Next Body File: stop blinking. Dry eyes can water.",
+   "caps": "NEXT BODY *FILE | STOP *BLINKING | DRY *EYES | CAN *WATER"
+  }
+ ]
+}

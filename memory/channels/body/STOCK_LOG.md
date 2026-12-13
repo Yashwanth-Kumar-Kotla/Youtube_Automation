@@ -154,3 +154,4 @@
 - 2026-12-13 04:02 · 2026-12-13-body-01 added · conf 0.7 · question+swallowed-or-made-source-guess · What happens if you hold in a fart?
 - 2026-12-13 04:10 · 2026-12-13-body-02 added · conf 0.7 · question+who-gives-the-order-guess · What happens when your teeth chatter in the cold?
 - 2026-12-13 04:22 · 2026-12-13-body-03 added · conf 0.7 · question+letter-pick-guess · What does your blood type actually mean?
+- 2026-12-13 13:24 · 2026-12-13-body-04 added · conf 0.7 · question+which-is-worse-material-guess · What happens when you get a splinter?

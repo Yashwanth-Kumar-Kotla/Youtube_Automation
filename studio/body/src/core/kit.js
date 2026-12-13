@@ -13160,3 +13160,195 @@ export function bgPop(x, y, r, p) {
   ctx.restore();
 }
 // ═════════════════════════ END BLOOD TYPE SET ═════════════════════════
+
+// ═════════════════════════ SPLINTER SET (2026-12-13-body-4 "get a splinter") ═════════════════════════
+// Prefix sl. Weathered wooden railing (macro + porch), wood splinter + glass shard props, a skin cross-section with a
+// rising cell "conveyor" (shedding flakes), pimple that spits a splinter out, a tissue capsule, inflammation + germs,
+// a hand gripping a rail, and the "stop blinking" end-card eye badge.
+const SL_RT = '#C2AE90', SL_RF = '#A08A6C', SL_RD = '#806C52', SL_RG = '#6C5A44';     // weathered rail: top, face, dark, grain
+const SL_W = '#C08E58', SL_WD = '#8E6238', SL_WL = '#DDB27E';                         // fresh splinter wood
+const SL_DEAD = '#F2D3BE', SL_CELL = '#E8B89A', SL_CELL_D = '#D49C7E', SL_HOUSE = '#DCE7EC', SL_HOUSE_D = '#C5D5DD';
+const SL_GL = '#DDF2F8', SL_GL_D = '#9CCFE0';
+
+/** weathered wooden plank (side view, slightly from above): lighter top face (topH px), grey-brown front face down to
+ *  top + h, grain lines, two cracks, a knot and a nail head. Spans x0..x1. seed shifts the grain */
+export function slRail(x0, x1, top, h, { topH = 46, seed = 0, nail = true } = {}) {
+  ctx.save();
+  ctx.fillStyle = SL_RF; ctx.fillRect(x0, top, x1 - x0, h);
+  ctx.fillStyle = SL_RD; ctx.fillRect(x0, top + h - 22, x1 - x0, 22);
+  ctx.fillStyle = SL_RT; ctx.fillRect(x0, top - topH, x1 - x0, topH);
+  ctx.fillStyle = '#D3C2A6'; ctx.fillRect(x0, top - topH, x1 - x0, 8);
+  ctx.fillStyle = SL_RD; ctx.fillRect(x0, top - 6, x1 - x0, 6);
+  ctx.beginPath(); ctx.rect(x0, top, x1 - x0, h - 22); ctx.clip();
+  ctx.lineCap = 'round';
+  for (let k = 0; k < 6; k++) {
+    const y0 = top + 26 + k * (h - 60) / 5;
+    ctx.beginPath();
+    for (let x = x0; x <= x1; x += 24) { const y = y0 + Math.sin(x * 0.006 + k * 1.7 + seed) * 10 + Math.sin(x * 0.019 + k + seed) * 4; x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.strokeStyle = SL_RG; ctx.lineWidth = k % 2 ? 4 : 6; ctx.stroke();
+  }
+  const kx = x0 + (x1 - x0) * (0.22 + 0.1 * Math.sin(seed)), ky = top + h * 0.55;
+  ell(kx, ky, 46, 24, SL_RD); ell(kx, ky, 26, 12, SL_RG);
+  for (const [cx, len] of [[x0 + (x1 - x0) * 0.62, 190], [x0 + (x1 - x0) * 0.08, 120]]) line([[cx, top + 30], [cx + len * 0.6, top + 42], [cx + len, top + 36]], '#5A4A38', 6);
+  ctx.restore();
+  if (nail) { const nx = x0 + (x1 - x0) * 0.84; circle(nx, top + h * 0.4, 15, '#6E6A64'); circle(nx - 4, top + h * 0.4 - 4, 6, '#A9A59D'); }
+}
+
+/** wood splinter (prop, flat): thin tapered sliver, blunt end at the origin, sharp tip along +x after rot. len x w px,
+ *  two grain lines + a light edge. a = alpha */
+export function slSplinter(x, y, len, w, rot = 0, a = 1) {
+  if (a <= 0 || len <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(rot);
+  const P = (k) => { ctx.beginPath(); ctx.moveTo(-4 * k, -w / 2 * k); ctx.lineTo(len * 0.55, -w * 0.42 * k); ctx.lineTo(len + 6 * (k - 1), 0); ctx.lineTo(len * 0.6, w * 0.5 * k); ctx.lineTo(-4 * k, w / 2 * k); ctx.lineTo(4 * k, 0); ctx.closePath(); };
+  P(1.18); ctx.fillStyle = SL_WD; ctx.fill(); P(1); ctx.fillStyle = SL_W; ctx.fill();
+  line([[2, -w * 0.32], [len * 0.62, -w * 0.25]], SL_WL, Math.max(2, w * 0.14));
+  line([[10, w * 0.05], [len * 0.7, 0]], SL_WD, Math.max(2, w * 0.1));
+  line([[16, w * 0.28], [len * 0.45, w * 0.24]], SL_WD, Math.max(1.5, w * 0.08));
+  ctx.restore();
+}
+
+/** glass shard (prop, flat): pale glassy triangle-ish sliver with a darker edge and two white glints. ~len px long */
+export function slShard(x, y, len, rot = 0, a = 1) {
+  if (a <= 0 || len <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(rot); ctx.lineJoin = 'round';
+  const k = len / 100;
+  ctx.beginPath(); ctx.moveTo(-10 * k, -20 * k); ctx.lineTo(60 * k, -26 * k); ctx.lineTo(100 * k, 2 * k); ctx.lineTo(40 * k, 24 * k); ctx.lineTo(-6 * k, 16 * k); ctx.closePath();
+  ctx.lineWidth = Math.max(3, 6 * k); ctx.strokeStyle = SL_GL_D; ctx.stroke(); ctx.fillStyle = SL_GL; ctx.fill();
+  line([[4 * k, -10 * k], [54 * k, -16 * k]], C.white, Math.max(2, 6 * k)); line([[62 * k, 6 * k], [80 * k, 2 * k]], C.white, Math.max(2, 4 * k));
+  ctx.restore();
+}
+
+/** porch background (real world): pale house siding with board lines, a window (top left) and a porch post at postX */
+export function slPorchBg({ postX = 940, winX = 140, winY = 260 } = {}) {
+  fillAll(SL_HOUSE);
+  for (let y = -300; y < H + 300; y += 64) { ctx.fillStyle = SL_HOUSE_D; ctx.fillRect(-300, y, W + 600, 8); }
+  if (winX != null) { rr(winX - 150, winY - 140, 300, 280, 10); ctx.fillStyle = C.white; ctx.fill(); rr(winX - 128, winY - 118, 256, 236, 6); ctx.fillStyle = C.sky; ctx.fill();
+    line([[winX, winY - 118], [winX, winY + 118]], C.white, 14); line([[winX - 128, winY], [winX + 128, winY]], C.white, 14); }
+  if (postX != null) { ctx.fillStyle = SL_RF; ctx.fillRect(postX - 50, -300, 100, H + 600); ctx.fillStyle = SL_RD; ctx.fillRect(postX + 26, -300, 24, H + 600); }
+}
+
+/** solid porch parapet: vertical weathered boards from the rail down past the frame bottom, capped by slRail at top */
+export function slParapet(top, { x0 = -300, x1 = W + 300, railH = 70, seed = 2 } = {}) {
+  ctx.fillStyle = SL_RD; ctx.fillRect(x0, top, x1 - x0, H + 600);
+  for (let x = x0 - (x0 % 120); x < x1; x += 120) { rr(x + 8, top + railH, 104, H + 600, 6); ctx.fillStyle = SL_RF; ctx.fill(); line([[x + 40, top + railH + 40], [x + 46, top + railH + 400]], SL_RG, 4); }
+  slRail(x0, x1, top, railH, { topH: 34, seed, nail: false });
+}
+
+/** fingers curled over the front of a rail (draw AFTER the rail, at the hero's hand): four rounded skin fingertips.
+ *  (x, y) = the rail's top edge under the hand, s = hero scale, a = 0..1 */
+export function slGrip(x, y, s = 1, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.scale(s, s);
+  for (let i = 0; i < 4; i++) { const fx = -36 + i * 24; rr(fx - 12, -14, 24, 44 - Math.abs(i - 1.5) * 6, 12); ctx.fillStyle = C.skin; ctx.fill(); line([[fx - 10, 6], [fx + 10, 6]], C.skinShade, 3); }
+  ctx.restore();
+}
+
+/** skin cross-section (inside view, flat): air on top, a pale dead layer + rows of living cells that rise like a slow
+ *  conveyor (flow = rows travelled; top rows flake off and drift away), pink dermis with a red vessel. Panel w x h centred
+ *  at (cx, cy); round: true = circular lens (radius w/2) with an ink + cyan ring. o = {
+ *   flow (rows travelled, animate with t), spl: { x, y, len, rot, kind 'wood' | 'glass', out 0..1 (spat out: flies up +
+ *   spins, drawn unclipped) } (local px, y measured from the surface down), pimple 0..1 (pink dome swells round the
+ *   splinter end), wall 0..1 (cyan tissue capsule wraps the splinter), inflame 0..1 (flat red swelling rings), germs 0..1
+ *   (3 cartoon germs pop in round it), surfK (surface height as a fraction of h, default 0.24), epi (epidermis px,
+ *   default h*0.36), vy (local y of the red vessel), bare (no ink frame, square clip: full-bleed / split screens), air, sc, t }
+ *  Returns { surf (screen y of the surface), sx, sy (screen point of the splinter's middle) } */
+export function slSkinSec(cx, cy, w, h, o = {}) {
+  const { flow = 0, spl = null, pimple = 0, wall = 0, inflame = 0, germs = 0, round = false, bare = false, sc = 1, t = 0, air = C.bg, surfK = 0.24, epi = null, vy: vyO = null } = o;
+  const top = -h / 2, surf = top + h * surfK, derm = surf + (epi ?? h * 0.36), RH = 44, CW = 74;
+  const sp = spl ? { x: 0, y: 60, len: 160, rot: 0, kind: 'wood', out: 0, ...spl } : null;
+  const mid = sp ? [sp.x + Math.cos(sp.rot) * sp.len / 2, surf + sp.y + Math.sin(sp.rot) * sp.len / 2] : [0, surf];
+  const res = { surf: cy + surf * sc, sx: cx + mid[0] * sc, sy: cy + mid[1] * sc };
+  if (sc <= 0) return res;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc);
+  const clipP = () => { ctx.beginPath(); if (round) ctx.arc(0, 0, w / 2, 0, TAU); else if (bare) ctx.rect(-w / 2, top, w, h); else ctx.roundRect(-w / 2, top, w, h, 38); };
+  if (bare) {} else if (!round) { rr(-w / 2 - 10, top - 10, w + 20, h + 20, 46); ctx.fillStyle = C.ink; ctx.fill(); }
+  else { circle(0, 0, w / 2 + 22, C.ink); circle(0, 0, w / 2 + 14, C.cyan); circle(0, 0, w / 2 + 4, C.ink); }
+  ctx.save(); clipP(); ctx.clip();
+  ctx.fillStyle = air; ctx.fillRect(-w / 2 - 20, top - 20, w + 40, h + 40);
+  // dermis
+  ctx.fillStyle = C.pinkLight; ctx.fillRect(-w / 2 - 20, derm - 10, w + 40, h);
+  ctx.strokeStyle = C.pink; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  for (let k = 0; k < 3; k++) { const y0 = derm + 70 + k * 60; ctx.beginPath(); for (let x = -w / 2 - 20; x <= w / 2 + 20; x += 20) { const y = y0 + Math.sin(x * 0.02 + k * 2) * 12; x === -w / 2 - 20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); }
+  const vy = vyO ?? top + h * 0.9; line([[-w / 2 - 20, vy], [w / 2 + 20, vy]], PC_RED_D, 50); line([[-w / 2 - 20, vy], [w / 2 + 20, vy]], C.red, 36);
+  for (let k = 0; k < 6; k++) { const x = -w / 2 + (((t * 0.12 + k / 6) % 1) * (w + 60)) - 30; ell(x, vy, 16, 9, PC_RED_D); }
+  // living epidermis (back fill) + cell rows rising
+  ctx.fillStyle = SL_CELL_D; ctx.fillRect(-w / 2 - 20, surf, w + 40, derm - surf);
+  const f = ((flow % 1) + 1) % 1, base = Math.floor(flow), nRows = Math.ceil((derm - surf) / RH) + 3;
+  for (let k = -1; k < nRows; k++) {
+    const y = derm - RH * (k + f) - RH / 2, id = base + k + 1000;
+    const off = (id % 2) * CW / 2;
+    const dead = clamp((surf + RH * 3 - y) / (RH * 3));           // 0 deep .. 1 at the surface
+    const lift = (surf - y) / (RH * 1.3);                           // > 0: flaking off
+    for (let i = -1; i < Math.ceil(w / CW) + 1; i++) {
+      let x = -w / 2 + i * CW + off + CW / 2, yy = y, rot = 0, a = 1;
+      const ch = lerp(RH - 8, 16, dead);
+      if (lift > 0) { const r = rnd(id * 13 + i * 7); if (r > 0.55 + 0.4 * 0) { x += (r - 0.5) * 160 * lift; yy -= 70 * lift + 30 * r * lift; rot = (r - 0.5) * 1.6 * lift; a = clamp(1 - lift * 0.8); } else a = clamp(1 - lift * 1.6); }
+      if (a <= 0) continue;
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(x, yy); ctx.rotate(rot);
+      rr(-CW / 2 + 4, -ch / 2, CW - 8, ch, Math.min(14, ch / 2)); ctx.fillStyle = dead > 0.5 ? SL_DEAD : SL_CELL; ctx.fill();
+      if (dead < 0.6) circle(0, 0, 7, C.skinShade);
+      ctx.restore();
+    }
+  }
+  // wavy base line between epidermis and dermis
+  ctx.beginPath(); for (let x = -w / 2 - 20; x <= w / 2 + 20; x += 10) { const y = derm + Math.sin(x * 0.03) * 10; x === -w / 2 - 20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+  ctx.strokeStyle = C.pink; ctx.lineWidth = 10; ctx.stroke();
+  // inflammation: flat red rings swelling round the splinter (no glow)
+  if (inflame > 0 && sp) {
+    const q = clamp(inflame), p = 1 + 0.05 * Math.sin(t * 6);
+    ctx.save(); ctx.globalAlpha = 0.35 * q; ell(mid[0], mid[1], (sp.len * 0.75 + 40) * p * q, (90 * q + 30) * p, C.red, sp.rot); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.5 * q; ell(mid[0], mid[1], (sp.len * 0.6 + 10) * p * q, (55 * q + 16) * p, C.red, sp.rot); ctx.restore();
+  }
+  // tissue capsule (drawn behind the splinter)
+  if (wall > 0 && sp) {
+    const q = clamp(wall), rx = sp.len / 2 + 46, ry = 58;
+    ctx.save(); ctx.globalAlpha = 0.45 * q; ell(mid[0], mid[1], rx, ry, C.white, sp.rot); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(mid[0], mid[1], rx, ry, sp.rot, -Math.PI / 2, -Math.PI / 2 + TAU * q);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 20; ctx.lineCap = 'round'; ctx.stroke(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 12; ctx.stroke();
+  }
+  // pimple dome (surface bulges up round the splinter's outer end)
+  if (pimple > 0 && sp) {
+    const q = clamp(pimple), px = sp.x, R = 120 * q;
+    ell(px, surf, R + 8, R * 0.9 + 8, C.pink); ell(px, surf, R, R * 0.9, C.pinkLight);
+    ell(px - R * 0.35, surf - R * 0.45, R * 0.22, R * 0.12, C.white, -0.5);
+    ctx.save(); ctx.globalAlpha = 0.5 * q; ell(px, surf + 50, R * 1.1, 70 * q, C.pink); ctx.restore();
+  }
+  if (sp && sp.out <= 0) drawSlItem(sp, surf);
+  ctx.restore();   // clip
+  if (sp && sp.out > 0) {   // spat out: flies up out of the panel, spinning
+    const u = clamp(sp.out), fx = sp.x + 120 * u, fy = surf + sp.y - 520 * u + 260 * u * u;
+    drawSlItem({ ...sp, x: fx, y: fy - surf, rot: sp.rot - 2.6 * u }, surf);
+  }
+  if (germs > 0 && sp) for (let i = 0; i < 3; i++) {
+    const g = clamp(germs * 3 - i), an = -2.4 + i * 1.2 + Math.sin(t * 2 + i) * 0.1;
+    bacterium(mid[0] + Math.cos(an) * (sp.len * 0.55 + 40), mid[1] + Math.sin(an) * 70 + 10, 0.42, an + Math.PI, t + i, eob_sl(g));
+  }
+  if (!round && !bare) { rr(-w / 2, top, w, h, 38); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  ctx.restore();
+  return res;
+}
+const eob_sl = (t) => { if (t <= 0) return 0; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+function drawSlItem(sp, surf) {
+  if (sp.kind === 'glass') slShard(sp.x, surf + sp.y, sp.len, sp.rot);
+  else slSplinter(sp.x, surf + sp.y, sp.len, Math.max(14, sp.len * 0.13), sp.rot);
+}
+
+/** big index fingertip lying flat (side view): tip cap at (tx, ty) pointing RIGHT, pad facing down, finger runs off left.
+ *  Wraps pcFinger (mirrored). s = scale (tip radius 105*s) */
+export function slFinger(tx, ty, s = 1, { len = 1400 } = {}) {
+  ctx.save(); ctx.translate(tx, ty); ctx.scale(-1, 1);
+  pcFinger(0, 0, s, 0, { len });
+  ctx.restore();
+}
+
+/** next-episode end-card badge ("what happens if you stop blinking?"): white disc, ink ring, one wide-open eye with a
+ *  tear welling at the corner. ~300 px at s = 1. sc = pop-in, t = film time (the tear bobs) */
+export function slEyeBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  eyeFront(0, 4, 0.36, { lid: 0 });
+  drop(-84, 58 + 4 * Math.sin(t * 4), 0.55, 0, 1);
+  ctx.restore();
+}
+// ═════════════════════════ END SPLINTER SET ═════════════════════════
