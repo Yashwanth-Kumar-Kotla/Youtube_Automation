@@ -2907,10 +2907,17 @@
    "playbook_version": "pb-419d8afe",
    "research_file": "research/2026-W49.md",
    "length": 34.6,
-   "confidence": 0.7,
+   "confidence": 0.75,
    "status": "ready",
    "branch": "stock/body/2026-12-13-body-02",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-13T13:31-06:00",
+     "from": 0.7,
+     "to": 0.75,
+     "why": "W50 review: felt everyday moment with a frame-1 macro of the felt spot matches what opened best this week (felt-moment toe, leg, bruise 1.1K at 4h vs unfelt-myth spider 620, owner Studio read 2026-12-13)"
+    }
+   ],
    "description": "Send this to whoever's always freezing.\nChattering teeth are shivering that reaches your jaw: a heat-sensing spot in your brain's hypothalamus orders fast, repeated muscle contractions, and the wasted effort becomes heat. In one study of 15 people in cold water, peak shivering hit about 4.9 times their resting metabolism (Eyolfson 2001). Your body tries cheaper tricks first, like narrowing skin blood vessels and goosebumps; shivering is the last cold defense to switch on (Morrison 2016, OHSU). Chattering when you're not cold may need a doctor's attention, and Cleveland Clinic says to contact a provider for chills with a temperature over 104 F or under 95 F.\nNext Body File: what does your blood type actually mean? One type can go to almost anyone.\nFollow Body Files for a new one every day.\n#bodyfiles #shivering #coldweather #humanbody #shorts\n\nSources:\nMorrison 2016, Central neural control of thermoregulation (Autonomic Neuroscience): https://pmc.ncbi.nlm.nih.gov/articles/PMC4846468\nStatPearls, Physiology, Temperature Regulation: https://www.ncbi.nlm.nih.gov/books/NBK507838/\nEyolfson et al. 2001, Measurement and prediction of peak shivering intensity in humans: https://pubmed.ncbi.nlm.nih.gov/11394237/\nCleveland Clinic, Chills: https://my.clevelandclinic.org/health/symptoms/21476-chills\nHealthline, Teeth Chattering: https://www.healthline.com/health/teeth-chattering\nLiveScience via NBC News, Scientists discover how brain triggers shivering: https://www.nbcnews.com/news/amp/wbna22314146\nNHS Blood and Transplant, What makes O negative universal? (next video): https://www.blood.co.uk/news-and-campaigns/the-donor/latest-stories/what-makes-o-negative-universal/"
   },
   "2026-12-13-body-03": {
@@ -2995,10 +3002,17 @@
    "playbook_version": "pb-419d8afe",
    "research_file": "research/2026-W49.md",
    "length": 33.5,
-   "confidence": 0.7,
+   "confidence": 0.75,
    "status": "ready",
    "branch": "stock/body/2026-12-13-body-04",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-13T13:31-06:00",
+     "from": 0.7,
+     "to": 0.75,
+     "why": "W50 review: minor-ouch skin topic matches the winners (stubbed toe 1.1K at 4h, owner read 2026-12-13) and scout W50 #1 skin 'leave it alone' pattern (boil 2,634x; thorn 13.6x)"
+    }
+   ],
    "description": "Wood or glass: which splinter is worse to leave in? Wood. Doctors class it as highly inflammatory (its oils and resins), and organic splinters get infected more easily, while glass and metal are fairly inert. Tiny, shallow splinters may work their way out as your skin sheds (about 40,000 cells a day), and sometimes your body forms a little pimple to push one out. Deeper ones can get walled off by tissue.\nSee a doctor if a splinter is deep or hard to reach, under a fingernail or near your eye, breaks apart, or shows signs of infection (redness, swelling or pus), or if you're not up to date on tetanus shots (Cleveland Clinic).\nNext Body File: what happens if you stop blinking? Dry eyes can actually get more watery (NHS).\nFollow Body Files for a new one every day.\n#bodyfiles #splinter #skin #humanbody #shorts\n\nSources:\nCleveland Clinic, How to remove a splinter and when to call the doctor: https://health.clevelandclinic.org/how-to-remove-a-splinter-and-when-to-call-the-doctor\nCleveland Clinic, Skin: https://my.clevelandclinic.org/health/body/10978-skin\nSeattle Children's Hospital, Skin Foreign Object (Sliver): https://www.seattlechildrens.org/conditions/a-z/skin-foreign-object\nASSH, Splinters, Slivers, and Foreign Bodies: https://assh.org/handcare/blog/ask-a-doctor-splinters-slivers-and-foreign-bodies\nAmerican Family Physician, Splinter Removal (2003): https://www.aafp.org/pubs/afp/issues/2003/0615/p2557.html\nNHS, Dry eyes (next video): https://www.nhs.uk/conditions/dry-eyes/\nUCLA Health, What causes dry eye (next video): https://www.uclahealth.org/news/article/what-causes-dry-eye-and-what-can-be-done-prevent-it"
   }
  }
