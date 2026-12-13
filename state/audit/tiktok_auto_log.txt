@@ -5,5 +5,6 @@ skip 2026-12-12-body-02: already in the TikTok inbox
 skip 2026-12-12-body-03: already in the TikTok inbox
 skip 2026-12-12-body-04: already in the TikTok inbox
 skip 2026-12-13-body-01: already in the TikTok inbox
-draft sent 2026-12-13-body-02 -> v_inbox_file~v2.7718728802624653326  (What Happens When Your Teeth Chatter in the Cold?)
-42 drafts recorded in state/tiktok_drafts.json
+skip 2026-12-13-body-02: already in the TikTok inbox
+draft sent 2026-12-13-body-03 -> v_inbox_file~v2.7718732063318280205  (What Does Your Blood Type Actually Mean?)
+43 drafts recorded in state/tiktok_drafts.json
