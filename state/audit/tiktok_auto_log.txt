@@ -3,5 +3,6 @@ skip 2026-12-11-body-01: already in the TikTok inbox
 skip 2026-12-12-body-01: already in the TikTok inbox
 skip 2026-12-12-body-02: already in the TikTok inbox
 skip 2026-12-12-body-03: already in the TikTok inbox
-draft sent 2026-12-12-body-04 -> v_inbox_file~v2.7718361730648295437  (What Happens If You Go Out With Wet Hair in the Cold?)
-40 drafts recorded in state/tiktok_drafts.json
+skip 2026-12-12-body-04: already in the TikTok inbox
+draft sent 2026-12-13-body-01 -> v_inbox_file~v2.7718726880765151262  (What Happens If You Hold In a Fart?)
+41 drafts recorded in state/tiktok_drafts.json
