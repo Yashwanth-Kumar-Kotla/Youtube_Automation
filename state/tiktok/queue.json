@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T09:58:06+00:00",
+  "updated": "2026-12-14T10:05:45+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -99,6 +99,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-14-body-01/2026-12-14-body-01.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-14-body-01/2026-12-14-body-01.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-14-body-02",
+      "title": "What Happens If You Don't Pop a Pimple?",
+      "caption": "What Happens If You Don't Pop a Pimple? #bodyfiles #pimple #acne #humanbody #shorts",
+      "length": 33.8,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-14-body-02/2026-12-14-body-02.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-14-body-02/2026-12-14-body-02.mp4",
       "approved": false
     }
   ]
