@@ -13873,3 +13873,255 @@ export function ppSeedBadge(x, y, s = 1, sc = 1, t = 0) {
 /** small round "x-ray" icon of a single pore (a lens of ppPore at a fixed state) for badges / labels. r = radius px */
 export function ppPoreIcon(x, y, r, o = {}) { ppPore(x, y, 700, 700, { round: true, sc: r / 350, surf: -40, ...o }); }
 // ═════════════════════════ END PIMPLE SET ═════════════════════════
+
+// ═════════════════════════ WATERMELON SEED SET (2026-12-14-body-3 "swallow a watermelon seed", prefix wm) ═════════════════════════
+const WM_SEED = '#3A2A22', WM_SEED_D = '#24191A', WM_SEED_HI = '#7A6458';
+const WM_RIND = '#3F8A4E', WM_RIND_L = '#5BAE6A', WM_PITH = '#EAF2D2';
+const WM_CORN = '#F2C14E', WM_CORN_D = '#D9A73A', WM_CORN_L = '#FFE38A', WM_CORN_TIP = '#FFF3D0';
+const WM_SOIL = '#9A5333', WM_SOIL_D = '#7A4A30', WM_SOIL_L = '#B5653F';
+
+/** watermelon seed (black teardrop, point up, darker right side, a light highlight). ~48x66 px at s = 1. face 0..1 = little
+ *  white eyes (look -1..1 shifts the pupils, eyes 'n' | 'wide') + a mouth ('o' | 'smile' | 'flat'); xr = cyan x-ray halo; a = alpha */
+export function wmSeed(x, y, s = 1, rot = 0, { face = 0, look = 0, eyes = 'n', mouth = 'flat', xr = false, a = 1 } = {}) {
+  if (s <= 0 || a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha = clamp(a);
+  const p = () => { ctx.beginPath(); ctx.moveTo(0, -36); ctx.bezierCurveTo(18, -30, 26, -2, 24, 12); ctx.bezierCurveTo(22, 32, -22, 32, -24, 12); ctx.bezierCurveTo(-26, -2, -18, -30, 0, -36); ctx.closePath(); };
+  if (xr) { p(); ctx.lineWidth = 12; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  p(); ctx.fillStyle = WM_SEED; ctx.fill();
+  ctx.save(); p(); ctx.clip(); ell(18, 10, 16, 34, WM_SEED_D, -0.15); ctx.restore();
+  ell(-9, -8, 5, 12, WM_SEED_HI, -0.3);
+  if (face > 0) {
+    ctx.globalAlpha = clamp(a) * clamp(face);
+    const er = eyes === 'wide' ? 8 : 6.5;
+    for (const sd of [-1, 1]) { circle(sd * 9, 4, er, C.white); circle(sd * 9 + look * 2.5, 5, er * 0.5, C.ink); }
+    ctx.strokeStyle = C.white; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    if (mouth === 'o') ell(0, 19, 4, 5, C.white);
+    else if (mouth === 'smile') { ctx.beginPath(); ctx.arc(0, 15, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.moveTo(-5, 19); ctx.lineTo(5, 19); ctx.stroke(); }
+  }
+  ctx.restore();
+}
+
+/** corn kernel (a seed): rounded yellow tooth shape, wide top, a pale tip at the bottom, darker right side. ~76x86 px at s = 1.
+ *  armor 0..1 = the waxy shell: a pale glossy coat round it with an ink rim + white glints (the "armor"); face like wmSeed */
+export function wmCorn(x, y, s = 1, rot = 0, { armor = 0, face = 0, look = 0, mouth = 'smile', a = 1 } = {}) {
+  if (s <= 0 || a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha = clamp(a);
+  const p = (k = 1) => { ctx.save(); ctx.scale(k, k); ctx.beginPath(); ctx.moveTo(-34, -30); ctx.quadraticCurveTo(-36, -44, -20, -44); ctx.lineTo(20, -44); ctx.quadraticCurveTo(36, -44, 34, -30);
+    ctx.bezierCurveTo(32, 6, 18, 38, 0, 42); ctx.bezierCurveTo(-18, 38, -32, 6, -34, -30); ctx.closePath(); ctx.restore(); };
+  const ar = clamp(armor);
+  if (ar > 0) {
+    const k = 1 + 0.22 * ar;
+    p(k); ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = '#FFF6CC'; ctx.fill();
+  }
+  p(); ctx.fillStyle = WM_CORN; ctx.fill();
+  ctx.save(); p(); ctx.clip(); ell(26, 0, 16, 50, WM_CORN_D, 0.1); ell(-6, -36, 30, 10, WM_CORN_L); ell(0, 36, 12, 10, WM_CORN_TIP); ctx.restore();
+  if (ar <= 0) { p(); ctx.lineWidth = 4; ctx.strokeStyle = WM_CORN_D; ctx.stroke(); }
+  if (face > 0) {
+    ctx.globalAlpha = clamp(a) * clamp(face);
+    for (const sd of [-1, 1]) { circle(sd * 11, -10, 7, C.white); circle(sd * 11 + look * 2.5, -9, 3.6, C.ink); }
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+    if (mouth === 'smile') { ctx.beginPath(); ctx.arc(0, 4, 8, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+    else if (mouth === 'o') ell(0, 10, 4, 5, C.ink);
+    else { ctx.beginPath(); ctx.moveTo(-6, 10); ctx.lineTo(6, 10); ctx.stroke(); }
+    ctx.globalAlpha = clamp(a);
+  }
+  if (ar > 0) {   // glossy glints on the shell
+    ctx.save(); ctx.globalAlpha = clamp(a) * ar; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(0, -6, 44, -2.6, -2.0); ctx.strokeStyle = C.white; ctx.lineWidth = 7; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -6, 44, 0.25, 0.55); ctx.lineWidth = 5; ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** corn on the cob (side view, lying): yellow cob with a grid of kernels, two green husk leaves at the left end. ~330x110 px
+ *  at s = 1, origin = centre */
+export function wmCob(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-150, -50, 300, 100, 50); ctx.fillStyle = WM_CORN_D; ctx.fill();
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 11; c++) {
+    const kx = -128 + c * 25 + (r % 2) * 6, ky = -36 + r * 24, edge = Math.abs(ky + 0) > 30 && (c < 1 || c > 9);
+    if (edge) continue;
+    rr(kx - 10, ky - 9, 21, 19, 7); ctx.fillStyle = r === 0 ? WM_CORN_L : WM_CORN; ctx.fill();
+  }
+  for (const [rot2, k] of [[-0.35, 1], [0.3, 0.9]]) { ctx.save(); ctx.translate(-130, 0); ctx.rotate(rot2); ctx.beginPath(); ctx.moveTo(0, -30 * k); ctx.quadraticCurveTo(-70 * k, -10, -110 * k, 0); ctx.quadraticCurveTo(-70 * k, 14, 0, 30 * k); ctx.closePath(); ctx.fillStyle = rot2 < 0 ? WM_RIND_L : WM_RIND; ctx.fill(); ctx.restore(); }
+  ctx.restore();
+}
+
+/** watermelon wedge (half-moon slice, rind down): dark + light green rind, pale pith, pink flesh, ink seeds. Origin = centre
+ *  of the flat top edge; ~300x150 px at s = 1. bite 0..1 = scalloped bite out of the middle of the top edge */
+export function wmWedge(x, y, s = 1, rot = 0, { bite = 0, seeds = true } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  if (bite > 0) {
+    ctx.beginPath(); ctx.rect(-200, -200, 400, 400);
+    for (const [bx, br] of [[-42, 34], [0, 40], [42, 34]]) { const r = br * clamp(bite); ctx.moveTo(bx + r, 0); ctx.arc(bx, 0, r, 0, TAU); }
+    ctx.clip('evenodd');
+  }
+  const half = (rx, ry, col) => { ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+  half(150, 150, WM_RIND); half(140, 138, WM_RIND_L); half(132, 128, WM_PITH); half(124, 118, C.pink);
+  ctx.save(); ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.ellipse(-20, 6, 80, 60, 0, 0, Math.PI); ctx.closePath(); ctx.fillStyle = C.pinkLight; ctx.fill(); ctx.restore();
+  if (seeds) for (const [sx, sy, r] of [[-78, 40, 0.5], [-36, 72, 0.2], [10, 84, -0.1], [56, 62, -0.4], [88, 30, -0.7], [-12, 40, 0.1], [36, 30, -0.3]]) wmSeed(sx, sy, 0.32, r);
+  ctx.restore();
+}
+
+/** little sprout: green stem up from (x, y) + two leaves that open. grow 0..1 (stem first, leaves from 0.5). ~110x140 px at s = 1 */
+export function wmSprout(x, y, s = 1, grow = 1) {
+  const g = clamp(grow); if (g <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const h = 120 * Math.min(1, g * 1.6);
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-10, -h * 0.5, 0, -h); ctx.strokeStyle = WM_RIND; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.stroke();
+  const lf = clamp((g - 0.45) / 0.55);
+  if (lf > 0) for (const sd of [-1, 1]) {
+    ctx.save(); ctx.translate(0, -h); ctx.rotate(sd * (0.5 + 0.5 * (1 - lf))); ctx.scale(sd * lf, lf);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(30, -46, 70, -22); ctx.quadraticCurveTo(40, 14, 0, 0); ctx.closePath(); ctx.fillStyle = sd < 0 ? WM_RIND_L : WM_RIND; ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** tiny exit icon (option B "kicked out"): door frame (col, ink by default; white on dark film) with a red arrow leaving it to the right. ~110x80 px at s = 1 */
+export function wmExitIcon(x, y, s = 1, col = C.ink) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rr(-50, -38, 46, 76, 6); ctx.lineWidth = 9; ctx.strokeStyle = col; ctx.stroke();
+  line([[-30, 0], [34, 0]], C.red, 14); ctx.beginPath(); ctx.moveTo(30, -22); ctx.lineTo(56, 0); ctx.lineTo(30, 22); ctx.closePath(); ctx.fillStyle = C.red; ctx.fill();
+  ctx.restore();
+}
+
+/** tiny intestine icon (the GUT clock): a pink squiggle tube with a darker edge. ~90x70 px at s = 1 */
+export function wmGutIcon(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const p = () => { ctx.beginPath(); ctx.moveTo(-38, -24); ctx.lineTo(30, -24); ctx.arc(30, -6, 18, -Math.PI / 2, Math.PI / 2); ctx.lineTo(-30, 12); ctx.arc(-30, 28, 16, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(40, 44); };
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  p(); ctx.strokeStyle = C.pinkDark; ctx.lineWidth = 20; ctx.stroke(); p(); ctx.strokeStyle = C.pink; ctx.lineWidth = 12; ctx.stroke();
+  ctx.restore();
+}
+
+/** RACE CLOCK (HUD graphic, one per racer): a stopwatch face (ink ring, white face, crown on top) with a coloured progress arc
+ *  from 12 o'clock (prog 0..1) and a red hand (ang, rad); under it an ink label pill with an icon ('seed' = sprout,
+ *  'gut' = intestine) + text; optional yellow readout pill ("3 DAYS"), optional small source line under it (>= 30 px).
+ *  done 0..1 pops a green check on the face; flash 0..1 = yellow face flash. Origin = face centre. ~300x330 px at s = 1. sc = pop-in */
+export function wmClock(x, y, { label = 'SEED', icon = 'seed', prog = 0, ang = 0, readout = '', rsc = 1, src = '', ssc = 1, done = 0, flash = 0, sc = 1, s = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  const R = 66;
+  rr(-20, -R - 34, 40, 26, 8); ctx.fillStyle = C.ink; ctx.fill(); rr(-10, -R - 16, 20, 16, 4); ctx.fill();
+  circle(0, 0, R + 12, C.ink); circle(0, 0, R, flash > 0 ? mixHex(C.white, C.yellow, clamp(flash)) : C.white);
+  const pr = clamp(prog);
+  if (pr > 0) { ctx.beginPath(); ctx.arc(0, 0, R - 12, -Math.PI / 2, -Math.PI / 2 + pr * TAU); ctx.strokeStyle = icon === 'gut' ? C.pink : WM_RIND_L; ctx.lineWidth = 18; ctx.lineCap = 'butt'; ctx.stroke(); }
+  for (let i = 0; i < 12; i++) { ctx.save(); ctx.rotate(i * Math.PI / 6); rr(-3, -R + 4, 6, i % 3 ? 8 : 14, 3); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore(); }
+  ctx.save(); ctx.rotate(ang); rr(-5, -R + 16, 10, R - 10, 5); ctx.fillStyle = C.red; ctx.fill(); ctx.restore();
+  circle(0, 0, 10, C.ink);
+  // label pill with icon
+  ctx.font = '900 38px Inter'; ctx.letterSpacing = '2px';
+  const tw = ctx.measureText(label).width, lw = tw + 108, ly = R + 52;
+  rr(-lw / 2, ly - 30, lw, 60, 30); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.fillStyle = C.white; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(label, -lw / 2 + 80, ly + 2);
+  ctx.letterSpacing = '0px';
+  if (icon === 'gut') wmGutIcon(-lw / 2 + 42, ly - 2, 0.5); else wmSprout(-lw / 2 + 42, ly + 22, 0.38, 1);
+  if (readout && rsc > 0) {
+    ctx.save(); ctx.translate(0, ly + 72); ctx.scale(rsc, rsc);
+    ctx.font = '900 40px Inter'; ctx.letterSpacing = '1px';
+    const rw = ctx.measureText(readout).width + 44;
+    rr(-rw / 2 - 5, -32, rw + 10, 64, 32); ctx.fillStyle = C.ink; ctx.fill(); rr(-rw / 2, -27, rw, 54, 27); ctx.fillStyle = C.yellow; ctx.fill();
+    ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.fillText(readout, 0, 2); ctx.letterSpacing = '0px';
+    ctx.restore();
+  }
+  if (src && ssc > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(ssc); ctx.font = '800 30px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const sw = ctx.measureText(src).width + 24; rr(-sw / 2, ly + 116, sw, 40, 10); ctx.fillStyle = C.white; ctx.fill();
+    ctx.fillStyle = C.ink; ctx.fillText(src, 0, ly + 137); ctx.restore();
+  }
+  if (done > 0) checkMark(R * 0.8, -R * 0.75, 0.55, clamp(done));
+  ctx.restore();
+}
+
+/** gulp lens (x-ray film window, cyan ring): the throat as a navy tube with cyan walls running from the mouth cavity at the top
+ *  down out of the bottom; the black seed rides it at u 0..1 (0 = in the mouth, 1 = gone out of the bottom); a ripple bulge
+ *  travels with it while moving (squeeze 0..1). r = lens radius, sc = pop-in, ring 0..1 = yellow ring on the seed */
+export function wmGulpLens(x, y, r, { u = 0, squeeze = 0, ring = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 22, C.cyan); circle(0, 0, r + 12, C.ink);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip(); ctx.fillStyle = C.xnavy; ctx.fillRect(-r, -r, 2 * r, 2 * r);
+  ctx.globalAlpha = 0.08; ctx.strokeStyle = C.cyan; ctx.lineWidth = 2; for (let gx = -r; gx <= r; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, -r); ctx.lineTo(gx, r); ctx.stroke(); } ctx.globalAlpha = 1;
+  // mouth cavity (top) + jaw line + the tube
+  const top = -r * 0.62, tw = r * 0.34, sy = lerp(top + 6, r + 50, clamp(u));
+  ctx.save(); ctx.globalAlpha = 0.85; ell(-r * 0.12, top - r * 0.02, r * 0.58, r * 0.28, '#163A55'); ctx.restore();
+  ctx.beginPath(); ctx.ellipse(-r * 0.12, top - r * 0.02, r * 0.58, r * 0.28, 0, 0, TAU); ctx.strokeStyle = C.cyan; ctx.lineWidth = 7; ctx.stroke();
+  const bul = (yy) => 1 + 0.45 * clamp(squeeze) * Math.exp(-Math.pow((yy - sy) / (r * 0.18), 2));
+  for (const sd of [-1, 1]) { ctx.beginPath(); for (let yy = top + 10; yy <= r + 10; yy += 6) { const xx = sd * tw / 2 * bul(yy); yy === top + 10 ? ctx.moveTo(xx, yy) : ctx.lineTo(xx, yy); } ctx.strokeStyle = C.cyan; ctx.lineWidth = 9; ctx.stroke(); }
+  ctx.save(); ctx.globalAlpha = 0.35; for (let yy = top + 30; yy < r; yy += 34) line([[-tw * 0.3, yy + ((t * 30) % 34)], [tw * 0.3, yy + ((t * 30) % 34)]], C.cyan, 3); ctx.restore();
+  wmSeed(0, sy, r / 150, 0, { xr: true });
+  if (ring > 0) hiRing(0, sy, r * 0.32, r * 0.36, ring);
+  ctx.restore();
+  ctx.restore();
+}
+
+/** SUNNY GARDEN (real-world background, fills the frame): pale sky, a white picket fence, a hedge, grass and a soil bed seen in
+ *  cross-section from y = soil down (top mound line, two soil tones, little stones). t = film time (unused, for clouds) */
+export function wmGarden({ soil = 900, t = 0 } = {}) {
+  fillAll(C.sky);
+  for (const [cx, cy, k] of [[180, 520, 1], [820, 600, 0.8]]) { ell(cx + Math.sin(t * 0.3) * 10, cy, 90 * k, 34 * k, C.white); ell(cx + 50 * k + Math.sin(t * 0.3) * 10, cy - 20 * k, 60 * k, 34 * k, C.white); }
+  ell(540, soil - 40, 900, 170, '#4E9A5D');
+  ctx.fillStyle = C.white; for (let x = -280; x < W + 300; x += 90) { rr(x, soil - 260, 56, 240, [28, 28, 0, 0]); ctx.fill(); }
+  ctx.fillRect(-300, soil - 200, W + 600, 26); ctx.fillRect(-300, soil - 110, W + 600, 26);
+  ctx.fillStyle = WM_RIND_L; ctx.fillRect(-300, soil - 60, W + 600, 80);
+  ctx.beginPath(); ctx.moveTo(-300, soil + 10); for (let x = -300; x <= W + 300; x += 60) ctx.quadraticCurveTo(x + 30, soil - 26, x + 60, soil + 10);
+  ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath(); ctx.fillStyle = WM_SOIL_L; ctx.fill();
+  ctx.fillStyle = WM_SOIL; ctx.fillRect(-300, soil + 40, W + 600, H + 300);
+  ctx.fillStyle = WM_SOIL_D; ctx.fillRect(-300, soil + 420, W + 600, H + 300);
+  for (let i = 0; i < 18; i++) ell(rnd(i + 40) * (W + 200) - 100, soil + 80 + rnd(i + 70) * 700, 10 + rnd(i) * 14, 7 + rnd(i + 3) * 8, i % 2 ? WM_SOIL_D : WM_SOIL_L);
+}
+
+/** seed in the soil (cross-section): the seed swells (swell 0..1, a pale crack opens), a pale root grows down (root 0..1) and a
+ *  stem pushes up to the soil surface `up` px above (sprout 0..1: the stem reaches the surface at 0.6, the leaves open above it).
+ *  s = seed scale, rootLen = full root length in px */
+export function wmSoilSeed(x, y, s = 2, { swell = 0, root = 0, sprout = 0, up = 200, rootLen = 220 } = {}) {
+  const sw = clamp(swell), rt = clamp(root), sp = clamp(sprout);
+  if (rt > 0) { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = WM_PITH; ctx.lineWidth = 10 * s / 2;
+    const L = rootLen * rt; ctx.beginPath(); ctx.moveTo(x, y + 20 * s); ctx.quadraticCurveTo(x + 20, y + 20 * s + L * 0.5, x - 6, y + 20 * s + L); ctx.stroke();
+    if (rt > 0.5) { ctx.lineWidth = 6 * s / 2; for (const [k, d] of [[0.55, -1], [0.75, 1]]) { const yy = y + 20 * s + L * k; ctx.beginPath(); ctx.moveTo(x + 8, yy); ctx.lineTo(x + 8 + d * 50 * (rt - 0.5) * 2, yy + 30); ctx.stroke(); } }
+    ctx.restore(); }
+  if (sp > 0) { const st = Math.min(1, sp / 0.6); const top = lerp(y - 20 * s, y - up, st);
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = WM_RIND_L; ctx.lineWidth = 12 * s / 2; ctx.beginPath(); ctx.moveTo(x, y - 20 * s); ctx.quadraticCurveTo(x - 16, (y + top) / 2, x, top); ctx.stroke(); ctx.restore();
+    if (sp > 0.6) wmSprout(x, y - up + 4, 1.3 * s / 2, (sp - 0.6) / 0.4); }
+  wmSeed(x, y, s * (1 + 0.25 * sw), 0.1);
+  if (sw > 0.3) { ctx.save(); ctx.globalAlpha = clamp((sw - 0.3) / 0.4); line([[x - 6 * s, y - 24 * s], [x + 2 * s, y - 10 * s], [x - 4 * s, y + 2 * s]], WM_PITH, 4 * s / 2); ctx.restore(); }
+}
+
+/** open-mouth throat window (inside-the-body lens, cyan ring): the back of the throat seen through an open mouth: dark throat,
+ *  pink uvula hanging from the top, pink tongue at the bottom, and the two tonsils at the sides. swell 0..1 = the tonsils swell
+ *  bigger and redder with little red heat ticks; germs 0..1 = a few tiny green germ dots caught on them. r = lens radius */
+export function wmThroatOpen(x, y, r, { swell = 0, germs = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc * r / 300, sc * r / 300);
+  const R = 300;
+  circle(0, 0, R + 30, C.cyan); circle(0, 0, R + 16, C.ink);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.skin; ctx.fillRect(-R, -R, 2 * R, 2 * R);
+  ell(0, 10, 250, 270, C.mouth);                         // open mouth
+  ell(0, 40, 120, 150, '#4A1A1E');                       // back of the throat
+  rr(-200, -270, 400, 60, 20); ctx.fillStyle = C.white; ctx.fill();   // upper teeth
+  for (let i = -3; i <= 3; i++) line([[i * 52, -262], [i * 52, -214]], '#E2DCD0', 4);
+  ctx.beginPath(); ctx.moveTo(-60, -200); ctx.quadraticCurveTo(0, -180, 60, -200); ctx.lineTo(24, -60); ctx.quadraticCurveTo(0, -10, -24, -60); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();   // uvula
+  ell(-8, -120, 10, 30, C.pinkLight);
+  const sw = clamp(swell), k = 1 + 0.35 * sw;
+  for (const sd of [-1, 1]) {
+    ctx.save(); ctx.translate(sd * 150, 40); ctx.scale(k, k);
+    const col = mixHex(C.pink, C.red, sw);
+    ell(0, 0, 62, 100, mixHex(C.pinkDark, '#A81E2D', sw)); ell(-sd * 4, -4, 54, 90, col);
+    for (const [dx, dy] of [[-10, -40], [14, 6], [-12, 44]]) ell(dx * sd, dy, 12, 9, mixHex(C.pinkDark, '#A81E2D', sw));
+    ell(-sd * 18, -50, 12, 22, C.pinkLight, sd * 0.3);
+    if (germs > 0) { ctx.globalAlpha = clamp(germs); for (const [gx, gy] of [[20, -20], [-16, 30], [8, 64]]) { circle(gx * sd, gy, 11, '#3F8A4E'); circle(gx * sd, gy, 6, '#9FD39A'); } ctx.globalAlpha = 1; }
+    ctx.restore();
+  }
+  ell(0, 270, 230, 110, C.pink); ell(0, 250, 150, 50, C.pinkLight);   // tongue
+  line([[0, 200], [0, 300]], C.pinkDark, 6);
+  ctx.restore();
+  ctx.restore();
+}
+
+/** end-card / tease badge for the next topic (sore throat): a small wmThroatOpen with swollen tonsils. ~ (2r + 60) px wide. sc = pop-in */
+export function wmThroatBadge(x, y, r = 90, sc = 1, t = 0) { wmThroatOpen(x, y, r, { swell: 1, germs: 1, t, sc }); }
+// ═════════════════════════ END WATERMELON SEED SET ═════════════════════════

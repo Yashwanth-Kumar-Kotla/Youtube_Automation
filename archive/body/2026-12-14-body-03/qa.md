@@ -1,0 +1,5 @@
+PASS
+QA body / 2026-12-14-body-3 "What happens if you swallow a watermelon seed?" (35.13 s, loop, 14 shots), round 2
+Round 1 FAIL fixed: (1) S09 sprout leaf tops y~490, 42-47 px clear of the calendar and OREGON STATE label (bed lowered 40 px, sparkles moved); (2) S10 gut tube 42-47 px clear of the label; (3) S01/S14 throat lens 33 px from the hair (radius 131). GERM TRAPS tag peak ~y1153; root tip ~y1155 (≤1160).
+Hook: hero mid-bite + gulp lens with the seed + caption at 0.5 s. Facts: 95°F, 3 DAYS (Oregon State Extension); 20-30 HRS, a few won't hurt, blockages really rare (Indiana University); WAXY SHELL on corn only (Cleveland Clinic). Never claims a seed can't sprout; race framing compares two sourced clocks only. Family-safe: no toilet imagery, no medical advice.
+Captions: numbers as words, 1-3 words, one yellow each, shortest A FEW 0.34 s; words.json fixes in sync. Short shots S05/S13 read. Answer: B check on "wins". Loop seam: frame 0 = last frame apart from end-card badges + caption.

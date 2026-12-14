@@ -159,3 +159,4 @@
 - 2026-12-13 13:31 · 2026-12-13-body-04 conf 0.7 → 0.75 · W50 review: minor-ouch skin topic matches the winners (stubbed toe 1.1K at 4h, owner read 2026-12-13) and scout W50 #1 skin 'leave it alone' pattern (boil 2,634x; thorn 13.6x)
 - 2026-12-14 03:57 · 2026-12-14-body-01 added · conf 0.7 · question+too-wet-or-too-dry-verdict · What happens if you stop blinking?
 - 2026-12-14 04:05 · 2026-12-14-body-02 added · conf 0.7 · question+whats-inside-guess · What happens if you don't pop a pimple?
+- 2026-12-14 04:16 · 2026-12-14-body-03 added · conf 0.7 · question+race-guess · What happens if you swallow a watermelon seed?

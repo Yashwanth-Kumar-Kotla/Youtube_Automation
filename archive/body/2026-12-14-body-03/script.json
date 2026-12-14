@@ -1,0 +1,60 @@
+{
+ "title": "What Happens If You Swallow a Watermelon Seed?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Indiana Public Media / Indiana University, A Moment of Science, 'Is it OK to swallow watermelon seeds?' 2024-01-12 (checked 2026-12-14): 'We're talking twenty to thirty hours to make it through your digestive system, tops' (line 2 option B, line 8 answer); 'A few seeds from fruits such as watermelons or apples passing through your digestive tract won't hurt you'; 'The worst a seed could do is block your intestine or airway, but that's really rare' (line 9). Apple-seed amygdalin passage not used: https://www.ipm.org/show/amomentofscience/2024-01-12/is-it-ok-to-swallow-watermelon-seeds",
+  "Oregon State University Extension, J. F. Harrington, 'Soil temperature conditions for vegetable seed germination' (2013, reviewed 2024) (checked 2026-12-14): watermelon, days to appearance of seedlings from seed planted half an inch deep: 12 days at 68 F, 5 at 77 F, 4 at 86 F, 3 at 95 F (its optimum); little or no germination at 41 F (line 2 option A, lines 6-7: 'even in perfect warm soil ... about three days just to show a sprout'). Not voiced: any claim that a seed cannot germinate inside a body (no NIH, medical or university source found): https://extension.oregonstate.edu/gardening/soil-compost/soil-temperature-conditions-vegetable-seed-germination",
+  "Cleveland Clinic Health Essentials, 'Why can you see corn in your poop?' 2021-06-24 (Beth Czerwony, RD) (checked 2026-12-14): 'Corn kernels are actually seeds'; the outer layer is 'a waxy coating of cellulose' that acts as 'a survival defense shield'; 'the casing of the corn kernel passes through your system looking fully intact' (lines 4-5): https://health.clevelandclinic.org/why-can-you-see-corn-in-poop/",
+  "Cleveland Clinic, 'Stomach' (checked 2026-12-14): the stomach starts digestion by churning food and making acids to break it down (line 3): https://my.clevelandclinic.org/health/body/21758-stomach",
+  "Cross-check, not voiced: Mayo Clinic 'Digestion: How long does it take?' (current version: about six hours through the stomach and small intestine, up to 36 to 48 hours in the colon; an older 2019 version said two to five days in total). The current Mayo figures (roughly two and a half days at most) also come in under the three-day sprout figure; only the retired 2019 total overlaps it. Line 8 voices Indiana University's figure as attributed on screen, and the script never claims a seed cannot germinate, only that it needs days in perfect soil: https://www.mayoclinic.org/digestive-system/expert-answers/faq-20058340",
+  "Wonderopolis, 'Will a watermelon grow in your belly if you swallow a seed?' (weak source, not relied on for any voiced reason): calls the tale a myth: https://wonderopolis.org/wonder/will-a-watermelon-grow-in-your-belly-if-you-swallow-a-seed",
+  "Tease (next video, BACKLOG 'sore throat'): NHS 'Sore throat' (checked 2026-12-14): 'a painful throat, especially when swallowing'; usually caused by viruses; 'normally get better by themselves within a week'. NHS 'Tonsillitis': 'The tonsils at the sides of your throat will be red and swollen'; 'problems swallowing'. Cleveland Clinic 'Tonsils': 'They help filter out germs that enter through your nose or mouth'; 'Your tonsils contain a lot of white blood cells, which help kill germs'; 'can appear red and swollen if they're inflamed or infected' (line 10 'germ traps swell, and it hurts to swallow'): https://www.nhs.uk/conditions/sore-throat/ ; https://www.nhs.uk/conditions/tonsillitis/ ; https://my.clevelandclinic.org/health/body/23459-tonsils"
+ ],
+ "lines": [
+  {
+   "text": "What happens if you swallow a watermelon seed?",
+   "caps": "WHAT *HAPPENS | IF YOU *SWALLOW | A *WATERMELON SEED?"
+  },
+  {
+   "text": "Mid-bite, gulp. The race starts: sprout, or get kicked out? Guess.",
+   "caps": "MID-BITE, *GULP. | THE *RACE STARTS: | *SPROUT, OR GET | KICKED *OUT? GUESS"
+  },
+  {
+   "text": "First stop, your stomach: a churning bath of acid.",
+   "caps": "FIRST *STOP, | YOUR *STOMACH: | A *CHURNING | BATH OF *ACID"
+  },
+  {
+   "text": "Some seeds wear armor: corn can pass through fully intact.",
+   "caps": "SOME *SEEDS | WEAR *ARMOR: | *CORN CAN PASS | THROUGH FULLY *INTACT"
+  },
+  {
+   "text": "Ever spotted corn in the toilet? Same armor.",
+   "caps": "EVER *SPOTTED | *CORN IN | THE *TOILET? | SAME *ARMOR"
+  },
+  {
+   "text": "But here's the catch: even in perfect warm soil,",
+   "caps": "BUT *HERE'S | THE *CATCH: | EVEN IN *PERFECT | WARM *SOIL"
+  },
+  {
+   "text": "a watermelon seed needs about three days to show a sprout.",
+   "caps": "A *WATERMELON | SEED *NEEDS | ABOUT THREE *DAYS | TO *SHOW | A *SPROUT"
+  },
+  {
+   "text": "Answer: your gut wins. Twenty to thirty hours, tops.",
+   "caps": "ANSWER: YOUR *GUT | *WINS. TWENTY TO | THIRTY *HOURS, TOPS"
+  },
+  {
+   "text": "A few won't hurt; blockages are really rare.",
+   "caps": "A *FEW | WON'T *HURT; | *BLOCKAGES ARE | REALLY *RARE"
+  },
+  {
+   "text": "Next Body File: sore throat. Germ traps swell, and it hurts to swallow.",
+   "caps": "NEXT BODY *FILE: | SORE *THROAT. | GERM *TRAPS | *SWELL, AND IT | HURTS TO *SWALLOW"
+  }
+ ]
+}
