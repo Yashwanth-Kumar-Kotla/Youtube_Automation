@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T21:29:02+00:00",
+  "updated": "2026-12-14T09:58:06+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -89,6 +89,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-13-body-04/2026-12-13-body-04.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-13-body-04/2026-12-13-body-04.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-14-body-01",
+      "title": "What Happens If You Stop Blinking?",
+      "caption": "What Happens If You Stop Blinking? #bodyfiles #blinking #dryeyes #humanbody #shorts",
+      "length": 35.2,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-14-body-01/2026-12-14-body-01.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-14-body-01/2026-12-14-body-01.mp4",
       "approved": false
     }
   ]
