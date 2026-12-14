@@ -1,5 +1,5 @@
 # STOCK: body (generated from state/stock/body.json; change it with `python -m pipeline.stock`)
-_Updated 2026-12-14 03:57 · ready 10/30 · threshold 0.4 · max age 42 d_
+_Updated 2026-12-14 04:05 · ready 11/30 · threshold 0.4 · max age 42 d_
 
 | id | status | conf | topic | cluster | hook pattern | format | length | made | playbook | research |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -13,5 +13,6 @@ _Updated 2026-12-14 03:57 · ready 10/30 · threshold 0.4 · max age 42 d_
 | 2026-12-13-body-01 | ready | 0.7 | What happens if you hold in a fart? | gut | question+swallowed-or-made-source-guess | round-trip trace (where the held gas goes: pressure, bloat, blood, lungs, breath; then where it came from) | 33.1s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
 | 2026-12-13-body-03 | ready | 0.7 | What does your blood type actually mean? | blood | question+letter-pick-guess | name-tag decoder (letters explained as tags, then the plasma guards, then who can go to anyone) | 33.4s | 2026-W50 | pb-419d8afe | research/2026-W49.md |
 | 2026-12-14-body-01 | ready | 0.7 | What happens if you stop blinking? | eyes | question+too-wet-or-too-dry-verdict | tear-film alarm chain (blink rate, the screen drop, the film dries, nerves sound the alarm, the flood that can't fix it) | 35.2s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
+| 2026-12-14-body-02 | ready | 0.7 | What happens if you don't pop a pimple? | skin | question+whats-inside-guess | pore cross-section build-up (clog, germs, the squeeze detour that goes deeper, then what the white tip is made of, then the leave-it-alone timeline) | 33.8s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 
-Clusters in stock: blood ×2, eyes ×1, fidget ×1, gut ×1, immune ×1, nerves ×1, skin ×1, sleep ×1, temperature ×1
+Clusters in stock: blood ×2, eyes ×1, fidget ×1, gut ×1, immune ×1, nerves ×1, skin ×2, sleep ×1, temperature ×1

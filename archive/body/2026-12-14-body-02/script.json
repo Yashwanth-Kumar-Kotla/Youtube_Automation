@@ -1,0 +1,58 @@
+{
+ "title": "What Happens If You Don't Pop a Pimple?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic, 'Pimples' (checked 2026-12-14): 'Clogs or inflammation in your sebaceous glands cause pimples to form'; causes include 'Increased sebum (oily material produced by the sebaceous gland) production' and 'Increased presence of bacteria on your skin'; whiteheads are 'closed by oil and dead skin' (line 2 option A, line 3); papules 'may become inflamed (warm to the touch and painful)' (line 4); 'Pimples usually last between three and seven days'; 'Most pimples go away on their own' (line 9); see a provider for pimples that are large, discolored or painful (description): https://my.clevelandclinic.org/health/diseases/22468-pimples",
+  "Cleveland Clinic, 'Pus' (checked 2026-12-14): pus is made of dead or dying immune cells (white blood cells: neutrophils and macrophages, which 'usually give pus its color'), damaged tissue and fluid; the immune system sends white blood cells to attack a threat; 'Acne papules and pimples become pustules, which are whiteheads, when pus collects at their tops' (line 2 option B, line 8 answer); a wound with pus plus fever over 101 F, warm skin, spreading redness or red streaks can mean a worsening infection (description only): https://my.clevelandclinic.org/health/body/pus",
+  "AAD, 'Pimple popping: Why only a dermatologist should do it' (checked 2026-12-14): 'If you push some of the contents inside the pimple deeper into the skin, which often happens, you increase inflammation'; 'you also run the risk of getting an infection from the bacteria on your hands'; 'Some people develop acne scars and pain' (lines 6-7; pays off the stop-blinking tease 'Squeezing can push it deeper'): https://www.aad.org/public/diseases/acne-and-rosacea/pimple-popping-why-only-a-dermatologist-should-do-it",
+  "Cleveland Clinic Newsroom, 'Why Is It Bad To Pop a Pimple?' 2024-11-12 (Dr. Jennifer Lucas) (checked 2026-12-14): 'When you pop a pimple, things are not only coming out, but they're going inside as well'; 'You're pushing that puss, bacteria and inflammation deeper inside the skin'; 'Infection is also a risk since bacteria from your hands can get in through the broken skin' (lines 6-7): https://newsroom.clevelandclinic.org/2024/11/12/why-is-it-bad-to-pop-a-pimple",
+  "Tease (next video, BACKLOG 'swallow a watermelon seed'): Indiana Public Media / Indiana University, A Moment of Science, 'Is it OK to swallow watermelon seeds?' 2024-01-12 (checked 2026-12-14): 'A few seeds from fruits such as watermelons or apples passing through your digestive tract won't hurt you'; 'twenty to thirty hours to make it through your digestive system, tops'; Wonderopolis 'Will a watermelon grow in your belly if you swallow a seed?' calls the sprouting tale a myth (line 10 names the myth only, no claim): https://www.ipm.org/show/amomentofscience/2024-01-12/is-it-ok-to-swallow-watermelon-seeds ; https://wonderopolis.org/wonder/will-a-watermelon-grow-in-your-belly-if-you-swallow-a-seed"
+ ],
+ "lines": [
+  {
+   "text": "What happens if you don't pop a pimple?",
+   "caps": "WHAT *HAPPENS IF | YOU DON'T *POP | A *PIMPLE?"
+  },
+  {
+   "text": "That white tip on top: trapped oil, or dead immune cells? Guess.",
+   "caps": "THAT WHITE *TIP | ON *TOP: | TRAPPED *OIL, | OR *DEAD | IMMUNE *CELLS? GUESS"
+  },
+  {
+   "text": "It starts when oil and dead skin clog a pore.",
+   "caps": "IT *STARTS | WHEN *OIL | AND DEAD *SKIN | CLOG A *PORE"
+  },
+  {
+   "text": "Then germs move in, and the bump swells red and sore.",
+   "caps": "THEN *GERMS | *MOVE IN, | AND THE *BUMP | SWELLS *RED | AND *SORE"
+  },
+  {
+   "text": "Ever found one the morning of a big day?",
+   "caps": "EVER *FOUND ONE | THE *MORNING OF | A BIG *DAY?"
+  },
+  {
+   "text": "But here's the catch: squeezing often pushes some of it deeper,",
+   "caps": "BUT *HERE'S | THE *CATCH: | *SQUEEZING OFTEN | *PUSHES SOME | OF IT *DEEPER"
+  },
+  {
+   "text": "so it gets more inflamed, and germs from your fingers can get in.",
+   "caps": "SO IT *GETS | MORE *INFLAMED, | AND *GERMS | FROM YOUR *FINGERS | CAN GET *IN"
+  },
+  {
+   "text": "Answer: dead immune cells. That white tip is pus.",
+   "caps": "ANSWER: *DEAD | IMMUNE *CELLS. | THAT WHITE *TIP | IS *PUS"
+  },
+  {
+   "text": "Left alone, it usually clears in three to seven days.",
+   "caps": "LEFT *ALONE, | IT USUALLY *CLEARS | IN *THREE | TO SEVEN *DAYS"
+  },
+  {
+   "text": "Next Body File: the watermelon seed you swallowed. Will it sprout?",
+   "caps": "NEXT BODY *FILE: | THE *WATERMELON | SEED YOU *SWALLOWED. | WILL IT *SPROUT?"
+  }
+ ]
+}

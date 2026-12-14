@@ -13572,3 +13572,304 @@ export function dySelfie(x, y, s = 1, { face = {}, on = 1, pimple = 1 } = {}) {
   return [x + 28 * 0.95 * s, y + (-20 + 92 * 0.95) * s];
 }
 // ═════════════════════════ END DRY EYE SET ═════════════════════════
+
+// ═════════════════════════ PIMPLE SET (2026-12-14-body-2 "what happens if you don't pop a pimple", prefix pp) ═════════════════════════
+// Pore cross-section build-up (oil + dead-skin plug, germs, swelling bump, flat red inflammation, the white tip of pus with
+// tiny pale cells, specks pushed deeper, germs drifting in from outside), the hero's bathroom-mirror reflection bust with a
+// chin pimple, cartoon white blood cells (alive / deflated "dead"), a month calendar with a circled BIG DAY, a germy open-hand
+// icon, a watermelon slice + seed and the seed end-card badge. Family-safe: schematic only, no squeezing, no fingers on the
+// face, cartoon cells (no realistic pus).
+const PP_OIL = '#FFD43B', PP_OIL_D = '#D9A91A', PP_FLAKE = '#F2D3BE', PP_FLAKE_D = '#C98E70', PP_POCKET = '#F6E6D2',
+  PP_PUS = '#FFFBF2', PP_PUS_D = '#D9CFBF', PP_GLAND = '#F3D27A', PP_GLAND_D = '#D9B04E', PP_RED_D = '#A81E2D',
+  PP_EPI = '#D49C7E', PP_CELL = '#E8B89A', PP_DEAD = '#F2D3BE', PP_GLASS = '#D3EAF3', PP_GLASS_D = '#BFDDE9',
+  PP_FLESH = '#E8505B', PP_FLESH_L = '#F07A83', PP_RIND = '#3E8A4E', PP_RIND_L = '#E9F2D8', PP_SEED = '#2A1D16';
+const ppEob = (t) => { if (t <= 0) return 0; const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const ppEo = (t) => 1 - Math.pow(1 - clamp(t), 3);
+
+/** pore cross-section (inside view, flat). Panel w x h (local units) centred at (cx, cy), scaled by sc. The pore sits at
+ *  local x = 0; surf = local y of the flat skin surface, epi = epidermis thickness, vy = local y of the red vessel.
+ *  round: true = circular lens (radius w/2, ink + cyan ring); bare: true = square clip, no frame (full-bleed); else rounded panel.
+ *  Build-up states (all 0..1): oil (yellow droplets rise from the gland into the pocket), flakes (pale dead-skin flakes fall
+ *  into the opening and stack), plug (a cap seals the opening), germs (6 cartoon germs pop in inside, one by one), swell
+ *  (the pocket balloons + the surface domes up: the bump), red (flat red inflammation rings), spread (rings reach wider),
+ *  tip (white pus fills the top of the pocket + a white dot at the dome top), cells (tiny pale round cells visible in the
+ *  tip: the rewatch detail / the answer), deep (pale specks + 2 germs scatter DOWN through a gap in the pocket floor),
+ *  ripple (pressure wobble on the surface), invade (4 germs drift in from the air and slip under the surface).
+ *  t = film time. Returns screen points { surf, apex: [x, y], pocket: [x, y], prx, pry, gland: [x, y], floor: [x, y], open: [x, y] } */
+export function ppPore(cx, cy, w, h, o = {}) {
+  const { surf: S = -60, epi: E = 170, vy = 380, round = false, bare = false, sc = 1, t = 0, air = C.bg,
+    oil = 0, flakes = 0, plug = 0, germs = 0, swell = 0, red = 0, spread = 0, tip = 0, cells = 0, deep = 0, ripple = 0, invade = 0 } = o;
+  const sw = clamp(swell), domeH = 105 * sw, domeW = 200 + 40 * sw;
+  const bump = (x) => (Math.abs(x) < domeW ? 0.5 + 0.5 * Math.cos(Math.PI * x / domeW) : 0);
+  const surfY = (x) => S - domeH * bump(x) + ripple * 12 * Math.sin(x * 0.05 - t * 16) * (0.4 + 0.6 * bump(x));
+  const pcy = S + 125 - 55 * sw, prx = 34 + 84 * sw, pry = 72 + 64 * sw, ptop = pcy - pry;
+  const GL = [78, S + 255], top = -h / 2;
+  const P = (x, y) => [cx + x * sc, cy + y * sc];
+  const res = { surf: cy + S * sc, apex: P(0, surfY(0)), pocket: P(0, pcy), prx: prx * sc, pry: pry * sc, gland: P(GL[0], GL[1]), floor: P(0, pcy + pry), open: P(0, surfY(0)) };
+  if (sc <= 0) return res;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const clipP = () => { ctx.beginPath(); if (round) ctx.arc(0, 0, w / 2, 0, TAU); else if (bare) ctx.rect(-w / 2, top, w, h); else ctx.roundRect(-w / 2, top, w, h, 38); };
+  if (bare) {} else if (!round) { rr(-w / 2 - 10, top - 10, w + 20, h + 20, 46); ctx.fillStyle = C.ink; ctx.fill(); }
+  else { circle(0, 0, w / 2 + 22, C.ink); circle(0, 0, w / 2 + 14, C.cyan); circle(0, 0, w / 2 + 4, C.ink); }
+  ctx.save(); clipP(); ctx.clip();
+  const X0 = -w / 2 - 20, X1 = w / 2 + 20;
+  // dermis + vessel
+  ctx.fillStyle = C.pinkLight; ctx.fillRect(X0, S + E - 10, X1 - X0, h + 400);
+  ctx.strokeStyle = C.pink; ctx.lineWidth = 8;
+  for (let k = 0; k < 3; k++) { const y0 = S + E + 60 + k * 70; ctx.beginPath(); for (let x = X0; x <= X1; x += 20) { const y = y0 + Math.sin(x * 0.02 + k * 2) * 12; x === X0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke(); }
+  line([[X0, vy], [X1, vy]], PP_RED_D, 50); line([[X0, vy], [X1, vy]], C.red, 36);
+  for (let k = 0; k < 6; k++) { const x = X0 + (((t * 0.12 + k / 6) % 1) * (X1 - X0)); ell(x, vy, 16, 9, PP_RED_D); }
+  // epidermis: back fill + brick rows of cells (pale dead rows on top), pushed up by the dome
+  ctx.fillStyle = PP_EPI; ctx.fillRect(X0, S - domeH - 40, X1 - X0, E + domeH + 40);
+  const RH = 40, CW = 66;
+  for (let k = -3; k * RH < E; k++) {
+    const y0 = S + 20 + k * RH, off = (k & 1) * CW / 2, dead = clamp(1 - (y0 - S) / (RH * 2.2));
+    for (let x = X0 - CW + off; x < X1 + CW; x += CW) {
+      const xc = x + CW / 2, yy = y0 - domeH * bump(xc) * clamp(1 - (y0 - S) / (E + 80));
+      const ch = lerp(RH - 8, 18, dead);
+      rr(xc - CW / 2 + 4, yy - ch / 2, CW - 8, ch, Math.min(14, ch / 2)); ctx.fillStyle = dead > 0.5 ? PP_DEAD : PP_CELL; ctx.fill();
+      if (dead < 0.5) circle(xc, yy, 7, C.skinShade);
+    }
+  }
+  ctx.beginPath(); for (let x = X0; x <= X1; x += 10) { const y = S + E + Math.sin(x * 0.03) * 10; x === X0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+  ctx.strokeStyle = C.pink; ctx.lineWidth = 10; ctx.stroke();
+  // air above the (domed, rippling) surface + the surface edge
+  const surfPath = (close) => { ctx.beginPath(); for (let x = X0; x <= X1; x += 8) { const y = surfY(x); x === X0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } if (close) { ctx.lineTo(X1, top - 600); ctx.lineTo(X0, top - 600); ctx.closePath(); } };
+  surfPath(true); ctx.fillStyle = air; ctx.fill();
+  surfPath(false); ctx.strokeStyle = PP_FLAKE_D; ctx.lineWidth = 7; ctx.stroke();
+  // inflammation: flat red rings (clipped to the skin)
+  if (red > 0) {
+    ctx.save(); ctx.beginPath(); for (let x = X0; x <= X1; x += 8) { const y = surfY(x); x === X0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.lineTo(X1, h); ctx.lineTo(X0, h); ctx.closePath(); ctx.clip();
+    const q = clamp(red), p = 1 + 0.04 * Math.sin(t * 6), R = (150 + 130 * clamp(spread)) * (0.6 + 0.4 * q) * p;
+    ctx.globalAlpha = 0.22 * q; ell(0, pcy + 20, R + 60, (R + 60) * 0.85, C.red);
+    ctx.globalAlpha = 0.3 * q; ell(0, pcy + 10, R * 0.75 + 20, (R * 0.75 + 20) * 0.85, C.red);
+    ctx.restore();
+  }
+  // canal + root bulb + oil gland
+  const canW = 34, canBot = S + 330;
+  rr(-canW / 2 - 6, pcy, canW + 12, canBot - pcy, 14); ctx.fillStyle = C.pinkDark; ctx.fill();
+  rr(-canW / 2, pcy, canW, canBot - pcy - 4, 10); ctx.fillStyle = PP_POCKET; ctx.fill();
+  ell(0, canBot + 8, 30, 24, C.pinkDark); ell(0, canBot + 6, 22, 16, C.pink);
+  line([[canW / 2, GL[1] - 20], [GL[0] - 20, GL[1] - 6]], PP_GLAND_D, 18);
+  for (const [dx, dy, r] of [[0, 0, 36], [30, 26, 28], [-6, 34, 26], [34, -16, 24]]) circle(GL[0] + dx, GL[1] + dy, r + 5, PP_GLAND_D);
+  for (const [dx, dy, r] of [[0, 0, 36], [30, 26, 28], [-6, 34, 26], [34, -16, 24]]) circle(GL[0] + dx, GL[1] + dy, r, PP_GLAND);
+  ell(GL[0] - 10, GL[1] - 14, 12, 6, C.white, -0.4);
+  // neck (opening) + pocket wall (a gap in the floor when deep > 0)
+  const oy = surfY(0);
+  rr(-21, oy - 2, 42, ptop - oy + 20, 8); ctx.fillStyle = C.pinkDark; ctx.fill();
+  rr(-14, oy - 2, 28, ptop - oy + 24, 6); ctx.fillStyle = PP_POCKET; ctx.fill();
+  ell(0, pcy, prx + 8, pry + 8, C.pinkDark); ell(0, pcy, prx, pry, PP_POCKET);
+  rr(-14, ptop - 14, 28, 30, 6); ctx.fillStyle = PP_POCKET; ctx.fill();
+  if (deep > 0) { const gq = clamp(deep * 3); ell(0, pcy + pry + 2, 30 * gq, 14 * gq, PP_POCKET); }
+  // contents, clipped to the pocket + neck
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, pcy, prx, pry, 0, 0, TAU); ctx.rect(-14, oy - 4, 28, ptop - oy + 30); ctx.clip();
+  if (tip > 0) {
+    const q = clamp(tip), tcy = pcy - pry * 0.42, trx = prx * 0.95 * q, tr_y = pry * 0.62 * q;
+    if (trx > 1) { ell(0, tcy, trx + 4, tr_y + 4, PP_PUS_D); ell(0, tcy, trx, tr_y, PP_PUS); }
+    if (cells > 0 && trx > 10) {
+      ctx.save(); ctx.globalAlpha = clamp(cells);
+      for (let j = -3; j <= 3; j++) for (let i = -5; i <= 5; i++) {
+        const x = i * 22 + (j & 1) * 11, y = tcy + j * 19;
+        if ((x / (trx - 10)) ** 2 + ((y - tcy) / (tr_y - 8)) ** 2 > 1) continue;
+        circle(x, y, 9.5, PP_PUS_D); circle(x, y, 7, C.white); circle(x + 1, y + 1, 2.6, C.pinkLight);
+      }
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+  // oil droplets: gland → canal → up into the pocket's lower half
+  if (oil > 0) for (let i = 0; i < 9; i++) {
+    const q = clamp((oil - i * 0.06) / 0.46); if (q <= 0) continue;
+    const tx = (rnd(i + 3) - 0.5) * 1.3 * prx, ty = pcy + pry * (0.1 + rnd(i + 7) * 0.55);
+    const A = [GL[0] - 10, GL[1] - 8], B = [0, GL[1] - 24], Cc = [0, pcy + pry * 0.6], D = [tx, ty];
+    const seg3 = (u) => (u < 0.3 ? [lerp(A[0], B[0], u / 0.3), lerp(A[1], B[1], u / 0.3)] : u < 0.75 ? [lerp(B[0], Cc[0], (u - 0.3) / 0.45), lerp(B[1], Cc[1], (u - 0.3) / 0.45)] : [lerp(Cc[0], D[0], (u - 0.75) / 0.25), lerp(Cc[1], D[1], (u - 0.75) / 0.25)]);
+    const [x, y] = seg3(ppEo(q)), r = lerp(9, 14 + 4 * sw, q);
+    circle(x, y, r + 3, PP_OIL_D); circle(x, y, r, PP_OIL); circle(x - r * 0.35, y - r * 0.35, r * 0.28, C.white);
+  }
+  // germs living inside the pocket
+  if (germs > 0) for (let i = 0; i < 6; i++) {
+    const g = clamp(germs * 6 - i); if (g <= 0) continue;
+    const an = i * 1.05 + 0.4 + t * 0.35, rr_ = 0.52 + 0.12 * Math.sin(i * 2.1);
+    bacterium(Math.cos(an) * prx * rr_, pcy + 0.15 * pry + Math.sin(an) * pry * rr_ * 0.6, 0.22 + 0.06 * sw, an + Math.PI / 2, t + i, ppEob(g));
+  }
+  // dead-skin flakes falling into the opening and stacking in the neck
+  if (flakes > 0) for (let i = 0; i < 7; i++) {
+    const q = clamp((flakes - i * 0.08) / 0.4); if (q <= 0) continue;
+    const sx = (rnd(i + 11) - 0.5) * 300, sy = S - 150 - rnd(i + 13) * 80;
+    const ex = (rnd(i + 17) - 0.5) * 8, ey = lerp(ptop + 4, oy + 8, i / 6);
+    const u = ppEo(q), x = lerp(sx, ex, u), y = lerp(sy, ey, u) - Math.sin(u * Math.PI) * 30, rot = (1 - u) * (rnd(i) - 0.5) * 3 + (rnd(i + 2) - 0.5) * 0.3;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rr(-25, -9, 50, 18, 8); ctx.fillStyle = PP_FLAKE_D; ctx.fill(); rr(-22, -6, 44, 12, 6); ctx.fillStyle = PP_FLAKE; ctx.fill(); ctx.restore();
+  }
+  if (plug > 0) { const q = clamp(plug); ell(0, oy + 2, 34 * q + 2, 16 * q + 2, PP_FLAKE_D); ell(0, oy, 30 * q, 13 * q, PP_FLAKE); }
+  if (tip > 0) { const q = clamp(tip); ctx.save(); ctx.globalAlpha = 0.9; ell(0, oy + 4, 40 * q, 15 * q, PP_PUS); ctx.restore(); }
+  // specks + germs pushed DOWN out of the pocket floor
+  if (deep > 0) {
+    const q = ppEo(deep);
+    for (let i = 0; i < 14; i++) {
+      const an = Math.PI / 2 + (rnd(i + 31) - 0.5) * 1.9, d = (50 + rnd(i + 37) * 140) * q;
+      const x = Math.cos(an) * d, y = pcy + pry * 0.85 + Math.sin(an) * d;
+      circle(x, y, 10, PP_PUS_D); circle(x, y, 7.5, PP_PUS);
+    }
+    for (let i = 0; i < 2; i++) { const an = Math.PI / 2 + (i ? 0.5 : -0.55), d = 150 * q; bacterium(Math.cos(an) * d, pcy + pry * 0.85 + Math.sin(an) * d, 0.2, an, t + i * 3, clamp(deep * 2)); }
+  }
+  // germs drifting in from outside and slipping under the surface
+  if (invade > 0) for (let i = 0; i < 4; i++) {
+    const q = clamp((invade - i * 0.13) / 0.55); if (q <= 0) continue;
+    const sx = -260 + i * 170, sy = S - 330 + (i & 1) * 50, ex = (i - 1.5) * 40, ey = pcy - pry * 0.1 + (i & 1) * 30;
+    const u = ppEo(q), x = lerp(sx, ex, u), y = lerp(sy, ey, u) + Math.sin(u * 9 + i) * 10 * (1 - u);
+    bacterium(x, y, 0.22, Math.atan2(ey - sy, ex - sx), t + i * 2, ppEob(clamp(q * 4)));
+  }
+  ctx.restore();   // clip
+  if (!round && !bare) { rr(-w / 2, top, w, h, 38); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  ctx.restore();
+  return res;
+}
+
+/** the chin pimple seen from the front (flat): faint red halo, pink dome with a darker rim, highlight, white tip.
+ *  r = dome radius px; red 0..1, tip 0..1 */
+export function ppPimple(x, y, r, { red = 1, tip = 1 } = {}) {
+  if (r <= 0.5) return;
+  ctx.save(); ctx.globalAlpha = 0.3 * clamp(red); ell(x, y + r * 0.05, r * 1.75, r * 1.5, C.red); ctx.restore();
+  circle(x, y, r + Math.max(2, r * 0.14), C.pinkDark); circle(x, y, r, mixHex(C.skin, C.pink, 0.4 + 0.6 * clamp(red)));
+  ell(x - r * 0.42, y - r * 0.4, r * 0.26, r * 0.15, C.white + '99', -0.6);
+  if (tip > 0) { const q = clamp(tip); circle(x + r * 0.05, y - r * 0.18, r * 0.46 * q + 1.5, PP_PUS_D); circle(x + r * 0.05, y - r * 0.18, r * 0.46 * q, PP_PUS); }
+}
+
+/** pale-blue mirror glass with a few soft reflected tile lines (the reflection's backdrop), filling x0..x1, y0..y1 */
+export function ppMirrorGlass(x0, y0, x1, y1) {
+  ctx.fillStyle = PP_GLASS; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  ctx.strokeStyle = PP_GLASS_D; ctx.lineWidth = 8;
+  for (let y = y0 + 90; y < y1; y += 150) { ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); }
+  for (let x = x0 + 60; x < x1; x += 150) { ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); }
+}
+
+/** chin pimple position relative to the face centre (heroHead / ppFace units, multiply by the scale) */
+export const PP_PIM = [30, 84];
+
+/** the hero's reflection bust (face front, neck, shirt shoulders), face centre at (x, y), scale s (face ~204 px wide at
+ *  s = 1). o = heroHead face options (eyes, mouth, brow, look, ...) + pimple 0..1 (size), red 0..1, tip 0..1.
+ *  No hands. Returns { pim: [x, y], pr } = the chin pimple's screen centre + radius */
+export function ppFace(x, y, s, o = {}) {
+  const { pimple = 1, red = 1, tip = 1 } = o;
+  const res = { pim: [x + PP_PIM[0] * s, y + PP_PIM[1] * s], pr: 13 * s * clamp(pimple) };
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-330, 180, 660, 700, [200, 200, 0, 0]); ctx.fillStyle = C.shirt; ctx.fill();
+  ctx.save(); rr(-330, 180, 660, 700, [200, 200, 0, 0]); ctx.clip(); ctx.beginPath(); ctx.moveTo(190, 170); ctx.quadraticCurveTo(160, 400, 200, 900); ctx.lineTo(400, 900); ctx.lineTo(400, 170); ctx.closePath(); ctx.fillStyle = C.shirtShade; ctx.fill(); ctx.restore();
+  rr(-48, 50, 96, 170, 30); ctx.fillStyle = C.skin; ctx.fill();
+  ctx.save(); ctx.globalAlpha = 0.5; ell(0, 118, 48, 14, C.skinShade); ctx.restore();
+  ctx.beginPath(); ctx.ellipse(0, 186, 64, 36, 0, 0, Math.PI); ctx.fillStyle = C.skin; ctx.fill(); ctx.strokeStyle = C.shirtShade; ctx.lineWidth = 14; ctx.stroke();
+  ctx.restore();
+  heroHead(x, y, s, o);
+  ppPimple(res.pim[0], res.pim[1], res.pr, { red, tip });
+  return res;
+}
+
+/** cartoon white blood cell: round pale body, grey rim, 3-lobed pink nucleus, little face. dead 0..1 = deflated (squashed
+ *  wider + flatter, a wrinkle, x-x eyes). r = radius px */
+export function ppWbc(x, y, r, { dead = 0, rot = 0, face = true } = {}) {
+  if (r <= 0) return;
+  const d = clamp(dead), rx = r * (1 + 0.28 * d), ry = r * (1 - 0.34 * d);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round';
+  ell(0, 0, rx + r * 0.1, ry + r * 0.1, PP_PUS_D); ell(0, 0, rx, ry, PP_PUS);
+  for (const [dx, dy] of [[-0.3, 0.05], [0, -0.2], [0.3, 0.05]]) ell(dx * rx, dy * ry + ry * 0.05, r * 0.22, r * 0.2 * (1 - 0.3 * d), C.pinkLight);
+  if (d > 0.4) line([[-rx * 0.5, ry * 0.55], [-rx * 0.15, ry * 0.42], [rx * 0.2, ry * 0.58]], PP_PUS_D, r * 0.07);
+  if (face) {
+    const ey = -ry * 0.42, ex = rx * 0.3, k = r * 0.1;
+    if (d > 0.5) for (const sd of [-1, 1]) { line([[sd * ex - k, ey - k], [sd * ex + k, ey + k]], C.ink, r * 0.06); line([[sd * ex - k, ey + k], [sd * ex + k, ey - k]], C.ink, r * 0.06); }
+    else for (const sd of [-1, 1]) circle(sd * ex, ey, r * 0.08, C.ink);
+  }
+  ctx.restore();
+}
+
+/** a heap of deflated white blood cells (the white tip, macro): rows of ppWbc piled in a mound inside w x h centred at
+ *  (cx, cy). dead 0..1, n rows, settle 0..1 drops them into place from above (cells land row by row), t = film time */
+export function ppCellPile(cx, cy, w, h, { dead = 1, settle = 1, t = 0, r = 54 } = {}) {
+  const rows = Math.ceil(h / (r * 1.3));
+  for (let j = rows - 1; j >= 0; j--) {
+    const y = cy + h / 2 - r - j * r * 1.25, span = w * (1 - 0.55 * (j / Math.max(1, rows - 1)) ** 1.4);
+    const n = Math.max(1, Math.floor(span / (r * 2.15)));
+    for (let i = 0; i < n; i++) {
+      const id = j * 13 + i, x = cx - span / 2 + (i + 0.5) * span / n + (rnd(id) - 0.5) * r * 0.4;
+      const q = clamp(settle * (rows + 1) - (rows - 1 - j) * 0.0 - j * 0.6);
+      const yy = y - (1 - ppEo(q)) * 500, a = clamp(q * 3);
+      if (a <= 0) continue;
+      ctx.save(); ctx.globalAlpha = a;
+      ppWbc(x, yy + Math.sin(t * 2 + id) * 2, r * (0.85 + rnd(id + 5) * 0.3), { dead, rot: (rnd(id + 9) - 0.5) * 0.5 });
+      ctx.restore();
+    }
+  }
+}
+
+/** wall calendar (month page): red header with two ink rings, 7 x 4 grid of pale day squares, one square circled in red
+ *  (ring 0..1 draws the circle on) and "BIG DAY" written under the grid (label 0..1). ~440x520 px at s = 1, origin = centre */
+export function ppCalendar(x, y, s = 1, { ring = 0, label = 0, sc = 1, rot = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc);
+  rr(-220, -250, 440, 510, 30); ctx.fillStyle = C.ink; ctx.fill(); rr(-212, -242, 424, 494, 24); ctx.fillStyle = C.white; ctx.fill();
+  rr(-212, -242, 424, 90, [24, 24, 0, 0]); ctx.fillStyle = C.red; ctx.fill();
+  for (const bx of [-110, 110]) { rr(bx - 14, -280, 28, 70, 14); ctx.fillStyle = C.ink; ctx.fill(); }
+  const G = 56, gx = -G * 3.5, gy = -132;
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 7; i++) { rr(gx + i * G + 5, gy + j * G + 5, G - 10, G - 10, 8); ctx.fillStyle = (j * 7 + i) < 3 ? '#F1EEE8' : '#E4DCCB'; ctx.fill(); }
+  const ci = 4, cj = 2, ccx = gx + ci * G + G / 2, ccy = gy + cj * G + G / 2;
+  if (ring > 0) { ctx.beginPath(); ctx.ellipse(ccx, ccy, 46, 40, -0.2, -Math.PI * 0.6, -Math.PI * 0.6 + TAU * 1.05 * clamp(ring)); ctx.strokeStyle = C.red; ctx.lineWidth = 11; ctx.stroke(); }
+  if (label > 0) { ctx.save(); ctx.globalAlpha = clamp(label); ctx.font = '900 62px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.red; ctx.fillText('BIG DAY', 0, 160); ctx.restore(); }
+  ctx.restore();
+}
+
+/** germy open hand (icon): white disc + ink ring, a flat open palm (4 fingers + thumb), cartoon germs sitting on it
+ *  (germs 0..1 pops 4 in). ~300 px at s = 1, origin = disc centre. No face, it's a hand icon */
+export function ppHandIcon(x, y, s = 1, { germs = 1, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 150, C.ink); circle(0, 0, 136, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 136, 0, TAU); ctx.clip();
+  rr(-46, 110, 92, 60, 10); ctx.fillStyle = C.shirt; ctx.fill();
+  for (const [fx, top] of [[-42, -92], [-14, -110], [14, -106], [42, -86]]) { rr(fx - 13, top, 26, 100, 13); ctx.fillStyle = C.skin; ctx.fill(); }
+  ctx.save(); ctx.translate(-56, 40); ctx.rotate(-0.75); rr(-13, -70, 26, 76, 13); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore();
+  rr(-58, -14, 116, 130, 40); ctx.fillStyle = C.skin; ctx.fill();
+  line([[-30, 30], [10, 50]], C.skinShade, 6); line([[-26, 62], [24, 70]], C.skinShade, 6);
+  for (let i = 0; i < 4; i++) { const g = clamp(germs * 4 - i), P = [[-40, -70], [16, -86], [30, 20], [-20, 70]][i]; bacterium(P[0], P[1], 0.24, i * 1.4, t + i, ppEob(g)); }
+  ctx.restore();
+  ctx.restore();
+}
+
+/** watermelon seed (flat teardrop, dark brown, light glint). ~40x60 px at s = 1, pointy end up after rot */
+export function ppSeed(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(0, -32); ctx.bezierCurveTo(16, -18, 21, 4, 18, 16); ctx.quadraticCurveTo(12, 30, 0, 30); ctx.quadraticCurveTo(-12, 30, -18, 16); ctx.bezierCurveTo(-21, 4, -16, -18, 0, -32); ctx.closePath();
+  ctx.fillStyle = PP_SEED; ctx.fill(); ell(-6, 4, 4, 10, '#6B5446', 0.2);
+  ctx.restore();
+}
+
+/** watermelon slice wedge (point up, rind arc at the bottom): green rind, pale band, red flesh, 5 seeds.
+ *  ~400x210 px at s = 1, origin = the wedge's tip. Returns the seed positions (screen) */
+export function ppMelonSlice(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  const wedge = (r) => { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, Math.PI / 2 - 0.62, Math.PI / 2 + 0.62); ctx.closePath(); };
+  wedge(230); ctx.fillStyle = PP_RIND; ctx.fill(); wedge(214); ctx.fillStyle = PP_RIND_L; ctx.fill(); wedge(198); ctx.fillStyle = PP_FLESH; ctx.fill();
+  ctx.save(); wedge(198); ctx.clip(); ell(-40, 120, 30, 70, PP_FLESH_L, 0.3); ctx.restore();
+  const S = [[-34, 110], [22, 96], [-6, 150], [52, 150], [-62, 156]];
+  for (const [sx, sy] of S) ppSeed(sx, sy, 0.42, Math.atan2(sy, sx) - Math.PI / 2 + Math.PI);
+  ctx.restore();
+  return S.map(([sx, sy]) => { const c = Math.cos(rot), si = Math.sin(rot); return [x + (sx * c - sy * si) * s, y + (sx * si + sy * c) * s]; });
+}
+
+/** next-episode end-card badge ("swallow a watermelon seed: will it sprout?"): white disc, ink ring, a big seed with a
+ *  small green sprout curling out of its top and a yellow "?". ~300 px at s = 1. sc = pop-in, t = film time (sprout sways) */
+export function ppSeedBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  ppSeed(-14, 46, 1.9, 0.15);
+  const sw = Math.sin(t * 3) * 0.08;
+  ctx.save(); ctx.translate(-4, -10); ctx.rotate(sw);
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(-6, -40, 14, -66); ctx.strokeStyle = '#3E8A4E'; ctx.lineWidth = 12; ctx.stroke();
+  ell(-16, -66, 26, 12, C.leaf, 0.5); ell(36, -76, 26, 12, C.leaf, -0.5);
+  ctx.restore();
+  bigText('?', 78, -48, 110, C.yellow, 0.15);
+  ctx.restore();
+}
+
+/** small round "x-ray" icon of a single pore (a lens of ppPore at a fixed state) for badges / labels. r = radius px */
+export function ppPoreIcon(x, y, r, o = {}) { ppPore(x, y, 700, 700, { round: true, sc: r / 350, surf: -40, ...o }); }
+// ═════════════════════════ END PIMPLE SET ═════════════════════════
