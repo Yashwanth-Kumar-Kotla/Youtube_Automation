@@ -1,0 +1,5 @@
+PASS
+QA body / 2026-12-14-body-1 "What happens if you stop blinking?" (35.18 s, loop, 15 shots), round 1
+Hook: phone-lit hero, red-rimmed eyes, tear welling, dry-island lens + "5 /MIN" at 0.5 s with caption. Facts: tear film (NEI, NHS, Cleveland Clinic); 14-17/min, "can drop to about five" at screens (Cleveland Clinic); nerves alarm, reflex tear wave that can't fix dryness, watering as a dry-eye symptom (AAO EyeWiki, MedlinePlus, NHS); safety "Painful, red eye? Get help fast." (NHS). S05 "14" grows into the sourced 14-17 range.
+No challenge framing, no eye-drop advice, no gore; pimple tease: noticed only, never squeezed. Captions: numbers as words, 1-3 words, one yellow each, shortest 0.42 s. Margins: lens bottom ≤ y1158 incl. outline at peak push, badges ≥70 px from edges; deliberate crops (phone right edge, bed/desk off the bottom). Loop seam: frame 0 = last frame apart from end-card badges + caption.
+Optional: S14 pimple ring sits on the lower lip (move 20-25 px down); S12 X opacity 0.6; end-card BODY FILES-FOLLOW gap 26 px; hook counter "~5 /MIN".

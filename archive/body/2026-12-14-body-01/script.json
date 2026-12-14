@@ -1,0 +1,64 @@
+{
+ "title": "What Happens If You Stop Blinking?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "NHS, 'Dry eyes' (checked 2026-12-14): symptoms include eyes that are 'itchy', 'sore', 'gritty', 'red' and 'more watery than normal'; dry eyes are more likely if 'you look at computer screens for a long time without a break'; get an urgent GP appointment or call 111 if 'your eye is painful and red'; call 999 for 'any changes to your sight' (line 2 option + answer, line 5 'gritty', line 10 safety; pays off the splinter video's tease 'Dry eyes can water'): https://www.nhs.uk/conditions/dry-eyes/",
+  "MedlinePlus (NIH), 'Eyes - excessive tearing' (checked 2026-12-14): 'One of the most common causes of excess tearing is dry eyes. Drying causes the eyes to become uncomfortable, which stimulates the body to produce too many tears.' (lines 2, 7-9): https://medlineplus.gov/ency/article/003036.htm",
+  "AAO EyeWiki, 'Dry Eye Syndrome' (checked 2026-12-14): 'prominent amongst these symptoms is tearing'; irritation 'stimulates the brain to produce a wave or reflex of tears to help counteract the irritation. However, this reflex tearing is simply insufficient to correct the overall problem.' (lines 7-9: nerves sound the alarm, the brain sends a wave of reflex tears, those tears can't fix the dryness): https://eyewiki.aao.org/Dry_Eye_Syndrome",
+  "NEI (NIH), 'How Tears Work' (checked 2026-12-14): 'Every time you blink, a thin layer of tears called a \"tear film\" spreads across the surface of your cornea' (line 3); oily outer layer 'keeps tears from drying up too quickly' (director visual only): https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work/how-tears-work",
+  "Cleveland Clinic, 'Blinking' (checked 2026-12-14): 'Most adults blink about 14 to 17 times a minute' (line 4); 'that number drops to five times a minute when we're working in front of a screen' (line 6, hedged 'can drop to about five'); blinking 'spreads lacrimal secretions (tears) across your eyeballs'; 'Without blinking, you'd have dry, uncomfortable or painful eyes': https://my.clevelandclinic.org/health/body/blinking",
+  "UCLA Health, 'What causes dry eye and what can be done to prevent it' (checked 2026-12-14): 'A normal blink rate is between 12 and 15 blinks per minute. This rate is greatly reduced the longer a person looks at a digital screen, causing eyes to dry' (description; corroborates lines 4-6): https://www.uclahealth.org/news/article/what-causes-dry-eye-and-what-can-be-done-prevent-it",
+  "Tease (next video, BACKLOG 'don't pop a pimple'): AAD, 'Pimple popping: Why only a dermatologist should do it' (checked 2026-12-14): 'If you push some of the contents inside the pimple deeper into the skin, which often happens, you increase inflammation'; Cleveland Clinic Newsroom 2024-11-12 (Dr. Jennifer Lucas): 'You're pushing that puss, bacteria and inflammation deeper inside the skin' (line 11 'Squeezing can push it deeper'): https://www.aad.org/public/diseases/acne-and-rosacea/pimple-popping-why-only-a-dermatologist-should-do-it ; https://newsroom.clevelandclinic.org/2024/11/12/why-is-it-bad-to-pop-a-pimple"
+ ],
+ "lines": [
+  {
+   "text": "What happens if you stop blinking?",
+   "caps": "WHAT *HAPPENS IF | YOU STOP *BLINKING?"
+  },
+  {
+   "text": "Your eyes start watering. Too wet, or secretly too dry? Guess.",
+   "caps": "YOUR *EYES | START *WATERING | TOO *WET, | OR *SECRETLY | TOO *DRY? GUESS"
+  },
+  {
+   "text": "Each blink spreads a thin film of tears.",
+   "caps": "EACH *BLINK | *SPREADS A | THIN *FILM | OF *TEARS"
+  },
+  {
+   "text": "Most adults blink fourteen to seventeen times a minute.",
+   "caps": "MOST *ADULTS | BLINK *FOURTEEN | TO *SEVENTEEN | TIMES A *MINUTE"
+  },
+  {
+   "text": "Ever stared at your phone until your eyes felt gritty?",
+   "caps": "EVER *STARED | AT YOUR *PHONE | UNTIL YOUR *EYES | FELT *GRITTY?"
+  },
+  {
+   "text": "At a screen, that can drop to about five.",
+   "caps": "AT A *SCREEN, | THAT CAN *DROP | TO ABOUT *FIVE"
+  },
+  {
+   "text": "But here's the twist: as that film dries, nerves sound the alarm,",
+   "caps": "BUT *HERE'S | THE *TWIST: | AS THAT *FILM | DRIES, *NERVES | SOUND THE *ALARM"
+  },
+  {
+   "text": "and your brain sends a wave of reflex tears.",
+   "caps": "AND YOUR *BRAIN | SENDS A *WAVE | OF *REFLEX TEARS"
+  },
+  {
+   "text": "Answer: secretly too dry. Those tears can't fix the dryness.",
+   "caps": "ANSWER: *SECRETLY | TOO *DRY | THOSE *TEARS | CAN'T *FIX | THE *DRYNESS"
+  },
+  {
+   "text": "Painful, red eye? Get help fast.",
+   "caps": "*PAINFUL, RED EYE? | GET HELP *FAST"
+  },
+  {
+   "text": "Next Body File: the pimple you don't pop. Squeezing can push it deeper.",
+   "caps": "NEXT BODY *FILE | THE *PIMPLE | YOU DON'T *POP | *SQUEEZING CAN | PUSH IT *DEEPER"
+  }
+ ]
+}

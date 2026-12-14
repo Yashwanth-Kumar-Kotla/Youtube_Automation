@@ -13352,3 +13352,223 @@ export function slEyeBadge(x, y, s = 1, sc = 1, t = 0) {
   ctx.restore();
 }
 // ═════════════════════════ END SPLINTER SET ═════════════════════════
+
+// ═════════════════════════ DRY EYE SET (2026-12-14-body-1 "stop blinking", prefix dy) ═════════════════════════
+const DY_DRY = '#EAD2C3', DY_FILM = '#BFE3F2', DY_FILM_D = '#7EC3E0', DY_PHONE = '#2A2A33', DY_PHONE_L = '#3A3A45',
+  DY_SAND = '#E3B92E', DY_SAND_D = '#B98F1E', DY_HEAD = '#FFF4C9';
+/** dry islands on the eye macro (local coords of dyEye): [x, y, r, seed] */
+const DY_ISL = [[-150, -10, 50, 1], [-46, -86, 40, 2], [70, 50, 54, 3], [150, -12, 38, 4], [-80, 96, 40, 5], [34, -22, 32, 6]];
+
+function dyBlob(cx, cy, r, seed) {
+  ctx.beginPath(); const n = 11;
+  for (let i = 0; i <= n; i++) { const a = (i / n) * TAU, k = 0.74 + 0.46 * rnd(seed * 13 + (i % n)); const px = cx + Math.cos(a) * r * k, py = cy + Math.sin(a) * r * k * 0.86; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.closePath();
+}
+
+/** big front-view eye macro (the tear-film story) in a round skin window (radius 330 at s = 1, ink ring unless ring = false).
+ *  o = { lid 0..1 upper lid sweeps down (blink), film 0..1 pale-blue tear film over the eye (top-down) with white glints,
+ *  dry 0..1 the film breaks into six dull dry islands (red jagged rims, ink cracks), nerves 0..1 tiny red alarm lights blink
+ *  in the islands, wave -1 | 0..1 a reflex-tear wave washes across from the outer corner (right) and slides off to the left
+ *  (the islands stay visible on top of it), gland 0..1 tear gland behind the upper outer corner (dashed), gate 0..1 its little
+ *  floodgate lifts and drops stream down the duct, red 0..1 sore red eye (pink sclera, red veins), pool 0..1 tears welling on
+ *  the lower lid, look -1..1, t = film time }. Origin = window centre. Returns { pt([lx, ly]) → screen, isl: island centres (screen) } */
+export function dyEye(x, y, s, o = {}) {
+  const { lid = 0, film = 0, dry = 0, nerves = 0, wave = -1, gland = 0, gate = 0, red = 0, pool = 0, look = 0, t = 0, ring = true } = o;
+  const pt = (p) => [x + p[0] * s, y + p[1] * s];
+  const out = { pt, isl: DY_ISL.map(([ix, iy]) => pt([ix, iy])) };
+  if (s <= 0) return out;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 330, 0, TAU); ctx.clip();
+  circle(0, 0, 340, C.skin); ell(0, 280, 330, 110, C.skinShade);
+  ctx.beginPath(); ctx.moveTo(-230, -205); ctx.quadraticCurveTo(0, -295, 230, -195); ctx.strokeStyle = C.hair; ctx.lineWidth = 38; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-230, -30); ctx.quadraticCurveTo(0, -270, 230, -30); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 10; ctx.stroke();
+  if (gland > 0) {   // tear gland + duct to the outer corner, a gate on the duct
+    ctx.save(); ctx.globalAlpha = clamp(gland);
+    line([[205, -150], [236, -40]], C.pinkDark, 16); line([[205, -150], [236, -40]], C.pinkLight, 7);
+    ctx.restore();
+    glandIcon(200, -190, 0.62, 0.25, gland);
+    if (gland > 0.5) {
+      const gy = -112 - 34 * clamp(gate);
+      ctx.save(); ctx.translate(215, gy); ctx.rotate(-0.27); rr(-34, -9, 68, 18, 5); ctx.fillStyle = C.ink; ctx.fill(); rr(-28, -5, 56, 10, 3); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore();
+      if (gate > 0.2) for (let i = 0; i < 3; i++) { const u = (t * 2.2 + i / 3) % 1; drop(lerp(208, 236, u), lerp(-140, -40, u), 0.42, Math.PI, Math.min(1, u * 6, (1 - u) * 6)); }
+    }
+  }
+  const almond = () => { ctx.beginPath(); ctx.moveTo(-250, 10); ctx.quadraticCurveTo(0, -230, 250, 10); ctx.quadraticCurveTo(0, 230, -250, 10); ctx.closePath(); };
+  ctx.save(); almond(); ctx.fillStyle = C.white; ctx.fill(); ctx.clip();
+  if (red > 0) {
+    ctx.save(); ctx.globalAlpha = 0.45 * clamp(red); ctx.fillStyle = C.pinkLight; ctx.fillRect(-260, -240, 520, 480); ctx.restore();
+    ctx.save(); ctx.globalAlpha = clamp(red);
+    for (const sd of [-1, 1]) for (const [a, b, c] of [[-40, -70, -14], [10, -20, 26], [50, 40, 70]]) line([[sd * 250, a * 0.4], [sd * 200, b * 0.6], [sd * 150, c]], C.red, 6);
+    ctx.restore();
+  }
+  const ix = look * 60;
+  circle(ix, 10, 100, C.shirt); ctx.beginPath(); ctx.arc(ix, 10, 94, 0, TAU); ctx.strokeStyle = C.shirtShade; ctx.lineWidth = 12; ctx.stroke();
+  circle(ix, 10, 46, C.ink); circle(ix + 30, -18, 16, C.white);
+  if (film > 0) {
+    const yf = lerp(-240, 240, clamp(film));
+    ctx.save(); ctx.beginPath(); ctx.rect(-260, -260, 520, yf + 260); ctx.clip();
+    ctx.globalAlpha = 0.42; ctx.fillStyle = DY_FILM; ctx.fillRect(-260, -260, 520, 520); ctx.globalAlpha = 0.85;
+    ctx.beginPath(); ctx.moveTo(-170, -50); ctx.quadraticCurveTo(-60, -130, 60, -118); ctx.strokeStyle = C.white; ctx.lineWidth = 12; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(120, 90); ctx.quadraticCurveTo(170, 60, 196, 20); ctx.lineWidth = 9; ctx.stroke();
+    ctx.restore();
+  }
+  if (wave >= 0 && wave <= 1) {   // reflex-tear wave: a pale-blue band travelling right → left, white crest, drops
+    const fx = lerp(330, -620, wave), bw = 300;
+    ctx.save(); ctx.globalAlpha = 0.82; ctx.beginPath(); ctx.moveTo(fx, -260);
+    for (let k = 0; k <= 12; k++) { const yy = -260 + k * 45; ctx.lineTo(fx + Math.sin(k * 1.3 + t * 9) * 16, yy); }
+    ctx.lineTo(fx + bw, 280); ctx.lineTo(fx + bw, -260); ctx.closePath(); ctx.fillStyle = DY_FILM; ctx.fill(); ctx.restore();
+    const crest = []; for (let k = 0; k <= 12; k++) crest.push([fx + Math.sin(k * 1.3 + t * 9) * 16, -260 + k * 45]);
+    line(crest, C.white, 12); line(crest.map(([a, b]) => [a + 18, b]), DY_FILM_D, 6);
+  }
+  const d = clamp(dry);
+  if (d > 0) DY_ISL.forEach(([cx, cy, r, sd]) => {
+    const rr0 = r * (0.35 + 0.65 * d);
+    ctx.save(); ctx.globalAlpha = 0.9; dyBlob(cx, cy, rr0, sd); ctx.fillStyle = DY_DRY; ctx.fill(); ctx.restore();
+    dyBlob(cx, cy, rr0, sd); ctx.strokeStyle = C.red; ctx.lineWidth = 6; ctx.stroke();
+    if (d > 0.4) { ctx.save(); ctx.globalAlpha = clamp((d - 0.4) * 2.5); line([[cx - rr0 * 0.55, cy - rr0 * 0.1], [cx - rr0 * 0.15, cy + rr0 * 0.2], [cx + rr0 * 0.1, cy - rr0 * 0.15], [cx + rr0 * 0.5, cy + rr0 * 0.12]], '#8A5A4A', 5); ctx.restore(); }
+  });
+  if (pool > 0) { const pl = clamp(pool); ctx.save(); ctx.globalAlpha = 0.9; ell(0, 132, 250, 58 * pl, DY_FILM_D); ell(0, 136, 250, 50 * pl, DY_FILM); ctx.restore(); }
+  const cy = lerp(-230, 230, clamp(lid));
+  ctx.beginPath(); ctx.moveTo(-260, 10); ctx.quadraticCurveTo(0, cy, 260, 10); ctx.lineTo(260, -300); ctx.lineTo(-260, -300); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill();
+  if (lid > 0.02) { ctx.beginPath(); ctx.moveTo(-260, 10); ctx.quadraticCurveTo(0, cy - 40, 260, 10); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 14; ctx.stroke(); }
+  ctx.restore();
+  if (nerves > 0 && d > 0) DY_ISL.forEach(([cx, cy2], i) => { if (lid < 0.6) alarmBulb(cx, cy2, 15, nerves, t + i * 0.11); });
+  ctx.beginPath(); ctx.moveTo(-250, 10); ctx.quadraticCurveTo(0, cy, 250, 10); ctx.strokeStyle = C.ink; ctx.lineWidth = 12; ctx.stroke();
+  if (lid > 0.9) for (const u of [0.25, 0.42, 0.58, 0.75]) { const bx = lerp(-250, 250, u), by = 10 + 2 * u * (1 - u) * (cy - 10); line([[bx, by], [bx + (u - 0.5) * 30, by + 34]], C.ink, 8); }
+  ctx.beginPath(); ctx.moveTo(-250, 10); ctx.quadraticCurveTo(0, 230, 250, 10); ctx.strokeStyle = red > 0.3 ? C.red : C.skinShade; ctx.lineWidth = 8; ctx.stroke();
+  if (pool > 0.6) { const u = (t * 0.7) % 1; drop(-120, 140 + 160 * u, 0.6, 0, Math.min(1, u * 5, (1 - u) * 4)); }
+  ctx.restore();
+  if (ring) { ctx.beginPath(); ctx.arc(0, 0, 330, 0, TAU); ctx.strokeStyle = C.ink; ctx.lineWidth = 16; ctx.stroke(); }
+  ctx.restore();
+  return out;
+}
+
+/** dyEye inside a lens with an x-ray cyan rim (ink outer ring, cyan band). r = window radius, sc = pop-in. o = dyEye options */
+export function dyEyeLens(x, y, r, o = {}, sc = 1) {
+  if (sc <= 0 || r <= 0) return null;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 20, C.ink); circle(0, 0, r + 12, C.cyan);
+  dyEye(0, 0, r / 330, { ...o, ring: false });
+  ctx.beginPath(); ctx.arc(0, 0, r + 2, 0, TAU); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke();
+  ctx.restore();
+  const k = (r / 330) * sc, pt = (p) => [x + p[0] * k, y + p[1] * k];
+  return { pt, isl: DY_ISL.map(([ix, iy]) => pt([ix, iy])) };
+}
+
+/** blink counter (graphic): white-rimmed ink pill, a small open-eye glyph, a big yellow number and a white unit ("5", "/MIN").
+ *  bump 0..1 = scale kick, sc = pop-in. ~(150 + text) x 130 px at s = 1, origin = centre. Keep s ≥ 0.5 (unit text ≥ 30 px) */
+export function dyCounter(x, y, s = 1, n = '5', unit = '/MIN', { sc = 1, bump = 0 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  const k = s * sc * (1 + 0.14 * clamp(bump));
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  ctx.font = '900 96px Inter'; const nw = ctx.measureText(String(n)).width; ctx.font = '900 62px Inter'; const uw = unit ? ctx.measureText(unit).width : 0;
+  const w = 118 + nw + (unit ? 14 + uw : 0) + 46, h = 132;
+  rr(-w / 2 - 8, -h / 2 - 8, w + 16, h + 16, h / 2 + 8); ctx.fillStyle = C.white; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = C.ink; ctx.fill();
+  const ex = -w / 2 + 66;
+  ctx.beginPath(); ctx.moveTo(ex - 40, 0); ctx.quadraticCurveTo(ex, -40, ex + 40, 0); ctx.quadraticCurveTo(ex, 40, ex - 40, 0); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill();
+  circle(ex, 0, 17, C.shirt); circle(ex, 0, 8, C.ink);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '900 96px Inter'; ctx.fillStyle = C.yellow; ctx.fillText(String(n), -w / 2 + 118, 6);
+  if (unit) { ctx.font = '900 62px Inter'; ctx.fillStyle = C.white; ctx.fillText(unit, -w / 2 + 118 + nw + 14, 10); }
+  ctx.restore();
+}
+
+/** a phone seen from the BACK (the screen faces the hero): ink body, dark back, camera bump with two lenses (top left).
+ *  ~300x560 at s = 1, origin = centre */
+export function dyPhoneBack(x, y, s = 1, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-150, -280, 300, 560, 48); ctx.fillStyle = C.ink; ctx.fill(); rr(-138, -268, 276, 536, 40); ctx.fillStyle = DY_PHONE; ctx.fill();
+  rr(-120, -250, 120, 150, 30); ctx.fillStyle = DY_PHONE_L; ctx.fill();
+  for (const cy of [-212, -140]) { circle(-60, cy, 28, C.ink); circle(-60, cy, 16, '#4A5470'); circle(-66, cy - 6, 5, C.white); }
+  ell(40, 120, 26, 26, DY_PHONE_L);
+  ctx.restore();
+}
+
+/** flat phone light on the hero's face: a pale-blue tint over the face (man() at x, y, scale s). a = strength 0..1 */
+export function dyFaceLight(x, y, s, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y + (-350 + 12) * s); ctx.scale(s, s);
+  ctx.beginPath(); ctx.ellipse(0, 0, 102, 112, 0, 0, TAU); ctx.clip();
+  ctx.beginPath(); ctx.rect(-86, -46, 172, 200); ctx.clip();   // below the fringe, inside the sideburns: hair stays dark
+  ctx.globalAlpha = 0.2 * clamp(a); ctx.fillStyle = C.sky; ctx.fillRect(-120, -130, 240, 260);
+  ctx.restore();
+}
+
+/** a small pimple: pink dome with a darker rim, a light glint and a pale head. r = radius px */
+export function dyPimple(x, y, r) {
+  if (r <= 0) return;
+  ell(x, y + r * 0.15, r * 1.25, r * 0.95, C.pinkDark); ell(x, y, r * 1.1, r * 0.85, C.pink);
+  circle(x + r * 0.1, y - r * 0.12, r * 0.42, DY_HEAD); ell(x - r * 0.4, y - r * 0.35, r * 0.28, r * 0.16, C.white, -0.5);
+}
+
+/** next-episode badge ("the pimple you don't pop"): white disc, ink ring, a skin cross-section with a pink pimple dome and its
+ *  pale core under it. push 0..1 = a red arrow pushes the core deeper into the skin (squeezing pushes it deeper).
+ *  ~300 px at s = 1, sc = pop-in, t = film time */
+export function dyPimpleBadge(x, y, s = 1, sc = 1, { push = 0, t = 0 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 136, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 136, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.sky; ctx.fillRect(-150, -150, 300, 300);
+  ctx.fillStyle = C.pinkLight; ctx.fillRect(-150, 10, 300, 150); ctx.fillStyle = C.skin; ctx.fillRect(-150, -10, 300, 44);
+  ctx.beginPath(); ctx.moveTo(-150, -10); ctx.lineTo(-70, -10); ctx.quadraticCurveTo(0, -110, 70, -10); ctx.lineTo(150, -10); ctx.lineTo(150, 34); ctx.lineTo(-150, 34); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill();
+  ctx.save(); ctx.globalAlpha = 0.8; ell(0, -22, 54, 34, C.pink); ctx.restore();
+  const p = clamp(push), cyc = -26 + 78 * eoK(p);
+  ell(0, cyc, 30 - 4 * p, 22 + 6 * p, DY_HEAD); ctx.beginPath(); ctx.ellipse(0, cyc, 30 - 4 * p, 22 + 6 * p, 0, 0, TAU); ctx.strokeStyle = C.pinkDark; ctx.lineWidth = 5; ctx.stroke();
+  ctx.restore();
+  if (p > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(p * 3);
+    const ay = -110 + 30 * p; line([[0, ay - 40], [0, ay + 20]], C.ink, 26); line([[0, ay - 40], [0, ay + 20]], C.red, 14);
+    ctx.beginPath(); ctx.moveTo(-26, ay + 12); ctx.lineTo(26, ay + 12); ctx.lineTo(0, ay + 44); ctx.closePath(); ctx.fillStyle = C.red; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(0, 0, 143, 0, TAU); ctx.strokeStyle = C.ink; ctx.lineWidth = 14; ctx.stroke();
+  ctx.restore();
+}
+
+/** big red push button on an ink base (front 3/4 view). press 0..1 pushes it down. ~240 px wide at s = 1, origin = base centre */
+export function dyButton(x, y, s = 1, press = 0, sc = 1) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  const p = clamp(press) * 26;
+  rr(-120, -30, 240, 60, 22); ctx.fillStyle = C.ink; ctx.fill(); rr(-104, -26, 208, 20, 10); ctx.fillStyle = '#3A3A42'; ctx.fill();
+  ell(0, -36 + p * 0.3, 84, 26, RED_D); rr(-84, -96 + p, 168, 60 - p * 0.7, 10); ctx.fillStyle = RED_D; ctx.fill();
+  ell(0, -96 + p, 84, 28, C.red); ell(-30, -104 + p, 26, 9, C.pinkLight, -0.1);
+  ctx.restore();
+}
+
+/** "too dry" option icon: a cracked dry-ground disc (sand with ink cracks, darker rim). ~100 px at s = 1 */
+export function dyCrackIcon(x, y, s = 1, a = 1) {
+  if (s <= 0 || a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.scale(s, s);
+  circle(0, 0, 50, C.ink); circle(0, 0, 43, DY_SAND); ell(-12, -16, 18, 8, '#F2D46A', -0.4);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 43, 0, TAU); ctx.clip();
+  line([[-44, -6], [-14, 4], [6, -12], [44, -2]], DY_SAND_D, 6); line([[-14, 4], [-8, 44]], DY_SAND_D, 6); line([[6, -12], [14, -44]], DY_SAND_D, 6); line([[18, -6], [28, 40]], DY_SAND_D, 5);
+  ctx.restore(); ctx.restore();
+}
+
+/** the phone's FRONT camera (a selfie screen): ink phone, dark-blue screen with the hero's face big in it (heroHead options in
+ *  face; the chin pimple drawn on top), a white shutter ring at the bottom and a tiny flip icon. ~300x560 at s = 1, origin =
+ *  centre. on 0..1 = the camera feed fades in from black. Returns the pimple's screen point */
+export function dySelfie(x, y, s = 1, { face = {}, on = 1, pimple = 1 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-150, -280, 300, 560, 48); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(-130, -258, 260, 516, 30); ctx.clip(); ctx.fillStyle = '#111622'; ctx.fillRect(-140, -270, 280, 540);
+  ctx.globalAlpha = clamp(on); ctx.fillStyle = '#5A6680'; ctx.fillRect(-140, -270, 280, 540);
+  rr(-80, -280, 120, 150, 10); ctx.fillStyle = '#6E7A96'; ctx.fill();   // a dim window behind him
+  rr(-34, 60, 68, 90, 20); ctx.fillStyle = C.skinShade; ctx.fill();   // neck
+  ctx.beginPath(); ctx.ellipse(0, 250, 190, 130, 0, Math.PI, TAU); ctx.lineTo(190, 300); ctx.lineTo(-190, 300); ctx.closePath(); ctx.fillStyle = C.shirt; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 122, 40, 22, 0, 0, Math.PI); ctx.fillStyle = C.skinShade; ctx.fill();
+  heroHead(0, -20, 0.95, face);
+  dyFaceLight(0, -20 + 338 * 0.95, 0.95, 1);
+  if (pimple > 0) dyPimple(28 * 0.95, -20 + (104 - 12) * 0.95, 12 * pimple);
+  ctx.globalAlpha = 1;
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 212, 30, 0, TAU); ctx.strokeStyle = C.white; ctx.lineWidth = 8; ctx.stroke(); circle(0, 212, 20, C.white);
+  rr(-34, -248, 68, 16, 8); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.restore();
+  return [x + 28 * 0.95 * s, y + (-20 + 92 * 0.95) * s];
+}
+// ═════════════════════════ END DRY EYE SET ═════════════════════════

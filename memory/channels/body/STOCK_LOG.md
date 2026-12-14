@@ -157,3 +157,4 @@
 - 2026-12-13 13:24 · 2026-12-13-body-04 added · conf 0.7 · question+which-is-worse-material-guess · What happens when you get a splinter?
 - 2026-12-13 13:31 · 2026-12-13-body-02 conf 0.7 → 0.75 · W50 review: felt everyday moment with a frame-1 macro of the felt spot matches what opened best this week (felt-moment toe, leg, bruise 1.1K at 4h vs unfelt-myth spider 620, owner Studio read 2026-12-13)
 - 2026-12-13 13:31 · 2026-12-13-body-04 conf 0.7 → 0.75 · W50 review: minor-ouch skin topic matches the winners (stubbed toe 1.1K at 4h, owner read 2026-12-13) and scout W50 #1 skin 'leave it alone' pattern (boil 2,634x; thorn 13.6x)
+- 2026-12-14 03:57 · 2026-12-14-body-01 added · conf 0.7 · question+too-wet-or-too-dry-verdict · What happens if you stop blinking?
