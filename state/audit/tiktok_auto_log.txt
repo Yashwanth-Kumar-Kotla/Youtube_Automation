@@ -10,5 +10,6 @@ skip 2026-12-13-body-03: already in the TikTok inbox
 skip 2026-12-13-body-04: already in the TikTok inbox
 skip 2026-12-14-body-01: already in the TikTok inbox
 skip 2026-12-14-body-02: already in the TikTok inbox
-draft sent 2026-12-14-body-03 -> v_inbox_file~v2.7719101567902926861  (What Happens If You Swallow a Watermelon Seed?)
-47 drafts recorded in state/tiktok_drafts.json
+skip 2026-12-14-body-03: already in the TikTok inbox
+draft sent 2026-12-15-body-01 -> v_inbox_file~v2.7719463482344785934  (What Happens When You Get a Sore Throat?)
+48 drafts recorded in state/tiktok_drafts.json
