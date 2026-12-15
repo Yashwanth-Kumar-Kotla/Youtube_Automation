@@ -1,0 +1,63 @@
+{
+ "title": "What Happens When You Get a Sore Throat?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "NHS, 'Sore throat' (checked 2026-12-14): symptoms 'a painful throat, especially when swallowing', 'a dry, scratchy throat', 'redness in the back of your mouth', 'swollen neck glands' (line 2 'Every swallow stings', line 5 sandpaper); 'Sore throats are usually caused by viruses (like cold or flu) or from smoking' (line 6); 'They normally get better by themselves within a week' (description, option A is not the usual case); 'Call 999 or go to A&E now if' you 'have difficulty breathing or are unable to swallow' (line 10, pointer only): https://www.nhs.uk/conditions/sore-throat/",
+  "NHS, 'Tonsillitis' (checked 2026-12-14): 'The tonsils at the sides of your throat will be red and swollen'; 'problems swallowing'; 'usually caused by a virus, such as a cold'; symptoms 'usually go away after 3 to 4 days'; call 999 if 'you cannot swallow' or 'you have difficulty breathing' (lines 8, 10; description): https://www.nhs.uk/conditions/tonsillitis/",
+  "Cleveland Clinic, 'Tonsils' (checked 2026-12-14): 'two round, fleshy masses in the back of your throat'; they 'help filter out germs that enter through your nose or mouth'; they 'contain a lot of white blood cells, which help kill germs'; 'your tonsils can appear red and swollen if they're inflamed or infected' (lines 3-4, 7-8; pays off the watermelon video's tease 'Germ traps swell'): https://my.clevelandclinic.org/health/body/23459-tonsils",
+  "Cleveland Clinic, 'Inflammation' (checked 2026-12-14): 'Inflammation is your body's response to an illness, injury or something that doesn't belong in your body'; 'a normal and important process that allows your body to heal'; the immune system's 'first responders' 'begin an inflammatory response to trap germs or toxins'; acute signs include swelling, flushed skin, pain or tenderness (line 9 answer: 'your body at work. The swelling is the fight'): https://my.clevelandclinic.org/health/symptoms/21660-inflammation",
+  "Calendar, description only (not voiced): AJMC 2026-12-11 on CDC FluView week 47 (ending 2026-11-28): 16.9% of clinical specimens positive; cumulative hospitalization rate 20.4 per 100,000, the highest for week 47 since 2010-11; CDC 'classifies severity as low across all age groups': https://www.ajmc.com/view/flu-hospitalizations-hit-highest-week-47-rate-since-2010-2011",
+  "Tease (next video, BACKLOG 'something makes you jump'): Harvard Health Publishing, 'Understanding the stress response' (checked 2026-12-14): the amygdala and hypothalamus 'start this cascade even before the brain's visual centers have had a chance to fully process what is happening. That's why people are able to jump out of the path of an oncoming car even before they think about what they are doing'; 'The heart beats faster than normal'; 'Pulse rate and blood pressure go up' (line 11 'You jump before you know why'): https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you get a sore throat?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *GET | A *SORE THROAT?"
+  },
+  {
+   "text": "Every swallow stings. Bad sign, or your body at work? Guess.",
+   "caps": "EVERY SWALLOW *STINGS | BAD *SIGN, | OR YOUR *BODY | AT *WORK? GUESS"
+  },
+  {
+   "text": "Two germ traps sit in your throat: tonsils.",
+   "caps": "TWO GERM *TRAPS | *SIT IN | YOUR *THROAT: | *TONSILS"
+  },
+  {
+   "text": "They filter germs from your nose and mouth.",
+   "caps": "THEY *FILTER | *GERMS FROM | YOUR *NOSE | AND *MOUTH"
+  },
+  {
+   "text": "Ever woken up with a throat like sandpaper?",
+   "caps": "EVER *WOKEN UP | WITH A *THROAT | LIKE *SANDPAPER?"
+  },
+  {
+   "text": "That's usually a virus, like a cold or flu.",
+   "caps": "THAT'S *USUALLY | A *VIRUS, | LIKE A *COLD | OR *FLU"
+  },
+  {
+   "text": "But here's the twist: tonsils are loaded with white blood cells.",
+   "caps": "BUT *HERE'S | THE *TWIST: | TONSILS ARE *LOADED | WITH *WHITE | BLOOD *CELLS"
+  },
+  {
+   "text": "They fight back, so your tonsils swell up.",
+   "caps": "THEY *FIGHT BACK, | SO YOUR *TONSILS | *SWELL UP"
+  },
+  {
+   "text": "Answer: your body at work. The swelling is the fight.",
+   "caps": "ANSWER: YOUR *BODY | AT *WORK. | THE *SWELLING | IS THE *FIGHT"
+  },
+  {
+   "text": "Can't swallow? Trouble breathing? Get help fast.",
+   "caps": "CAN'T *SWALLOW? | TROUBLE *BREATHING? | GET HELP *FAST"
+  },
+  {
+   "text": "Next Body File: sudden scares. You jump before you know why.",
+   "caps": "NEXT BODY *FILE: | SUDDEN *SCARES. | YOU *JUMP BEFORE | YOU KNOW *WHY"
+  }
+ ]
+}

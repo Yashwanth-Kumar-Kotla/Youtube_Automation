@@ -160,3 +160,4 @@
 - 2026-12-14 03:57 · 2026-12-14-body-01 added · conf 0.7 · question+too-wet-or-too-dry-verdict · What happens if you stop blinking?
 - 2026-12-14 04:05 · 2026-12-14-body-02 added · conf 0.7 · question+whats-inside-guess · What happens if you don't pop a pimple?
 - 2026-12-14 04:16 · 2026-12-14-body-03 added · conf 0.7 · question+race-guess · What happens if you swallow a watermelon seed?
+- 2026-12-15 03:41 · 2026-12-15-body-01 added · conf 0.7 · question+bad-sign-or-body-at-work-verdict · What happens when you get a sore throat?

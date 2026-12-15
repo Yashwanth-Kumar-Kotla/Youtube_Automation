@@ -14125,3 +14125,290 @@ export function wmThroatOpen(x, y, r, { swell = 0, germs = 0, t = 0, sc = 1 } = 
 /** end-card / tease badge for the next topic (sore throat): a small wmThroatOpen with swollen tonsils. ~ (2r + 60) px wide. sc = pop-in */
 export function wmThroatBadge(x, y, r = 90, sc = 1, t = 0) { wmThroatOpen(x, y, r, { swell: 1, germs: 1, t, sc }); }
 // ═════════════════════════ END WATERMELON SEED SET ═════════════════════════
+
+// ═════════════════════════ SORE THROAT SET (2026-12-14-body-4 "what happens when you get a sore throat?", prefix sr) ═════════════════════════
+// Breakfast kitchen (window top left) with a door (for the door-slam tease), the open-mouth throat view with two tonsils (swell 0..1 = puffy +
+// red), an x-ray side cut of the head (nose + mouth paths meeting at the tonsil, germ dots snagged there), a big cut-away
+// tonsil packed with white blood cells (guards; one wears a tiny guard cap = rewatch detail), the guard cap, a sandpaper
+// overlay, the NHS "get help fast" card and the pounding-heart tease badge.
+const SR_WALL = '#F1E6D3', SR_WALL_D = '#E3D5BD', SR_TISSUE = '#F7DADA', SR_TISSUE_D = '#EFC3C6', SR_THROAT = '#4A1C24',
+  SR_SAND = '#D9B97E', SR_SAND_D = '#B9965A', SR_CAP = '#22345A', SR_CAP_D = '#162442', SR_TONSIL_RED = '#C8303F';
+
+/** hand flat on the front of the throat (wince), for either arm (armL mirrors it) */
+ARM.srThroat = { e: [215, -40], h: [34, -214] };
+/** mug held at chest height (RIGHT arm) */
+ARM.srMug = { e: [215, 40], h: [96, -50] };
+
+/** BREAKFAST KITCHEN (front view): warm cream wall, a small window on the left, a wooden door on the right (doorX..doorX+260,
+ *  top 400, floor 1180). door 0..1 = how far it is swung open (0 = shut, 1 = wide open: dark gap + the door panel edge-on);
+ *  slam 0..1 = the frame shakes with ink impact strokes round the door (just shut). Fills past the frame edges */
+export function srKitchen(t = 0, { door = 0, slam = 0, doorX = 770 } = {}) {
+  fillAll(SR_WALL);
+  ctx.fillStyle = SR_WALL_D; ctx.fillRect(-300, 1060, W + 600, 140);
+  // window (left)
+  rr(80, 200, 250, 290, 16); ctx.fillStyle = C.white; ctx.fill(); rr(98, 218, 214, 254, 8); ctx.fillStyle = C.sky; ctx.fill();
+  ell(170, 300, 46, 20, C.white); ell(205, 290, 34, 22, C.white);
+  ctx.fillStyle = C.white; ctx.fillRect(198, 218, 14, 254); ctx.fillRect(98, 338, 214, 14);
+  // door + frame
+  const jx = slam > 0 ? Math.sin(t * 70) * 6 * clamp(slam) : 0;
+  ctx.save(); ctx.translate(jx, 0);
+  rr(doorX - 22, 380, 304, 820, [16, 16, 0, 0]); ctx.fillStyle = WOOD_D; ctx.fill();
+  const o = clamp(door);
+  ctx.fillStyle = '#3A2A24'; ctx.fillRect(doorX, 400, 260, 800);
+  if (o < 1) {   // the panel, hinged on the left, foreshortens as it opens
+    const w = 260 * (1 - 0.82 * o);
+    rr(doorX, 400, w, 800, 6); ctx.fillStyle = WOOD; ctx.fill();
+    if (w > 120) {
+      ctx.fillStyle = WOOD_D; rr(doorX + w * 0.14, 450, w * 0.72, 300, 10); ctx.fill(); rr(doorX + w * 0.14, 800, w * 0.72, 330, 10); ctx.fill();
+      ctx.fillStyle = WOOD; rr(doorX + w * 0.14 + 10, 460, w * 0.72 - 20, 280, 8); ctx.fill(); rr(doorX + w * 0.14 + 10, 810, w * 0.72 - 20, 310, 8); ctx.fill();
+    }
+    circle(doorX + w - 34, 800, 16, C.yellow); circle(doorX + w - 38, 796, 6, C.white);
+  }
+  ctx.restore();
+  if (slam > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(slam);
+    for (const [ax, ay, an] of [[doorX - 50, 430, -2.4], [doorX - 60, 640, Math.PI], [doorX - 50, 860, 2.5]]) line([[ax, ay], [ax + Math.cos(an) * 70, ay + Math.sin(an) * 70]], C.ink, 14);
+    ctx.restore();
+  }
+}
+
+/** breakfast table seen from the front: a pale tabletop surface from y = top (160 px deep), then the wooden front edge
+ *  running off the bottom of the frame */
+export function srTable(top = 1120) {
+  ctx.fillStyle = '#E9D8BA'; ctx.fillRect(-300, top, W + 600, 160);
+  ctx.fillStyle = '#F3E6CF'; ctx.fillRect(-300, top, W + 600, 14);
+  ctx.fillStyle = WOOD_D; ctx.fillRect(-300, top + 160, W + 600, 22);
+  ctx.fillStyle = WOOD; ctx.fillRect(-300, top + 182, W + 600, H);
+}
+
+/** a tiny guard cap (navy peaked cap with a yellow badge). ~70x46 px at s = 1, origin = the cap's bottom centre. rot tilts it */
+export function srCap(x, y, s = 1, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-30, 0); ctx.quadraticCurveTo(-32, -40, 0, -42); ctx.quadraticCurveTo(32, -40, 30, 0); ctx.closePath();
+  ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = SR_CAP; ctx.fill();
+  rr(-34, -8, 68, 12, 5); ctx.fillStyle = SR_CAP_D; ctx.fill();
+  ell(18, 6, 26, 7, C.ink); ell(18, 5, 22, 5, SR_CAP_D);
+  circle(0, -22, 8, C.yellow);
+  ctx.restore();
+}
+
+/** a WHITE BLOOD CELL guard (graphic): round white cell with a soft lumpy ink rim, pale lilac shade, dot eyes + highlight.
+ *  o = { mood 'sleep' (closed arcs) | 'n' | 'angry' (brows down, open mouth), cap (bool: tiny guard cap on top), lit 0..1
+ *  (flat yellow disc behind it: lit up), look -1..1, sc pop-in, t (wobble), seed }. r = radius px */
+export function srGuardCell(x, y, r, { mood = 'n', cap = false, lit = 0, look = 0, sc = 1, t = 0, seed = 0 } = {}) {
+  if (sc <= 0 || r <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (lit > 0) circle(0, 0, r * (1.18 + 0.1 * Math.sin(t * 6 + seed)), C.yellow + Math.round(clamp(lit) * 200).toString(16).padStart(2, '0'));
+  const body = (k) => { ctx.beginPath(); for (let i = 0; i <= 36; i++) { const an = i / 36 * TAU, q = r * k * (1 + 0.06 * Math.sin(an * 5 + t * 2.5 + seed) + 0.03 * Math.sin(an * 3 - t * 2 + seed)); i ? ctx.lineTo(Math.cos(an) * q, Math.sin(an) * q) : ctx.moveTo(Math.cos(an) * q, Math.sin(an) * q); } ctx.closePath(); };
+  body(1.1); ctx.fillStyle = C.ink; ctx.fill();
+  body(1); ctx.fillStyle = '#DCD6E6'; ctx.fill();
+  ctx.save(); ctx.translate(-r * 0.07, -r * 0.07); body(0.88); ctx.fillStyle = C.white; ctx.fill(); ctx.restore();
+  ell(-r * 0.42, -r * 0.42, r * 0.16, r * 0.08, '#F4F1EA', -0.7);
+  const ex = look * r * 0.1;
+  if (mood === 'sleep') { for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(ex + sd * r * 0.3, -r * 0.05, r * 0.13, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = C.ink; ctx.lineWidth = Math.max(3, r * 0.08); ctx.stroke(); } }
+  else {
+    for (const sd of [-1, 1]) { ell(ex + sd * r * 0.3, -r * 0.05, r * 0.11, r * 0.15, C.ink); circle(ex + sd * r * 0.3 + r * 0.04, -r * 0.11, r * 0.045, C.white); }
+    if (mood === 'angry') for (const sd of [-1, 1]) line([[ex + sd * r * 0.48, -r * 0.34], [ex + sd * r * 0.14, -r * 0.24]], C.ink, Math.max(3, r * 0.08));
+  }
+  ctx.save(); ctx.globalAlpha = 0.4; for (const sd of [-1, 1]) ell(ex + sd * r * 0.5, r * 0.18, r * 0.12, r * 0.07, C.pink); ctx.restore();
+  if (mood === 'angry') { ell(ex, r * 0.32, r * 0.15, r * 0.11, C.mouth); }
+  else if (mood !== 'sleep') { ctx.beginPath(); ctx.moveTo(ex - r * 0.16, r * 0.26); ctx.quadraticCurveTo(ex, r * 0.38, ex + r * 0.16, r * 0.26); ctx.strokeStyle = C.mouth; ctx.lineWidth = Math.max(3, r * 0.07); ctx.stroke(); }
+  if (cap) srCap(0, -r * 0.62, r / 62, -0.12);
+  ctx.restore();
+}
+
+/** one tonsil (graphic, flat): lumpy oval with a darker rim, highlight and crypt pits. swell 0..1 = bigger + red, rx/ry =
+ *  radii px. germs = number of tiny germ dots stuck in the pits (the trap). t = film time */
+function srTonsilBlob(x, y, rx, ry, swell = 0, germs = 0, t = 0, seed = 0) {
+  const sw = clamp(swell), k = 1 + 0.28 * sw;
+  const P = (q) => { ctx.beginPath(); for (let i = 0; i <= 32; i++) { const an = i / 32 * TAU, w = 1 + 0.07 * Math.sin(an * 6 + seed) + 0.04 * Math.sin(an * 3 + 1 + seed); const px = Math.cos(an) * rx * k * q * w, py = Math.sin(an) * ry * k * q * w; i ? ctx.lineTo(x + px, y + py) : ctx.moveTo(x + px, y + py); } ctx.closePath(); };
+  P(1.08); ctx.fillStyle = mixHex(C.pinkDark, '#8E1E2C', sw); ctx.fill();
+  P(1); ctx.fillStyle = mixHex(C.pink, SR_TONSIL_RED, sw); ctx.fill();
+  ctx.save(); ctx.translate(-rx * 0.12, -ry * 0.12); P(0.72); ctx.fillStyle = mixHex(C.pinkLight, C.pink, sw); ctx.globalAlpha = 0.55; ctx.fill(); ctx.restore();
+  ell(x - rx * 0.35 * k, y - ry * 0.45 * k, rx * 0.22, ry * 0.08, C.white + '88', -0.5);
+  const pits = [[-0.3, -0.1], [0.25, 0.05], [-0.1, 0.35], [0.2, -0.4]];
+  ctx.lineCap = 'round';
+  pits.forEach(([u, v], i) => { const px = x + u * rx * k, py = y + v * ry * k; ctx.beginPath(); ctx.arc(px, py, rx * 0.16, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = mixHex(C.pinkDark, '#7A1824', sw); ctx.lineWidth = Math.max(4, rx * 0.07); ctx.stroke();
+    if (i < germs) { const gx = px + Math.sin(t * 5 + i) * 2, gy = py + rx * 0.1; circle(gx, gy, rx * 0.11, GERM_D); circle(gx - 1, gy - 1, rx * 0.08, GERM); }
+  });
+}
+
+/** OPEN-MOUTH THROAT VIEW (front, flat cartoon): lips ring + teeth rows, pink side walls with the palate arch, the uvula, the
+ *  dark throat, two tonsils either side and the tongue. o = { swell 0..1 (tonsils puff + go red), germs 0..4 (germ dots
+ *  snagged in each tonsil's pits), lips (bool, default true), t }. ~640x560 px at s = 1, origin = centre of the opening.
+ *  Returns { L: [x, y], R: [x, y] } tonsil centres in canvas px */
+export function srThroatView(x, y, s = 1, { swell = 0, germs = 0, lips = true, t = 0 } = {}) {
+  const sw = clamp(swell);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const RX = 300, RY = 250;
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, RX, RY, 0, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.mouth; ctx.fillRect(-RX, -RY, 2 * RX, 2 * RY);
+  ell(0, 30, 120, 170, SR_THROAT);
+  // side walls + soft palate: pink everywhere outside the arch
+  ctx.beginPath(); ctx.rect(-RX - 10, -RY - 10, 2 * RX + 20, 2 * RY + 20);
+  ctx.moveTo(-170, 260); ctx.lineTo(-170, -30); ctx.bezierCurveTo(-170, -150, 170, -150, 170, -30); ctx.lineTo(170, 260); ctx.closePath();
+  ctx.fillStyle = C.pinkDark; ctx.fill('evenodd');
+  ctx.save(); ctx.translate(0, -8);
+  ctx.beginPath(); ctx.rect(-RX - 10, -RY - 10, 2 * RX + 20, 2 * RY + 20);
+  ctx.moveTo(-160, 260); ctx.lineTo(-160, -30); ctx.bezierCurveTo(-160, -138, 160, -138, 160, -30); ctx.lineTo(160, 260); ctx.closePath();
+  ctx.fillStyle = C.pink; ctx.fill('evenodd'); ctx.restore();
+  // uvula
+  ctx.beginPath(); ctx.moveTo(-26, -112); ctx.quadraticCurveTo(-30, -40, 0, -26); ctx.quadraticCurveTo(30, -40, 26, -112); ctx.closePath(); ctx.fillStyle = C.pinkDark; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-18, -112); ctx.quadraticCurveTo(-22, -46, 0, -36); ctx.quadraticCurveTo(22, -46, 18, -112); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();
+  // tonsils
+  const TL = [-178 + 26 * sw, 40], TR = [178 - 26 * sw, 40];
+  srTonsilBlob(TL[0], TL[1], 62, 92, sw, germs, t, 0); srTonsilBlob(TR[0], TR[1], 62, 92, sw, germs, t, 2.1);
+  // tongue
+  ell(0, 270, 300, 150, C.pinkDark); ell(0, 262, 290, 140, C.pink); line([[0, 160], [0, 230]], C.pinkDark, 8); ell(-110, 190, 60, 18, C.pinkLight, -0.15);
+  ctx.restore();
+  if (lips) {
+    rr(-200, -RY + 4, 400, 36, 14); ctx.fillStyle = C.white; ctx.fill(); for (const tx of [-100, 0, 100]) line([[tx, -RY + 8], [tx, -RY + 36]], C.gumEdge, 4);
+    ctx.beginPath(); ctx.ellipse(0, 0, RX + 24, RY + 24, 0, 0, TAU); ctx.lineWidth = 56; ctx.strokeStyle = C.pinkDark; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, -4, RX + 22, RY + 20, 0, Math.PI * 1.1, Math.PI * 1.9); ctx.lineWidth = 14; ctx.strokeStyle = C.pinkLight; ctx.stroke();
+  }
+  ctx.restore();
+  return { L: [x + TL[0] * s, y + TL[1] * s], R: [x + TR[0] * s, y + TR[1] * s] };
+}
+
+/** THROAT WINDOW (lens): ink rim + cyan ring (the x-ray window), the open-mouth throat view inside. o = srThroatView options
+ *  + { sc pop-in, sand 0..1 (sandpaper grain washes over it) }. r = lens radius. Returns the tonsil centres (canvas px, sc 1) */
+export function srThroatLens(x, y, r, o = {}) {
+  const { sc = 1, sand = 0, t = 0 } = o, k = r / 300;
+  let res = { L: [x - 150 * k, y], R: [x + 150 * k, y] };
+  if (sc <= 0 || r <= 0) return res;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 24, C.ink); circle(0, 0, r + 13, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.pinkDark; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+  const v = srThroatView(0, -10 * k, 0.92 * k, { ...o, lips: false });
+  if (sand > 0) srSandpaper(0, 0, r, sand, t);
+  ctx.restore(); ctx.restore();
+  res = { L: [x + v.L[0] * sc, y + v.L[1] * sc], R: [x + v.R[0] * sc, y + v.R[1] * sc] };
+  return res;
+}
+
+/** sandpaper grain (flat): a tan wash with dark and light grit specks over a circle of radius r. a 0..1 sweeps it in from
+ *  the left (wipe), then holds. t = film time (grit sparkles slightly) */
+export function srSandpaper(x, y, r, a = 1, t = 0) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+  const edge = -r + 2 * r * clamp(a);
+  ctx.beginPath(); ctx.rect(-r, -r, edge + r, 2 * r); ctx.clip();
+  ctx.globalAlpha = 0.82; ctx.fillStyle = SR_SAND; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.globalAlpha = 1;
+  for (let i = 0; i < 160; i++) { const px = -r + rnd(i * 3 + 1) * 2 * r, py = -r + rnd(i * 7 + 2) * 2 * r, q = 3 + rnd(i + 11) * 5; circle(px, py, q, i % 3 ? SR_SAND_D : '#F3E3C2'); }
+  ctx.restore();
+}
+
+/** X-RAY SIDE CUT of the head (facing right, on the xray() film): cyan head + neck outline, the pink airway: the nose
+ *  passage from the nostril and the mouth from the lips both run back to the throat, where the red tonsil sits. Germ dots
+ *  (green) run in along both paths and get SNAGGED on the tonsil. o = { flowN 0..1 (nose germs' progress), flowM 0..1 (mouth
+ *  germs' progress), swell 0..1 (tonsil), ring 0..1 (yellow ring on the tonsil), t }. ~620x900 px at s = 1 (the neck runs on down off the frame), origin = the
+ *  tonsil. Returns { tonsil, nose, mouth } canvas points */
+export const SR_SIDE = { nose: [300, -150], mouth: [310, 40] };
+export function srSideCut(x, y, s = 1, { flowN = 0, flowM = 0, swell = 0, ring = 0, t = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // head outline (profile to the right)
+  const prof = () => { ctx.beginPath(); ctx.moveTo(-120, 1100); ctx.lineTo(-130, 300); ctx.bezierCurveTo(-330, 240, -380, -120, -300, -330);
+    ctx.bezierCurveTo(-200, -560, 160, -580, 230, -360); ctx.quadraticCurveTo(250, -280, 240, -240); ctx.lineTo(320, -130); ctx.quadraticCurveTo(320, -100, 260, -96);
+    ctx.lineTo(262, -40); ctx.quadraticCurveTo(290, -20, 272, 10); ctx.quadraticCurveTo(292, 40, 272, 70); ctx.quadraticCurveTo(286, 150, 220, 180);
+    ctx.quadraticCurveTo(140, 210, 110, 230); ctx.lineTo(120, 1100); };
+  prof(); ctx.fillStyle = 'rgba(79,209,232,0.10)'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = C.cyan; ctx.stroke();
+  ctx.globalAlpha = 0.5; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(-40, -250, 250, Math.PI * 0.95, Math.PI * 2.05); ctx.stroke(); ctx.globalAlpha = 1;
+  // airway: nose passage + mouth + throat (pink tubes)
+  const NP = [[262, -118], [150, -128], [40, -120], [-40, -80], [-60, -10], [-60, 120], [-50, 300], [-40, 1100]];
+  const MP = [[262, 40], [160, 38], [60, 30], [10, 20]];
+  for (const [P, w] of [[NP, 70], [MP, 64]]) { line(P, C.pinkDark, w + 12); }
+  for (const [P, w] of [[NP, 70], [MP, 64]]) { line(P, C.pink, w); }
+  line([[220, -128], [60, -132]], C.pinkLight, 10); line([[220, 30], [80, 26]], C.pinkLight, 10);
+  // tongue under the mouth tube
+  ctx.beginPath(); ctx.moveTo(250, 70); ctx.quadraticCurveTo(120, 60, 20, 110); ctx.quadraticCurveTo(10, 170, 80, 180); ctx.quadraticCurveTo(200, 170, 250, 90); ctx.closePath(); ctx.fillStyle = C.pinkDark; ctx.fill();
+  // tonsil at the back of the mouth
+  srTonsilBlob(-8, 10, 46, 62, swell, 0, t, 1);
+  hiRing(-8, 10, 90, 110, ring);
+  // germ dots: 4 per path, staggered; once they reach the end they stick round the tonsil
+  const walk = (P, u) => { const n = P.length - 1, kk = clamp(u) * n, i = Math.min(n - 1, Math.floor(kk)), f = kk - i; return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)]; };
+  const NIN = [[SR_SIDE.nose[0] + 60, -130], ...NP.slice(0, 5)], MIN = [[SR_SIDE.mouth[0] + 60, 40], ...MP];
+  const STUCK = [[-34, -46], [22, -40], [-46, 20], [30, 26], [-20, 62], [26, 70], [-44, -8], [40, -4]];
+  [[NIN, flowN, 0], [MIN, flowM, 4]].forEach(([P, fl, o0]) => {
+    for (let i = 0; i < 4; i++) {
+      const u = clamp(fl * 1.6 - i * 0.2); if (u <= 0) continue;
+      const end = P[P.length - 1], st = STUCK[o0 + i], tgt = [-8 + st[0], 10 + st[1]];
+      const [px, py] = u < 1 ? walk(P, u) : [tgt[0] + Math.sin(t * 6 + i) * 2, tgt[1]];
+      const q = u < 1 ? [lerp(px, tgt[0], seg01(u, 0.85, 1)), lerp(py, tgt[1], seg01(u, 0.85, 1))] : [px, py];
+      circle(q[0], q[1], 17, C.ink); circle(q[0], q[1], 13, GERM_D); circle(q[0] - 2, q[1] - 2, 9, GERM);
+      for (let k = 0; k < 6; k++) { const an = k * TAU / 6 + t; circle(q[0] + Math.cos(an) * 19, q[1] + Math.sin(an) * 19, 3.5, GERM_D); }
+      void end;
+    }
+  });
+  ctx.restore();
+  return { tonsil: [x - 8 * s, y + 10 * s], nose: [x + SR_SIDE.nose[0] * s, y + SR_SIDE.nose[1] * s], mouth: [x + SR_SIDE.mouth[0] * s, y + SR_SIDE.mouth[1] * s] };
+}
+
+/** the 14 guard slots inside the big tonsil (local units, s = 1); slot SR_CAP_SLOT wears the cap */
+export const SR_SLOTS = [[-150, -200], [-30, -230], [90, -200], [-210, -80], [-90, -100], [30, -110], [150, -80],
+  [-180, 40], [-60, 20], [60, 30], [180, 50], [-120, 150], [0, 150], [120, 160]];
+export const SR_CAP_SLOT = 5;
+
+/** BIG CUT-AWAY TONSIL (macro, flat): lumpy pink tonsil with crypts round the rim, its inside cut open (pale tissue) and
+ *  packed with white blood cell guards. o = { swell 0..1 (puffs up + goes red), wake 0..1 (guards wake up one by one, lit
+ *  up yellow), swarm 0..1 (every other guard rushes to `at` [lx, ly] local, angry), at, cap (bool, default true), t, sc }.
+ *  ~640x760 px at s = 1. Returns a local→canvas mapper pt([lx, ly]) */
+export function srTonsilBig(x, y, s = 1, { swell = 0, wake = 1, swarm = 0, at = [0, -380], cap = true, t = 0, sc = 1 } = {}) {
+  const sw = clamp(swell), k = 1 + 0.16 * sw, S = s * sc * k;
+  const pt = ([lx, ly]) => [x + lx * S, y + ly * S];
+  if (sc <= 0) return pt;
+  ctx.save(); ctx.translate(x, y); ctx.scale(S, S); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const P = (q, b = 0) => { ctx.beginPath(); for (let i = 0; i <= 48; i++) { const an = i / 48 * TAU, w = 1 + 0.05 * Math.sin(an * 7 + 0.5) + 0.03 * Math.sin(an * 4 + 2) + b * Math.sin(t * 3) * 0.01; const px = Math.cos(an) * 310 * q * w, py = Math.sin(an) * 370 * q * w; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); };
+  P(1.06); ctx.fillStyle = C.ink; ctx.fill();
+  P(1); ctx.fillStyle = mixHex(C.pinkDark, '#8E1E2C', sw); ctx.fill();
+  P(0.95); ctx.fillStyle = mixHex(C.pink, SR_TONSIL_RED, sw); ctx.fill();
+  // crypts round the rim
+  for (let i = 0; i < 9; i++) { const an = -Math.PI / 2 + (i - 4) * 0.42 + (i > 4 ? 1.2 : 0) * 0; const px = Math.cos(an + (i % 2) * 3.2) * 290, py = Math.sin(an + (i % 2) * 3.2) * 345; line([[px * 0.98, py * 0.98], [px * 0.88, py * 0.88]], mixHex(C.pinkDark, '#7A1824', sw), 12); }
+  // cut-away inside
+  P(0.8); ctx.fillStyle = mixHex(SR_TISSUE_D, '#E79AA0', sw); ctx.fill();
+  P(0.76); ctx.fillStyle = mixHex(SR_TISSUE, '#F2B5B8', sw); ctx.fill();
+  ell(-130, -230, 60, 18, C.white + '77', -0.5);
+  const wk = clamp(wake), sm = clamp(swarm);
+  SR_SLOTS.forEach(([sx, sy], i) => {
+    const on = clamp(wk * SR_SLOTS.length - i * 0.75), d = i % 2 ? 0 : clamp(sm * 1.5 - (i % 5) * 0.12);   // every other guard rushes out
+    const an = i * 2.4, ring = 120 + (i % 3) * 40;
+    const tx = at[0] + Math.cos(an) * ring * 0.8, ty = at[1] + Math.abs(Math.sin(an)) * ring * 0.6 + 40;
+    const px = lerp(sx, tx, eioK(d)), py = lerp(sy, ty, eioK(d)) + Math.sin(t * 2 + i) * 4 * (1 - d);
+    srGuardCell(px, py, 52, { mood: d > 0.2 ? 'angry' : on > 0.5 ? 'n' : 'sleep', lit: on * (1 - d), cap: cap && i === SR_CAP_SLOT, t, seed: i, look: d > 0 ? Math.sign(tx - sx) * 0.8 : 0 });
+  });
+  ctx.restore();
+  return pt;
+}
+
+/** calm safety card (graphic): white rounded card with a red border, three rows popping in: "CAN'T SWALLOW?",
+ *  "TROUBLE BREATHING?" (ink text), "GET HELP FAST" (red pill), plus a tiny "NHS" source tag in the corner.
+ *  rows = [sc0, sc1, sc2] pop-ins, hi 0..1 bumps the last row. ~820x560 px at s = 1, origin = centre */
+export function srHelpCard(x, y, s = 1, { rows = [1, 1, 1], hi = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  rr(-420, -290, 840, 580, 48); ctx.fillStyle = C.red; ctx.fill();
+  rr(-404, -274, 808, 548, 36); ctx.fillStyle = C.white; ctx.fill();
+  const row = (txt, yy, q) => { if (q <= 0) return; ctx.save(); ctx.translate(0, yy); ctx.scale(q, q); ctx.font = '900 60px Inter'; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4); ctx.restore(); };
+  row("CAN'T SWALLOW?", -170, rows[0] ?? 0);
+  row('TROUBLE BREATHING?', -40, rows[1] ?? 0);
+  pill('GET HELP FAST', 0, 120, 66, C.red, C.white, (rows[2] ?? 0) * (1 + 0.08 * clamp(hi)));
+  pill('NHS', 320, 226, 32, C.ink, C.white, 1);
+  ctx.restore();
+}
+
+/** tease badge (sudden scares): white round badge, ink rim, a red heart pounding (beat 0..1) with ink shock strokes round it.
+ *  ~260 px at s = 1. sc = pop-in, t = film time */
+export function srHeartBadge(x, y, s = 1, { beat = 0, sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 130, C.ink); circle(0, 0, 118, C.white);
+  const b = clamp(beat) * (0.5 + 0.5 * Math.abs(Math.sin(t * 9)));
+  heart(0, 8, 0.62, b);
+  ctx.save(); ctx.globalAlpha = 0.4 + 0.6 * clamp(beat);
+  for (const an of [-2.5, -1.9, -1.25, -0.65]) line([[Math.cos(an) * 86, Math.sin(an) * 86], [Math.cos(an) * 108, Math.sin(an) * 108]], C.ink, 9);
+  ctx.restore();
+  ctx.restore();
+}
+// ═════════════════════════ END SORE THROAT SET ═════════════════════════
