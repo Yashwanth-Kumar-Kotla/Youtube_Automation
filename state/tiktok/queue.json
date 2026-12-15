@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T13:59:07+00:00",
+  "updated": "2026-12-15T09:41:33+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -119,6 +119,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-14-body-03/2026-12-14-body-03.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-14-body-03/2026-12-14-body-03.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-15-body-01",
+      "title": "What Happens When You Get a Sore Throat?",
+      "caption": "What Happens When You Get a Sore Throat? #bodyfiles #sorethroat #tonsils #humanbody #shorts",
+      "length": 34.2,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-15-body-01/2026-12-15-body-01.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-15-body-01/2026-12-15-body-01.mp4",
       "approved": false
     }
   ]
