@@ -13,5 +13,6 @@ skip 2026-12-14-body-02: already in the TikTok inbox
 skip 2026-12-14-body-03: already in the TikTok inbox
 skip 2026-12-15-body-01: already in the TikTok inbox
 skip 2026-12-16-body-01: already in the TikTok inbox
-draft sent 2026-12-16-body-02 -> v_inbox_file~v2.7719835299878324237  (What Happens When Concerts Make Your Ears Ring?)
-50 drafts recorded in state/tiktok_drafts.json
+skip 2026-12-16-body-02: already in the TikTok inbox
+draft sent 2026-12-16-body-03 -> v_inbox_file~v2.7719836611286173727  (What Happens When You Shave? Does Hair Grow Back Thicker?)
+51 drafts recorded in state/tiktok_drafts.json
