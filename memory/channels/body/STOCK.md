@@ -1,5 +1,5 @@
 # STOCK: body (generated from state/stock/body.json; change it with `python -m pipeline.stock`)
-_Updated 2026-12-15 03:41 · ready 13/30 · threshold 0.4 · max age 42 d_
+_Updated 2026-12-16 03:42 · ready 14/30 · threshold 0.4 · max age 42 d_
 
 | id | status | conf | topic | cluster | hook pattern | format | length | made | playbook | research |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -16,5 +16,6 @@ _Updated 2026-12-15 03:41 · ready 13/30 · threshold 0.4 · max age 42 d_
 | 2026-12-14-body-02 | ready | 0.7 | What happens if you don't pop a pimple? | skin | question+whats-inside-guess | pore cross-section build-up (clog, germs, the squeeze detour that goes deeper, then what the white tip is made of, then the leave-it-alone timeline) | 33.8s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 | 2026-12-14-body-03 | ready | 0.7 | What happens if you swallow a watermelon seed? | gut | question+race-guess | seed-vs-gut race (two stopwatches: the seed's sprout clock against the gut's exit clock, with a stomach stop and a corn-armor detour) | 35.1s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 | 2026-12-15-body-01 | ready | 0.7 | What happens when you get a sore throat? | throat | question+bad-sign-or-body-at-work-verdict | germ-trap stakeout (the first sting, meet the guards, the virus walks in, the guards fight back, the swelling as the battle) | 34.2s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
+| 2026-12-16-body-01 | ready | 0.7 | What happens when something makes you jump? | hormones | question+sharper-or-blurry-sense-guess | slow-motion instant replay (one scare replayed frame by frame like a sports replay: the jolt, the signal to the brain's alarm, the jump that beats your eyes, the kidney glands' adrenaline dump, then the reveal and the brake) | 34.1s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 
-Clusters in stock: blood ×2, eyes ×1, fidget ×1, gut ×2, immune ×1, nerves ×1, skin ×2, sleep ×1, temperature ×1, throat ×1
+Clusters in stock: blood ×2, eyes ×1, fidget ×1, gut ×2, hormones ×1, immune ×1, nerves ×1, skin ×2, sleep ×1, temperature ×1, throat ×1

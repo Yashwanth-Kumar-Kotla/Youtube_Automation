@@ -1,0 +1,60 @@
+{
+ "title": "What Happens When Something Makes You Jump?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Harvard Health Publishing, 'Understanding the stress response' (2024-04-03, checked 2026-12-15): 'the eyes or ears (or both) send the information to the amygdala, an area of the brain that contributes to emotional processing'; 'When it perceives danger, it instantly sends a distress signal to the hypothalamus' (line 3 'brain's alarm'); 'the amygdala and hypothalamus start this cascade even before the brain's visual centers have had a chance to fully process what is happening. That's why people are able to jump out of the path of an oncoming car even before they think about what they are doing' (lines 4-5, pays off the sore-throat tease 'You jump before you know why'); 'The heart beats faster than normal'; 'epinephrine triggers the release of blood sugar (glucose) and fats from temporary storage sites in the body' (line 8); 'Sight, hearing, and other senses become sharper' (line 9 answer); 'All of these changes happen so quickly that people aren't aware of them' (description); 'The parasympathetic nervous system acts like a brake. It promotes the \"rest and digest\" response that calms the body down after the danger has passed' (line 10): https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response",
+  "Cleveland Clinic, 'Epinephrine (Adrenaline)' (checked 2026-12-15): made by the adrenal glands, 'hat-shaped glands that sit on top of each kidney'; released in response to stress, the fight-or-flight response (line 7); 'Heart pumps harder and faster' (line 8 'Your heart pounds'); 'Stored glycogen in your liver is converted to glucose to provide more energy' (line 8 'Stored sugar rushes out for fuel'); 'Pupils dilate to let more light in to better see more of your surroundings' (line 9 answer): https://my.clevelandclinic.org/health/articles/22611-epinephrine-adrenaline",
+  "Tease (next video, BACKLOG 'ears ring after a loud concert'): NIDCD (NIH), 'How does loud noise cause hearing loss?' (checked 2026-12-15): the cochlea 'is lined with sensory hair cells'; on each one 'a wispy bundle of stereocilia ... sways with sound vibrations'; loud music 'at a concert' is a listed cause; 'ringing or buzzing in your ears (a condition called tinnitus)'; 'In humans, the hair cell bundles cannot be fixed or replaced' (line 11 'Tiny hairs can't regrow'): https://www.nidcd.nih.gov/health/how-does-noise-damage-your-hearing"
+ ],
+ "lines": [
+  {
+   "text": "What happens when something makes you jump?",
+   "caps": "WHAT *HAPPENS | WHEN *SOMETHING | MAKES YOU *JUMP?"
+  },
+  {
+   "text": "Your coffee flies. Do your eyes get sharper, or blurry? Guess.",
+   "caps": "YOUR COFFEE *FLIES | DO YOUR *EYES | GET *SHARPER, | OR *BLURRY? GUESS"
+  },
+  {
+   "text": "Your eyes and ears rush it to your brain's alarm.",
+   "caps": "YOUR *EYES | AND *EARS | *RUSH IT TO | YOUR BRAIN'S *ALARM"
+  },
+  {
+   "text": "It fires before your brain has fully seen it.",
+   "caps": "IT *FIRES | BEFORE YOUR *BRAIN | HAS FULLY *SEEN IT"
+  },
+  {
+   "text": "So you jump before you know why.",
+   "caps": "SO YOU *JUMP | *BEFORE YOU | KNOW *WHY"
+  },
+  {
+   "text": "Ever leapt away from a coat on a door?",
+   "caps": "EVER *LEAPT AWAY | FROM A *COAT | ON A *DOOR?"
+  },
+  {
+   "text": "It gets weirder: glands on your kidneys dump adrenaline.",
+   "caps": "IT GETS *WEIRDER: | *GLANDS ON | YOUR *KIDNEYS | DUMP *ADRENALINE"
+  },
+  {
+   "text": "Your heart pounds. Stored sugar rushes out for fuel.",
+   "caps": "YOUR HEART *POUNDS | STORED *SUGAR | *RUSHES OUT | FOR *FUEL"
+  },
+  {
+   "text": "Answer: sharper. Your pupils widen to let light in.",
+   "caps": "ANSWER: *SHARPER | YOUR *PUPILS | *WIDEN TO | LET *LIGHT IN"
+  },
+  {
+   "text": "Danger gone? A brake calms you down.",
+   "caps": "DANGER *GONE? | A *BRAKE | *CALMS YOU DOWN"
+  },
+  {
+   "text": "Next Body File: ears ringing after a concert. Tiny hairs can't regrow.",
+   "caps": "NEXT BODY *FILE: | EARS *RINGING | AFTER A *CONCERT | TINY *HAIRS | CAN'T *REGROW"
+  }
+ ]
+}

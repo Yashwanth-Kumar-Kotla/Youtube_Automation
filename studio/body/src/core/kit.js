@@ -14412,3 +14412,467 @@ export function srHeartBadge(x, y, s = 1, { beat = 0, sc = 1, t = 0 } = {}) {
   ctx.restore();
 }
 // ═════════════════════════ END SORE THROAT SET ═════════════════════════
+
+// ═════════════════════════ JUMP SCARE SET (2026-12-15-body-1 "what happens when something makes you jump?", prefix js) ═════════════════════════
+// Kitchen with a counter, a floor and a coat (+ hat) hanging on the door (the same coat fools the hero in the night hallway),
+// x-ray lenses (heart, brain with the amygdala alarm bell + a VISION loading bar), a sports-replay bug + scrub bar, the two
+// kidneys with their hat-shaped adrenal glands squirting adrenaline drops, a liver with a sugar-cube storage shelf, a big
+// close-up eye whose pupil widens as light pours in, tiny A/B guess eye icons, a big BRAKE pedal, a concert stage (speaker
+// stack, crowd), wavy ear-ringing lines, inner-ear hair cells (stereocilia bundles) in a lens and the NEXT ear badge.
+const JS_COAT = '#3F6B4F', JS_COAT_D = '#30553D', JS_COAT_L = '#58876A', JS_HAT = '#3B2A20', JS_HAT_L = '#5A4030', JS_SCARF = '#E9D3A8',
+  JS_SCARF_D = '#CFB27F', JS_NIGHT = '#1E2433', JS_COUNTER = '#E9D8BA', JS_COUNTER_D = '#D6C29E', JS_KWALL = '#F1E6D3',
+  JS_STAGE = '#2B2440', JS_STAGE_D = '#1F1A30', JS_CROWD = '#141022', JS_SPK = '#26262C', JS_SPK_D = '#3A3A44', JS_IRIS = '#7A5232',
+  JS_IRIS_D = '#5A3A22', JS_FLUID = '#F7DADA', JS_HAIRCELL = '#E57A8A', JS_ADREN_D = '#D9A91A', JS_WOOD = '#B5653F', JS_WOOD_D = '#9A5333';
+const jsMix = (a, b, k) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], clamp(k))).toString(16).padStart(2, '0')).join(''); };
+
+/** COAT ON A HOOK: a brimmed hat on the peg and a long green coat with a cream scarf hanging under it. Origin = the peg.
+ *  ~200x560 px at s = 1 (hat top -84, coat hem +470). sx squashes it horizontally (door swinging open). dim 0..1 = night
+ *  silhouette (every colour sinks to a dark navy: in the dark it reads like a person standing there) */
+export function jsCoat(x, y, s = 1, { dim = 0, sx = 1 } = {}) {
+  const d = clamp(dim), k = (c) => jsMix(c, JS_NIGHT, d * 0.92);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sx, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // coat body (hangs from the peg, shoulders out, flared hem)
+  const body = () => { ctx.beginPath(); ctx.moveTo(-26, 6); ctx.quadraticCurveTo(-92, 14, -96, 70); ctx.lineTo(-108, 470); ctx.lineTo(108, 470); ctx.lineTo(96, 70); ctx.quadraticCurveTo(92, 14, 26, 6); ctx.closePath(); };
+  body(); ctx.fillStyle = k(JS_COAT_D); ctx.fill();
+  ctx.save(); body(); ctx.clip(); ctx.fillStyle = k(JS_COAT); ctx.fillRect(-120, 0, 160, 480); ctx.restore();
+  // sleeves hanging at the sides
+  for (const sd of [-1, 1]) { rr(sd > 0 ? 70 : -118, 60, 48, 330, 22); ctx.fillStyle = k(sd > 0 ? JS_COAT_D : JS_COAT_L); ctx.fill(); rr(sd > 0 ? 70 : -118, 360, 48, 30, 10); ctx.fillStyle = k(JS_COAT_D); ctx.fill(); }
+  // lapel V, buttons, pocket
+  ctx.beginPath(); ctx.moveTo(-34, 12); ctx.lineTo(0, 150); ctx.lineTo(34, 12); ctx.strokeStyle = k(JS_COAT_D); ctx.lineWidth = 10; ctx.stroke();
+  for (const by of [190, 270, 350]) circle(10, by, 9, k(JS_COAT_D));
+  rr(-80, 300, 56, 12, 5); ctx.fillStyle = k(JS_COAT_D); ctx.fill();
+  // scarf draped over the peg
+  rr(-30, 0, 60, 30, 14); ctx.fillStyle = k(JS_SCARF); ctx.fill();
+  rr(-28, 14, 34, 220, 12); ctx.fill(); rr(4, 14, 30, 170, 12); ctx.fillStyle = k(JS_SCARF_D); ctx.fill();
+  for (const yy of [200, 216]) line([[-24, yy], [2, yy]], k(JS_SCARF_D), 5);
+  // hat on the peg
+  ell(0, -4, 96, 17, k(JS_HAT)); rr(-58, -84, 116, 82, [30, 30, 6, 6]); ctx.fillStyle = k(JS_HAT); ctx.fill();
+  rr(-58, -30, 116, 16, 4); ctx.fillStyle = k(JS_HAT_L); ctx.fill(); ell(-26, -66, 18, 7, k(JS_HAT_L), -0.2);
+  ctx.restore();
+}
+
+/** the coat on the KITCHEN door of srKitchen (doorX..doorX+260): follows the door panel as it swings (door 0 shut .. 1 open) */
+export function jsDoorCoat(doorX = 770, door = 0, { dim = 0, jx = 0 } = {}) {
+  const o = clamp(door); if (o > 0.97) return;
+  const w = 260 * (1 - 0.82 * o);
+  jsCoat(doorX + w * 0.5 + jx, 486, 0.82, { dim, sx: w / 260 });
+}
+
+/** KITCHEN (front view): srKitchen's wall, window and door, plus a floor from `floor` down (skirting strip), a counter on the
+ *  left (top at cTop, right end cx1) with a kettle, and the coat + hat on the door. door / slam / doorX as srKitchen. t = clock */
+export function jsKitchen(t = 0, { door = 0, slam = 0, doorX = 770, floor = 1130, cTop = 880, cx1 = 330, coatDim = 0, strokes = false, kettleX = 120 } = {}) {
+  srKitchen(t, { door, slam: strokes ? slam : 0, doorX });
+  ctx.fillStyle = JS_KWALL; ctx.fillRect(-300, 1060, doorX - 22 + 300, floor - 1060); ctx.fillRect(doorX + 282, 1060, W + 300, floor - 1060);
+  const jx = slam > 0 ? Math.sin(t * 70) * 6 * clamp(slam) : 0;
+  jsDoorCoat(doorX, door, { dim: coatDim, jx });
+  ctx.fillStyle = '#E3D5BD'; ctx.fillRect(-300, floor - 26, W + 600, 26);
+  ctx.fillStyle = C.floor; ctx.fillRect(-300, floor, W + 600, H + 300);
+  ctx.fillStyle = '#D6CCB8'; ctx.fillRect(-300, floor, W + 600, 10);
+  for (let i = -6; i <= 14; i++) line([[i * 120, floor + 10], [i * 120 + (i * 120 - 540) * 1.6, floor + 900]], '#D6CCB8', 6);   // floorboards in perspective
+  // counter
+  ctx.fillStyle = JS_COUNTER_D; ctx.fillRect(-300, cTop + 30, cx1 + 300, floor - cTop - 30);
+  ctx.fillStyle = JS_COUNTER; ctx.fillRect(-300, cTop + 30, cx1 + 300 - 14, floor - cTop - 30);
+  for (const dx of [40, 190]) { rr(dx, cTop + 70, 120, 70, 10); ctx.fillStyle = JS_COUNTER_D; ctx.fill(); rr(dx + 40, cTop + 100, 40, 10, 5); ctx.fillStyle = '#A89878'; ctx.fill(); }
+  ctx.fillStyle = '#A89878'; ctx.fillRect(-300, cTop + 160, cx1 + 300, 8);
+  rr(-300, cTop, cx1 + 320, 34, [0, 10, 10, 0]); ctx.fillStyle = '#C9B48E'; ctx.fill(); rr(-300, cTop, cx1 + 316, 24, [0, 10, 0, 0]); ctx.fillStyle = '#DCC9A4'; ctx.fill();
+  // kettle on the counter
+  const kx = kettleX, ky = cTop;
+  rr(kx - 62, ky - 120, 124, 120, [40, 40, 12, 12]); ctx.fillStyle = '#8A95A0'; ctx.fill(); rr(kx - 62, ky - 120, 50, 120, [40, 0, 0, 12]); ctx.fillStyle = '#A9B0B8'; ctx.fill();
+  ctx.beginPath(); ctx.arc(kx, ky - 120, 44, Math.PI, TAU); ctx.strokeStyle = C.ink; ctx.lineWidth = 12; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(kx + 58, ky - 80); ctx.lineTo(kx + 104, ky - 112); ctx.lineTo(kx + 58, ky - 50); ctx.closePath(); ctx.fillStyle = '#8A95A0'; ctx.fill();
+}
+
+/** generic lens tail (filled cyan wedge with ink edge) from a lens at (lx, ly) radius r toward a body point (tx, ty) */
+export function jsTail(lx, ly, r, tx, ty, sc = 1) {
+  if (sc <= 0) return;
+  const an = Math.atan2(ty - ly, tx - lx), px = Math.cos(an + Math.PI / 2), py = Math.sin(an + Math.PI / 2);
+  const bx = lx + Math.cos(an) * r * 0.75, by = ly + Math.sin(an) * r * 0.75, wd = r * 0.38;
+  ctx.save(); ctx.globalAlpha = clamp(sc);
+  ctx.beginPath(); ctx.moveTo(bx + px * wd, by + py * wd); ctx.lineTo(tx, ty); ctx.lineTo(bx - px * wd, by - py * wd); ctx.closePath();
+  ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.cyan; ctx.fill();
+  ctx.restore();
+}
+
+/** x-ray lens rim: ink ring + cyan band, navy inside (call, draw inside with the returned clip active, then ctx.restore()) */
+function jsLensOpen(x, y, r, sc, fill = C.xnavy) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 24, C.ink); circle(0, 0, r + 13, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+  ctx.fillStyle = fill; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+}
+
+/** HEART LENS: x-ray lens with the heart icon pounding. rate = beats per second, t = clock, kick 0..1 = extra thump,
+ *  shock 0..1 = short ink shock strokes round the heart */
+export function jsHeartLens(x, y, r, { t = 0, rate = 2, kick = 0, shock = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  jsLensOpen(x, y, r, sc);
+  ctx.globalAlpha = 0.25; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(0, r * 0.9, r * 1.1, r * 0.5 + i * 0, 0, Math.PI * 1.1, Math.PI * 1.9); } ctx.globalAlpha = 1;
+  for (const yy of [-0.55, -0.15, 0.25, 0.65]) { ctx.beginPath(); ctx.moveTo(-r, yy * r); ctx.quadraticCurveTo(0, yy * r - r * 0.25, r, yy * r); ctx.strokeStyle = 'rgba(79,209,232,0.22)'; ctx.lineWidth = r * 0.08; ctx.stroke(); }
+  const b = Math.pow(Math.abs(Math.sin(t * Math.PI * rate)), 6);
+  heart(0, r * 0.06, r / 165, clamp(b + kick));
+  if (shock > 0) { ctx.globalAlpha = clamp(shock); for (const an of [-2.5, -1.9, -1.25, -0.65]) line([[Math.cos(an) * r * 0.66, Math.sin(an) * r * 0.62], [Math.cos(an) * r * 0.86, Math.sin(an) * r * 0.82]], C.white, r * 0.07); ctx.globalAlpha = 1; }
+  ctx.restore(); ctx.restore();
+}
+
+/** ALARM BELL (graphic): red dome bell with a darker rim, yellow knob and clapper. ring 0..1 = it swings (t) + ink ring
+ *  arcs either side. ~130x130 px at s = 1, origin = centre */
+export function jsBell(x, y, s = 1, { ring = 0, t = 0, sc = 1, arcCol = C.ink } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const rg = clamp(ring);
+  if (rg > 0) { ctx.globalAlpha = rg; for (const sd of [-1, 1]) for (const rr2 of [78, 104]) { ctx.beginPath(); ctx.arc(0, -4, rr2, sd > 0 ? -0.55 : Math.PI - 0.55, sd > 0 ? 0.55 : Math.PI + 0.55); ctx.strokeStyle = arcCol; ctx.lineWidth = 11; ctx.stroke(); } ctx.globalAlpha = 1; }
+  ctx.rotate(Math.sin(t * 38) * 0.32 * rg);
+  circle(0, 44, 15, C.ink); circle(0, 44, 9, C.yellow);
+  const dome = () => { ctx.beginPath(); ctx.moveTo(-56, 36); ctx.quadraticCurveTo(-48, 20, -46, -6); ctx.bezierCurveTo(-44, -56, 44, -56, 46, -6); ctx.quadraticCurveTo(48, 20, 56, 36); ctx.closePath(); };
+  dome(); ctx.lineWidth = 12; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.red; ctx.fill();
+  ctx.save(); dome(); ctx.clip(); ctx.fillStyle = '#A81E2D'; ctx.fillRect(18, -60, 60, 100); ctx.restore();
+  ell(-20, -24, 9, 16, '#F0707C', 0.3);
+  rr(-62, 30, 124, 14, 7); ctx.fillStyle = C.ink; ctx.fill();
+  circle(0, -54, 11, C.ink); circle(0, -54, 6, C.yellow);
+  ctx.restore();
+}
+
+/** loading bar (graphic): ink rounded bar, white track, yellow fill to `level` 0..1 and a small spinning ink arc at the right.
+ *  w x 54 px at s = 1, origin = centre. t = clock */
+export function jsLoadBar(x, y, w, level = 0, { t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2, -27, w, 54, 27); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-w / 2 + 9, -18, w - 80, 36, 18); ctx.fillStyle = C.white; ctx.fill();
+  const fw = Math.max(36, (w - 80) * clamp(level));
+  rr(-w / 2 + 9, -18, fw, 36, 18); ctx.fillStyle = C.yellow; ctx.fill();
+  ctx.beginPath(); ctx.arc(w / 2 - 36, 0, 15, t * 7, t * 7 + 4.2); ctx.strokeStyle = C.white; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.restore();
+}
+
+/** BRAIN LENS: x-ray lens, the pink brain (front = left, cerebellum right) with the amygdala alarm bell (jsBell) deep in the
+ *  middle and an optional loading bar on the back of the brain. o = { ring 0..1, bell 0..1 (pop), bar 0..1 pop, level 0..1,
+ *  wob, t, sc }. Returns { bell: [x, y], bar: [x, y], eyeSide: [x, y] (front edge) } in canvas px (at sc 1) */
+export function jsBrainLens(x, y, r, { ring = 0, bell = 1, bar = 0, level = 0.05, wob = 0, t = 0, sc = 1, bellS = 0.95 } = {}) {
+  const k = r / 330, BELL = [-40, 20], BAR = [110, -230];
+  const out = { bell: [x + BELL[0] * k, y + BELL[1] * k], bar: [x + BAR[0] * k, y + BAR[1] * k], eyeSide: [x - 300 * k, y] };
+  if (sc <= 0) return out;
+  jsLensOpen(x, y, r, sc);
+  ctx.scale(k, k);
+  brain(0, 20, 1.08, { t, wob });
+  if (ring > 0) { ctx.globalAlpha = 0.5 * clamp(ring); circle(BELL[0], BELL[1], 120 + 14 * Math.sin(t * 30), C.yellow); ctx.globalAlpha = 1; }
+  jsBell(BELL[0], BELL[1], bellS, { ring, t, sc: bell, arcCol: C.white });
+  if (bar > 0) jsLoadBar(BAR[0], BAR[1], 300, level, { t, sc: bar });
+  ctx.restore(); ctx.restore();
+  return out;
+}
+
+/** sports REPLAY bug (graphic): ink pill with a blinking red dot, white "REPLAY" and a yellow speed ("0.25x"). size = text px.
+ *  Origin = left edge centre. Returns the width */
+export function jsReplayBug(x, y, size = 40, { sc = 1, t = 0, speed = '0.25x' } = {}) {
+  if (sc <= 0) return 0;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px';
+  const w1 = ctx.measureText('REPLAY').width, w2 = ctx.measureText(speed).width, h = size * 1.6, w = size * 1.2 + w1 + size * 0.5 + w2 + size * 0.8;
+  rr(0, -h / 2, w, h, h / 2); ctx.fillStyle = C.ink; ctx.fill();
+  circle(size * 0.75, 0, size * 0.24, Math.sin(t * 8) > -0.3 ? C.red : '#5A1A22');
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  ctx.fillStyle = C.white; ctx.fillText('REPLAY', size * 1.2, size * 0.05);
+  ctx.fillStyle = C.yellow; ctx.fillText(speed, size * 1.2 + w1 + size * 0.5, size * 0.05);
+  ctx.letterSpacing = '0px'; ctx.restore();
+  return w * sc;
+}
+
+/** replay scrub bar: ink track from x0 to x1 at y, yellow played part to u 0..1, white knob */
+export function jsScrub(x0, x1, y, u = 0, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(sc);
+  rr(x0, y - 9, x1 - x0, 18, 9); ctx.fillStyle = C.ink; ctx.fill();
+  const xu = lerp(x0, x1, clamp(u));
+  rr(x0 + 4, y - 5, Math.max(10, xu - x0 - 4), 10, 5); ctx.fillStyle = C.yellow; ctx.fill();
+  circle(xu, y, 20, C.ink); circle(xu, y, 13, C.white);
+  ctx.restore();
+}
+
+/** NIGHT HALLWAY (front view): wall, skirting, floor from `floor`, a framed picture on the left, a pendant lamp at the top,
+ *  a light switch and a door on the right (doorX..doorX+260) with the coat + hat on it. light 0..1 (0 = dark night: lamp
+ *  off, coat a dark person-like silhouette; 1 = lamp on, everything plain). Draw the hero, then jsNightTint(light) */
+export function jsHallway(t = 0, { light = 0, doorX = 700, floor = 1130 } = {}) {
+  fillAll('#E7DCC8');
+  ctx.fillStyle = '#D9CCB4'; ctx.fillRect(-300, floor - 26, W + 600, 26);
+  ctx.fillStyle = C.floor; ctx.fillRect(-300, floor, W + 600, H + 300); ctx.fillStyle = '#D6CCB8'; ctx.fillRect(-300, floor, W + 600, 10);
+  // picture frame
+  rr(80, 330, 200, 160, 10); ctx.fillStyle = JS_WOOD_D; ctx.fill(); rr(96, 346, 168, 128, 6); ctx.fillStyle = C.sky; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(96, 474); ctx.lineTo(170, 400); ctx.lineTo(220, 440); ctx.lineTo(264, 410); ctx.lineTo(264, 474); ctx.closePath(); ctx.fillStyle = C.leaf; ctx.fill();
+  // door + coat
+  rr(doorX - 22, 380, 304, floor - 380, [16, 16, 0, 0]); ctx.fillStyle = JS_WOOD_D; ctx.fill();
+  rr(doorX, 400, 260, floor - 400, 6); ctx.fillStyle = JS_WOOD; ctx.fill();
+  circle(doorX + 226, 800, 16, C.yellow);
+  jsCoat(doorX + 130, 486, 0.82, { dim: 1 - clamp(light) });
+  // switch
+  rr(doorX - 90, 700, 44, 70, 8); ctx.fillStyle = C.white; ctx.fill(); rr(doorX - 76, 714 + (light > 0.5 ? 0 : 20), 16, 22, 4); ctx.fillStyle = '#B9B2A6'; ctx.fill();
+  // pendant lamp
+  line([[460, -300], [460, 120]], C.ink, 8);
+  ctx.beginPath(); ctx.moveTo(380, 200); ctx.quadraticCurveTo(390, 120, 460, 116); ctx.quadraticCurveTo(530, 120, 540, 200); ctx.closePath(); ctx.fillStyle = '#3A4152'; ctx.fill();
+  ell(460, 202, 34, 18, light > 0.5 ? C.yellow : '#8A8578');
+}
+
+/** night tint over the whole hallway frame (flat navy wash), strength from light 0..1 (0 = dark) */
+export function jsNightTint(light = 0) {
+  const a = 0.6 * (1 - clamp(light)); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = JS_NIGHT; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore();
+}
+
+/** KIDNEYS + ADRENAL GLANDS on the x-ray film: two kidneys (notches facing in) with a hat-shaped yellow adrenal gland on top
+ *  of each, the big blood vessel (red) running up between them. glow 0..1 = glands light up, squirt 0..1 = the glands
+ *  squirt yellow adrenaline drops that ride the vessel up and off the top (t = clock), bounceK 0..1 = kidneys bump.
+ *  ~760x700 px at s = 1, origin = centre. Returns { gl: [x, y], gr: [x, y], kl, kr, vessel: x } (canvas px) */
+export function jsKidneys(x, y, s = 1, { glow = 0, squirt = 0, bounceK = 0, t = 0 } = {}) {
+  const KX = 250, KS = 0.85, bk = 1 + 0.08 * clamp(bounceK);
+  const gTop = -190 * KS * bk + 6, gl = [x - KX * s, y + gTop * s], gr = [x + KX * s, y + gTop * s];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  // vessel + side branches
+  line([[0, -2400], [0, 2400]], '#7A1824', 92); line([[0, -2400], [0, 2400]], BLOOD, 72); line([[-14, -2400], [-14, 2400]], '#D4637C', 12);
+  for (const sd of [-1, 1]) { line([[0, 20], [sd * (KX - 60), 10]], '#7A1824', 40); line([[0, 20], [sd * (KX - 60), 10]], BLOOD, 26); }
+  for (const sd of [-1, 1]) {
+    ctx.save(); ctx.translate(sd * KX, 0); ctx.scale(bk, bk); kidney(0, 0, KS, sd > 0); ctx.restore();
+    hgAdrenal(sd * (KX - 10), gTop, 1.15 + 0.12 * Math.sin(t * 12) * clamp(squirt), glow, sd * 0.18);
+  }
+  // squirt: drops leave each gland, arc to the vessel, then ride it upward
+  const sq = clamp(squirt);
+  if (sq > 0) for (const sd of [-1, 1]) for (let i = 0; i < 7; i++) {
+    const u = (t * 0.9 + i / 7 + (sd > 0 ? 0.07 : 0)) % 1;
+    if (u > sq * 1.4) continue;
+    const g = [sd * (KX - 10), gTop - 50];
+    let px, py;
+    if (u < 0.35) { const v = u / 0.35; px = lerp(g[0], sd * 20, v); py = lerp(g[1], g[1] - 60, v) - Math.sin(v * Math.PI) * 120; }
+    else { const v = (u - 0.35) / 0.65; px = sd * 20; py = lerp(gTop - 110, -900, v); }
+    drop(px, py, 0.8, 0, Math.min(1, (1 - u) * 6), [JS_ADREN_D, C.yellow]);
+  }
+  ctx.restore();
+  return { gl: [gl[0], gl[1] - 40 * s], gr: [gr[0], gr[1] - 40 * s], kl: [x - KX * s, y], kr: [x + KX * s, y], vessel: x };
+}
+
+/** sugar cube (flat): white front, light top, grey side, thin ink edge. ~44 px at s = 1 */
+export function jsCube(x, y, s = 1, rot = 0, a = 1) {
+  if (s <= 0 || a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha = clamp(a); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-22, -12); ctx.lineTo(-10, -24); ctx.lineTo(26, -24); ctx.lineTo(26, 12); ctx.lineTo(14, 24); ctx.lineTo(-22, 24); ctx.closePath();
+  ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-22, -12, 36, 36, 3); ctx.fillStyle = C.white; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-22, -12); ctx.lineTo(-10, -24); ctx.lineTo(26, -24); ctx.lineTo(14, -12); ctx.closePath(); ctx.fillStyle = '#F4F1EA'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(14, -12); ctx.lineTo(26, -24); ctx.lineTo(26, 12); ctx.lineTo(14, 24); ctx.closePath(); ctx.fillStyle = '#DCD6CB'; ctx.fill();
+  ctx.restore();
+}
+
+/** a LIVER (organ, flat): big wedge-shaped lobe, tall on the left and tapering to a point on the right, a notch in the
+ *  underside with the green gallbladder nub peeking out, a darker ridge line splitting the lobes, one highlight.
+ *  ~640x300 px at s = 1, origin = centre */
+export function jsLiver(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ell(-10, 112, 34, 26, '#4F7F3E'); ell(-14, 108, 26, 19, '#6FA05A');   // gallbladder nub under the notch
+  const P = () => { ctx.beginPath(); ctx.moveTo(-340, -40); ctx.bezierCurveTo(-320, -150, -120, -165, 80, -130); ctx.bezierCurveTo(190, -110, 270, -80, 300, -40);
+    ctx.bezierCurveTo(250, 10, 140, 50, 50, 70); ctx.quadraticCurveTo(10, 60, -10, 95); ctx.bezierCurveTo(-120, 150, -300, 140, -340, 70); ctx.quadraticCurveTo(-360, 20, -340, -40); ctx.closePath(); };
+  P(); ctx.lineWidth = 22; ctx.strokeStyle = '#6E2A2A'; ctx.stroke(); ctx.fillStyle = '#9A3C3C'; ctx.fill();
+  ctx.save(); P(); ctx.clip(); ell(110, 40, 260, 120, '#86333A'); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(40, -132); ctx.quadraticCurveTo(10, -20, 20, 70); ctx.strokeStyle = '#6E2A2A'; ctx.lineWidth = 12; ctx.stroke();
+  ell(-190, -90, 80, 22, '#C2605E', -0.12);
+  ctx.restore();
+}
+
+/** LIVER STORE: the liver (jsLiver) with a small wooden crate ABOVE-LEFT of it (outside its outline) holding a loose pile of
+ *  6 sugar cubes, and a blood vessel leaving the liver's right underside. out 0..1 = the cubes hop one by one from the crate
+ *  into the vessel and stream right off-frame (t = clock), hi 0..1 = the pile bobs. Origin = liver centre.
+ *  Returns { liver, crate, vessel } (canvas px) */
+export function jsLiverStore(x, y, s = 1, { out = 0, hi = 0, t = 0 } = {}) {
+  const CR = [-170, -250];   // crate centre (local)
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  line([[150, 60], [330, 150], [900, 150]], '#7A1824', 92); line([[150, 60], [330, 150], [900, 150]], BLOOD, 72); line([[200, 136], [900, 136]], '#D4637C', 12);
+  jsLiver(-40, 20, 1);
+  // crate
+  rr(CR[0] - 130, CR[1] - 10, 260, 70, 10); ctx.fillStyle = JS_WOOD_D; ctx.fill(); rr(CR[0] - 122, CR[1] - 2, 244, 54, 6); ctx.fillStyle = JS_WOOD; ctx.fill();
+  for (const dx of [-60, 0, 60]) line([[CR[0] + dx, CR[1] + 2], [CR[0] + dx, CR[1] + 48]], JS_WOOD_D, 6);
+  const PILE = [[-70, -36], [-20, -40], [30, -36], [80, -38], [-45, -80], [5, -82], [55, -78]].slice(0, 6);
+  const o = clamp(out);
+  for (let i = PILE.length - 1; i >= 0; i--) {
+    const hx = CR[0] + PILE[i][0], hy = CR[1] + PILE[i][1] - Math.abs(Math.sin(t * 7 + i)) * 8 * clamp(hi), rot0 = (i % 3 - 1) * 0.25;
+    const u = clamp(o * 6 - (5 - i) * 0.8);   // the top cubes leave first
+    if (u <= 0) { jsCube(hx, hy, 1, rot0); continue; }
+    if (u < 0.4) { const v = u / 0.4; jsCube(lerp(hx, 380, v), lerp(hy, 150, v) - Math.sin(v * Math.PI) * 160, 1, rot0 + v * 3); }
+    else { const v = (u - 0.4) / 0.6; jsCube(lerp(380, 980, v), 150 + Math.sin(t * 9 + i) * 8, 1, v * 6); }
+  }
+  ctx.restore();
+  return { liver: [x - 40 * s, y + 20 * s], crate: [x + CR[0] * s, y + CR[1] * s], vessel: [x + 400 * s, y + 150 * s] };
+}
+
+/** FUEL GAUGE with the E / F letters OUTSIDE the dial (left and right of its base) and a short needle, so the needle never
+ *  crosses a label. level 0 (E) .. 1 (F). ~460x210 px at s = 1, origin = needle pivot */
+export function jsFuelGauge(x, y, s = 1, level = 0, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, 0, 170, Math.PI, TAU); ctx.lineTo(170, 40); ctx.lineTo(-170, 40); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 145, Math.PI, TAU); ctx.lineTo(145, 20); ctx.lineTo(-145, 20); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 126, Math.PI, Math.PI * 1.25); ctx.strokeStyle = C.red; ctx.lineWidth = 20; ctx.lineCap = 'butt'; ctx.stroke(); ctx.lineCap = 'round';
+  for (let i = 0; i <= 4; i++) { const a = Math.PI + i * Math.PI / 4; line([[Math.cos(a) * 112, Math.sin(a) * 112], [Math.cos(a) * 136, Math.sin(a) * 136]], C.ink, 9); }
+  ctx.save(); ctx.rotate(Math.PI + clamp(level) * Math.PI); rr(-8, -8, 96, 16, 8); ctx.fillStyle = C.red; ctx.fill(); ctx.restore();
+  circle(0, 0, 18, C.ink);
+  ctx.font = '900 50px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  for (const [tx, ch] of [[-212, 'E'], [212, 'F']]) { ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.strokeText(ch, tx, 8); ctx.fillStyle = C.white; ctx.fillText(ch, tx, 8); }
+  ctx.restore();
+}
+
+/** BIG CLOSE-UP EYE (real world, not x-ray): round skin window with an ink rim, a brow, almond eye white, brown iris with the
+ *  black pupil (pupil 0..1: small → wide), glints, lashes. rays 0..1 = flat yellow light beams pour in from the upper left
+ *  into the pupil (t = clock, they shimmer). r = window radius. Returns the pupil centre */
+export function jsEyeBig(x, y, r, { pupil = 0, rays = 0, look = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return [x, y];
+  const k = r / 300;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc * k, sc * k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, 324, C.ink); circle(0, 0, 310, C.skin);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 310, 0, TAU); ctx.clip();
+  ell(60, 220, 260, 90, C.skinShade);
+  ctx.beginPath(); ctx.moveTo(-230, -170); ctx.quadraticCurveTo(0, -270, 230, -175); ctx.strokeStyle = C.hair; ctx.lineWidth = 40; ctx.stroke();
+  const alm = () => { ctx.beginPath(); ctx.moveTo(-240, 10); ctx.bezierCurveTo(-140, -150, 140, -150, 240, 10); ctx.bezierCurveTo(140, 130, -140, 130, -240, 10); ctx.closePath(); };
+  alm(); ctx.lineWidth = 14; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); alm(); ctx.clip();
+  const ix = look * 40, iy = 4;
+  circle(ix, iy, 106, JS_IRIS_D); circle(ix, iy, 96, JS_IRIS);
+  for (let i = 0; i < 14; i++) { const an = i * TAU / 14; line([[ix + Math.cos(an) * 50, iy + Math.sin(an) * 50], [ix + Math.cos(an) * 88, iy + Math.sin(an) * 88]], JS_IRIS_D, 6); }
+  const pr = lerp(30, 74, clamp(pupil));
+  circle(ix, iy, pr, C.ink);
+  circle(ix - 34, iy - 38, 20, C.white); circle(ix + 30, iy + 26, 9, C.white);
+  ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-240, 10); ctx.bezierCurveTo(-140, -150, 140, -150, 240, 10); ctx.strokeStyle = C.ink; ctx.lineWidth = 20; ctx.stroke();
+  for (let i = 0; i < 6; i++) { const u = 0.2 + i * 0.12, px = lerp(-200, 200, u), py = -100 - Math.sin(u * Math.PI) * 18; line([[px, py], [px + (u - 0.5) * 40, py - 40]], C.ink, 10); }
+  ctx.restore();
+  // light rays (outside the clip so they can come from beyond the window)
+  const ry = clamp(rays);
+  if (ry > 0) {
+    const ix = look * 40, iy = 4, pr = lerp(30, 74, clamp(pupil));
+    ctx.save(); ctx.globalAlpha = 0.85 * ry;
+    for (let i = 0; i < 3; i++) {
+      const a0 = -2.35 + (i - 1) * 0.26, L = 520 * ry, sh = 0.06 * Math.sin(t * 6 + i);
+      const sx = ix + Math.cos(a0 + sh) * L, sy = iy + Math.sin(a0 + sh) * L, nx = -Math.sin(a0), ny = Math.cos(a0), wd = 34 - i * 4;
+      ctx.beginPath(); ctx.moveTo(sx + nx * wd, sy + ny * wd); ctx.lineTo(ix + nx * pr * 0.35, iy + ny * pr * 0.35); ctx.lineTo(ix - nx * pr * 0.35, iy - ny * pr * 0.35); ctx.lineTo(sx - nx * wd, sy - ny * wd); ctx.closePath();
+      ctx.fillStyle = C.yellow; ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  return [x + look * 40 * k * sc, y + 4 * k * sc];
+}
+
+/** tiny guess icon eye: 'sharp' (crisp eye + yellow sparkle) or 'blur' (doubled grey smudged eye). ~90x60 px at s = 1 */
+export function jsEyeIcon(x, y, s = 1, mode = 'sharp', sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  const alm = (dx, dy) => { ctx.beginPath(); ctx.moveTo(-44 + dx, dy); ctx.quadraticCurveTo(dx, -44 + dy, 44 + dx, dy); ctx.quadraticCurveTo(dx, 44 + dy, -44 + dx, dy); ctx.closePath(); };
+  if (mode === 'blur') {
+    ctx.globalAlpha = 0.45; alm(10, -6); ctx.fillStyle = '#B9B2A6'; ctx.fill(); ctx.globalAlpha = 1;
+    alm(0, 0); ctx.fillStyle = '#ECE7DD'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#8E877B'; ctx.stroke();
+    circle(0, 0, 16, '#8E877B'); circle(9, -5, 16, 'rgba(142,135,123,0.5)');
+  } else {
+    alm(0, 0); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+    circle(0, 0, 18, JS_IRIS); circle(0, 0, 9, C.ink); circle(-5, -6, 4, C.white);
+    sparkle4(42, -34, 20, 1);
+  }
+  ctx.restore();
+}
+
+/** BRAKE PEDAL (graphic, side-on): ink pivot block at the top, a steel arm, a big dark rubber pad with white "BRAKE" ribs-free
+ *  lettering. press 0..1 = the pedal swings down (pad moves down + back), with ink motion strokes while moving (mv 0..1).
+ *  ~320x420 px at s = 1, origin = pivot */
+export function jsPedal(x, y, s = 1, { press = 0, mv = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  const p = clamp(press), an = lerp(-0.2, 0.32, p);
+  ctx.save(); ctx.rotate(an);
+  line([[0, 0], [0, 250]], C.ink, 46); line([[0, 0], [0, 250]], '#A9B0B8', 30); line([[-6, 10], [-6, 240]], '#C3C8CF', 8);
+  ctx.save(); ctx.translate(0, 290); ctx.rotate(-an * 0.6);
+  rr(-150, -56, 300, 112, 30); ctx.fillStyle = C.ink; ctx.fill(); rr(-138, -44, 276, 88, 22); ctx.fillStyle = '#3A3A44'; ctx.fill();
+  ctx.font = '900 58px Inter'; ctx.letterSpacing = '3px'; ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BRAKE', 0, 4); ctx.letterSpacing = '0px';
+  ctx.restore();
+  ctx.restore();
+  rr(-70, -50, 140, 80, 18); ctx.fillStyle = C.ink; ctx.fill(); circle(0, 0, 18, '#A9B0B8');
+  if (mv > 0) { ctx.globalAlpha = clamp(mv); for (const dx of [-200, 200]) line([[dx, 200], [dx, 300]], C.ink, 12); ctx.globalAlpha = 1; }
+  ctx.restore();
+}
+
+/** CONCERT STAGE background: dark stage wall, three flat pale spotlight cones from the top, a speaker stack on the right
+ *  (sx = its centre x, 3 boxes, cones thump with beat 0..1), a raised-hands crowd silhouette along crowdY (bobbing on t).
+ *  Fills past the frame edges */
+export function jsConcert(t = 0, { beat = 0, sx = 860, crowdY = 1060 } = {}) {
+  fillAll(JS_STAGE);
+  ctx.fillStyle = JS_STAGE_D; for (let i = 0; i < 9; i++) ctx.fillRect(-300 + i * 180, -300, 90, H + 600);
+  ctx.save(); ctx.globalAlpha = 0.16;
+  for (const [cx, sw] of [[200, 0.5], [540, -0.2], [880, 0.3]]) { const swing = Math.sin(t * 1.4 + sw * 4) * 60; ctx.beginPath(); ctx.moveTo(cx - 30, -40); ctx.lineTo(cx + 30, -40); ctx.lineTo(cx + 230 + swing, 1300); ctx.lineTo(cx - 230 + swing, 1300); ctx.closePath(); ctx.fillStyle = '#FFF3C4'; ctx.fill(); }
+  ctx.restore();
+  for (const cx of [200, 540, 880]) { rr(cx - 40, -40, 80, 70, 14); ctx.fillStyle = C.ink; ctx.fill(); ell(cx, 30, 34, 12, '#FFF3C4'); }
+  // speaker stack
+  const b = clamp(beat);
+  for (let i = 0; i < 3; i++) {
+    const by = 460 + i * 230, bx = sx + (i === 1 ? -10 : 0);
+    rr(bx - 130, by - 110, 260, 220, 16); ctx.fillStyle = C.ink; ctx.fill(); rr(bx - 120, by - 100, 240, 200, 12); ctx.fillStyle = JS_SPK; ctx.fill();
+    circle(bx - 40, by, 72 + 6 * b, '#111116'); circle(bx - 40, by, 54 + 8 * b, JS_SPK_D); circle(bx - 40, by, 20 + 6 * b, '#111116');
+    circle(bx + 72, by - 50, 26, '#111116'); circle(bx + 72, by - 50, 14, JS_SPK_D);
+  }
+  // crowd silhouettes with raised hands
+  for (let i = 0; i < 12; i++) {
+    const cx = -60 + i * 105 + (i % 2) * 20, bob = Math.abs(Math.sin(t * 4.2 + i * 1.3)) * 18, hy = crowdY - (i % 3) * 30 - bob;
+    ell(cx, hy, 46, 52, JS_CROWD); rr(cx - 70, hy + 40, 140, 400, 50); ctx.fillStyle = JS_CROWD; ctx.fill();
+    if (i % 2 === 0) { line([[cx + 40, hy + 70], [cx + 80, hy - 70]], JS_CROWD, 30); circle(cx + 82, hy - 80, 20, JS_CROWD); }
+  }
+}
+
+/** EAR RINGING lines: three short wavy zig-zag strokes fanning out from (x, y) along dir (1 = right, -1 = left).
+ *  a = alpha / grow, t = clock (they jitter). col = stroke colour */
+export function jsRingLines(x, y, s = 1, { a = 1, t = 0, dir = 1, col = C.yellow } = {}) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(dir * s, s); ctx.globalAlpha = clamp(a); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const an of [-0.55, 0, 0.55]) {
+    ctx.save(); ctx.rotate(an); ctx.beginPath();
+    for (let j = 0; j <= 8; j++) { const px = 30 + j * 14 * clamp(a * 1.5), py = (j % 2 ? -1 : 1) * (9 + 3 * Math.sin(t * 40 + j)); j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 16; ctx.stroke(); ctx.strokeStyle = col; ctx.lineWidth = 8; ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** INNER-EAR HAIR CELLS (macro, flat): a row of 4 pink hair cells, each topped with a stair-step bundle of 5 stereocilia
+ *  (pale rods, ink edge). sway = film-time-driven sway amplitude 0..1 (sound vibrations), bend 0..1 = pushed hard over,
+ *  flat 0..1 = the bundles flop over and go grey (damaged). ~560x330 px at s = 1, origin = centre of the cell row's top */
+export function jsHairCells(x, y, s = 1, { sway = 0, bend = 0, flat = 0, t = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  const fl = clamp(flat);
+  for (let c = 0; c < 4; c++) {
+    const cx = -210 + c * 140;
+    rr(cx - 56, 0, 112, 200, [30, 30, 46, 46]); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(cx - 50, 6, 100, 186, [26, 26, 40, 40]); ctx.fillStyle = JS_HAIRCELL; ctx.fill();
+    circle(cx, 120, 26, C.pinkDark); ell(cx - 22, 40, 14, 7, C.pinkLight, -0.4);
+    const ang = clamp(sway) * 0.32 * Math.sin(t * 14 + c * 0.6) + 0.55 * clamp(bend) + 1.25 * fl * (c % 2 ? 1 : 0.85);
+    for (let h = 0; h < 5; h++) {
+      const hx = cx - 36 + h * 18, len = 50 + h * 20;
+      const ex = hx + Math.sin(ang) * len, ey = -Math.cos(ang) * len;
+      line([[hx, 2], [ex, ey]], C.ink, 15); line([[hx, 2], [ex, ey]], jsMix('#FFF6E0', '#B9B2A6', fl), 8);
+    }
+  }
+  ctx.restore();
+}
+
+/** EAR LENS: x-ray lens holding the hair cells on pale fluid. o = jsHairCells options + { sc } */
+export function jsEarLens(x, y, r, o = {}) {
+  const { sc = 1 } = o; if (sc <= 0) return;
+  jsLensOpen(x, y, r, sc, JS_FLUID);
+  const k = r / 330;
+  ctx.fillStyle = '#EFC3C6'; ctx.fillRect(-r - 10, 110 * k, 2 * r + 20, r);
+  jsHairCells(0, 0, k * 1.05, o);
+  ctx.restore(); ctx.restore();
+}
+
+/** NEXT badge (the teased topic): white round badge, ink rim, a cartoon ear with yellow ringing zig-zags. ~260 px at s = 1 */
+export function jsEarBadge(x, y, s = 1, { ring = 1, sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, 130, C.ink); circle(0, 0, 118, C.white);
+  ctx.beginPath(); ctx.moveTo(-10, 70); ctx.bezierCurveTo(-90, 70, -86, -80, -6, -82); ctx.bezierCurveTo(60, -84, 70, -10, 30, 20); ctx.quadraticCurveTo(10, 36, 14, 60); ctx.quadraticCurveTo(10, 76, -10, 70); ctx.closePath();
+  ctx.fillStyle = C.skinShade; ctx.fill(); ctx.save(); ctx.translate(4, 2); ctx.scale(0.9, 0.9); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-30, 30); ctx.bezierCurveTo(-56, -20, -20, -56, 14, -44); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 12; ctx.stroke();
+  circle(-12, 8, 12, '#B5826A');
+  jsRingLines(28, -4, 0.62, { a: ring, t, dir: 1, col: C.yellow });
+  ctx.restore();
+}
+// ═════════════════════════ END JUMP SCARE SET ═════════════════════════

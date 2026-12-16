@@ -3190,6 +3190,50 @@
    "branch": "stock/body/2026-12-15-body-01",
    "history": [],
    "description": "Your tonsils are germ traps packed with white blood cells; when they fight a virus they swell, and that swelling is your body at work (Cleveland Clinic). Most sore throats get better by themselves within a week (NHS). NHS: call 999 if you can't swallow or have difficulty breathing. Flu season came early this winter: CDC's week-47 flu hospitalization rate was the highest for that week since 2010-11, though CDC rates severity low.\nNext Body File: what happens when something makes you jump? You can jump before you even think about it.\nFollow Body Files for a new one every day.\n#bodyfiles #sorethroat #tonsils #humanbody #shorts\n\nSources:\nNHS, Sore throat: https://www.nhs.uk/conditions/sore-throat/\nNHS, Tonsillitis: https://www.nhs.uk/conditions/tonsillitis/\nCleveland Clinic, Tonsils: https://my.clevelandclinic.org/health/body/23459-tonsils\nCleveland Clinic, Inflammation: https://my.clevelandclinic.org/health/symptoms/21660-inflammation\nAJMC on CDC FluView week 47 (2026-12-11): https://www.ajmc.com/view/flu-hospitalizations-hit-highest-week-47-rate-since-2010-2011\nHarvard Health, Understanding the stress response (next video): https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response"
+  },
+  "2026-12-16-body-01": {
+   "title": "What Happens When Something Makes You Jump?",
+   "hashtags": [
+    "#bodyfiles",
+    "#adrenaline",
+    "#fightorflight",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many times did something make you jump this week? Give a number. And your guess before the reveal: in a scare, do your eyes get A) sharper or B) blurry?",
+   "series": "Body Files",
+   "topic": "What happens when something makes you jump?",
+   "experiment_arm": "TEST13 SHARE-CLOSE control (no share line, voiced or in the description) + standard open, no MYTH stamp (TEST 11 production done) + non-verdict (sore throat was the verdict slot) + len-33-35 + loop-close",
+   "experiment_note": "Control week per W50: no share line, no MYTH stamp. Verdict rotation: stop blinking (12-14 #1) verdict, pimple and watermelon seed not, sore throat (12-14 #4) verdict, so this one is a non-verdict; the next video may be a verdict again (directive 32).",
+   "teases": "What happens when your ears ring after a loud concert?",
+   "topic_cluster": "hormones",
+   "topic_source": "backlog #4 (promised): mandatory (next_topic_must_be), promised by the sore-throat video (work/2026-12-14-body-4) with 'Next Body File: sudden scares. You jump before you know why.'; paid off in lines 4-5 (Harvard Health: the alarm fires before the visual centers fully process, people jump before they think). Felt by everyone; research/2026-W50 #5 adrenaline (346 comments, the most-commented hormone topic in the sample). New cluster: hormones",
+   "hook_pattern": "question+sharper-or-blurry-sense-guess",
+   "format": "slow-motion instant replay (one scare replayed frame by frame like a sports replay: the jolt, the signal to the brain's alarm, the jump that beats your eyes, the kidney glands' adrenaline dump, then the reveal and the brake)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Frame 1 (felt moment, never the quiz): the hero at the kitchen counter, a door slams behind him and he is caught mid-leap, both feet off the floor, coffee arcing out of his mug, eyes huge; an x-ray-cyan chest window shows a heart icon mid-thump. Funny, not frightening: the 'scare' is only a slammed door (no monsters, faces, blood or dark horror imagery). A coat hangs on a hook on that door in the background (it matters in line 6). Guess pills on line 2, small and secondary: 'A  SHARPER' (tiny eye with a sparkle) / 'B  BLURRY' (tiny smudged eye). Line 3: a sports-replay 'REPLAY 0.25x' bug appears, the frame freezes mid-leap; dotted signal lines run from his eyes and ears to a cartoon alarm bell in the head, tiny label 'AMYGDALA'. Line 4: the alarm bell rings while a separate 'VISION' loading bar at the back of the head is still at a few percent. Line 5: replay scrubs forward: his legs are already airborne while a thought bubble still reads '...?'. Line 6 (relatable): hard cut to a dim hallway at night, the hero flinches back from a coat on a door that looks like a person for a beat, then reads as just a coat; light, comic. Line 7 (re-hook, clear visual change): x-ray zoom down to the kidneys, two little hat-shaped glands on top squirt bright adrenaline drops into the blood. Line 8: the heart icon pounds faster; small sugar cubes leave a liver 'storage' shelf and stream into the blood as fuel. Line 9 (answer): back to the frozen leap, close on his eye: the pupil widens and light rays pour in; pill A gets the check, pill B a grey X; one 'COMMENT A OR B' pill for ~1 s, never voiced; the follow pill animates in (past 70%). Line 10: a big cartoon brake pedal presses down, the heart icon slows, the hero lands and exhales, coffee drips. Line 11 (tease + loop): cut to the hero in a concert crowd near a speaker stack, tiny wavy 'ring' lines by his ear and a few hair-like stereocilia bending in an ear window; the bass drop thumps, he flinches, and it cuts to the exact frame-1 kitchen leap. Distinct from recent videos: no germ stakeout, race clocks, pore cross-section or fate map; this one is a slowed-down replay of one second.",
+   "safety": "Family-safe and comic: the trigger is a slammed door and a coat on a door, never a jump-scare, monster, horror face or realistic danger; no crash footage (Harvard's car example is not shown or voiced). No advice on anxiety, panic or heart conditions; no medical claims beyond the sourced stress-response facts. The 'brain's alarm' is the amygdala per Harvard ('instantly sends a distress signal'). The tease cites NIDCD only; no hearing-protection product advice.",
+   "engagement": {
+    "guess": "A) sharper vs B) blurry (answer: A, sharper: Harvard Health 'Sight, hearing, and other senses become sharper'; Cleveland Clinic 'Pupils dilate to let more light in to better see more of your surroundings')",
+    "relatable": "Ever leapt away from a coat on a door?",
+    "rehook_line": 7,
+    "answer_line": 9,
+    "answer_word_position": "99 words by whitespace: 7+11+10+9+7+9+9+9 = 71 before the answer, then 9+7+12. The answer starts at word 72 = 71.7% (71/99 spoken before it). Relatable starts at word 45 (45%), re-hook at word 54 (54.5%). Two lines follow the answer (the brake, the tease). If it voices over 35.5 s: line 6 becomes 'Ever leapt from a coat on a door?' and line 8 'Your heart pounds. Sugar rushes out for fuel.' (69/96 = 71.9%). If under 33 s: line 8 becomes 'Your heart pounds. Stored sugar rushes out as fuel for you.' (73/101 = 72.3%).",
+    "rewatch_detail": "The coat that fools him in line 6 is already hanging on the kitchen door behind him in frame 1; the replay alarm bell carries a tiny 'AMYGDALA' label, and the 'VISION' loading bar is still under 10% when his feet leave the floor.",
+    "loop": "The tease ends on 'Tiny hairs can't regrow' as the concert bass drop makes the hero flinch; it cuts to the exact frame-1 kitchen leap with the coffee mid-air, so the replay's 'What happens when something makes you jump?' lands on the jump itself."
+   },
+   "id": "2026-12-16-body-01",
+   "channel": "body",
+   "made_at": "2026-12-16T03:42-06:00",
+   "made_week": "2026-W51",
+   "playbook_version": "pb-0e2e6c1d",
+   "research_file": "research/2026-W50.md",
+   "length": 34.1,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-16-body-01",
+   "history": [],
+   "description": "Your brain's alarm (the amygdala) starts the stress response before your visual centers have fully processed what's happening, which is why people can jump out of the path of a car before they think about it, and the changes are so quick you aren't aware of them (Harvard Health). Adrenaline from the glands on top of your kidneys makes your heart pump harder and your pupils dilate to let more light in (Cleveland Clinic).\nNext Body File: what happens when your ears ring after a loud concert? The tiny hair cells in your inner ear can't be replaced.\nFollow Body Files for a new one every day.\n#bodyfiles #adrenaline #fightorflight #humanbody #shorts\n\nSources:\nHarvard Health, Understanding the stress response: https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response\nCleveland Clinic, Epinephrine (Adrenaline): https://my.clevelandclinic.org/health/articles/22611-epinephrine-adrenaline\nNIDCD, How does loud noise cause hearing loss? (next video): https://www.nidcd.nih.gov/health/how-does-noise-damage-your-hearing"
   }
  }
 }

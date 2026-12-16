@@ -1,0 +1,5 @@
+PASS
+QA body / 2026-12-15-body-1 "What happens when something makes you jump?" (34.09 s, loop, 16 shots), round 2
+Round 1 FAIL fixed: (1) S11 liver redrawn as a wedge lobe with notch/gallbladder/ridge, sugar cubes in a crate outside it (no mouth read); (2) fuel gauge E/F outside the dial, short needle crosses no text; (3) grey X beside the dimmed B pill, B badge intact; (4) BRAKE card pops on "brake", nothing during "Danger gone?", ≥45 px from the hat and well clear of the head at peak push.
+Hook: hero mid-leap, coffee flying, SLAM!, heart lens, caption from 0.40 s. Facts: eyes/ears → amygdala, alarm fires before vision fully processes (Harvard Health); adrenaline from glands on top of the kidneys, heart pounds, sugar released (Cleveland Clinic); answer sharper / pupils widen; parasympathetic brake. No horror, no gore, no medical advice. Hallway coat reads comic.
+Captions: 1-3 words, one yellow each, shortest A BRAKE 0.36 s; words.json fixes in sync. Margins: LIVER tag ≤ y1140, COMMENT ≤ y1145, ECG ≤ y1100, edges ≥30 px. Loop seam: frame 0 = last frame apart from end-card badges.
