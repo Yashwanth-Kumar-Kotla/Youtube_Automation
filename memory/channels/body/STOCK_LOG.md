@@ -162,3 +162,4 @@
 - 2026-12-14 04:16 · 2026-12-14-body-03 added · conf 0.7 · question+race-guess · What happens if you swallow a watermelon seed?
 - 2026-12-15 03:41 · 2026-12-15-body-01 added · conf 0.7 · question+bad-sign-or-body-at-work-verdict · What happens when you get a sore throat?
 - 2026-12-16 03:42 · 2026-12-16-body-01 added · conf 0.7 · question+sharper-or-blurry-sense-guess · What happens when something makes you jump?
+- 2026-12-16 03:43 · 2026-12-16-body-02 added · conf 0.7 · question+real-or-fake-sound-guess · What happens when your ears ring after a loud concert?

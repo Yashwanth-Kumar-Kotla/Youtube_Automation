@@ -3234,6 +3234,50 @@
    "branch": "stock/body/2026-12-16-body-01",
    "history": [],
    "description": "Your brain's alarm (the amygdala) starts the stress response before your visual centers have fully processed what's happening, which is why people can jump out of the path of a car before they think about it, and the changes are so quick you aren't aware of them (Harvard Health). Adrenaline from the glands on top of your kidneys makes your heart pump harder and your pupils dilate to let more light in (Cleveland Clinic).\nNext Body File: what happens when your ears ring after a loud concert? The tiny hair cells in your inner ear can't be replaced.\nFollow Body Files for a new one every day.\n#bodyfiles #adrenaline #fightorflight #humanbody #shorts\n\nSources:\nHarvard Health, Understanding the stress response: https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response\nCleveland Clinic, Epinephrine (Adrenaline): https://my.clevelandclinic.org/health/articles/22611-epinephrine-adrenaline\nNIDCD, How does loud noise cause hearing loss? (next video): https://www.nidcd.nih.gov/health/how-does-noise-damage-your-hearing"
+  },
+  "2026-12-16-body-02": {
+   "title": "What Happens When Concerts Make Your Ears Ring?",
+   "hashtags": [
+    "#bodyfiles",
+    "#tinnitus",
+    "#hearing",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many concerts have left your ears ringing? Give a number. And your guess before the reveal: is that ringing A) a real sound or B) fake?",
+   "series": "Body Files",
+   "topic": "What happens when your ears ring after a loud concert?",
+   "experiment_arm": "TEST13 SHARE-CLOSE control (no share line, voiced or in the description) + standard open, no MYTH stamp (TEST 11 production done) + non-verdict, new hook family (real-or-fake sound guess) + len-33-35 + loop-close",
+   "experiment_note": "Control week per W50: no share line, no MYTH stamp. Verdict rotation: sore throat (12-14 #4) was the last verdict, the scare video was not; a verdict was allowed here but a family new to the channel was preferred (real vs fake/phantom sound). The next video may be a verdict (directive 32: about 1 in 3, never twice in a row).",
+   "teases": "What happens when you shave? Does hair grow back thicker?",
+   "topic_cluster": "ears",
+   "topic_source": "backlog #12 (promised): mandatory (next_topic_must_be), promised by the sudden-scare video (work/2026-12-15-body-1) with 'Next Body File: ears ringing after a concert. Tiny hairs can't regrow.'; paid off in line 7 (NIDCD: human hair cells don't grow back, gone for good; bundles cannot be fixed or replaced). Felt by most teens and adults; recorded voice (ears) posted 11-29, so the ears cluster has room",
+   "hook_pattern": "question+real-or-fake-sound-guess",
+   "format": "phantom-sound investigation (the whine after the show is the case: inside the ear to the swaying hair bundles, the damage, birds vs you, the silent line to the brain, then the reveal that the sound is made by the brain)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Frame 1 (felt moment, never the quiz): the hero steps out of a concert venue onto a quiet night street, wristband on, wincing with one hand cupped over his ear; bright wavy 'eeee' ring lines radiate from that ear; an x-ray-cyan window on the side of his head shows the snail-shaped cochlea. Guess pills on line 2, small and secondary: 'A  REAL SOUND' (tiny speaker icon) / 'B  FAKE' (tiny ghost speaker, dotted outline). Line 3: zoom through the ear into the cochlea coil, rows of hair cells along it. Line 4: macro of one hair cell, its wispy bundle swaying in time to a sound wave. Line 5 (relatable): cut to the hero in a car or bus back seat at night, a friend talking, the hero leaning in with a big 'WHAT?' speech bubble. Line 6 (re-hook, clear visual change): back inside, a speaker-stack shockwave slams the bundles; they bend and splay, a few go limp, red flash. Line 7: split screen, a cartoon bird's ear with hair cells sprouting back (green check) vs the hero's flattened bundles (grey, no regrowth), tiny label 'NIDCD'. Line 8: the auditory nerve line from the damaged cells to the brain goes dark and quiet, a 'NO SIGNAL' blip. Line 9 (answer): the brain's hearing area (label 'AUDITORY CORTEX') lights up and emits its own ring waves, while the street outside shows no sound source; pill B gets the check, pill A a grey X; one 'COMMENT A OR B' pill for ~1 s, never voiced; the follow pill animates in (past 70%). Line 10: a calendar flips 'DAY 1 / DAY 2', the hero's hearing meter refills, but one bundle in the inset stays bent. Line 11 (tease + loop): next morning at the bathroom mirror, the hero rubs his stubbly chin, razor in hand, a faint ring line still by his ear; it cuts to the exact frame-1 night-street ear-cup. No speaker brand, no earplug product, no injury imagery.",
+   "safety": "Family-safe: no gore, no product or earplug brand advice, no voiced medical advice. Voiced claims are NIDCD only. Line 10 'may bounce back / may stay' mirrors NIDCD's hedges ('might return to normal a day or two after', 'can be permanently damaged even if you don't have noticeable hearing loss right away'). The archived '16-48 h' figure is NOT voiced (it does appear on the current NIDCD NIHL page per a fetch on 2026-12-15, but the 'a day or two' wording is used in the description instead). 'Nobody else hears it' = NIDCD 'other people cannot hear it' / 'most cases ... only you can hear the sounds' (rare objective tinnitus is pulsatile, not concert ringing). Move-away line and see-your-doctor pointer are in the description only (NIDCD wording).",
+   "engagement": {
+    "guess": "A) real sound vs B) fake (answer: B, fake: NIDCD 'Tinnitus is the perception of sound that does not have an external source, so other people cannot hear it'; 'the phantom sounds are instead generated by your brain, in an area called the auditory cortex')",
+    "relatable": "Ever said \"What?\" all night long?",
+    "rehook_line": 6,
+    "answer_line": 9,
+    "answer_word_position": "99 words by whitespace: 8+11+10+9+6+11+8+8 = 71 before the answer, then 11+8+9. The answer starts at word 72 = 71.7% (71/99 spoken before it). Relatable starts at word 39, re-hook at word 45 (45.5%). Two lines follow the answer (the may-stay extra fact, the tease). If it voices over 35.5 s: line 3 becomes 'Deep in your ear, a snail-shaped coil holds hair cells.' -> 'Deep inside, a snail-shaped coil holds hair cells.' (9) and line 10 stays (70/98 = 71.4%). If under 33 s: line 10 becomes 'Hearing may bounce back in a day or two. The damage may stay.' (NIDCD 'a day or two'; 71/104 = 68.3% FAILS the 70% rule, so instead add 'tiny' to line 3: 'holds tiny hair cells' -> 72/100 = 72%).",
+    "rewatch_detail": "The cochlea in the frame-1 x-ray window already has a few bent, grey hair bundles (the damage the video reveals in line 6); the line-7 split screen carries a tiny 'NIDCD' tag, and the bird's regrown cells get a little green sprout icon.",
+    "loop": "The tease ends on 'Does stubble grow back thicker?' over the morning-mirror shot with a faint ring line still by his ear; it cuts to the exact frame-1 night-street ear-cup with the ring lines, so the replay's 'What happens when concerts make your ears ring?' lands on the ringing itself."
+   },
+   "id": "2026-12-16-body-02",
+   "channel": "body",
+   "made_at": "2026-12-16T03:43-06:00",
+   "made_week": "2026-W51",
+   "playbook_version": "pb-0e2e6c1d",
+   "research_file": "research/2026-W50.md",
+   "length": 34.7,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-16-body-02",
+   "history": [],
+   "description": "That ringing is tinnitus: a sound with no outside source, so other people can't hear it; the phantom sound is generated by your brain, in the auditory cortex (NIDCD). Concerts can reach 94-110 decibels, and unlike a bird's, your inner-ear hair cells don't grow back (NIDCD). Hearing may return to normal in a day or two, but it can be permanently damaged even without noticeable loss right away. If you can't turn the noise down, move away from it; if the ringing sticks around, NIDCD says to start with your primary care doctor.\nNext Body File: what happens when you shave? Does stubble really grow back thicker?\nFollow Body Files for a new one every day.\n#bodyfiles #tinnitus #hearing #humanbody #shorts\n\nSources:\nNIDCD (NIH), How does loud noise cause hearing loss?: https://www.nidcd.nih.gov/health/how-does-noise-damage-your-hearing\nNIDCD (NIH), Noise-Induced Hearing Loss: https://www.nidcd.nih.gov/health/noise-induced-hearing-loss\nNIDCD (NIH), Tinnitus: https://www.nidcd.nih.gov/health/tinnitus\nMayo Clinic, Does shaving make hair grow back thicker? (next video): https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427"
   }
  }
 }

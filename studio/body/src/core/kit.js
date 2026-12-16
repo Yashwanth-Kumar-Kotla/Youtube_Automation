@@ -14876,3 +14876,317 @@ export function jsEarBadge(x, y, s = 1, { ring = 1, sc = 1, t = 0 } = {}) {
   ctx.restore();
 }
 // ═════════════════════════ END JUMP SCARE SET ═════════════════════════
+
+// ═════════════════════════ EAR RINGING SET (2026-12-15-body-2 "ears ring after a concert", prefix tn) ═════════════════════════
+// Night street outside a concert venue (lit doorway that can shut, bulb row, drifting music notes), the whine (yellow wavy
+// ring arcs), the cochlea coil with hair-cell tufts (x-ray window + big view), one hair cell with its swaying stereocilia
+// bundle (healthy / bent / limp grey), a black speaker stack, a cartoon bird + sprout icon, a brain whose hearing area lights
+// up and rings on its own, a hearing meter, guess-pill icons (speaker / dotted "ghost" speaker), a razor + stubble (the
+// shaving tease) and its end-card badge. Flat fills, one darker shade, ink outlines on graphics only.
+const TN_FACADE = '#4A2F45', TN_FACADE_D = '#3B2438', TN_WALK = '#4E5770', TN_WALK_D = '#3F475E', TN_LIGHT = '#FFE8A3',
+  TN_DOOR = '#2B1E2A', TN_GREY = '#8E877B', TN_CAB = '#2A2A30', TN_CAB_HI = '#3A3A42', TN_CONE = '#4A4A55', TN_BIRD = '#BFE3F2',
+  TN_BIRD_D = '#8EC3DC', TN_LEAF_D = '#468F55', TN_STUB = '#5A4A44', TN_STEEL = '#C9C2B5', TN_HANDLE = '#1E2A44';
+
+/** jaw rub (left or right arm): hand on the jaw just beside the chin (feeling stubble) */
+ARM.tnJaw = { e: [225, -90], h: [70, -245] };
+/** hand holding a small prop at chest height, in front of the shirt (a razor held low, away from the face) */
+ARM.tnHold = { e: [250, 0], h: [190, -70] };
+
+/** NIGHT STREET outside a concert venue (real world): kit chNightBg sky + city, a plum venue facade on the LEFT (x < 470)
+ *  with a lit doorway (x 40..260, from y 700 down to ground) under a row of warm bulbs, a slate sidewalk from y = ground.
+ *  door 0..1 = how open the doors are (0 = two dark panels shut, light gone), notes 0..1 = little music notes drifting out
+ *  of the doorway. t = film time (notes drift, bulbs twinkle) */
+export function tnStreet(t, { door = 1, notes = 0, ground = 1000 } = {}) {
+  chNightBg(H + 10, { city: 880 });
+  ctx.fillStyle = TN_FACADE; ctx.fillRect(-300, 250, 770, ground - 250 + 10);
+  ctx.fillStyle = TN_FACADE_D; ctx.fillRect(400, 250, 70, ground - 250 + 10); ctx.fillRect(-300, 250, 770, 26);
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 6; c++) { if (rnd(r * 13 + c * 5 + 2) < 0.6) continue; ctx.fillStyle = TN_FACADE_D; ctx.fillRect(-260 + c * 120 + (r % 2) * 60, 300 + r * 46, 64, 18); }
+  const d = clamp(door);
+  ctx.fillStyle = TN_DOOR; ctx.fillRect(28, 688, 244, ground - 688);
+  ctx.fillStyle = TN_LIGHT; ctx.fillRect(40, 700, 220, ground - 700);
+  if (d < 1) { const pw = 110 * (1 - d); ctx.fillStyle = TN_DOOR; ctx.fillRect(40, 700, pw, ground - 700); ctx.fillRect(260 - pw, 700, pw, ground - 700); ctx.fillStyle = TN_FACADE_D; ctx.fillRect(40 + pw - 8, 700, 8, ground - 700); ctx.fillRect(260 - pw, 700, 8, ground - 700); }
+  for (let i = 0; i < 8; i++) { const bx = 50 + i * 28.5; circle(bx, 668, 10, TN_FACADE_D); circle(bx, 668, 7, (Math.sin(t * 5 + i * 1.7) > -0.6) ? TN_LIGHT : '#B8A57A'); }
+  ctx.fillStyle = TN_WALK; ctx.fillRect(-300, ground, W + 600, H + 300 - ground);
+  ctx.fillStyle = TN_WALK_D; ctx.fillRect(-300, ground, W + 600, 14);
+  for (const lx of [-140, 260, 660, 1060]) { ctx.fillStyle = TN_WALK_D; ctx.fillRect(lx, ground + 14, 8, H); }
+  if (d > 0) { ctx.save(); ctx.globalAlpha = 0.3 * d; ctx.beginPath(); ctx.moveTo(40, ground); ctx.lineTo(260, ground); ctx.lineTo(380, H + 300); ctx.lineTo(-80, H + 300); ctx.closePath(); ctx.fillStyle = TN_LIGHT; ctx.fill(); ctx.restore(); }
+  if (notes > 0) for (let i = 0; i < 3; i++) {
+    const u = (t * 0.45 + i / 3) % 1, nx = 150 + i * 60 + u * 160, ny = 760 - u * 300;
+    ctx.save(); ctx.globalAlpha = clamp(notes) * Math.min(1, u * 4) * (1 - u); tnNote(nx, ny, 0.9, Math.sin(t * 3 + i) * 0.2); ctx.restore();
+  }
+}
+
+/** music note (eighth note, ink). ~70x110 px at s = 1, origin = note head */
+export function tnNote(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ell(0, 0, 22, 16, TN_LIGHT, -0.4); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.beginPath(); ctx.ellipse(0, 0, 22, 16, -0.4, 0, TAU); ctx.stroke();
+  line([[19, -6], [19, -92], [44, -64]], C.ink, 7);
+  ctx.restore();
+}
+
+/** THE WHINE: yellow wavy ring arcs (ink edge) travelling out from (x, y) along ang, fanning ±spread rad, reaching `reach` px.
+ *  A tight high-frequency wobble = a high whine. spread >= PI draws full rings. a = alpha, flare 0..1 = bigger + thicker
+ *  (a spike), n arcs, wob = wobble size (0 = smooth arcs: a shock wave), w = line weight, t = film time (continuous, so a
+ *  scene drawn on the same clock matches frame for frame) */
+export function tnRings(x, y, t, { ang = 0, spread = 0.55, reach = 240, a = 1, flare = 0, n = 3, s = 1, col = C.yellow, wob = 1, w = 1 } = {}) {
+  if (a <= 0) return;
+  const f = clamp(flare);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < n; i++) {
+    const u = (t * 1.1 + i / n) % 1, R = lerp(58, reach, u) * s * (1 + 0.2 * f);
+    ctx.globalAlpha = clamp(a) * Math.min(1, u * 6) * Math.min(1, (1 - u) * 3);
+    const sp = Math.min(spread, Math.PI), m = Math.max(16, Math.round(R * sp / 7));
+    ctx.beginPath();
+    for (let j = 0; j <= m; j++) { const th = lerp(-sp, sp, j / m), rad = R + Math.sin(j * 1.9 + t * 20) * (3 + 6 * u + 3 * f) * s * wob; const px = Math.cos(th) * rad, py = Math.sin(th) * rad; j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    if (sp >= Math.PI) ctx.closePath();
+    ctx.strokeStyle = C.ink; ctx.lineWidth = (20 + 6 * f) * s * w; ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = (10 + 4 * f) * s * w; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** cochlea coil geometry (local units at s = 1): u 0..1 from the base (outer) to the apex (centre) */
+const tnCoil = (u) => { const th = Math.PI + u * 4 * Math.PI, r = 160 - 118 * u; return [Math.cos(th) * r, Math.sin(th) * r * 0.92]; };
+
+/** COCHLEA (inside view, flat): a pink snail-shell coil (2 turns, wide at the base, thin at the apex) with a short base stub
+ *  down-left, and 16 tiny white hair-cell tufts along it. o = { lit 0..1 (tufts glow yellow + a yellow ring round each),
+ *  bent: [tuft indices drawn bent over + grey] (the rewatch detail: damage already there), draw 0..1 (coil drawn from the
+ *  base), t (tufts sway a little), sway 0..1 (how much they sway), sc pop-in }. ~420x400 px at s = 1, origin = coil centre.
+ *  Returns { at(u) -> screen point on the coil, tuft(i) -> screen point of tuft i } */
+export function tnCochlea(x, y, s = 1, { lit = 0, bent = [], draw = 1, t = 0, sway = 0.3, sc = 1 } = {}) {
+  const k = s * sc, P = (u) => { const [px, py] = tnCoil(u); return [x + px * k, y + py * k]; };
+  const N = 16, TU = (i) => 0.04 + (i / (N - 1)) * 0.86;
+  const res = { at: P, tuft: (i) => P(TU(i)) };
+  if (sc <= 0 || draw <= 0) return res;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const steps = Math.max(2, Math.round(140 * clamp(draw))), pts = [[-196, 96], [-178, 46]];
+  for (let i = 0; i <= steps; i++) pts.push(tnCoil(clamp(draw) * i / steps));
+  const wAt = (i) => (i < 2 ? 44 : 44 - 22 * clamp(draw) * (i - 2) / steps);
+  for (const [extra, col] of [[12, C.ink], [0, C.pinkDark], [-12, C.pink]]) {
+    ctx.strokeStyle = col;
+    for (let i = 1; i < pts.length; i++) { ctx.lineWidth = Math.max(4, wAt(i) + extra); ctx.beginPath(); ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke(); }
+  }
+  ctx.strokeStyle = C.pinkLight; ctx.lineWidth = 5;
+  ctx.beginPath(); for (let i = 3; i < pts.length * 0.55; i++) { const [px, py] = pts[i], l = Math.hypot(px, py) || 1; const q = [px - px / l * 9, py - py / l * 9]; i === 3 ? ctx.moveTo(q[0], q[1]) : ctx.lineTo(q[0], q[1]); } ctx.stroke();
+  for (let i = 0; i < N; i++) {
+    const u = TU(i); if (u > clamp(draw)) continue;
+    const [px, py] = tnCoil(u), l = Math.hypot(px, py) || 1, nx = px / l, ny = py / l, w = 44 - 22 * u;
+    const isB = bent.includes(i), base = [px + nx * (w / 2 - 4), py + ny * (w / 2 - 4)];
+    const a0 = Math.atan2(ny, nx) + (isB ? 1.15 : Math.sin(t * 6 + i * 0.9) * 0.22 * sway);
+    if (lit > 0 && !isB) { ctx.save(); ctx.globalAlpha = clamp(lit); circle(base[0] + Math.cos(a0) * 8, base[1] + Math.sin(a0) * 8, 15, C.yellow); ctx.restore(); }
+    for (const dk of [-1, 0, 1]) {
+      const bx = base[0] - ny * dk * 5, by = base[1] + nx * dk * 5, len = (isB ? 11 : 14) + dk * 2;
+      const tip = [bx + Math.cos(a0) * len, by + Math.sin(a0) * len];
+      line([[bx, by], tip], isB ? TN_GREY : (lit > 0.5 ? C.ink : C.white), 4);
+    }
+  }
+  ctx.restore();
+  return res;
+}
+
+/** x-ray window on the COCHLEA (graphic lens): ink + cyan ring, x-ray navy inside, the tnCochlea coil filling it.
+ *  o = tnCochlea options + sc (pop-in). r = lens radius px. Returns tnCochlea's points */
+export function tnCochleaLens(x, y, r, o = {}) {
+  const sc = o.sc ?? 1; if (sc <= 0) return { at: () => [x, y], tuft: () => [x, y] };
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 24, C.ink); circle(0, 0, r + 13, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.xnavy; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+  ctx.globalAlpha = 0.12; ctx.strokeStyle = C.cyan; ctx.lineWidth = 2; for (let g = -r; g <= r; g += r / 3) { line([[g, -r], [g, r]], C.cyan, 2); line([[-r, g], [r, g]], C.cyan, 2); } ctx.globalAlpha = 1;
+  const k = r / 225;
+  tnCochlea(10 * k, -6 * k, k, { ...o, sc: 1 });
+  ctx.restore(); ctx.restore();
+  const kk = (r / 225) * sc;
+  return { at: (u) => { const [px, py] = tnCoil(u); return [x + (10 * r / 225 + px * r / 225) * sc, y + (-6 * r / 225 + py * r / 225) * sc]; }, k: kk };
+}
+
+/** ONE HAIR CELL (inside view, flat): a pink rounded cell body (nucleus, darker right side) with its bundle of 7 white
+ *  stereocilia on top, in a staircase (short left, tall right), joined by thin tip links. Origin = the top centre of the cell
+ *  (where the bundle stands); body ~180x250 px below it, bundle up to ~170 px above it at s = 1.
+ *  o = { sway -1..1 (the whole bundle leans with the sound), bend 0..1 (bundle knocked flat + splayed: damaged), limp 0..1
+ *  (rods droop and turn grey: dead), lit 0..1 (rods glow yellow), sprout 0..1 (rods grow up from nothing: regrowth),
+ *  sc (pop-in), body false = bundle only }. Returns the bundle-top point in screen px */
+export function tnHairCell(x, y, s = 1, { sway = 0, bend = 0, limp = 0, lit = 0, sprout = 1, sc = 1, body = true } = {}) {
+  if (sc <= 0) return [x, y];
+  const k = s * sc;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (body) {
+    rr(-90, 0, 180, 250, 70); ctx.fillStyle = C.pinkDark; ctx.fill();
+    rr(-90, 0, 150, 250, 70); ctx.fillStyle = C.pink; ctx.fill();
+    circle(-6, 135, 44, C.pinkDark); circle(-14, 125, 14, C.pinkLight);
+    ell(-48, 40, 22, 11, C.pinkLight, -0.5);
+    rr(-80, -10, 160, 22, 11); ctx.fillStyle = C.pinkDark; ctx.fill();
+  }
+  const b = clamp(bend), lm = clamp(limp), sp = clamp(sprout);
+  const col = lm > 0 ? mixHex(C.white, TN_GREY, lm) : C.white, tips = [];
+  for (let i = 0; i < 7; i++) {
+    const bx = -60 + i * 20, h = (55 + i * 17) * sp * (1 - 0.25 * lm);
+    const jit = [0.5, -0.35, 0.9, 0.1, 1.2, -0.15, 0.7][i];
+    const ang = sway * 0.32 + b * (1.2 + jit * 0.55) * (i % 2 ? 1 : 0.8) + (b > 0 ? 0 : 0);
+    const droop = lm * 0.9;
+    const tip = [bx + Math.sin(ang + droop) * h, -Math.cos(ang + droop) * h], mid = [bx + Math.sin(ang) * h * 0.55, -Math.cos(ang) * h * 0.55];
+    tips.push(tip);
+    if (h < 2) continue;
+    ctx.beginPath(); ctx.moveTo(bx, 0); ctx.quadraticCurveTo(mid[0], mid[1], tip[0], tip[1]);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 17; ctx.stroke();
+    ctx.strokeStyle = lit > 0 ? mixHex(col, C.yellow, clamp(lit)) : col; ctx.lineWidth = 9; ctx.stroke();
+  }
+  if (b < 0.4 && lm < 0.3 && sp > 0.9) { ctx.save(); ctx.globalAlpha = 1 - b / 0.4; for (let i = 0; i < 6; i++) line([tips[i], [lerp(tips[i][0], tips[i + 1][0], 0.85), lerp(tips[i][1], tips[i + 1][1], 0.85) + 6]], C.ink, 4); ctx.restore(); }
+  ctx.restore();
+  const tl = tips[6] || [0, 0];
+  return [x + tl[0] * k, y + tl[1] * k];
+}
+
+/** SPEAKER STACK (concert prop, flat): two black cabinets, each with a big cone + a small tweeter, on a dark base.
+ *  beat 0..1 pumps the cones. ~340x660 px at s = 1, origin = bottom centre. sc = pop-in */
+export function tnSpeakerStack(x, y, s = 1, { beat = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  for (const cy of [-170, -490]) {
+    rr(-170, cy - 150, 340, 310, 22); ctx.fillStyle = TN_CAB; ctx.fill();
+    rr(-170, cy - 150, 300, 310, 22); ctx.fillStyle = TN_CAB_HI; ctx.fill();
+    circle(-20, cy + 30, 108 + 8 * beat, C.ink); circle(-20, cy + 30, 92 + 8 * beat, TN_CONE); circle(-20, cy + 30, 40 + 10 * beat, C.ink);
+    ell(-52, cy - 6, 22, 12, C.white + '40', -0.6);
+    circle(-20, cy - 104, 26, C.ink); circle(-20, cy - 104, 14, TN_CONE);
+  }
+  rr(-180, -20, 360, 26, 8); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.restore();
+}
+
+/** cartoon BIRD (flat, facing RIGHT): pale-blue round body, darker wing + tail, orange beak, dot eye with a highlight,
+ *  two little ink feet. ~300x260 px at s = 1, origin = body centre. t = film time (a little bob), sc = pop-in */
+export function tnBird(x, y, s = 1, { t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y + Math.sin(t * 5) * 4); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  line([[-20, 90], [-26, 130]], C.ink, 8); line([[24, 90], [20, 130]], C.ink, 8);
+  ctx.beginPath(); ctx.moveTo(-100, 10); ctx.lineTo(-170, -30); ctx.lineTo(-160, 40); ctx.closePath(); ctx.fillStyle = TN_BIRD_D; ctx.fill();
+  ell(0, 10, 115, 95, TN_BIRD); ell(10, 40, 80, 55, '#E3F3FA');
+  ell(-25, 15, 62, 40, TN_BIRD_D, -0.35);
+  circle(62, -50, 64, TN_BIRD);
+  ctx.beginPath(); ctx.moveTo(115, -62); ctx.lineTo(165, -45); ctx.lineTo(114, -30); ctx.closePath(); ctx.fillStyle = C.pot; ctx.fill();
+  circle(82, -62, 11, C.ink); circle(86, -66, 4, C.white);
+  ctx.restore();
+}
+
+/** little green SPROUT icon (regrowth): a short stem with two leaves. ~90x110 px at s = 1, origin = stem base. sc = pop-in */
+export function tnSprout(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  line([[0, 0], [0, -70]], TN_LEAF_D, 12);
+  ell(-26, -70, 30, 15, C.leaf, 0.5); ell(26, -82, 30, 15, C.leaf, -0.5);
+  ell(-30, -73, 14, 5, '#7CC489', 0.5); ell(22, -86, 14, 5, '#7CC489', -0.5);
+  ctx.restore();
+}
+
+/** guess-pill icon "REAL SOUND": small black speaker box with a cone + two ink sound arcs. ~110x110 px at s = 1. sc = pop-in */
+export function tnSpeakerIcon(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-50, -55, 70, 110, 12); ctx.fillStyle = TN_CAB; ctx.fill(); circle(-15, 14, 22, TN_CONE); circle(-15, 14, 9, C.ink); circle(-15, -30, 9, TN_CONE);
+  for (const r of [28, 48]) { ctx.beginPath(); ctx.arc(22, 0, r, -0.7, 0.7); ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke(); }
+  ctx.restore();
+}
+
+/** guess-pill icon "FAKE": the same speaker as a dotted ink outline (a ghost of a speaker: no real source), faint white
+ *  inside, two dotted arcs. ~110x110 px at s = 1. sc = pop-in */
+export function tnGhostSpeaker(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-50, -55, 70, 110, 12); ctx.fillStyle = C.white + 'AA'; ctx.fill();
+  ctx.setLineDash([10, 9]); ctx.lineWidth = 6; ctx.strokeStyle = C.ink;
+  rr(-50, -55, 70, 110, 12); ctx.stroke(); ctx.beginPath(); ctx.arc(-15, 14, 22, 0, TAU); ctx.stroke();
+  for (const r of [28, 48]) { ctx.beginPath(); ctx.arc(22, 0, r, -0.7, 0.7); ctx.stroke(); }
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
+/** BRAIN with its hearing area: kit brain() (front = LEFT) + an oval patch on the temporal lobe. o = { lit 0..1 (patch
+ *  glows yellow, ink rim), dim 0..1 (whole brain dims: no signal coming in), ring 0..1 (the patch sends out its own yellow
+ *  ring waves: the phantom sound), t, sc (pop-in) }. Brain ~560x480 px at s = 1. Returns the patch centre in screen px */
+export function tnBrain(x, y, s = 1, { lit = 0, dim = 0, ring = 0, t = 0, sc = 1 } = {}) {
+  const P = [x - 30 * s * sc, y + 62 * s * sc];
+  if (sc <= 0) return P;
+  brain(x, y, s * sc, { t });
+  if (dim > 0) {   // one union path, so the dark wash has no overlap seams
+    ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.beginPath();
+    for (const [bx, by, r] of [[-170, -10, 110], [-90, -110, 120], [40, -130, 125], [160, -50, 115], [120, 50, 105], [0, 40, 120], [-130, 60, 100]]) { ctx.moveTo(bx + r + 12, by); ctx.arc(bx, by, r + 12, 0, TAU); }
+    ctx.moveTo(240, 120); ctx.ellipse(150, 120, 90, 58, 0, 0, TAU); ctx.roundRect(20, 70, 56, 170, 26);
+    ctx.globalAlpha = 0.55 * clamp(dim); ctx.fillStyle = C.navy; ctx.fill('nonzero'); ctx.restore();
+  }
+  if (lit > 0) {
+    ctx.save(); ctx.translate(P[0], P[1]); ctx.scale(s * sc, s * sc); ctx.globalAlpha = clamp(lit);
+    ctx.beginPath(); ctx.ellipse(0, 0, 96, 46, -0.12, 0, TAU); ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+    ell(-34, -16, 24, 9, C.white + 'AA', -0.2);
+    ctx.restore();
+  }
+  if (ring > 0) tnRings(P[0], P[1], t, { spread: Math.PI, reach: 330 * s * sc, a: ring, s: s * sc, n: 3 });
+  return P;
+}
+
+/** HEARING METER (graphic): an upright ink-rimmed bar, white tube, green fill to level 0..1 with tick marks, an ear icon in a
+ *  white disc on top. hi 0..1 = yellow rim flash. ~150x560 px at s = 1, origin = tube centre. sc = pop-in */
+export function tnMeter(x, y, s = 1, { level = 1, hi = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  if (hi > 0) { ctx.save(); ctx.globalAlpha = clamp(hi); rr(-78, -218, 156, 448, 46); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
+  rr(-62, -202, 124, 416, 38); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-48, -188, 96, 388, 28); ctx.fillStyle = C.white; ctx.fill();
+  const lv = clamp(level), fh = 372 * lv;
+  if (fh > 2) { rr(-40, 192 - fh, 80, fh, 22); ctx.fillStyle = lv < 0.35 ? C.red : C.leaf; ctx.fill(); rr(14, 192 - fh, 26, fh, [0, 22, 22, 0]); ctx.fillStyle = lv < 0.35 ? RED_D : TN_LEAF_D; ctx.fill(); }
+  for (let i = 1; i < 5; i++) line([[-48, 200 - i * 78], [-26, 200 - i * 78]], C.ink, 6);
+  circle(0, -276, 66, C.ink); circle(0, -276, 56, C.white);
+  tnEarGlyph(0, -276, 0.8);
+  ctx.restore();
+}
+
+/** ear glyph (icon): a skin-coloured ear shape with an ink rim and inner curl. ~70x100 px at s = 1, origin = centre */
+export function tnEarGlyph(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-10, 46); ctx.bezierCurveTo(-40, 40, -38, -50, 4, -50); ctx.bezierCurveTo(44, -50, 46, 4, 18, 18); ctx.bezierCurveTo(6, 26, 12, 50, -10, 46); ctx.closePath();
+  ctx.fillStyle = C.skin; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-6, 18); ctx.bezierCurveTo(-18, -10, -2, -30, 14, -20); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 8; ctx.stroke();
+  ctx.restore();
+}
+
+/** stubble on the hero's face: ~80 small dark dots over the jaw + upper lip, skipping the mouth. (hx, hy) = head centre on
+ *  screen = man origin + (0, -350) * s, s = the hero's scale. a = alpha */
+export function tnStubble(hx, hy, s = 1, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a);
+  for (let i = 0; i < 90; i++) {
+    const px = lerp(-92, 92, rnd(i * 3 + 7)), py = lerp(36, 122, rnd(i * 5 + 11));
+    if ((px / 100) ** 2 + ((py - 12) / 110) ** 2 > 0.92) continue;            // inside the face oval
+    if (py < 56 && Math.abs(px) > 52) continue;                               // cheeks stay clean
+    if (Math.abs(px) < 46 && py > 60 && py < 92) continue;                     // not over the mouth
+    circle(hx + px * s, hy + py * s, 3.4 * s, TN_STUB);
+  }
+  ctx.restore();
+}
+
+/** RAZOR (prop, flat): navy handle with grip dots, grey head with a white blade strip on top. ~150x300 px at s = 1,
+ *  origin = the grip (where the hand holds it); head ~-190 above. rot rad */
+export function tnRazor(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineCap = 'round';
+  rr(-17, -170, 34, 250, 17); ctx.fillStyle = TN_HANDLE; ctx.fill(); rr(4, -170, 13, 250, [0, 17, 17, 0]); ctx.fillStyle = C.navy; ctx.fill();
+  for (let i = 0; i < 4; i++) circle(-2, -30 + i * 26, 5, '#3B4A66');
+  rr(-75, -222, 150, 56, 14); ctx.fillStyle = TN_STEEL; ctx.fill(); rr(-75, -222, 150, 18, [14, 14, 0, 0]); ctx.fillStyle = C.white; ctx.fill();
+  line([[-60, -196], [60, -196]], '#8E877B', 5);
+  ctx.restore();
+}
+
+/** next-episode end-card badge (shaving: does stubble grow back thicker?): white disc, ink ring, a stubbly chin + a razor
+ *  and a yellow "?". ~300 px at s = 1. sc = pop-in, t = film time (the "?" bobs) */
+export function tnRazorBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 136, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 136, 0, TAU); ctx.clip();
+  ell(-10, 150, 130, 120, C.skin); ell(-10, 112, 60, 14, C.mouth);
+  for (let i = 0; i < 40; i++) { const px = lerp(-120, 100, rnd(i * 7 + 3)), py = lerp(60, 140, rnd(i * 11 + 1)); if (((px + 10) / 125) ** 2 + ((py - 150) / 115) ** 2 > 0.9 || (Math.abs(px + 10) < 70 && Math.abs(py - 112) < 20)) continue; circle(px, py, 6, TN_STUB); }
+  ctx.restore();
+  tnRazor(40, 20, 0.5, 0.5);
+  bigText('?', 82, -70 + Math.sin(t * 4) * 5, 96, C.yellow, 0.12);
+  ctx.restore();
+}
+
+// ═════════════════════════ END EAR RINGING SET ═════════════════════════
