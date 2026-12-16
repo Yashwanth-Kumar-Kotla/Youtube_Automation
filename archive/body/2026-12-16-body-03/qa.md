@@ -1,0 +1,5 @@
+PASS
+QA body / 2026-12-15-body-3 "What happens when you shave?" (34.56 s, loop, 15 shots), round 2
+Round 1 FAIL fixed: (1) frame-1/loop hand no longer reads as a rude gesture (fingers lie sideways across the jaw); (2) S09 ghost calendar page no longer crosses the WEEK label; (3) S11 grey X removed (A pill greys, letter intact). Optional caption split applied so GUESS and IT'S appear with their spoken words.
+Hook: stubbly face + rubbing fingers + x-ray window, caption by 0.5 s. Facts: no change in thickness, color or rate (Mayo via Beacon Health licensed copy); follicle untouched, thick base (Cleveland Clinic); 1970 one-leg study of 5 men, pencil taper (Scientific American 2014). No 1928 on screen. No products/brands, no blood/nicks/foam.
+Captions: 1-3 words, one yellow each, numbers as words, shortest BUT HERE'S 0.38 s; words.json fixes in sync. Margins pixel-measured: S09 men ≥48 px at peak punch, S08 clipboard 34 px, COMMENT pill ~23 px from its neighbours (no touch). Loop seam: frame 0 = last frame apart from end-card badges.

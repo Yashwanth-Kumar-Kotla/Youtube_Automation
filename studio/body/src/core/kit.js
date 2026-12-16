@@ -15190,3 +15190,288 @@ export function tnRazorBadge(x, y, s = 1, sc = 1, t = 0) {
 }
 
 // ═════════════════════════ END EAR RINGING SET ═════════════════════════
+
+// ═════════════════════════ SHAVE SET (2026-12-15-body-3 "what happens when you shave?", prefix sv) ═════════════════════════
+// Day-two stubble on the hero's face (svStubble), a hand with two fingertips (svFingers), a skin cross-section with
+// follicles, pink roots and tapered hair shafts that can be cut blunt (svSkinBlock, svHair, svFollicle, svSkinLens), a plain
+// unbranded razor head (side view), a sandpaper square, a flexing cartoon stubble hair, the hero in shorts with bare legs
+// (svShortsMan) and a bare-leg close-up (svLegPair) for the one-leg trial, a lab microscope, a pencil, a night bathroom and a
+// phone alarm screen ("IN 5 HOURS", the sleep tease). Family-safe: no nicks, no foam or products, no shaving technique.
+/** hand resting on the side of the jaw (rubbing the stubble), for the RIGHT arm */
+ARM.svJaw = { e: [235, -40], h: [96, -246] };
+
+const SV_STUB = '#D9A98C', SV_DERM = '#F2C9B0', SV_FAT = '#F7E3C8', SV_FAT_D = '#EBCFA8', SV_AIR = '#FFF6EC',
+  SV_BLADE = '#C3C8CF', SV_BLADE_D = '#8E99A6', SV_BLADE_L = '#EEF1F4', SV_GRIP = '#2F67BE', SV_GRIP_D = '#24529A',
+  SV_SAND = '#D8B27A', SV_SAND_D = '#B48A52', SV_SAND_G = '#8A6436', SV_NIGHT = '#141E33', SV_SCREEN = '#22314F',
+  SV_WOOD = '#F2D3A8', SV_WOOD_D = '#D9B48A', SV_LEAD = '#3A3A42', SV_ERASER = '#F29AA7', SV_SCOPE = '#3A3A42', SV_SCOPE_L = '#5A5A66',
+  SV_NAIL = '#F6D9C6', SV_SHOE = '#F7F4EE', SV_SOLE = '#C9C2B5';
+
+/** day-two stubble on a heroHead / man face. (x, y) = face centre (heroHead's x, y; for man(): [o.x, o.y - 338 * s]), s = head
+ *  scale. A flat darker-skin shadow over the jaw, chin, upper lip and lower cheeks with short dark stubs, leaving a hole round
+ *  the mouth (hole = [cx, cy, rx, ry] in face units, default fits 'flat' / 'wavy' / 'smile'). a 0..1 = fade (grow in / out),
+ *  avoid = [cx, cy, rx, ry] face-unit ellipse left bare (where a hand touches the jaw), dots = stub count */
+export function svStubble(x, y, s, { a = 1, hole = [0, 66, 44, 20], avoid = null, dots = 260, seed = 3 } = {}) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = clamp(a);
+  ctx.beginPath(); ctx.ellipse(0, 0, 101, 111, 0, 0, TAU); ctx.clip();
+  const region = () => { ctx.moveTo(-120, 22); ctx.quadraticCurveTo(-70, 30, -30, 44); ctx.lineTo(30, 44); ctx.quadraticCurveTo(70, 30, 120, 22); ctx.lineTo(120, 130); ctx.lineTo(-120, 130); ctx.closePath(); };
+  ctx.beginPath(); region(); ctx.ellipse(hole[0], hole[1], hole[2], hole[3], 0, 0, TAU);
+  if (avoid) { ctx.moveTo(avoid[0] + avoid[2], avoid[1]); ctx.ellipse(avoid[0], avoid[1], avoid[2], avoid[3], 0, 0, TAU); }
+  ctx.fillStyle = SV_STUB; ctx.fill('evenodd');
+  for (let i = 0; i < dots; i++) {
+    const fx = -100 + rnd(i * 3.1 + seed) * 200, fy = 30 + rnd(i * 7.3 + seed * 2) * 84;
+    if (fy < 46 + (Math.abs(fx) < 32 ? 0 : -Math.min(20, (Math.abs(fx) - 32) * 0.25))) continue;
+    if ((fx * fx) / (96 * 96) + (fy * fy) / (106 * 106) > 1) continue;
+    if (((fx - hole[0]) ** 2) / ((hole[2] + 6) ** 2) + ((fy - hole[1]) ** 2) / ((hole[3] + 6) ** 2) < 1) continue;
+    if (avoid && ((fx - avoid[0]) ** 2) / ((avoid[2] + 4) ** 2) + ((fy - avoid[1]) ** 2) / ((avoid[3] + 4) ** 2) < 1) continue;
+    rr(fx - 1.3, fy - 2.2, 2.6, 4.4, 1); ctx.fillStyle = C.hair; ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** a hand seen from the back with the index + middle fingers out (ring + pinky curled), sleeve at the wrist. Origin = the
+ *  index fingertip; at rot 0 the fingers point up and the arm runs down (~260 x 900 px at s = 1). rot turns it (-0.5 = fingers
+ *  up-left, arm down-right). sc = pop-in */
+export function svFingers(x, y, s = 1, { rot = 0, sc = 1, sleeve = C.shirt, sleeveD = C.shirtShade } = {}) {
+  const k = s * sc; if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rr(-78, 270, 168, 560, 80); ctx.fillStyle = C.skin; ctx.fill();
+  rr(52, 270, 38, 560, [0, 60, 60, 0]); ctx.fillStyle = C.skinShade; ctx.fill();
+  rr(-104, 640, 220, 320, 46); ctx.fillStyle = sleeve; ctx.fill(); rr(66, 640, 50, 320, [0, 46, 46, 0]); ctx.fillStyle = sleeveD; ctx.fill();
+  circle(66, 158, 40, C.skinShade); circle(84, 196, 34, C.skinShade); circle(62, 152, 36, C.skin); circle(80, 192, 30, C.skin);
+  rr(-104, 140, 212, 210, 84); ctx.fillStyle = C.skin; ctx.fill();
+  line([[-92, 300], [-136, 196], [-126, 126]], C.skinShade, 66); line([[-92, 300], [-136, 196], [-126, 126]], C.skin, 54);
+  line([[16, 196], [16, 17]], C.skinShade, 66); line([[16, 196], [16, 19]], C.skin, 60);
+  line([[-48, 206], [-48, 31]], C.skin, 62);
+  rr(-66, 8, 36, 46, 16); ctx.fillStyle = SV_NAIL; ctx.fill(); rr(-2, -4, 36, 46, 16); ctx.fill();
+  for (const fx of [-48, 16]) { line([[fx - 14, 112], [fx + 14, 112]], C.skinShade, 6); line([[fx - 12, 150], [fx + 12, 150]], C.skinShade, 5); }
+  ctx.restore();
+}
+
+/** skin cross-section band in screen px: the surface at y = surf, flat epidermis (epi px), pale dermis down to bottom, a row
+ *  of round fat globules near the bottom when fat = true. x0..x1 = width (fill past the frame edges when the camera moves) */
+export function svSkinBlock(x0, x1, surf, bottom, { epi = 46, fat = false, gr = 70 } = {}) {
+  ctx.fillStyle = SV_DERM; ctx.fillRect(x0, surf, x1 - x0, bottom - surf);
+  if (fat) for (let gx = x0 - gr, i = 0; gx < x1 + gr; gx += gr * 1.7, i++) { const gy = bottom - gr * (0.9 + 0.35 * (i % 2)); circle(gx, gy, gr, SV_FAT_D); circle(gx, gy, gr - 8, SV_FAT); }
+  ctx.fillStyle = C.skin; ctx.fillRect(x0, surf, x1 - x0, epi);
+  ctx.beginPath(); ctx.moveTo(x0, surf + epi);
+  for (let px = x0; px <= x1; px += 40) ctx.lineTo(px, surf + epi + Math.sin(px * 0.05) * 6);
+  ctx.strokeStyle = C.skinShade; ctx.lineWidth = 6; ctx.stroke();
+  line([[x0, surf], [x1, surf]], C.skinShade, 8);
+}
+
+/** one hair shaft, base at (x, y), growing up (-y) and turned by ang. len = length px (s = 1), w = base width.
+ *  Natural hair (blunt = false): full width, then tapers over the last `taper` px (default 60% of len) to a fine point (the
+ *  pencil shape). Blunt (cut) hair: keeps topK of the base
+ *  width and ends flat, with a light cut face on top. */
+export function svHair(x, y, s = 1, { len = 300, w = 26, blunt = false, topK = 0.86, taper = null, ang = 0, a = 1 } = {}) {
+  if (a <= 0 || len <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); ctx.globalAlpha *= clamp(a);
+  const tw = blunt ? w * topK : 0, tp = Math.min(len, taper ?? len * 0.6);
+  ctx.beginPath(); ctx.moveTo(-w / 2, 0);
+  if (blunt) { ctx.lineTo(-tw / 2, -len); ctx.lineTo(tw / 2, -len); }
+  else { ctx.lineTo(-w / 2, -(len - tp)); ctx.lineTo(0, -len); ctx.lineTo(w / 2, -(len - tp)); }
+  ctx.lineTo(w / 2, 0); ctx.arc(0, 0, w / 2, 0, Math.PI); ctx.closePath();
+  ctx.fillStyle = C.hair; ctx.fill();
+  const hl = blunt ? len - w * 0.4 : len - tp * 0.75;
+  if (hl > 0) line([[-w * 0.2, -w * 0.2], [-(blunt ? lerp(w, tw, hl / len) : w * clamp((len - hl) / tp)) * 0.2, -hl]], C.hairHi, Math.max(2, w * 0.16));
+  if (blunt) line([[-tw / 2 + 2, -len + 1], [tw / 2 - 2, -len + 1]], '#7A5A44', Math.max(2, w * 0.14));
+  ctx.restore();
+}
+
+/** a follicle in cross-section: the hair leaves the skin at (x, y) (on the surface) and the follicle runs down along ang
+ *  (0 = straight down) to the root (a pink bulb) at depth px. out = how far the hair sticks out above the surface, blunt =
+ *  cut flat (stubble) or natural point (taper = tip length, see svHair), w = hair width, ring 0..1 = yellow ring round the root. Returns screen points
+ *  { root, top, surf } */
+export function svFollicle(x, y, s = 1, { depth = 300, out = 60, w = 26, blunt = true, topK = 0.86, taper = null, ring = 0, ang = 0, hairA = 1 } = {}) {
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  const P = (u) => [x - sa * u * s, y + ca * u * s];   // u > 0 = down the follicle, u < 0 = up out of the skin
+  const res = { root: P(depth), top: P(-out), surf: [x, y] };
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
+  rr(-w * 1.35, 0, w * 2.7, depth, 0); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-w * 0.9, 0, w * 1.8, depth, 0); ctx.fillStyle = '#E9B79C'; ctx.fill();
+  circle(0, depth, w * 1.95, C.skinShade); circle(0, depth + w * 0.15, w * 1.45, C.pink); ell(-w * 0.5, depth - w * 0.55, w * 0.45, w * 0.22, C.pinkLight, -0.5);
+  ctx.restore();
+  svHair(x - sa * (depth - w * 0.6) * s, y + ca * (depth - w * 0.6) * s, s, { len: depth - w * 0.6 + out, w, blunt, topK, taper, ang, a: hairA });
+  if (ring > 0) { const [rx, ry] = res.root; ctx.save(); ctx.globalAlpha = clamp(ring); ctx.beginPath(); ctx.arc(rx, ry, w * 2.9 * s, 0, TAU);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 18; ctx.stroke(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 10; ctx.stroke(); ctx.restore(); }
+  return res;
+}
+
+/** the x-ray window under the stubble (frame 1): round lens (ink rim + cyan ring) showing the skin in cross-section with a row
+ *  of follicles, pink roots and short flat-topped (blunt) stubble shafts poking out. r = radius px, sc = pop-in, out = stub
+ *  length (lens units, r = 300), ring 0..1 = yellow rings round the roots. Returns { roots: [[x, y]...], surfY } screen px */
+export function svSkinLens(x, y, r, { sc = 1, out = 38, ring = 0, blunt = true } = {}) {
+  const k = r / 300, SURF = -40, XS = [-232, -140, -48, 44, 136, 228], ANG = 0.16, D = 205;
+  const res = { roots: XS.map((fx) => [x + (fx - Math.sin(ANG) * D) * k * sc, y + (SURF + Math.cos(ANG) * D) * k * sc]), surfY: y + SURF * k * sc };
+  if (sc <= 0) return res;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 16, C.ink);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip(); ctx.scale(k, k);
+  ctx.fillStyle = SV_AIR; ctx.fillRect(-320, -320, 640, 640);
+  svSkinBlock(-320, 320, SURF, 320, { epi: 40, fat: true, gr: 46 });
+  for (const fx of XS) svFollicle(fx, SURF, 1, { depth: D, out, w: 22, blunt, ang: ANG, ring });
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 0, r + 6, 0, TAU); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, r - 4, 0, TAU); ctx.lineWidth = 9; ctx.strokeStyle = C.cyan; ctx.stroke();
+  ctx.restore();
+  return res;
+}
+
+/** plain razor head, side view (no brand): steel head with the blade edge along its bottom at (x, y), a blue handle rising
+ *  up-right. ~260 x 420 px at s = 1. rot turns it round the blade edge */
+export function svRazor(x, y, s = 1, rot = 0, { sc = 1 } = {}) {
+  const k = s * sc; if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k); ctx.lineCap = 'round';
+  line([[40, -70], [190, -330]], SV_GRIP_D, 50); line([[34, -74], [182, -330]], SV_GRIP, 38);
+  for (const u of [0.45, 0.6, 0.75]) line([[lerp(40, 190, u) - 14, lerp(-70, -330, u) - 6], [lerp(40, 190, u) + 14, lerp(-70, -330, u) + 6]], SV_GRIP_D, 6);
+  rr(-120, -80, 240, 70, 20); ctx.fillStyle = SV_BLADE_D; ctx.fill(); rr(-120, -80, 240, 52, 20); ctx.fillStyle = SV_BLADE; ctx.fill();
+  rr(-112, -16, 224, 16, 6); ctx.fillStyle = SV_BLADE_L; ctx.fill(); line([[-108, -2], [108, -2]], SV_BLADE_D, 4);
+  ell(-60, -62, 36, 7, SV_BLADE_L, 0);
+  ctx.restore();
+}
+
+/** square of sandpaper (tan, darker edge, grit dots), ~300 px at s = 1, sc = pop-in */
+export function svSandpaper(x, y, s = 1, rot = 0, sc = 1) {
+  const k = s * sc; if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  rr(-150, -150, 300, 300, 18); ctx.fillStyle = SV_SAND_D; ctx.fill(); rr(-150, -150, 286, 286, 18); ctx.fillStyle = SV_SAND; ctx.fill();
+  for (let i = 0; i < 70; i++) circle(-134 + rnd(i * 1.7 + 2) * 254, -134 + rnd(i * 2.9 + 5) * 254, 3 + rnd(i + 9) * 4, i % 3 ? SV_SAND_G : SV_SAND_D);
+  ctx.restore();
+}
+
+/** cartoon stubble hair flexing (graphic, ink outline): a stubby dark hair with a flat cut top, angry brows, two little arms
+ *  that curl up into a double-biceps flex (flex 0..1), standing on a skin strip. ~360 x 420 px at s = 1, origin = body centre */
+export function svFlexHair(x, y, s = 1, { flex = 0, t = 0, sc = 1, mad = 1 } = {}) {
+  const k = s * sc; if (k <= 0) return;
+  const f = clamp(flex), jig = f > 0.5 ? Math.sin(t * 30) * 3 * f : 0;
+  ctx.save(); ctx.translate(x, y + jig); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rr(-170, 150, 340, 60, 26); ctx.fillStyle = C.ink; ctx.fill(); rr(-162, 158, 324, 44, 20); ctx.fillStyle = C.skin; ctx.fill();
+  for (const sd of [-1, 1]) {
+    const sh = [sd * 52, 0], el = [sd * 132, lerp(40, -4, f)], hd = [lerp(sd * 172, sd * 128, f), lerp(110, -96, f)];
+    line([sh, el, hd], C.ink, 46); line([sh, el, hd], C.hairHi, 32);
+    if (f > 0) { circle(lerp(sh[0], el[0], 0.55), lerp(sh[1], el[1], 0.55) - 16 * f, 26 * f + 4, C.ink); circle(lerp(sh[0], el[0], 0.55), lerp(sh[1], el[1], 0.55) - 16 * f, 20 * f, C.hairHi); }
+    circle(hd[0], hd[1], 26, C.ink); circle(hd[0], hd[1], 19, C.hairHi);
+  }
+  ctx.beginPath(); ctx.moveTo(-62, 160); ctx.lineTo(-54, -150); ctx.lineTo(54, -150); ctx.lineTo(62, 160); ctx.closePath();
+  ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.hair; ctx.fill();
+  line([[-30, 140], [-26, -120]], C.hairHi, 10); line([[-46, -146], [46, -146]], '#7A5A44', 8);
+  const m = clamp(mad);
+  for (const sd of [-1, 1]) { circle(sd * 22, -62, 15, C.white); circle(sd * 20, -58, 7, C.ink);
+    line([[sd * 42, -98 + 10 * m], [sd * 8, -88 - 4 * m]], C.ink, 10); }
+  ctx.beginPath(); ctx.moveTo(-20, -12); ctx.quadraticCurveTo(0, -24 * m, 20, -12); ctx.strokeStyle = C.white; ctx.lineWidth = 7; ctx.stroke();
+  ctx.restore();
+}
+
+/** the hero (man() options) in navy shorts with bare legs. hairL / hairR 0..1 = leg hair on the screen-left / screen-right leg
+ *  (fewer strokes as it drops), shineL / shineR 0..1 = smooth-skin glint, seed varies the hair pattern */
+export function svShortsMan(o) {
+  man(o);
+  const s = o.s || 1, { hairL = 1, hairR = 1, shineL = 0, shineR = 0, seed = 1 } = o;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.lineCap = 'round';
+  [[-1, hairL, shineL], [1, hairR, shineR]].forEach(([sd, hr, sh]) => {
+    const cx = sd * 67;
+    rr(cx - 61, 320, 122, 280, [0, 0, 40, 40]); ctx.fillStyle = C.skin; ctx.fill();
+    if (sd > 0) { rr(cx + 25, 320, 36, 280, [0, 0, 36, 0]); ctx.fillStyle = C.skinShade; ctx.fill(); }
+    ell(cx + sd * 8, 612, 80, 36, SV_SOLE); ell(cx + sd * 8, 604, 76, 30, SV_SHOE);
+    const n = Math.round(24 * clamp(hr));
+    for (let i = 0; i < n; i++) { const px = cx - 46 + rnd(i * 2.3 + seed + sd) * 92, py = 352 + rnd(i * 4.1 + seed * 3 + sd) * 210; line([[px, py], [px + 7, py - 16]], C.hair, 5); }
+    if (sh > 0) { ctx.save(); ctx.globalAlpha = clamp(sh); rr(cx - 40, 360, 16, 150, 8); ctx.fillStyle = C.white; ctx.fill(); ctx.restore(); }
+  });
+  rr(-134, 172, 268, 100, [14, 14, 0, 0]); ctx.fillStyle = C.pants; ctx.fill();
+  for (const sd of [-1, 1]) { rr(sd * 67 - 66, 230, 132, 108, [0, 0, 14, 14]); ctx.fillStyle = C.pants; ctx.fill(); }
+  rr(70, 172, 64, 166, [0, 14, 14, 0]); ctx.fillStyle = C.pantsShade; ctx.fill();
+  line([[0, 236], [0, 300]], C.pantsShade, 6);
+  ctx.restore();
+}
+
+/** close-up of a pair of bare legs below navy shorts (hem at local y 0, shorts fill upward past the frame). hairL / hairR
+ *  0..1 leg hair, shineL / shineR 0..1 smooth glint, wig 0..1 = hairs wiggle (t = film time). Legs ~640 px long, shoes at
+ *  ~+700 at s = 1; ~560 px wide */
+export function svLegPair(x, y, s = 1, { hairL = 1, hairR = 1, shineL = 0, shineR = 0, t = 0, wig = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  [[-1, hairL, shineL], [1, hairR, shineR]].forEach(([sd, hr, sh]) => {
+    const cx = sd * 138;
+    rr(cx - 104, -40, 208, 690, [0, 0, 90, 90]); ctx.fillStyle = C.skin; ctx.fill();
+    rr(cx + 50, -40, 54, 690, [0, 0, 80, 0]); ctx.fillStyle = C.skinShade; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx - 6, 250, 40, 0.2 * Math.PI, 0.8 * Math.PI); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 7; ctx.stroke();
+    ell(cx + sd * 12, 690, 150, 56, SV_SOLE); ell(cx + sd * 12, 676, 142, 48, SV_SHOE); rr(cx + sd * 12 - 70, 648, 140, 14, 7); ctx.fillStyle = SV_SOLE; ctx.fill();
+    const n = Math.round(70 * clamp(hr));
+    for (let i = 0; i < n; i++) {
+      const px = cx - 86 + rnd(i * 2.3 + 7 + sd) * 172, py = 30 + rnd(i * 4.1 + 11 + sd) * 560, wv = wig * Math.sin(t * 18 + i) * 4;
+      line([[px, py], [px + 10 + wv, py - 26]], C.hair, 7);
+    }
+    if (sh > 0) { ctx.save(); ctx.globalAlpha = clamp(sh); rr(cx - 70, 60, 24, 380, 12); ctx.fillStyle = C.white; ctx.fill(); rr(cx - 70, 470, 24, 60, 12); ctx.fill(); ctx.restore(); }
+  });
+  rr(-330, -900, 660, 900, [0, 0, 30, 30]); ctx.fillStyle = C.pants; ctx.fill();
+  rr(150, -900, 180, 900, [0, 0, 30, 0]); ctx.fillStyle = C.pantsShade; ctx.fill();
+  line([[0, -40], [0, -200]], C.pantsShade, 8);
+  rr(-330, -40, 660, 40, [0, 0, 30, 30]); ctx.fillStyle = C.pantsShade; ctx.fill();
+  ctx.restore();
+}
+
+/** lab microscope (dark body, steel parts, glass slide on the stage). Origin = base bottom centre, ~300 x 560 px at s = 1 */
+export function svMicroscope(x, y, s = 1, { sc = 1 } = {}) {
+  const k = s * sc; if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rr(-140, -46, 280, 46, 16); ctx.fillStyle = SV_SCOPE; ctx.fill(); rr(-140, -46, 280, 14, [16, 16, 0, 0]); ctx.fillStyle = SV_SCOPE_L; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(70, -40); ctx.quadraticCurveTo(120, -250, 30, -400); ctx.strokeStyle = SV_SCOPE; ctx.lineWidth = 56; ctx.stroke();
+  rr(-130, -200, 210, 26, 8); ctx.fillStyle = SV_SCOPE; ctx.fill(); rr(-104, -214, 150, 14, 4); ctx.fillStyle = '#DCEFF7'; ctx.fill();
+  ctx.save(); ctx.translate(-40, -330); ctx.rotate(-0.32);
+  rr(-34, -150, 68, 210, 14); ctx.fillStyle = SV_BLADE; ctx.fill(); rr(14, -150, 20, 210, [0, 14, 14, 0]); ctx.fillStyle = SV_BLADE_D; ctx.fill();
+  rr(-44, -200, 88, 60, 14); ctx.fillStyle = SV_SCOPE; ctx.fill();
+  rr(-20, 60, 40, 50, 8); ctx.fillStyle = SV_BLADE_D; ctx.fill();
+  ctx.restore();
+  circle(92, -170, 34, SV_SCOPE_L); circle(92, -170, 16, SV_SCOPE);
+  ctx.restore();
+}
+
+/** sharpened pencil standing point-up: origin = the graphite tip, ~90 x 790 px at s = 1 (cone 170, body to 690, ferrule +
+ *  pink eraser below). sc = pop-in, rot turns it round the tip */
+export function svPencil(x, y, s = 1, { rot = 0, sc = 1 } = {}) {
+  const k = s * sc; if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  rr(-44, 728, 88, 64, [0, 0, 26, 26]); ctx.fillStyle = SV_ERASER; ctx.fill();
+  rr(-46, 686, 92, 48, 6); ctx.fillStyle = SV_BLADE; ctx.fill(); for (const yy of [700, 718]) line([[-44, yy], [44, yy]], SV_BLADE_D, 5);
+  ctx.fillStyle = C.yellow; ctx.fillRect(-44, 168, 88, 520); ctx.fillStyle = '#E8BE2A'; ctx.fillRect(16, 168, 28, 520);
+  line([[-14, 172], [-14, 684]], '#FFE58A', 6);
+  ctx.beginPath(); ctx.moveTo(-44, 170); ctx.lineTo(0, 0); ctx.lineTo(44, 170); ctx.quadraticCurveTo(30, 156, 15, 170); ctx.quadraticCurveTo(0, 156, -15, 170); ctx.quadraticCurveTo(-30, 156, -44, 170); ctx.closePath();
+  ctx.fillStyle = SV_WOOD; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(10, 40); ctx.lineTo(44, 170); ctx.quadraticCurveTo(30, 156, 15, 170); ctx.closePath(); ctx.fillStyle = SV_WOOD_D; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-12, 46); ctx.lineTo(0, 0); ctx.lineTo(12, 46); ctx.closePath(); ctx.fillStyle = SV_LEAD; ctx.fill();
+  ctx.restore();
+}
+
+/** night bathroom wall: the tile wall dimmed to night blue + a small dark window with a moon (top right) */
+export function svNightBath() {
+  thTiles();
+  ctx.save(); ctx.globalAlpha = 0.62; fillAll(SV_NIGHT); ctx.restore();
+  rr(780, 150, 220, 260, 14); ctx.fillStyle = '#C3C8CF'; ctx.fill(); rr(796, 166, 188, 228, 8); ctx.fillStyle = SV_NIGHT; ctx.fill();
+  circle(900, 260, 40, C.gum); circle(920, 246, 36, SV_NIGHT);
+  for (const [sx, sy] of [[830, 200], [960, 350], [840, 360]]) circle(sx, sy, 4, C.gum);
+}
+
+/** phone alarm screen (the sleep tease): ink phone, night-blue screen, white alarm clock with yellow bells, "ALARM" and a big
+ *  yellow "IN 5" / "HOURS" (lines = [small, big, mid] text). ring 0..1 wiggles it with ring arcs, sc = pop-in, t = film time.
+ *  ~300 x 560 px at s = 1, origin = centre */
+export function svPhoneAlarm(x, y, s = 1, { ring = 0, sc = 1, t = 0, lines = ['ALARM', 'IN 5', 'HOURS'], glow = 0 } = {}) {
+  const k = s * sc; if (k <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 38) * 0.06 * clamp(ring)); ctx.scale(k, k);
+  if (glow > 0) { ctx.save(); ctx.globalAlpha = 0.35 * clamp(glow); rr(-190, -320, 380, 640, 80); ctx.fillStyle = C.sky; ctx.fill(); ctx.restore(); }
+  rr(-150, -280, 300, 560, 48); ctx.fillStyle = C.ink; ctx.fill(); rr(-126, -244, 252, 488, 26); ctx.fillStyle = SV_SCREEN; ctx.fill();
+  rr(-40, -262, 80, 12, 6); ctx.fillStyle = '#3A3A42'; ctx.fill();
+  for (const sd of [-1, 1]) { circle(sd * 44, -184, 22, C.yellow); line([[sd * 34, -96], [sd * 48, -80]], C.white, 10); }
+  circle(0, -134, 56, C.white); circle(0, -134, 44, SV_SCREEN); circle(0, -134, 40, C.white);
+  line([[0, -134], [0, -160]], C.ink, 8); line([[0, -134], [18, -124]], C.ink, 8);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const fit = (txt, size, maxW) => { ctx.font = `900 ${size}px Inter`; const w = ctx.measureText(txt).width; if (w > maxW) ctx.font = `900 ${Math.floor(size * maxW / w)}px Inter`; };
+  fit(lines[0], 40, 220); ctx.fillStyle = C.white; ctx.fillText(lines[0], 0, -30);
+  fit(lines[1], 96, 224); ctx.fillStyle = C.yellow; ctx.fillText(lines[1], 0, 58);
+  fit(lines[2], 70, 224); ctx.fillText(lines[2], 0, 150);
+  ctx.restore();
+  if (ring > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(ring); ctx.strokeStyle = C.white; ctx.lineWidth = 10 * s; ctx.lineCap = 'round';
+    for (const sd of [-1, 1]) for (const r of [200, 245]) { ctx.beginPath(); ctx.arc(x, y - 140 * s, r * s, sd < 0 ? Math.PI * 1.08 : -Math.PI * 0.38, sd < 0 ? Math.PI * 1.38 : -Math.PI * 0.08); ctx.stroke(); }
+    ctx.restore();
+  }
+}
+// ═════════════════════════ END SHAVE SET ═════════════════════════

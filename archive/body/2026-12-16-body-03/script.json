@@ -1,0 +1,57 @@
+{
+ "title": "What Happens When You Shave? Does Hair Grow Back Thicker?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Mayo Clinic Staff, 'Shaving hair: Does shaved hair grow back thicker?' (expert answer, Lawrence E. Gibson, M.D.; checked 2026-12-15; mayoclinic.org returns 403 to fetchers, wording confirmed on the licensed Mayo copy at Beacon Health System, updated 2024-06-14): 'No — shaving hair doesn't change its thickness, color or rate of growth' (line 8 'No thicker, darker, or faster'); 'Shaving facial or body hair gives the hair a blunt tip' (line 2 option 'blunt cut', line 8 verdict); 'The tip might feel coarse or \"stubbly\" for a time as it grows out' (line 2 'stubble scratches like sandpaper'); 'During this phase, the hair might be more noticeable and perhaps appear darker or thicker'; 'If you notice a sudden increase in facial or body hair, talk to your doctor' (description only): https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427 (copy: https://www.beaconhealthsystem.org/library/faqs/shaving-hair-does-shaved-hair-grow-back-thicker/)",
+  "Cleveland Clinic Health Essentials, 'Does Shaving Make Hair Thicker?' (Taylor Bullock, MD, dermatology; checked 2026-12-15): 'this is a myth: Shaving won't make your hair regrow any thicker or faster'; 'Shaving doesn't impact how quickly your hair regrows'; each strand grows from its own follicle beneath the skin and shaving cuts the shaft without affecting that root (line 3 'Each hair grows from a root under your skin. Razors never touch it.'); the look comes from 'the variation of the hair shaft along its length': regrowing stubble shows 'the darker and thicker bases of the hair shafts' (line 9 'You're seeing the thick base'): https://health.clevelandclinic.org/does-shaving-make-hair-thicker",
+  "Scientific American, Dina Fine Maron, 'Fact or Fiction?: If You Shave (or Wax), Your Hair Will Come Back Thicker' (2014-08-26, checked 2026-12-15): 'In 1928, for example, four men agreed to be part of a hair regrowth study' (line 5 'tested this since nineteen twenty-eight'); in a study published in 1970 'five healthy young white men' each 'shaved one leg weekly for several months', the other leg the control (lines 6-7); it 'found no significant differences in the hair width, coarseness or rate of growth' (line 8); 'A human hair shaft is like a pencil or javelin that tapers at the end' (line 9 'Hair tapers like a pencil'): https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/",
+  "Tease (next video, BACKLOG #7 'sleep 5 hours instead of 8'): Cleveland Clinic, 'What You Should Know About Microsleep' (checked 2026-12-15): 'Microsleep is a very brief episode of involuntary sleep that happens when you're extremely tired', usually '30 seconds or fewer'; you 'may not even realize you've nodded off'; lack of sleep is 'the most common cause' (line 10 'Your brain can nod off unnoticed'): https://health.clevelandclinic.org/what-you-should-know-about-microsleep"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you shave?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *SHAVE?"
+  },
+  {
+   "text": "Day two, the stubble scratches like sandpaper. Thicker hair, or just a blunt cut? Guess.",
+   "caps": "DAY *TWO, THE | *STUBBLE SCRATCHES | LIKE *SANDPAPER | *THICKER HAIR, OR | JUST A *BLUNT | *CUT? | *GUESS"
+  },
+  {
+   "text": "Each hair grows from a root under your skin. Razors never touch it.",
+   "caps": "EACH *HAIR GROWS | FROM A *ROOT | UNDER YOUR *SKIN | *RAZORS NEVER | *TOUCH IT"
+  },
+  {
+   "text": "Ever touched a shaved spot and thought, it's coming back angrier?",
+   "caps": "EVER *TOUCHED A | *SHAVED SPOT | AND *THOUGHT, | IT'S COMING *BACK | *ANGRIER?"
+  },
+  {
+   "text": "But here's the twist: scientists tested it.",
+   "caps": "*BUT HERE'S | THE *TWIST: | SCIENTISTS *TESTED IT"
+  },
+  {
+   "text": "Five men shaved one leg every week for months.",
+   "caps": "*FIVE MEN | SHAVED ONE *LEG | EVERY *WEEK | FOR *MONTHS"
+  },
+  {
+   "text": "The other leg was left alone.",
+   "caps": "THE *OTHER LEG | WAS LEFT *ALONE"
+  },
+  {
+   "text": "Verdict: blunt cut. No thicker, darker, or faster.",
+   "caps": "VERDICT: *BLUNT CUT | NO *THICKER, DARKER, | OR *FASTER"
+  },
+  {
+   "text": "Hair tapers like a pencil. You're seeing the thick base.",
+   "caps": "HAIR *TAPERS | LIKE A *PENCIL | YOU'RE *SEEING | THE THICK *BASE"
+  },
+  {
+   "text": "Next Body File: sleeping five hours. Your brain can nod off unnoticed.",
+   "caps": "NEXT BODY *FILE: | *SLEEPING FIVE HOURS | YOUR *BRAIN CAN | NOD OFF *UNNOTICED"
+  }
+ ]
+}
