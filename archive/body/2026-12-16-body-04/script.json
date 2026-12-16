@@ -1,0 +1,57 @@
+{
+ "title": "What Happens When You Sleep 5 Hours Instead of 8?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "CDC, FastStats: Sleep in Adults (checked 2026-12-15): the recommended amount of sleep for adults is at least 7 hours each day (NCHS attributes the figure to the American Academy of Sleep Medicine); CDC MMWR 2016 (Liu et al.) defines short sleep as <7 hours (line 3 'Adults need seven hours or more, says the CDC'): https://www.cdc.gov/sleep/data-and-statistics/adults.html and https://www.cdc.gov/mmwr/volumes/65/wr/mm6506a1.htm",
+  "Van Dongen HPA, Maislin G, Mullington JM, Dinges DF, 'The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation', Sleep 2003;26(2):117-126, University of Pennsylvania (PMID 12683469; checked 2026-12-15 via PubMed/NASA NTRS abstract records): 48 healthy adults, sleep restricted to 8, 6 or 4 h a night for 14 days; 6 h or less produced cumulative cognitive deficits comparable to up to two nights of total sleep deprivation; 'Sleepiness ratings suggest that subjects were largely unaware of these increasing cognitive deficits' (lines 5-7 'you stop noticing' / 'In a two-week lab study, people on six hours or less kept getting worse, and barely even felt it'): https://pubmed.ncbi.nlm.nih.gov/12683469/ (also https://ntrs.nasa.gov/citations/20040087752)",
+  "Cleveland Clinic Health Essentials, 'What You Should Know About Microsleep' (Samuel Gurevich, MD, sleep medicine; dated 2026-07-16, checked 2026-12-15): 'a very brief episode of involuntary sleep that happens when you're extremely tired' (line 2 option 'tiny sleep', line 8 'a tiny sleep'); 'typically lasts 30 seconds or fewer'; 'you may not even realize you've nodded off' (line 8 'can be a microsleep ... you might miss'; tease paid off); signs include 'frequent or slow blinking' (line 2 option 'long blink', the eyelids sinking) and 'difficulty concentrating or understanding information' (line 4 relatable 'read one line three times'); sleep deprivation is 'the most common cause'; 'Sleepiness causes a significant number of car and industrial accidents' and a microsleep behind the wheel can mean drifting lanes or missing signals (line 9 'Behind the wheel? Dangerous.'); 'don't drive if you're sleep-deprived' (description only): https://health.clevelandclinic.org/what-you-should-know-about-microsleep",
+  "Tease (next video, BACKLOG #8 'catch the flu'): CDC, 'Signs and Symptoms of Flu' (checked 2026-12-15): flu signs and symptoms usually come on suddenly; CDC cold-vs-flu table lists onset 'Abrupt' for flu vs 'Gradual' for a cold (line 10 'It can hit all at once'): https://www.cdc.gov/flu/signs-symptoms/index.html"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you sleep five hours?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *SLEEP | *FIVE HOURS?"
+  },
+  {
+   "text": "Your eyelids sink, your head dips, then jerks back. Long blink, or tiny sleep? Guess.",
+   "caps": "YOUR *EYELIDS SINK | YOUR HEAD *DIPS | THEN *JERKS BACK | LONG *BLINK, OR | TINY *SLEEP? GUESS"
+  },
+  {
+   "text": "Adults need seven hours or more, says the CDC. You got five.",
+   "caps": "*ADULTS NEED | *SEVEN HOURS | OR *MORE, SAYS | THE *CDC | YOU GOT *FIVE"
+  },
+  {
+   "text": "Ever read one line three times after a short night?",
+   "caps": "EVER *READ | ONE *LINE | *THREE TIMES AFTER | A SHORT *NIGHT?"
+  },
+  {
+   "text": "But here's the weird part: you stop noticing.",
+   "caps": "*BUT HERE'S | THE *WEIRD PART | YOU STOP *NOTICING"
+  },
+  {
+   "text": "In a two-week lab study, people on six hours or less kept getting worse,",
+   "caps": "IN A *TWO-WEEK | *LAB STUDY | *PEOPLE ON SIX | HOURS OR *LESS | KEPT GETTING *WORSE"
+  },
+  {
+   "text": "and barely even felt it.",
+   "caps": "AND *BARELY | EVEN *FELT IT"
+  },
+  {
+   "text": "That head dip can be a microsleep: a tiny sleep you might miss.",
+   "caps": "THAT HEAD *DIP | *CAN BE A | *MICROSLEEP | A *TINY SLEEP | YOU MIGHT *MISS"
+  },
+  {
+   "text": "Behind the wheel? Dangerous.",
+   "caps": "BEHIND THE *WHEEL? | *DANGEROUS"
+  },
+  {
+   "text": "Next Body File: the flu. It can hit all at once.",
+   "caps": "NEXT BODY *FILE: | THE *FLU | IT CAN *HIT | ALL AT *ONCE"
+  }
+ ]
+}

@@ -3322,6 +3322,50 @@
    "branch": "stock/body/2026-12-16-body-03",
    "history": [],
    "description": "Shaving doesn't change hair's thickness, color or growth speed (Mayo Clinic). The razor never reaches the follicle, and each hair tapers like a pencil, so the cut leaves a blunt tip that feels coarse and shows the thicker, darker base of the shaft (Mayo Clinic, Cleveland Clinic). Scientists have tested it since 1928; in a 1970 study, five men shaved one leg weekly for months and found no difference in width, coarseness or growth rate (Scientific American). A sudden increase in facial or body hair is different: Mayo Clinic says to talk to your doctor.\nNext Body File: what happens when you sleep five hours instead of eight? Your brain can nod off without you noticing.\nFollow Body Files for a new one every day.\n#bodyfiles #shaving #hair #humanbody #shorts\n\nSources:\nMayo Clinic, Shaving hair: Does shaved hair grow back thicker?: https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427\nCleveland Clinic, Does Shaving Make Hair Thicker?: https://health.clevelandclinic.org/does-shaving-make-hair-thicker\nScientific American, Fact or Fiction?: If You Shave (or Wax), Your Hair Will Come Back Thicker: https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/\nCleveland Clinic, What You Should Know About Microsleep (next video): https://health.clevelandclinic.org/what-you-should-know-about-microsleep"
+  },
+  "2026-12-16-body-04": {
+   "title": "What Happens When You Sleep 5 Hours Instead of 8?",
+   "hashtags": [
+    "#bodyfiles",
+    "#sleep",
+    "#microsleep",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many hours did you sleep last night? Give a number. And your guess before the reveal: that head dip at your desk, A) a long blink or B) a tiny sleep?",
+   "series": "Body Files",
+   "topic": "What happens to your body when you sleep 5 hours instead of 8?",
+   "experiment_arm": "TEST13 SHARE-CLOSE control (no share line, voiced or in the description) + standard open, no MYTH stamp + non-verdict (shaving was the verdict) + len-33-35 + loop-close",
+   "experiment_note": "Control week per W50: no share line, no MYTH stamp. Not a verdict (the shaving video before it was one; never twice in a row). New hook family: an instant replay of a moment the viewer just lived, asking whether they were awake or asleep during it (awake-or-asleep replay guess), distinct from thicker-or-blunt-verdict, real-or-fake-sound-guess and sharper-or-blurry-sense-guess. Solstice calendar hook in the description only (to keep the spoken length at ~99 words).",
+   "teases": "What happens when you catch the flu?",
+   "topic_cluster": "sleep",
+   "topic_source": "backlog #7 (promised): mandatory (next_topic_must_be), promised by the shaving video (work/2026-12-15-body-3) with 'Next Body File: sleeping five hours. Your brain can nod off unnoticed.'; paid off in lines 2 and 8 (Cleveland Clinic microsleep, 'can' hedge kept). Felt by most (short nights, the afternoon head dip); winter-solstice timing (12-21). Sleep cluster: snooze (11-28) and the spider video are both posted/live, so the cluster has room.",
+   "hook_pattern": "question+awake-or-asleep-replay-guess",
+   "format": "self-check replay (the head dip you just lived, the CDC benchmark, the lab study where people stopped noticing, then the replay verdict on the dip)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Frame 1 (felt moment, never the quiz): mid-afternoon at a desk, the hero's eyelids sinking halfway and his head dipping forward over a laptop, a coffee mug beside him; a small x-ray-cyan window over his head shows the brain with one region dimming like a light on a dimmer. Guess pills on line 2, small and secondary: 'A  LONG BLINK' (an eye icon) / 'B  TINY SLEEP' (a tiny 'z'). Line 2 action: the head dips, then jerks back up. Line 3: a big clock face / bar '7+ HOURS' with a small 'CDC' tag, then a bar that stops short at '5'. Line 4 (relatable): over the hero's shoulder, one line of text on the laptop highlighted three times in a row. Line 5 (re-hook, clear visual change): smash cut to a lab, a row of beds and test screens. Line 6: a 14-day calendar flipping, a score line on a monitor sliding down day after day for the '6 HOURS OR LESS' group. Line 7: the same people giving a cheerful thumbs-up next to a 'SLEEPY?' meter that barely moves. Line 8 (answer, past 70%): rewind to the frame-1 head dip in slow motion; a stopwatch-style 'MICROSLEEP' tag pops in, the brain window goes dark for a beat; pill B gets the check, pill A a grey X; one 'COMMENT A OR B' pill ~1 s, never voiced; follow pill animates in (past 70%). Line 9: schematic only, a car icon on a simple road diagram drifting toward the lane line, no crash, no footage. Line 10 (tease + loop): the hero at the same desk sneezes and pulls a blanket around his shoulders, a thermometer icon pops; then his eyelids sink and it cuts to the exact frame-1 head dip. No sleep-hack advice, no supplements or medication, no drowsy-driving how-to.",
+   "safety": "No medical, medication or supplement advice; no sleep hacks. Voiced numbers: 'seven hours or more' (CDC, AASM), 'five' (the premise), 'two-week' and 'six hours or less' (Van Dongen 2003), 'three times' is the relatable scene, not a statistic. Microsleep wording keeps the hedge ('can be', 'might miss'), per Cleveland Clinic 'you may not even realize'. The driving line is a danger statement only (Cleveland Clinic: sleepiness causes a significant number of car accidents), shown as a schematic; 'don't drive if you're sleep-deprived' is attributed to Cleveland Clinic in the description only. Head dip + jerk is a visual description of nodding off, not a clinical claim. The '30 seconds or fewer' figure is in the description only. Not voiced: Taheri 2004 hunger-hormone link (observational), scout vendor figures, any daylight/solstice sleep claims.",
+   "engagement": {
+    "guess": "A) long blink vs B) tiny sleep (answer: B, it can be a tiny sleep: Cleveland Clinic, microsleep is 'a very brief episode of involuntary sleep' and 'you may not even realize you've nodded off'; slow blinking is a listed warning sign, so option A is the real-looking cover)",
+    "relatable": "Ever read one line three times after a short night?",
+    "rehook_line": 5,
+    "answer_line": 8,
+    "answer_word_position": "99 words by whitespace: 7+15+12+10+8+14+5 = 71 before the answer, then 13+4+11. The answer starts at word 72 = 71.7% (71/99 spoken before it). Relatable starts at word 35, re-hook at word 45 (44%). Two lines follow the answer (driving danger, the tease). If it voices over 35.5 s: cut 'even' from line 7 and 'then' from line 2 (69/97 = 71.1%, still passes); do NOT cut words after the answer without cutting the same number before it. If under 33 s: add 'In fact,' to the start of line 3 (73/101 = 72.3%).",
+    "rewatch_detail": "In frame 1 the laptop clock in the corner reads 3:00 PM and the brain window is already flickering dark for a few frames during the dip (the microsleep revealed in line 8); the line-6 monitor carries a tiny 'Sleep 2003' tag and the line-3 bar a tiny 'CDC' tag.",
+    "loop": "The tease ends on 'It can hit all at once' as the blanket-wrapped, sniffly hero at the same desk lets his eyelids sink; it cuts to the exact frame-1 head dip, so the replay's 'What happens when you sleep five hours?' lands on the nod itself."
+   },
+   "id": "2026-12-16-body-04",
+   "channel": "body",
+   "made_at": "2026-12-16T03:49-06:00",
+   "made_week": "2026-W51",
+   "playbook_version": "pb-0e2e6c1d",
+   "research_file": "research/2026-W50.md",
+   "length": 33.2,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-16-body-04",
+   "history": [],
+   "description": "The CDC says adults need at least 7 hours of sleep. In a two-week University of Pennsylvania lab study (Sleep, 2003), people limited to 6 hours or less kept getting worse on attention tests while their sleepiness ratings suggested they were largely unaware of it. Cleveland Clinic calls a microsleep a very brief episode of involuntary sleep, typically 30 seconds or fewer, and says you may not even realize you've nodded off; lack of sleep is the most common cause, and Cleveland Clinic's advice is not to drive if you're sleep-deprived. The longest night of the year is Monday, Dec 21 (winter solstice).\nNext Body File: what happens when you catch the flu? CDC says it usually comes on suddenly.\nFollow Body Files for a new one every day.\n#bodyfiles #sleep #microsleep #humanbody #shorts\n\nSources:\nCDC, FastStats: Sleep in Adults: https://www.cdc.gov/sleep/data-and-statistics/adults.html\nVan Dongen et al. 2003, Sleep 26(2): The cumulative cost of additional wakefulness: https://pubmed.ncbi.nlm.nih.gov/12683469/\nCleveland Clinic, What You Should Know About Microsleep: https://health.clevelandclinic.org/what-you-should-know-about-microsleep\nCDC, Signs and Symptoms of Flu (next video): https://www.cdc.gov/flu/signs-symptoms/index.html"
   }
  }
 }

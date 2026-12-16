@@ -15475,3 +15475,261 @@ export function svPhoneAlarm(x, y, s = 1, { ring = 0, sc = 1, t = 0, lines = ['A
   }
 }
 // ═════════════════════════ END SHAVE SET ═════════════════════════
+
+// ═════════════════════════ MICROSLEEP SET (2026-12-15-body-4 "what happens when you sleep five hours?", prefix mz) ═════════════════════════
+// The afternoon head dip: the seated hero whose head can dip/tilt (+ half-sinking eyelids), a cyan x-ray brain window with a
+// front region on a "dimmer", the hours bar (night cells), a front laptop screen with text bars + a marker highlight, the back of the
+// hero's head (over-the-shoulder), a schematic sleep lab (beds + test monitors), a score chart, a SLEEPY? meter, a thumbs-up hand,
+// a rewind icon, an eye icon, a top-down road + car (schematic only) and a small flu badge for the tease.
+
+/** the hero with a head dip. o = man() options + dip (0..1: head drops toward the chest and tilts; < 0 = jerked back up a little),
+ *  lid (0..1: upper eyelids sink over open eyes; use eyes 'closed' for fully shut). Arms should stay below the neck (down / hip). */
+export function mzHero(o) {
+  const { dip = 0, lid = 0, ...m } = o, s = m.s || 1, NECK = -222;
+  const lids = () => {
+    if (lid <= 0 || (m.eyes && m.eyes !== 'n')) return;
+    ctx.save(); ctx.translate(m.x, m.y); ctx.scale(s, s); ctx.translate(0, -350);
+    const by = lerp(-12, 19, clamp(lid));
+    for (const sd of [-1, 1]) {
+      ctx.save(); ctx.beginPath(); ctx.ellipse(sd * 40 + (m.look || 0) * 6, 6, 15, 18, 0, 0, TAU); ctx.clip();
+      ctx.fillStyle = _skOf(m); ctx.fillRect(sd * 40 - 30, -40, 60, by + 40); ctx.restore();
+      line([[sd * 40 - 17, by], [sd * 40 + 17, by]], C.ink, 7);
+    }
+    ctx.restore();
+  };
+  if (dip === 0) { man(m); lids(); return; }
+  // body below the neck line
+  ctx.save(); ctx.beginPath(); ctx.rect(-4000, m.y + NECK * s, 9000, 9000); ctx.clip(); man(m); ctx.restore();
+  // head above the neck line, dropped + tilted about the neck
+  ctx.save();
+  ctx.translate(m.x, m.y + NECK * s); ctx.rotate(dip * 0.14); ctx.translate(0, dip * 46 * s); ctx.scale(1, 1 - 0.05 * Math.max(0, dip)); ctx.translate(-m.x, -(m.y + NECK * s));
+  ctx.beginPath(); ctx.rect(-4000, m.y + NECK * s - 9000, 9000, 9000); ctx.clip();
+  man(m); lids();
+  ctx.restore();
+}
+const _skOf = (m) => (m.burn > 0 ? mixHex(C.skin, BURN_SK, m.burn) : C.skin);
+/** where the hero's head centre is (screen) for a given dip (matches mzHero) */
+export function mzHeadAt(x, y, s, dip = 0) {
+  const NECK = -222, py = y + NECK * s, a = dip * 0.14, dy = dip * 46 * s, hx = 0, hy = (-350 - NECK) * s * (1 - 0.05 * Math.max(0, dip)) + dy;
+  return [x + hx * Math.cos(a) - hy * Math.sin(a), py + hx * Math.sin(a) + hy * Math.cos(a)];
+}
+
+/** brain silhouette clip (brain() coords) */
+function mzBrainPath() {
+  const B = [[-170, -10, 122], [-90, -110, 132], [40, -130, 137], [160, -50, 127], [120, 50, 117], [0, 40, 132], [-130, 60, 112]];
+  ctx.beginPath(); for (const [bx, by, r] of B) { ctx.moveTo(bx + r, by); ctx.arc(bx, by, r, 0, TAU); }
+}
+
+/** x-ray window with the brain: ink-ringed cyan lens, brain inside. dim 0..1 = the front (right) region goes dark like a light on a
+ *  dimmer; dark 0..1 = the whole brain goes dark (the microsleep beat); lit 0..1 = small yellow sparks on the front region (awake).
+ *  r = lens radius. sc = pop. tail = [hx, hy] screen point the window's tail points to (null = none) */
+export function mzBrainWin(x, y, r, { dim = 0, dark = 0, lit = 0, t = 0, sc = 1, tail = null } = {}) {
+  if (sc <= 0) return;
+  if (tail) {
+    const dx = tail[0] - x, dy = tail[1] - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, k = r * 0.42;
+    ctx.save(); ctx.globalAlpha = clamp(sc);
+    ctx.beginPath(); ctx.moveTo(x + ux * r * 0.7 + nx * k, y + uy * r * 0.7 + ny * k); ctx.lineTo(x + ux * r * 0.7 - nx * k, y + uy * r * 0.7 - ny * k);
+    ctx.lineTo(lerp(x, tail[0], 1) , lerp(y, tail[1], 1)); ctx.closePath();
+    ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.cyan; ctx.fill(); ctx.restore();
+  }
+  const bs = r / 330;
+  lens(x, y, r, sc, () => {
+    circle(0, 0, r * 0.9, '#8BE2F1');
+    brain(0, r * 0.08, bs, { t });
+    ctx.save(); ctx.translate(0, r * 0.08); ctx.scale(bs, bs);
+    mzBrainPath(); ctx.clip();
+    const dd = clamp(dim), dk = clamp(dark);
+    if (dd > 0) { ctx.globalAlpha = 0.72 * dd; ell(150, -40, 170, 210, C.navy); }
+    if (dk > 0) { ctx.globalAlpha = 0.8 * dk; ctx.fillStyle = C.navy; ctx.fillRect(-400, -400, 800, 800); }
+    ctx.globalAlpha = 1;
+    if (lit > 0 && dk < 0.5) for (let i = 0; i < 3; i++) { const ph = (t * 1.3 + i / 3) % 1; sparkle4(110 + 60 * Math.cos(i * 2.1), -60 + 70 * Math.sin(i * 2.1), 26 + 10 * Math.sin(ph * Math.PI), clamp(lit) * (1 - dd) * Math.sin(ph * Math.PI)); }
+    ctx.restore();
+  }, C.cyan);
+}
+
+/** hours bar: n night cells in a white ink-edged tray. fill = cells filled (float, navy + a tiny moon), gap = [from, to] cells
+ *  shown as a red dashed gap (missing sleep, 0..1 reveal via gapA). w = width. Origin = bar centre. Returns cell centre x(i) */
+export function mzHoursBar(x, y, w, { n = 8, fill = 0, gap = null, gapA = 0, sc = 1, col = C.navy } = {}) {
+  const h = w / n * 1.05, cw = w / n;
+  if (sc <= 0) return (i) => x - w / 2 + cw * (i + 0.5);
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2 - 14, -h / 2 - 14, w + 28, h + 28, 26); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-w / 2 - 4, -h / 2 - 4, w + 8, h + 8, 18); ctx.fillStyle = C.white; ctx.fill();
+  for (let i = 0; i < n; i++) {
+    const cx = -w / 2 + cw * (i + 0.5), f = clamp(fill - i);
+    rr(cx - cw / 2 + 6, -h / 2 + 6, cw - 12, h - 12, 12); ctx.fillStyle = '#ECE6DA'; ctx.fill();
+    if (f > 0) {
+      ctx.save(); rr(cx - cw / 2 + 6, -h / 2 + 6, cw - 12, h - 12, 12); ctx.clip();
+      ctx.fillStyle = col; ctx.fillRect(cx - cw / 2 + 6, -h / 2 + 6, (cw - 12) * f, h - 12);
+      if (f > 0.9) { circle(cx + 4, -4, cw * 0.2, C.gum); circle(cx + cw * 0.11, -cw * 0.1, cw * 0.18, col); }
+      ctx.restore();
+    }
+  }
+  if (gap && gapA > 0) {
+    const gx0 = -w / 2 + cw * gap[0] + 6, gx1 = -w / 2 + cw * gap[1] - 6;
+    ctx.save(); ctx.globalAlpha = clamp(gapA); ctx.setLineDash([22, 14]); rr(gx0, -h / 2 + 2, gx1 - gx0, h - 4, 14);
+    ctx.strokeStyle = C.red; ctx.lineWidth = 10; ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  }
+  ctx.restore();
+  return (i) => x + (-w / 2 + cw * (i + 0.5)) * sc;
+}
+
+/** open laptop, FRONT view (screen facing us): dark bezel, white page with grey text bars; rows = number of text rows;
+ *  hiRow = index of the highlighted row, hi 0..1 = the yellow marker sweep across it (hiA = its alpha), reread = a small
+ *  ink chevron at the row's start. Origin = screen centre, w x h = screen size. Draws the base below the screen. */
+export function mzLaptop(x, y, w, h, { rows = 7, hiRow = 3, hi = 0, hiA = 1, t = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y);
+  rr(-w / 2 - 34, -h / 2 - 34, w + 68, h + 68, 30); ctx.fillStyle = '#3A3A40'; ctx.fill();
+  rr(-w / 2 - 34, -h / 2 - 34, w + 68, 22, [30, 30, 0, 0]); ctx.fillStyle = '#4A4A52'; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, 10); ctx.fillStyle = C.white; ctx.fill();
+  const top = -h / 2 + 70, gapY = (h - 120) / rows;
+  rr(-w / 2 + 50, -h / 2 + 26, w * 0.42, 26, 13); ctx.fillStyle = '#9DCBE0'; ctx.fill();
+  for (let i = 0; i < rows; i++) {
+    const ry = top + gapY * (i + 0.5), rw = (w - 100) * (i === rows - 1 ? 0.55 : 0.82 + 0.18 * rnd(i + 3));
+    if (i === hiRow && hi > 0) { ctx.save(); ctx.globalAlpha = clamp(hiA); rr(-w / 2 + 38, ry - 26, (rw + 24) * clamp(hi), 52, 12); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
+    let px = -w / 2 + 50;
+    for (let k = 0; px < -w / 2 + 50 + rw - 30; k++) { const ww = 40 + 90 * rnd(i * 17 + k); const e = Math.min(px + ww, -w / 2 + 50 + rw); rr(px, ry - 11, e - px, 22, 11); ctx.fillStyle = i === hiRow ? '#8E877B' : C.gumEdge; ctx.fill(); px = e + 18; }
+  }
+  // base
+  ctx.beginPath(); ctx.moveTo(-w / 2 - 40, h / 2 + 34); ctx.lineTo(w / 2 + 40, h / 2 + 34); ctx.lineTo(w / 2 + 70, h / 2 + 84); ctx.lineTo(-w / 2 - 70, h / 2 + 84); ctx.closePath(); ctx.fillStyle = '#9A9A9F'; ctx.fill();
+  rr(-w / 2 - 70, h / 2 + 76, w + 140, 22, [0, 0, 12, 12]); ctx.fillStyle = '#7E7E84'; ctx.fill();
+  ctx.restore();
+}
+
+/** back of the hero's head + shoulders (over-the-shoulder view). (x, y) = head centre. s = hero scale */
+export function mzHeadBack(x, y, s = 1, { bob = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y + bob); ctx.scale(s, s);
+  rr(-36, 60, 72, 110, 20); ctx.fillStyle = C.skinShade; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-260, 520); ctx.bezierCurveTo(-250, 230, -170, 150, 0, 150); ctx.bezierCurveTo(170, 150, 250, 230, 260, 520); ctx.closePath(); ctx.fillStyle = C.shirtShade; ctx.fill();
+  for (const sd of [-1, 1]) { ell(sd * 104, 10, 22, 28, C.skin); ell(sd * 106, 10, 10, 15, C.skinShade); }
+  ell(0, -10, 112, 120, C.hair); ell(-30, -70, 50, 30, C.hairHi, -0.4);
+  ctx.restore();
+}
+
+/** schematic sleep lab: pale blue-grey wall, floor, a row of n small beds with sleepers and a test monitor on a stand above each
+ *  (sleep-wave line). t = film time; floor = floor y; xs = bed centres; bs = bed scale */
+export function mzLab(t = 0, { floor = 1120, xs = [230, 540, 850], bs = 0.32 } = {}) {
+  fillAll('#DCE7EC');
+  ctx.fillStyle = '#C9D8DF'; for (let i = 0; i < 6; i++) ctx.fillRect(-300 + i * 300, -300, 150, floor + 300);
+  ctx.fillStyle = C.floor; ctx.fillRect(-300, floor, W + 600, H); rr(-300, floor - 14, W + 600, 14, 0); ctx.fillStyle = '#D8CFBC'; ctx.fill();
+  xs.forEach((bx, i) => {
+    const by = floor - 190 * bs / 0.3;
+    rr(bx - 7, 420, 14, by - 420, 7); ctx.fillStyle = '#8E877B'; ctx.fill();
+    mzMonitor(bx, 380, 200, 130, { t: t + i * 0.7, kind: 'wave' });
+    bed(bx, by, bs, { sleeper: { eyes: 'closed', mouth: 'flat' }, breathe: 0.5 + 0.5 * Math.sin(t * 2 + i) });
+  });
+}
+
+/** small test monitor: ink bezel, navy screen; kind 'wave' = a cyan sleep wave scrolling, 'bars' = reaction bars. Origin = centre */
+export function mzMonitor(x, y, w, h, { t = 0, kind = 'wave', sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2 - 14, -h / 2 - 14, w + 28, h + 28, 18); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, 8); ctx.fillStyle = C.xnavy; ctx.fill();
+  if (kind === 'wave') { const P = []; for (let k = 0; k <= 30; k++) { const u = k / 30; P.push([-w / 2 + 12 + u * (w - 24), Math.sin(u * 14 + t * 5) * h * 0.18 * (0.6 + 0.4 * Math.sin(u * 5 + t))]); } line(P, C.cyan, 6); }
+  ctx.restore();
+}
+
+/** score chart (white card, ink frame): x axis = days 1..days, two lines: a steady one (ink) and a falling one (red) drawn up to
+ *  progress p 0..1. fall = how far the red line drops (0..1 of the plot). Returns { at(u) → [x, y] on the red line }. Origin = card centre */
+export function mzChart(x, y, w, h, { p = 1, fall = 0.75, sc = 1, steady = true } = {}) {
+  const L = x - w / 2 + 90, R = x + w / 2 - 50, T = y - h / 2 + 60, B = y + h / 2 - 90;
+  const red = (u) => [lerp(L, R, u), lerp(T + 40, T + 40 + (B - T - 60) * fall, u * (0.85 + 0.15 * u)) + Math.sin(u * 23) * 8 * u];
+  if (sc <= 0) return { at: red, L, R, T, B };
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-x, -y);
+  rr(x - w / 2 - 12, y - h / 2 - 12, w + 24, h + 24, 34); ctx.fillStyle = C.ink; ctx.fill();
+  rr(x - w / 2, y - h / 2, w, h, 26); ctx.fillStyle = C.white; ctx.fill();
+  line([[L, T - 10], [L, B], [R + 10, B]], C.ink, 8);
+  for (let i = 0; i < 14; i++) { const tx = lerp(L, R, i / 13); line([[tx, B], [tx, B + 14]], C.ink, 5); }
+  const n = Math.max(2, Math.round(40 * clamp(p)) + 1), pts = [], sp = [];
+  for (let k = 0; k < n; k++) { const u = k / 40; pts.push(red(Math.min(u, p))); sp.push([lerp(L, R, Math.min(u, p)), T + 40 + Math.sin(u * 19) * 6]); }
+  if (p > 0) { if (steady) line(sp, '#8E877B', 12); line(pts, C.red, 14); const [ex, ey] = red(p); circle(ex, ey, 16, C.red); }
+  ctx.restore();
+  return { at: red, L, R, T, B };
+}
+
+/** SLEEPY? meter: half-dial (white face, ink rim, grey→red band), a needle at level 0..1, the word on a pill under it. Origin = pivot */
+export function mzSleepyMeter(x, y, s = 1, { level = 0.1, sc = 1, label = 'SLEEPY?' } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  ctx.beginPath(); ctx.arc(0, 0, 190, Math.PI, TAU); ctx.lineTo(190, 40); ctx.lineTo(-190, 40); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 166, Math.PI, TAU); ctx.lineTo(166, 22); ctx.lineTo(-166, 22); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill();
+  const band = (a0, a1, col) => { ctx.beginPath(); ctx.arc(0, 0, 132, Math.PI + a0 * Math.PI, Math.PI + a1 * Math.PI); ctx.strokeStyle = col; ctx.lineWidth = 32; ctx.lineCap = 'butt'; ctx.stroke(); };
+  band(0, 0.34, C.gumEdge); band(0.34, 0.67, C.pinkLight); band(0.67, 1, C.red);
+  ctx.save(); ctx.rotate(Math.PI + clamp(level) * Math.PI); rr(-10, -11, 140, 22, 11); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore();
+  circle(0, 0, 24, C.ink);
+  ctx.restore();
+  pill(label, x, y + (40 + 58) * s * sc, 44 * s, C.ink, C.white, sc);
+}
+
+/** thumbs-up hand (skin, fist + thumb up, small shirt cuff). (x, y) = fist centre. rot tilts it */
+export function mzThumb(x, y, s = 1, rot = 0, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc);
+  rr(-62, -80, 40, 150, 20); ctx.fillStyle = C.skinShade; ctx.fill();
+  rr(-34, -124, 50, 110, 25); ctx.fillStyle = C.skin; ctx.fill();   // thumb
+  rr(-60, -30, 124, 120, 34); ctx.fillStyle = C.skin; ctx.fill();
+  for (let k = 0; k < 3; k++) line([[20, -6 + k * 30], [56, -6 + k * 30]], C.skinShade, 7);
+  rr(-74, 80, 150, 50, 14); ctx.fillStyle = C.shirt; ctx.fill();
+  ctx.restore();
+}
+
+/** rewind icon (two left chevrons in an ink disc). sc = pop */
+export function mzRewind(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 70, C.ink);
+  for (const dx of [-28, 18]) { ctx.beginPath(); ctx.moveTo(dx - 22, 0); ctx.lineTo(dx + 18, -30); ctx.lineTo(dx + 18, 30); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); }
+  ctx.restore();
+}
+
+/** simple eye icon (almond, ink outline, dot pupil), lid 0..1 lowers the upper lid. Origin = centre, ~120 px wide at s = 1 */
+export function mzEyeIcon(x, y, s = 1, { lid = 0.35, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  const almond = () => { ctx.beginPath(); ctx.moveTo(-60, 0); ctx.quadraticCurveTo(0, -56, 60, 0); ctx.quadraticCurveTo(0, 56, -60, 0); ctx.closePath(); };
+  almond(); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); almond(); ctx.clip(); circle(0, 2, 22, C.ink); circle(7, -5, 6, C.white);
+  const ly = lerp(-30, 22, clamp(lid)); ctx.fillStyle = C.skin; ctx.fillRect(-70, -60, 140, ly + 60); line([[-62, ly], [62, ly]], C.ink, 7); ctx.restore();
+  almond(); ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.restore();
+}
+
+/** top-down road (schematic): grass verges, grey road between x0..x1, white edge lines, a dashed centre lane line scrolling with t */
+export function mzRoadTop(t = 0, { x0 = 180, x1 = 900, speed = 600 } = {}) {
+  fillAll('#9CCB8A');
+  ctx.fillStyle = '#8BBB7A'; for (let i = 0; i < 9; i++) { const yy = ((i * 260 + t * speed) % 2340) - 300; ell(80, yy, 40, 22, '#8BBB7A'); ell(1000, yy + 130, 40, 22, '#8BBB7A'); }
+  ctx.fillStyle = '#6E6E76'; ctx.fillRect(x0, -300, x1 - x0, H + 600);
+  ctx.fillStyle = C.white; ctx.fillRect(x0 + 18, -300, 14, H + 600); ctx.fillRect(x1 - 32, -300, 14, H + 600);
+  const mx = (x0 + x1) / 2; ctx.fillStyle = C.yellow;
+  for (let i = -2; i < 12; i++) { const yy = i * 220 + ((t * speed) % 220); ctx.fillRect(mx - 9, yy, 18, 120); }
+}
+
+/** top-down car (schematic: rounded body, windshield, roof, wheels). (x, y) = centre, heading up; rot steers it */
+export function mzCarTop(x, y, s = 1, rot = 0, col = C.shirt) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  for (const [wx, wy] of [[-92, -110], [92, -110], [-92, 110], [92, 110]]) { rr(wx - 18, wy - 36, 36, 72, 12); ctx.fillStyle = C.ink; ctx.fill(); }
+  rr(-90, -200, 180, 400, 60); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-80, -190, 160, 380, 52); ctx.fillStyle = col; ctx.fill();
+  rr(-66, -110, 132, 70, 20); ctx.fillStyle = C.sky; ctx.fill();
+  rr(-66, 70, 132, 50, 18); ctx.fillStyle = C.sky; ctx.fill();
+  rr(-62, -34, 124, 98, 20); ctx.fillStyle = C.shirtShade; ctx.fill();
+  for (const sd of [-1, 1]) ell(sd * 50, -176, 18, 10, C.yellow);
+  ctx.restore();
+}
+
+/** flu tease badge: ink disc with a cartoon thermometer (red bulb) + a small virus. sc = pop, heat 0..1 raises the mercury */
+export function mzFluBadge(x, y, s = 1, { sc = 1, heat = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 136, C.white);
+  ctx.save(); ctx.rotate(0.35);
+  rr(-26, -110, 52, 180, 26); ctx.fillStyle = C.ink; ctx.fill(); rr(-16, -100, 32, 170, 16); ctx.fillStyle = C.white; ctx.fill();
+  circle(0, 80, 44, C.ink); circle(0, 80, 34, C.red);
+  const top = lerp(60, -88, clamp(heat)); rr(-9, top, 18, 80 - top, 9); ctx.fillStyle = C.red; ctx.fill();
+  for (let k = 0; k < 4; k++) line([[16, -70 + k * 34], [30, -70 + k * 34]], C.ink, 5);
+  ctx.restore();
+  virus(-72, 64, 0.32, { t });
+  ctx.restore();
+}
+// ═════════════════════════ END MICROSLEEP SET ═════════════════════════
