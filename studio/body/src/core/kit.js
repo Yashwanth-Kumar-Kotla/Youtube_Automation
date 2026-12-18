@@ -15733,3 +15733,257 @@ export function mzFluBadge(x, y, s = 1, { sc = 1, heat = 1, t = 0 } = {}) {
   ctx.restore();
 }
 // ═════════════════════════ END MICROSLEEP SET ═════════════════════════
+
+// ═════════════════════════ FLU SET (2026-12-17-body-1 "what happens when you catch the flu?", prefix fl) ═════════════════════════
+const FL_WALL = '#EFE8DA', FL_FLOOR = '#E4DCCB', FL_WOOD = '#B5653F', FL_WOOD_D = '#9A5333', FL_WOOD_L = '#C97B52',
+  FL_B2 = '#F6C453', FL_B2_D = '#D9A532', FL_B3 = '#F29AA7', FL_B3_D = '#C9566E', FL_DROP = '#7EC3E0',
+  FL_BLOOD = '#B83A55', FL_BLOOD_D = '#9C2E47', FL_RBC = '#D62839', FL_RBC_D = '#A81E2D',
+  FL_TURKEY = '#C8834A', FL_TURKEY_D = '#9A5333', FL_TURKEY_L = '#E0A45E', FL_BUS = '#3A7BD5', FL_BUS_D = '#2F67BE', FL_GREY = '#8E877B';
+
+/** living-room wall for the sick-on-the-couch scenes: flat cream wall + floor from y = floor (with a baseboard) */
+export function flLivingRoom(floor = 1080) {
+  fillAll(FL_WALL);
+  ctx.fillStyle = FL_FLOOR; ctx.fillRect(-300, floor, W + 600, H);
+  rr(-300, floor - 14, W + 600, 14, 0); ctx.fillStyle = '#D8CFBC'; ctx.fill();
+}
+
+/** foreground coffee table (front view) from y = top to past the frame bottom: wooden top + front, a steaming mug (left)
+ *  and a tissue box (right) standing on it. t = scene clock (the steam curls), steam 0..1 */
+export function flCoffeeTable(top = 1110, { t = 0, steam = 1, mugX = 300, boxX = 790 } = {}) {
+  rr(-300, top, W + 600, 1200, 0); ctx.fillStyle = FL_WOOD_D; ctx.fill();
+  rr(-300, top, W + 600, 46, 0); ctx.fillStyle = FL_WOOD; ctx.fill();
+  rr(-300, top, W + 600, 10, 0); ctx.fillStyle = FL_WOOD_L; ctx.fill();
+  // mug (white, ink outline, handle right)
+  const mx = mugX, my = top;
+  ctx.save(); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.arc(mx + 52, my - 58, 26, -Math.PI / 2, Math.PI / 2); ctx.lineWidth = 22; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 10; ctx.strokeStyle = C.white; ctx.stroke();
+  rr(mx - 58, my - 118, 116, 120, [8, 8, 22, 22]); ctx.fillStyle = C.ink; ctx.fill();
+  rr(mx - 50, my - 110, 100, 104, [4, 4, 18, 18]); ctx.fillStyle = C.white; ctx.fill();
+  rr(mx - 50, my - 72, 100, 22, 0); ctx.fillStyle = C.red; ctx.fill();
+  ell(mx - 26, my - 92, 10, 6, '#F3EFE6');
+  ctx.restore();
+  if (steam > 0) btSteam(mx, my - 128, 0.8, t, steam, { n: 2, h: 160, spread: 50 });
+  // tissue box (sky blue, white tissue puff on top)
+  const bx = boxX;
+  rr(bx - 92, top - 104, 184, 106, 12); ctx.fillStyle = C.ink; ctx.fill();
+  rr(bx - 84, top - 96, 168, 92, 8); ctx.fillStyle = C.sky; ctx.fill();
+  rr(bx - 84, top - 40, 168, 18, 0); ctx.fillStyle = '#9DCBE0'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(bx - 40, top - 100); ctx.quadraticCurveTo(bx - 30, top - 170, bx + 6, top - 150); ctx.quadraticCurveTo(bx + 40, top - 180, bx + 44, top - 100); ctx.closePath();
+  ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.gumEdge; ctx.stroke();
+}
+
+/** red ache marker: a flat red disc with an ink rim and four short red rays that pulse. r = radius, t = scene clock,
+ *  a = amount 0..1 (0 = none), ph = phase offset (so several spots don't pulse together) */
+export function flAcheSpot(x, y, r, t = 0, a = 1, ph = 0) {
+  if (a <= 0 || r <= 0) return;
+  const p = (Math.sin(t * 7 + ph) + 1) / 2, k = clamp(a), R = r * (0.75 + 0.25 * k) * (0.92 + 0.12 * p);
+  ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < 4; i++) { const an = i * Math.PI / 2 + Math.PI / 4, d0 = R * 1.35, d1 = R * (1.75 + 0.35 * p);
+    line([[x + Math.cos(an) * d0, y + Math.sin(an) * d0], [x + Math.cos(an) * d1, y + Math.sin(an) * d1]], C.red, Math.max(3, r * 0.28) * k); }
+  circle(x, y, R + Math.max(3, r * 0.16), C.ink); circle(x, y, R, C.red); circle(x - R * 0.3, y - R * 0.3, R * 0.28, C.pinkLight);
+  ctx.restore();
+}
+
+/** x-ray window on the sitting body: ink-ringed navy lens with a cyan sitting skeleton; red ache spots on the shoulders,
+ *  lower back and knees (ache 0..1). r = lens radius, sc = pop, t = scene clock, tail = [x, y] screen point the window's
+ *  pointer tail aims at (null = none) */
+export function flAcheWin(x, y, r, { ache = 1, t = 0, sc = 1, tail = null } = {}) {
+  if (sc <= 0) return;
+  if (tail) {
+    const dx = tail[0] - x, dy = tail[1] - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, k = r * 0.36;
+    ctx.save(); ctx.globalAlpha = clamp(sc);
+    ctx.beginPath(); ctx.moveTo(x + ux * r * 0.7 + nx * k, y + uy * r * 0.7 + ny * k); ctx.lineTo(x + ux * r * 0.7 - nx * k, y + uy * r * 0.7 - ny * k);
+    ctx.lineTo(tail[0], tail[1]); ctx.closePath();
+    ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.restore();
+  }
+  const k = r / 150;
+  lens(x, y, r, sc, () => {
+    ctx.save(); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const cy = 8, B = (pts, w = 9) => line(pts, C.cyan, w);
+    ctx.beginPath(); ctx.arc(0, cy - 84, 27, 0, TAU); ctx.strokeStyle = C.cyan; ctx.lineWidth = 8; ctx.stroke();   // skull
+    ell(-10, cy - 86, 6, 7, C.cyan); ell(10, cy - 86, 6, 7, C.cyan);
+    B([[0, cy - 56], [0, cy + 36]], 9);                                                   // spine
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(0, cy - 30 + i * 16, 34 - i * 3, 9, 0, 0, Math.PI); ctx.strokeStyle = C.cyan; ctx.lineWidth = 6; ctx.stroke(); }
+    B([[-52, cy - 46], [52, cy - 46]], 8);                                                // collarbones
+    for (const sd of [-1, 1]) {
+      B([[sd * 54, cy - 44], [sd * 62, cy + 10]], 8); B([[sd * 62, cy + 12], [sd * 44, cy + 50]], 7);   // arm + forearm folded in
+      B([[sd * 18, cy + 50], [sd * 36, cy + 92]], 9); B([[sd * 38, cy + 96], [sd * 38, cy + 140]], 8);   // thigh toward us + shin
+      circle(sd * 37, cy + 94, 9, C.cyan);
+    }
+    ctx.beginPath(); ctx.ellipse(0, cy + 46, 34, 13, 0, 0, TAU); ctx.strokeStyle = C.cyan; ctx.lineWidth = 7; ctx.stroke();   // pelvis
+    const A = clamp(ache);
+    if (A > 0) {
+      flAcheSpot(-54, cy - 44, 15, t, A, 0); flAcheSpot(54, cy - 44, 15, t, A, 1.7);
+      flAcheSpot(0, cy + 24, 15, t, A, 3.1);
+      flAcheSpot(-37, cy + 94, 14, t, A, 4.4); flAcheSpot(37, cy + 94, 14, t, A, 5.6);
+    }
+    ctx.restore();
+  }, C.xnavy);
+}
+
+/** the sick HERO on the couch: blanketHero() (sitting, shivering) + up to two more blankets dropped over his shoulders
+ *  (layers = [p2, p3], each 0..1: 0 = not there, slides down from above and lands at 1), steam 0..1 = steam curls off his
+ *  forehead (burning up). o = man() face options (x, y, s, eyes, mouth, brow, sad, sweats, blush, tired, ...). t = scene clock */
+export function flSickHero(o, { shiver = 1, t = 0, layers = [0, 0], steam = 0 } = {}) {
+  const s = o.s || 1, sh = clamp(shiver), dx = Math.sin(t * 46) * 7 * sh * s;
+  blanketHero({ sit: true, ...o }, { shiver, t });
+  const cols = [[FL_B2, FL_B2_D], [FL_B3, FL_B3_D]];
+  layers.forEach((p, i) => {
+    if (p <= 0) return;
+    const drop = (1 - eoFL(clamp(p))) * -700, w = 1.1 - 0.14 * i, top = -200 + i * 70;
+    ctx.save(); ctx.translate(o.x + dx, o.y + drop * s); ctx.scale(s, s); ctx.lineJoin = 'round';
+    const P = () => { ctx.beginPath(); ctx.moveTo(-90 * w, top - 10); ctx.quadraticCurveTo(-215 * w, top + 6, -226 * w, top + 110); ctx.lineTo(-236 * w, 300 - i * 40);
+      ctx.quadraticCurveTo(0, 370 - i * 40, 236 * w, 300 - i * 40); ctx.lineTo(226 * w, top + 110); ctx.quadraticCurveTo(215 * w, top + 6, 90 * w, top - 10); ctx.quadraticCurveTo(0, top + 22, -90 * w, top - 10); ctx.closePath(); };
+    P(); ctx.lineWidth = 14; ctx.strokeStyle = cols[i][1]; ctx.stroke(); ctx.fillStyle = cols[i][0]; ctx.fill();
+    for (const [x0, x1] of [[-150, -165], [140, 160]]) line([[x0 * w, top + 120], [x1 * w, 250 - i * 40]], cols[i][1], 9);
+    ctx.restore();
+  });
+  if (steam > 0) btSteam(o.x + dx, o.y - 500 * s, s, t, clamp(steam), { n: 3, h: 220, spread: 80 });
+}
+const eoFL = (u) => 1 - Math.pow(1 - u, 3);
+
+/** bus interior (front view across the aisle): cream panel, a long window band with sky + buildings sliding past (t = scene
+ *  clock), a yellow grab pole at poleX, a row of blue bench seats with its top at y = seat, grey floor below */
+export function flBus(t = 0, { seat = 870, poleX = 540, floor = 1040 } = {}) {
+  fillAll('#E9E2D3');
+  rr(-300, 180, W + 600, 400, 0); ctx.fillStyle = '#C9C2B5'; ctx.fill();
+  rr(-300, 200, W + 600, 360, 0); ctx.fillStyle = C.sky; ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.rect(-300, 200, W + 600, 360); ctx.clip();
+  const span = 1800, off = ((t * 260) % span + span) % span;
+  for (let i = 0; i < 10; i++) {
+    const bx = ((i * 190 - off) % span + span) % span - 400, h = 140 + (i * 53) % 150, wd = 150 + (i * 37) % 60;
+    rr(bx, 560 - h, wd, h + 10, 8); ctx.fillStyle = i % 2 ? '#C9D7E3' : '#B4C6D6'; ctx.fill();
+    for (let r = 0; r < 3; r++) { const wy = 560 - h + 24 + r * 44; if (wy > 530) break; rr(bx + 22, wy, 30, 22, 4); ctx.fillStyle = C.white; ctx.fill(); rr(bx + wd - 52, wy, 30, 22, 4); ctx.fill(); }
+  }
+  ell(-((t * 60) % 1500) + 1300, 270, 90, 30, C.white); ell(-((t * 60) % 1500) + 1360, 255, 60, 30, C.white);
+  ctx.restore();
+  for (const wx of [-10, 360, 720, 1090]) { rr(wx - 14, 180, 28, 400, 6); ctx.fillStyle = '#B3AA9A'; ctx.fill(); }
+  ctx.fillStyle = '#B9BEC4'; ctx.fillRect(-300, floor, W + 600, H);
+  rr(-300, floor - 12, W + 600, 12, 0); ctx.fillStyle = '#9DA3AA'; ctx.fill();
+  // seats: backrest panel + cushions
+  rr(-300, seat - 250, W + 600, 250, 0); ctx.fillStyle = FL_BUS_D; ctx.fill();
+  for (let sx = -60; sx < W + 100; sx += 290) { rr(sx + 12, seat - 236, 266, 226, 30); ctx.fillStyle = FL_BUS; ctx.fill(); ell(sx + 145, seat - 210, 90, 12, '#6FA0E3'); }
+  rr(-300, seat, W + 600, 34, 0); ctx.fillStyle = FL_BUS_D; ctx.fill();
+  rr(-300, seat + 34, W + 600, floor - seat - 34, 0); ctx.fillStyle = '#5B6475'; ctx.fill();
+  // grab pole
+  rr(poleX - 16, -300, 32, floor + 300, 16); ctx.fillStyle = '#E3B92E'; ctx.fill(); rr(poleX - 16, -300, 14, floor + 300, 8); ctx.fillStyle = C.yellow; ctx.fill();
+}
+
+/** cough droplets: n small pale-blue drops travelling from (x0, y0) to (x1, y1) along a slight arc. p 0..1 = progress
+ *  (the drops are staggered; all have arrived at p = 1 and vanish into the target). a = alpha */
+export function flDroplets(x0, y0, x1, y1, p, { n = 7, s = 1, a = 1, t = 0 } = {}) {
+  if (p <= 0 || p >= 1.05 || a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a);
+  for (let i = 0; i < n; i++) {
+    const u = clamp((p - i * 0.035) / (1 - (n - 1) * 0.035)); if (u >= 0.999) continue;
+    const spread = (1 - u) * (rnd(i + 3) - 0.5) * 120 * s, bob = Math.sin(t * 5 + i) * 6 * (1 - u);
+    const x = lerp(x0, x1, u) + spread * 0.3, y = lerp(y0, y1, u) - Math.sin(u * Math.PI) * 60 * s + spread + bob;
+    const r = (9 + 5 * rnd(i + 11)) * s * (1 - 0.4 * u);
+    circle(x, y, r + 3 * s, C.ink); circle(x, y, r, FL_DROP); circle(x - r * 0.3, y - r * 0.3, r * 0.3, C.white);
+  }
+  ctx.restore();
+}
+
+/** onset chart panel (graphic): white card with an ink frame, two ink axes, and a red curve. kind 'cold' = a slow, gradual
+ *  ramp; 'flu' = flat, then a near-vertical cliff jump. p 0..1 draws the curve left to right; sc = pop; w x h px */
+export function flCurve(x, y, w, h, { kind = 'cold', p = 1, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2 - 8, -h / 2 - 8, w + 16, h + 16, 34); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, 28); ctx.fillStyle = C.white; ctx.fill();
+  const L = -w / 2 + 50, R = w / 2 - 40, T = -h / 2 + 50, B = h / 2 - 50;
+  line([[L, T - 10], [L, B], [R + 10, B]], C.ink, 9);
+  ctx.beginPath(); ctx.moveTo(L - 16, T + 6); ctx.lineTo(L, T - 22); ctx.lineTo(L + 16, T + 6); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(R - 6, B - 16); ctx.lineTo(R + 22, B); ctx.lineTo(R - 6, B + 16); ctx.fill();
+  const f = kind === 'flu'
+    ? (u) => (u < 0.45 ? 0.04 : u < 0.55 ? lerp(0.04, 0.92, eoFL((u - 0.45) / 0.1)) : 0.92 + 0.02 * Math.sin((u - 0.55) * 12))
+    : (u) => 0.04 + 0.82 * (u * u * (3 - 2 * u)) * u;
+  const q = clamp(p), N = 60, pts = [];
+  for (let i = 0; i <= N * q; i++) { const u = i / N; pts.push([lerp(L + 12, R - 10, u), lerp(B - 12, T + 12, f(u))]); }
+  if (pts.length > 1) { line(pts, C.ink, 22); line(pts, C.red, 12); const e = pts[pts.length - 1]; circle(e[0], e[1], 16, C.ink); circle(e[0], e[1], 10, C.red); }
+  ctx.restore();
+}
+
+/** nose-lining macro (full frame): pale airway above, a row of big pink lining cells along y = rowY, darker tissue below.
+ *  Returns the dock point [x, y] on the top of the middle cell (where the virus lands). glow 0..1 flashes the middle cell
+ *  yellow (it's being made to copy). t = scene clock */
+export function flLining(t = 0, { rowY = 880, glow = 0 } = {}) {
+  fillAll('#FFF1E0');
+  ctx.save(); ctx.globalAlpha = 0.55;
+  for (let i = 0; i < 9; i++) { const y = 200 + i * 70, ph = t * 0.6 + i; ell(((i * 251 + t * 30) % 1300) - 100, y + Math.sin(ph) * 10, 120, 16, '#FBE3D3'); }
+  ctx.restore();
+  rr(-300, rowY - 60, W + 600, H, 0); ctx.fillStyle = C.pinkDark; ctx.fill();
+  rr(-300, rowY + 120, W + 600, H, 0); ctx.fillStyle = C.stomachFold; ctx.fill();
+  for (let i = -1; i < 6; i++) {
+    const cx = 540 + (i - 2) * 230;
+    if (i === 2 && glow > 0) circle(cx, rowY, 150 + 10 * Math.sin(t * 14), C.yellow);
+    cell(cx, rowY, 100, { t, wob: i === 2 ? clamp(glow) : 0 });
+  }
+  return [540, rowY - 112];
+}
+
+/** bloodstream (full frame): dark red vessel with wavy lighter walls top and bottom and red blood cells (discs) streaming
+ *  left to right. t = scene clock, speed = px per second */
+export function flBlood(t = 0, { speed = 220, top = 150, bot = 1180 } = {}) {
+  fillAll(FL_BLOOD_D);
+  ctx.beginPath(); ctx.moveTo(-300, top);
+  for (let x = -300; x <= W + 300; x += 30) ctx.lineTo(x, top + Math.sin(x * 0.01 + t * 1.5) * 18);
+  for (let x = W + 300; x >= -300; x -= 30) ctx.lineTo(x, bot + Math.sin(x * 0.012 + t * 1.3 + 1) * 18);
+  ctx.closePath(); ctx.fillStyle = FL_BLOOD; ctx.fill();
+  const span = W + 400;
+  for (let i = 0; i < 16; i++) {
+    const y = lerp(top + 70, bot - 70, rnd(i + 21)), sp = speed * (0.7 + 0.6 * rnd(i + 5)), x = (((rnd(i) * span + t * sp) % span) + span) % span - 200;
+    const r = 46 + 16 * rnd(i + 9), tilt = 0.5 + 0.5 * Math.sin(t * 1.2 + i);
+    ell(x, y, r, r * (0.55 + 0.45 * tilt), FL_RBC_D); ell(x, y, r * 0.86, r * (0.55 + 0.45 * tilt) * 0.86, FL_RBC);
+    ell(x, y, r * 0.42, r * (0.55 + 0.45 * tilt) * 0.38, FL_RBC_D);
+  }
+}
+
+/** rapid test cassette (graphic, upright): white body with an ink rim, a result window with a C mark + control line and a
+ *  T mark + test line; lit 0..1 = the T line turns red (positive). Round sample well at the bottom. ~220x560 px at s = 1 */
+export function flTestCard(x, y, s = 1, { lit = 0, sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  rr(-118, -288, 236, 576, 46); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-104, -274, 208, 548, 36); ctx.fillStyle = C.white; ctx.fill();
+  rr(34, -274, 70, 548, [0, 36, 36, 0]); ctx.fillStyle = '#EEE9DF'; ctx.fill();
+  rr(-54, -206, 108, 250, 18); ctx.fillStyle = C.ink; ctx.fill(); rr(-44, -196, 88, 230, 12); ctx.fillStyle = '#F3EFE6'; ctx.fill();
+  ctx.font = '900 34px Inter'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink;
+  ctx.fillText('C', -64, -140); ctx.fillText('T', -64, -24);
+  rr(-40, -150, 80, 20, 6); ctx.fillStyle = FL_RBC_D; ctx.fill();
+  const L = clamp(lit);
+  rr(-40, -34, 80, 20, 6); ctx.fillStyle = '#E2DCD0'; ctx.fill();
+  if (L > 0) { ctx.save(); ctx.globalAlpha = L; rr(-40, -34, 80, 20, 6); ctx.fillStyle = C.red; ctx.fill(); ctx.restore(); }
+  circle(0, 170, 54, C.ink); circle(0, 170, 44, '#E2DCD0'); circle(0, 170, 26, '#C9C2B5');
+  ctx.restore();
+}
+
+/** roast turkey on an oval platter (side-front view): plump golden-brown body with a highlight, two drumsticks with round
+ *  white bone ends, a few green leaves. ~520x330 px at s = 1, origin = platter centre. sc = pop */
+export function flTurkey(x, y, s = 1, { sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  ell(0, 36, 262, 62, C.ink); ell(0, 30, 252, 54, PLATE_D); ell(0, 22, 236, 44, PLATE);
+  for (const [lx, ly, r] of [[-200, 6, -0.4], [-170, 26, 0.3], [190, 8, 0.4], [168, 28, -0.3]]) ell(lx, ly, 34, 16, C.leaf, r);
+  ell(0, -60, 196, 116, FL_TURKEY_D); ell(-6, -68, 184, 104, FL_TURKEY);
+  ell(-60, -118, 70, 30, FL_TURKEY_L, -0.2);
+  for (const sd of [-1, 1]) {
+    ctx.save(); ctx.translate(sd * 150, -30); ctx.rotate(sd * -0.6);
+    ell(0, 0, 66, 44, FL_TURKEY_D); ell(-4, -4, 58, 38, FL_TURKEY);
+    rr(-12, -96, 24, 64, 10); ctx.fillStyle = PLATE; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = PLATE_D; ctx.stroke();
+    circle(-12, -100, 15, PLATE); circle(12, -100, 15, PLATE); ctx.beginPath(); ctx.arc(-12, -100, 15, 0, TAU); ctx.arc(12, -100, 15, 0, TAU); ctx.stroke();
+    rr(-10, -94, 20, 30, 8); ctx.fillStyle = PLATE; ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** tease badge: ink disc, white face, a small roast turkey inside. r = badge radius, sc = pop */
+export function flTurkeyBadge(x, y, r = 80, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r, C.ink); circle(0, 0, r - 10, C.white);
+  flTurkey(0, r * 0.12, (r - 10) / 300);
+  ctx.restore();
+}
+// ═════════════════════════ END FLU SET ═════════════════════════

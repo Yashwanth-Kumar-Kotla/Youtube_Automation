@@ -165,3 +165,4 @@
 - 2026-12-16 03:43 · 2026-12-16-body-02 added · conf 0.7 · question+real-or-fake-sound-guess · What happens when your ears ring after a loud concert?
 - 2026-12-16 03:48 · 2026-12-16-body-03 added · conf 0.7 · question+thicker-or-blunt-verdict · What happens when you shave? Does hair grow back thicker?
 - 2026-12-16 03:49 · 2026-12-16-body-04 added · conf 0.7 · question+awake-or-asleep-replay-guess · What happens to your body when you sleep 5 hours instead of 8?
+- 2026-12-18 03:46 · 2026-12-18-body-01 added · conf 0.7 · question+this-morning-or-days-ago-timing-guess · What happens when you catch the flu?

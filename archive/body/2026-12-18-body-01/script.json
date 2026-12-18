@@ -1,0 +1,60 @@
+{
+ "title": "What Happens When You Catch the Flu?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "CDC, 'Signs and Symptoms of Flu' (checked 2026-12-17): 'Flu symptoms usually come on suddenly'; symptoms include 'fever or feeling feverish/chills', 'muscle or body aches', 'fatigue (tiredness)'; cold-vs-flu table, symptom onset 'Gradual' (cold) vs 'Abrupt' (flu) (line 2 'Chills and aches, all at once', line 3 'A cold creeps in. Flu slams in, says the CDC'; pays off the sleep video's tease 'It can hit all at once'). Emergency warning signs for adults ('Difficulty breathing or shortness of breath', 'Persistent pain or pressure in the chest or abdomen', ... 'should obtain medical care right away') in the description only: https://www.cdc.gov/flu/signs-symptoms/index.html",
+  "CDC, 'How Flu Spreads' (checked 2026-12-17): 'Most experts think that influenza viruses spread mainly by droplets made when people with flu cough, sneeze, or talk. These droplets can land in the mouths or noses of people who are nearby' (line 4); 'Symptoms typically begin about two days (but can range from one to four days)' after infection (line 8 answer 'Days ago. About two.'); 'Influenza viruses can be detected in most infected persons beginning one day before symptoms develop' (line 9 'Tests often find it a day before you feel sick'): https://www.cdc.gov/flu/spread/index.html",
+  "StatPearls (NIH Bookshelf NBK459363), 'Influenza', Pathophysiology: hemagglutinin 'adheres to the epithelial cells in the respiratory tract'; the virus 'replicates in the upper and lower respiratory passages starting from the time of inoculation and peaking after 48 hours, on average' (line 4 'the virus starts copying itself'; the 48 h figure is not voiced): https://www.ncbi.nlm.nih.gov/books/NBK459363/",
+  "Hackensack Meridian Health HealthU, 'Why Does the Flu Cause Body Aches?' (2022-12-06, Dr. John Mosko, family medicine): 'Flu-like symptoms, like fatigue and joint or muscle aches, are caused by inflammation'; 'A healthy immune system that encounters the flu or other viruses can cause these symptoms to manifest'; 'Although your immune system helps you get better, it causes you to feel worse due to inflammation' (line 5 re-hook 'much of the misery is you', line 6 'Your immune system fights back, and that brings fever and aches'): https://www.hackensackmeridianhealth.org/en/HealthU/2022/12/06/Why-Does-the-Flu-Cause-Body-Aches",
+  "Cleveland Clinic, 'Fever' (checked 2026-12-17): a fever 'can be a sign that your immune system has been activated, often to fight an infection'; 'your body's normal response to fighting an infection or illness'; symptoms include 'Chills, feeling cold, shivering and shaking' (line 6 fever as part of the fight; line 7 relatable 'Ever shivered under three blankets, burning up?'): https://my.clevelandclinic.org/health/symptoms/10880-fever",
+  "Calendar, description only (not voiced): AJMC 2026-12-11 on CDC FluView week 47 (ending 2026-11-28): 16.9% of clinical specimens positive; cumulative hospitalization rate 20.4 per 100,000, the highest for week 47 since 2010-11; CDC classifies severity as low: https://www.ajmc.com/view/flu-hospitalizations-hit-highest-week-47-rate-since-2010-2011",
+  "Tease (next video, BACKLOG #11 'sleepy after a big meal'): Cleveland Clinic Health Essentials, 'Why Does Thanksgiving Dinner Make You Sleepy?' (2023-11-06, Julia Zumpano, RD): 'Tryptophan is known to cause drowsiness — and it can be found in turkey'; 'You'd have to eat a lot of these foods — including turkey — to feel drowsy'; 'the tryptophan is not the only reason' (overeating, carbs and blood sugar, blood flow to digestion) (line 10 'the food coma. Blame the turkey?'): https://health.clevelandclinic.org/does-thanksgiving-dinner-make-you-tired"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you catch the flu?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *CATCH | THE *FLU?"
+  },
+  {
+   "text": "Chills and aches, all at once. Did you catch it this morning, or days ago?",
+   "caps": "CHILLS AND *ACHES, | ALL AT *ONCE. | DID YOU *CATCH | IT THIS *MORNING, | OR *DAYS AGO?"
+  },
+  {
+   "text": "A cold creeps in. Flu slams in, says the CDC.",
+   "caps": "A *COLD | *CREEPS IN. | FLU *SLAMS IN, | SAYS THE *CDC"
+  },
+  {
+   "text": "Someone coughs, droplets land in your nose, and the virus starts copying itself.",
+   "caps": "SOMEONE *COUGHS, | *DROPLETS LAND | IN YOUR *NOSE, | AND THE *VIRUS | STARTS *COPYING ITSELF"
+  },
+  {
+   "text": "But here's the twist: much of the misery is you.",
+   "caps": "*BUT HERE'S | THE *TWIST: | *MUCH OF THE | *MISERY IS | *YOU"
+  },
+  {
+   "text": "Your immune system fights back, and that brings fever and aches.",
+   "caps": "YOUR *IMMUNE SYSTEM | *FIGHTS BACK, | AND THAT *BRINGS | *FEVER AND ACHES"
+  },
+  {
+   "text": "Ever shivered under three blankets, burning up?",
+   "caps": "EVER *SHIVERED | UNDER *THREE BLANKETS, | *BURNING UP?"
+  },
+  {
+   "text": "Not this morning. Days ago. About two.",
+   "caps": "NOT THIS *MORNING. | *DAYS AGO. | ABOUT *TWO."
+  },
+  {
+   "text": "Tests often find it a day before you feel sick.",
+   "caps": "*TESTS OFTEN | *FIND IT | A *DAY BEFORE | YOU FEEL *SICK"
+  },
+  {
+   "text": "Next Body File: the food coma. Blame the turkey?",
+   "caps": "NEXT BODY *FILE: | THE *FOOD COMA. | BLAME THE *TURKEY?"
+  }
+ ]
+}
