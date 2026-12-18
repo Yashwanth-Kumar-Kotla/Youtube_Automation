@@ -1,5 +1,5 @@
 # STOCK: body (generated from state/stock/body.json; change it with `python -m pipeline.stock`)
-_Updated 2026-12-18 03:46 · ready 18/30 · threshold 0.4 · max age 42 d_
+_Updated 2026-12-18 04:01 · ready 19/30 · threshold 0.4 · max age 42 d_
 
 | id | status | conf | topic | cluster | hook pattern | format | length | made | playbook | research |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -21,5 +21,6 @@ _Updated 2026-12-18 03:46 · ready 18/30 · threshold 0.4 · max age 42 d_
 | 2026-12-16-body-03 | ready | 0.7 | What happens when you shave? Does hair grow back thicker? | hair | question+thicker-or-blunt-verdict | myth-bust lab trial (follicle under the razor, the tests since 1928, the one-leg-shaved trial, the verdict, then the pencil-taper reason) | 34.6s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 | 2026-12-16-body-04 | ready | 0.7 | What happens to your body when you sleep 5 hours instead of 8? | sleep | question+awake-or-asleep-replay-guess | self-check replay (the head dip you just lived, the CDC benchmark, the lab study where people stopped noticing, then the replay verdict on the dip) | 33.2s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 | 2026-12-18-body-01 | ready | 0.7 | What happens when you catch the flu? | immune | question+this-morning-or-days-ago-timing-guess | hidden-countdown rewind (the sudden crash, rewind to the cough that started it, the silent copying, the immune counterattack that makes the misery, then the countdown reveal and the day-early test) | 33.6s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
+| 2026-12-18-body-02 | ready | 0.7 | Why do you get sleepy after a big meal? | digestion | question+turkey-or-plate-blame-verdict | alibi check (the felt slump, the turkey accused, its alibi (same as chicken, you'd need a mountain), then the real culprit: the plate, blood to the gut, the carb dip) | 33.7s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 
-Clusters in stock: blood ×2, ears ×1, eyes ×1, fidget ×1, gut ×2, hair ×1, hormones ×1, immune ×2, nerves ×1, skin ×2, sleep ×2, temperature ×1, throat ×1
+Clusters in stock: blood ×2, digestion ×1, ears ×1, eyes ×1, fidget ×1, gut ×2, hair ×1, hormones ×1, immune ×2, nerves ×1, skin ×2, sleep ×2, temperature ×1, throat ×1

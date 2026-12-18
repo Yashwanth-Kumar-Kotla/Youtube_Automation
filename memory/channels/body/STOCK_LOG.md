@@ -166,3 +166,4 @@
 - 2026-12-16 03:48 · 2026-12-16-body-03 added · conf 0.7 · question+thicker-or-blunt-verdict · What happens when you shave? Does hair grow back thicker?
 - 2026-12-16 03:49 · 2026-12-16-body-04 added · conf 0.7 · question+awake-or-asleep-replay-guess · What happens to your body when you sleep 5 hours instead of 8?
 - 2026-12-18 03:46 · 2026-12-18-body-01 added · conf 0.7 · question+this-morning-or-days-ago-timing-guess · What happens when you catch the flu?
+- 2026-12-18 04:01 · 2026-12-18-body-02 added · conf 0.7 · question+turkey-or-plate-blame-verdict · Why do you get sleepy after a big meal?

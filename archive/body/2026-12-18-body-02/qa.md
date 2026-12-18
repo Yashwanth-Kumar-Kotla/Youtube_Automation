@@ -1,0 +1,5 @@
+PASS
+QA body / 2026-12-17-body-2 "What happens in a food coma?" (33.67 s, loop, 16 shots), round 2
+Round 1 FAIL fixed: (1) turkey now reads as turkey (roast-skin slices with grain lines, whole roast turkey on a teal background in S04, drumsticks on the S10 mountain); (2) S16 tooth window ≥54 px from the right edge through the pop overshoot. S06 bowl red dots removed.
+Hook: slumped hero at the holiday table + x-ray window + caption by 0.5 s. Facts: turkey has tryptophan, a serving has about as much as chicken (Harvard Health), you'd need a lot (Cleveland Clinic), the gut needs more blood which "may" leave less for the brain, carbs crash blood sugar (Cleveland Clinic). No numbers, no diet advice, no alcohol (water glass only), no gore; tooth-worm tease cute.
+Captions: 1-3 words, one yellow each, shortest 0.36 s; words.json fixes in sync. Answer: B check / A grey X beside the pill on "plate". Margins: nothing below y1160 except captions; window ≥43 px. Loop seam: frame 0 = last frame apart from end-card badges.

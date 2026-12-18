@@ -1,0 +1,61 @@
+{
+ "title": "What Happens in a Food Coma? (Blame the Turkey?)",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic Health Essentials, 'Why Does Thanksgiving Dinner Make You Sleepy?' (2023-11-06, Julia Zumpano, RD, LD; checked 2026-12-17): 'Tryptophan is known to cause drowsiness — and it can be found in turkey' (line 3); 'You'd have to eat a lot of these foods — including turkey — to feel drowsy' and 'the tryptophan is not the only reason' (line 7 'you'd need a mountain of turkey to feel it'); 'You probably tend to overeat' (line 9 'Blame the plate'); 'Your bowels need more blood to digest the large meal ... which may lead to less blood to your brain causing you to feel less alert' (line 9 'Your gut grabs blood. Your brain may get less.'); the meal 'typically contains large amounts of carbs' and then 'your blood sugar levels crash or decrease, which leaves you feeling lethargic' (line 10 'Carbs can crash your blood sugar.'). Not voiced: its alcohol point and its eat-less advice: https://health.clevelandclinic.org/does-thanksgiving-dinner-make-you-tired",
+  "Harvard Health Publishing, 'The turkey coma: fact or fiction?' (2026-04-24; health.harvard.edu now redirects to harvardhealth.org): 'There's not enough tryptophan in a serving of turkey to have much of an effect'; a 3-ounce serving has about 250 mg, 'similar to the amount in chicken or beef' (line 5 'a serving has about as much as chicken', line 6 'nobody blames the chicken'; 250 mg not voiced); 'If you're feeling sleepy after eating turkey, it's more likely just from digesting a big meal' (line 9 answer 'Blame the plate'). Its alcohol line is not voiced or shown: https://www.harvardhealth.org/diet-and-nutrition/the-turkey-coma-fact-or-fiction",
+  "Cross-check, not voiced: PolitiFact 2026-11-25 (Grace Abels), 'you're unlikely to consume enough tryptophan on Thanksgiving to feel major effects'; 'the Thanksgiving menu includes an abundance of carbohydrates and sugar, which can make you feel tired' (its 32-servings figure uses a depression dose and is NOT used): https://politifact.com/article/2026/nov/25/tryptophan-turkey-tired-sleepy-thanksgiving/",
+  "Tease (next video, BACKLOG #15 'Is there really a worm in your tooth?'): University of Hamburg, Centre for the Study of Manuscript Cultures, Mesopotamia manuscript of the month 2026-05-09: the incantation against the tooth worm, in which the worm asks 'Make me go up between the tooth and the gum, make me live there!' and 'I want to suck the blood of the tooth'; 'several Babylonian versions date to the first half of the 1st millennium BCE'; tablet image (c) British Museum (line 11 'the tooth worm. Babylon believed in it.'; no year voiced): https://www.csmc.uni-hamburg.de/publications/mesopotamia/2026-05-09.html"
+ ],
+ "lines": [
+  {
+   "text": "What happens in a food coma?",
+   "caps": "WHAT *HAPPENS IN | A FOOD *COMA?"
+  },
+  {
+   "text": "Dinner's done, and your eyelids get heavy. Blame the turkey, or your plate?",
+   "caps": "DINNER'S *DONE, | AND YOUR *EYELIDS | GET *HEAVY. | BLAME THE *TURKEY, | OR YOUR *PLATE?"
+  },
+  {
+   "text": "Turkey really does carry tryptophan, which can make you drowsy.",
+   "caps": "TURKEY REALLY *DOES | CARRY *TRYPTOPHAN, | WHICH *CAN | MAKE YOU *DROWSY"
+  },
+  {
+   "text": "Ever crashed on the couch after a huge pasta dinner?",
+   "caps": "EVER *CRASHED | ON THE *COUCH | AFTER A *HUGE | *PASTA DINNER?"
+  },
+  {
+   "text": "Yet a single serving has about as much as chicken.",
+   "caps": "YET A *SINGLE | *SERVING HAS | ABOUT AS *MUCH | AS *CHICKEN."
+  },
+  {
+   "text": "And nobody ever blames the chicken.",
+   "caps": "AND NOBODY *EVER | BLAMES THE *CHICKEN."
+  },
+  {
+   "text": "But here's the twist: you'd need a mountain of turkey to feel it.",
+   "caps": "*BUT HERE'S | THE *TWIST: | YOU'D *NEED | A *MOUNTAIN | OF *TURKEY | TO *FEEL IT"
+  },
+  {
+   "text": "So what's really knocking you out?",
+   "caps": "SO WHAT'S *REALLY | *KNOCKING YOU OUT?"
+  },
+  {
+   "text": "Blame the plate. Your gut grabs blood. Your brain may get less.",
+   "caps": "BLAME THE *PLATE. | YOUR *GUT | GRABS *BLOOD. | YOUR *BRAIN | MAY GET *LESS."
+  },
+  {
+   "text": "Then carbs can crash your blood sugar.",
+   "caps": "THEN *CARBS | CAN *CRASH | YOUR BLOOD *SUGAR."
+  },
+  {
+   "text": "Next Body File: the tooth worm. Babylon believed in it.",
+   "caps": "NEXT BODY *FILE: | THE TOOTH *WORM. | *BABYLON BELIEVED | IN *IT."
+  }
+ ]
+}

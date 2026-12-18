@@ -15987,3 +15987,380 @@ export function flTurkeyBadge(x, y, r = 80, sc = 1) {
   ctx.restore();
 }
 // ═════════════════════════ END FLU SET ═════════════════════════
+
+// ═════════════════════════ FOOD COMA SET (2026-12-17-body-2 "what happens in a food coma?", prefix fc) ═════════════════════════
+// Holiday table props (roast turkey, turkey slice, heaped plate, pumpkin pie + slice, side bowls, fork), a chicken drumstick with
+// an optional innocent face, a level-able balance with callback pans, a turkey-slice mountain, a detective spotlight overlay,
+// a sleepy tryptophan molecule, an x-ray body window (brain dims, stomach full, blood arrows to the gut), a blood-sugar screen,
+// a tooth-worm x-ray window + end-card badge, halo + whistle notes. No alcohol anywhere (water glasses only).
+const FC_T = '#C8834A', FC_T_D = '#9A5333', FC_T_L = '#E0A45E', FC_MEAT = '#F1D3A8', FC_MEAT_D = '#E2B98A',
+  FC_MASH = '#F6EBCF', FC_MASH_D = '#E3D3AE', FC_STUFF = '#A86A3C', FC_STUFF_D = '#86512C', FC_BEAN = '#5BAE6A', FC_BEAN_D = '#3F8F52',
+  FC_PIE = '#E98A3A', FC_PIE_D = '#C96E24', FC_CRUST = '#E8BE7E', FC_CRUST_D = '#C99A58', FC_BOWL = '#3A7BD5', FC_BOWL_D = '#2F67BE',
+  FC_SAUCE = '#D9532F', FC_NOODLE = '#F3D27A', FC_STEEL = '#C9CED4', FC_STEEL_D = '#8E959D', FC_WORM = '#F29AA7', FC_WORM_D = '#C9566E';
+
+/** roast turkey on an oval platter (side-front view), ~520x330 px at s = 1, origin = platter centre. sc = pop.
+ *  (same drawing as the flu video's tease turkey, under the fc prefix) */
+export function fcTurkey(x, y, s = 1, { sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  ell(0, 36, 262, 62, C.ink); ell(0, 30, 252, 54, PLATE_D); ell(0, 22, 236, 44, PLATE);
+  for (const [lx, ly, r] of [[-200, 6, -0.4], [-170, 26, 0.3], [190, 8, 0.4], [168, 28, -0.3]]) ell(lx, ly, 34, 16, C.leaf, r);
+  ell(0, -60, 196, 116, FC_T_D); ell(-6, -68, 184, 104, FC_T);
+  ell(-60, -118, 70, 30, FC_T_L, -0.2);
+  for (const sd of [-1, 1]) {
+    ctx.save(); ctx.translate(sd * 150, -30); ctx.rotate(sd * -0.6);
+    ell(0, 0, 66, 44, FC_T_D); ell(-4, -4, 58, 38, FC_T);
+    rr(-12, -96, 24, 64, 10); ctx.fillStyle = PLATE; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = PLATE_D; ctx.stroke();
+    circle(-12, -100, 15, PLATE); circle(12, -100, 15, PLATE); ctx.beginPath(); ctx.arc(-12, -100, 15, 0, TAU); ctx.arc(12, -100, 15, 0, TAU); ctx.stroke();
+    rr(-10, -94, 20, 30, 8); ctx.fillStyle = PLATE; ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** one slice of roast turkey: a long pinkish-tan meat slice with wavy ends, a thick dark-brown roast-skin edge along the top
+ *  and short darker grain lines. ~200x64 px at s = 1 */
+export function fcSlice(x, y, s = 1, rot = 0, { sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const P = () => { ctx.beginPath(); ctx.moveTo(-100, -4); ctx.quadraticCurveTo(-96, -26, -70, -26); ctx.quadraticCurveTo(0, -36, 72, -24); ctx.quadraticCurveTo(104, -18, 98, 2);
+    ctx.quadraticCurveTo(108, 14, 92, 22); ctx.quadraticCurveTo(20, 32, -60, 26); ctx.quadraticCurveTo(-92, 26, -94, 12); ctx.quadraticCurveTo(-108, 6, -100, -4); ctx.closePath(); };
+  P(); ctx.lineWidth = 8; ctx.strokeStyle = '#7E4521'; ctx.stroke(); ctx.fillStyle = '#E3B68F'; ctx.fill();
+  ctx.save(); P(); ctx.clip();
+  ctx.beginPath(); ctx.moveTo(-110, -40); ctx.lineTo(110, -40); ctx.lineTo(110, -8); ctx.quadraticCurveTo(0, -20, -110, -4); ctx.closePath(); ctx.fillStyle = '#A5622E'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-110, 18); ctx.quadraticCurveTo(0, 10, 110, 18); ctx.lineTo(110, 40); ctx.lineTo(-110, 40); ctx.closePath(); ctx.fillStyle = '#D39F76'; ctx.fill();
+  for (const [gx, gy, gw] of [[-62, 4, 34], [-8, 0, 40], [44, 6, 30], [-36, 14, 28], [20, 16, 26]]) line([[gx, gy], [gx + gw, gy + 3]], '#B9805A', 5);
+  ctx.restore();
+  ell(-46, -18, 22, 4, '#C9844A', -0.05);
+  ctx.restore();
+}
+
+/** chicken drumstick: golden-brown bulb + white bone with two round knobs, pointing up-right. ~300x170 px at s = 1, origin = bulb
+ *  centre. face 0..1 draws an innocent face on the bulb (dot eyes glancing sideways by look -1..1, a small round whistle mouth);
+ *  rot tilts it; sc = pop */
+export function fcDrumstick(x, y, s = 1, { rot = 0, face = 0, look = 0, sc = 1, brow = 0 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  // bone (behind the bulb), to the upper right
+  ctx.save(); ctx.rotate(-0.45);
+  rr(40, -18, 150, 36, 16); ctx.fillStyle = PLATE_D; ctx.fill(); rr(40, -13, 146, 26, 12); ctx.fillStyle = PLATE; ctx.fill();
+  circle(196, -18, 24, PLATE_D); circle(196, 18, 24, PLATE_D); circle(196, -18, 19, PLATE); circle(196, 18, 19, PLATE); rr(176, -16, 30, 32, 6); ctx.fillStyle = PLATE; ctx.fill();
+  ctx.restore();
+  // bulb
+  ctx.beginPath(); ctx.moveTo(70, -36); ctx.quadraticCurveTo(10, -92, -60, -70); ctx.quadraticCurveTo(-118, -48, -110, 8); ctx.quadraticCurveTo(-98, 66, -30, 70);
+  ctx.quadraticCurveTo(40, 66, 86, 4); ctx.closePath(); ctx.fillStyle = FC_T_D; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(62, -34); ctx.quadraticCurveTo(8, -82, -56, -62); ctx.quadraticCurveTo(-106, -42, -100, 6); ctx.quadraticCurveTo(-90, 56, -30, 58);
+  ctx.quadraticCurveTo(34, 54, 74, 2); ctx.closePath(); ctx.fillStyle = FC_T; ctx.fill();
+  ell(-46, -40, 34, 14, FC_T_L, -0.4);
+  if (face > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(face); const lx = clamp(look, -1, 1) * 8;
+    for (const ex of [-56, -10]) { circle(ex + lx, -6, 12, C.ink); circle(ex + lx + 4, -10, 4, C.white); }
+    if (brow > 0) for (const ex of [-56, -10]) line([[ex - 12, -30 - 6 * brow], [ex + 12, -30 - 10 * brow]], C.ink, 6);
+    ctx.beginPath(); ctx.arc(-32 + lx * 0.6, 32, 9, 0, TAU); ctx.lineWidth = 6; ctx.strokeStyle = C.mouth; ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** heaped holiday plate (side-front view): white oval plate with mashed potatoes (butter pat), stuffing, green beans, two turkey
+ *  slices and a bread roll piled high. ~440x260 px at s = 1, origin = plate centre. sc = pop */
+export function fcPlate(x, y, s = 1, { sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  ell(0, 26, 222, 54, C.ink); ell(0, 20, 212, 46, PLATE_D); ell(0, 14, 200, 40, PLATE); ell(0, 16, 140, 24, '#EEE9E0');
+  // stuffing (left back)
+  for (const [bx, by, r] of [[-120, -10, 40], [-90, -40, 44], [-60, -14, 40], [-140, -40, 30]]) circle(bx, by, r + 5, FC_STUFF_D);
+  for (const [bx, by, r] of [[-120, -10, 40], [-90, -40, 44], [-60, -14, 40], [-140, -40, 30]]) circle(bx, by, r, FC_STUFF);
+  for (const [bx, by] of [[-104, -50], [-128, -22], [-70, -26]]) circle(bx, by, 7, FC_STUFF_D);
+  // mashed potatoes (centre, tall)
+  ctx.beginPath(); ctx.moveTo(-70, 10); ctx.quadraticCurveTo(-76, -70, -24, -96); ctx.quadraticCurveTo(0, -124, 24, -98); ctx.quadraticCurveTo(76, -72, 72, 10); ctx.closePath();
+  ctx.fillStyle = FC_MASH_D; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-60, 6); ctx.quadraticCurveTo(-66, -64, -20, -88); ctx.quadraticCurveTo(0, -112, 20, -90); ctx.quadraticCurveTo(64, -66, 60, 6); ctx.closePath();
+  ctx.fillStyle = FC_MASH; ctx.fill();
+  rr(-18, -112, 36, 22, 5); ctx.fillStyle = '#F2C94C'; ctx.fill(); rr(-18, -112, 36, 8, [5, 5, 0, 0]); ctx.fillStyle = C.yellow; ctx.fill();
+  // turkey slices (right) + roll (far right) + beans (front)
+  fcSlice(108, -30, 0.62, -0.35); fcSlice(122, -2, 0.62, -0.12);
+  ell(170, -46, 44, 34, BUN_D); ell(166, -52, 38, 28, BUN); ell(156, -62, 16, 8, '#F0C27A', -0.3);
+  for (let i = 0; i < 6; i++) { const bx = -90 + i * 26; line([[bx, 18], [bx + 34, 4 + (i % 2) * 6]], FC_BEAN_D, 13); line([[bx, 16], [bx + 34, 2 + (i % 2) * 6]], FC_BEAN, 8); }
+  ctx.restore();
+}
+
+/** pumpkin pie in its dish (side-front view): crimped crust rim, orange top with a lighter highlight. ~300x150 px at s = 1,
+ *  origin = pie centre. cut 0..1 = one wedge missing (front right). sc = pop */
+export function fcPie(x, y, s = 1, { sc = 1, cut = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  ell(0, 30, 150, 42, C.ink); rr(-140, -6, 280, 40, [0, 0, 30, 30]); ctx.fillStyle = FC_CRUST_D; ctx.fill(); ell(0, 32, 140, 34, FC_CRUST_D);
+  ell(0, -6, 140, 40, FC_CRUST); ell(0, -8, 118, 30, FC_PIE); ell(-40, -16, 40, 9, '#F3A55D', -0.08);
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * TAU; circle(Math.cos(a) * 128, -6 + Math.sin(a) * 35, 11, FC_CRUST_D); circle(Math.cos(a) * 128, -8 + Math.sin(a) * 35, 9, FC_CRUST); }
+  if (cut > 0) {   // a wedge taken out: the dish shows through
+    ctx.beginPath(); ctx.moveTo(0, -8); ctx.ellipse(0, -8, 118, 30, 0, 0.15 * Math.PI, 0.15 * Math.PI + 0.45 * clamp(cut)); ctx.closePath(); ctx.fillStyle = FC_CRUST_D; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(Math.cos(0.15 * Math.PI) * 118, -8 + Math.sin(0.15 * Math.PI) * 30); ctx.lineTo(Math.cos(0.15 * Math.PI) * 118, 14); ctx.lineTo(0, 14); ctx.closePath(); ctx.fillStyle = FC_PIE_D; ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** a pumpkin pie slice lying on a small white plate, point to the left; bite 0..1 takes a round bite out of the tip.
+ *  ~260x120 px at s = 1, origin = plate centre. sc = pop */
+export function fcPieSlice(x, y, s = 1, { bite = 0, sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  ell(0, 24, 130, 32, C.ink); ell(0, 20, 122, 26, PLATE_D); ell(0, 16, 114, 22, PLATE);
+  ctx.save();
+  if (bite > 0) { ctx.beginPath(); ctx.rect(-300, -300, 600, 600); ctx.arc(-82, -6, 34 * clamp(bite), 0, TAU, true); ctx.clip(); }
+  ctx.beginPath(); ctx.moveTo(-90, 10); ctx.lineTo(80, -14); ctx.lineTo(84, 18); ctx.lineTo(-90, 22); ctx.closePath(); ctx.fillStyle = FC_PIE_D; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-90, 10); ctx.lineTo(70, -40); ctx.lineTo(84, -14); ctx.closePath(); ctx.fillStyle = FC_PIE; ctx.fill();
+  rr(66, -46, 30, 66, 12); ctx.fillStyle = FC_CRUST_D; ctx.fill(); rr(68, -44, 24, 58, 10); ctx.fillStyle = FC_CRUST; ctx.fill();
+  ctx.restore();
+  ctx.restore();
+}
+
+/** serving bowl (side view, blue): kind 'potato' = a mashed-potato mound with a butter pat; 'empty' = an emptied pasta bowl with
+ *  sauce smears on the rim and one noodle hanging over the edge. ~300x200 px at s = 1, origin = rim centre. sc = pop */
+export function fcBowl(x, y, s = 1, { kind = 'potato', sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  if (kind === 'potato') {
+    ctx.beginPath(); ctx.moveTo(-110, 0); ctx.quadraticCurveTo(-100, -80, -20, -92); ctx.quadraticCurveTo(10, -110, 40, -88); ctx.quadraticCurveTo(110, -70, 110, 0); ctx.closePath(); ctx.fillStyle = FC_MASH_D; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-96, 0); ctx.quadraticCurveTo(-88, -70, -18, -80); ctx.quadraticCurveTo(10, -98, 36, -78); ctx.quadraticCurveTo(96, -62, 96, 0); ctx.closePath(); ctx.fillStyle = FC_MASH; ctx.fill();
+    rr(-6, -100, 34, 20, 5); ctx.fillStyle = C.yellow; ctx.fill();
+  }
+  ell(0, 0, 150, 30, C.ink);
+  ctx.beginPath(); ctx.moveTo(-150, 0); ctx.quadraticCurveTo(-140, 120, 0, 126); ctx.quadraticCurveTo(140, 120, 150, 0); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-142, 0); ctx.quadraticCurveTo(-132, 112, 0, 116); ctx.quadraticCurveTo(132, 112, 142, 0); ctx.closePath(); ctx.fillStyle = FC_BOWL; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(60, 8); ctx.quadraticCurveTo(110, 60, 70, 104); ctx.quadraticCurveTo(130, 80, 142, 0); ctx.closePath(); ctx.fillStyle = FC_BOWL_D; ctx.fill();
+  rr(-60, 120, 120, 16, 8); ctx.fillStyle = C.ink; ctx.fill();
+  if (kind === 'empty') {
+    ell(0, 0, 140, 24, '#E9E2D3'); ell(0, 4, 118, 16, '#DDD3C0');
+    ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(90, -4); ctx.quadraticCurveTo(150, -10, 146, 30); ctx.quadraticCurveTo(140, 60, 160, 78);
+    ctx.lineWidth = 15; ctx.strokeStyle = '#C9A24A'; ctx.stroke(); ctx.lineWidth = 9; ctx.strokeStyle = FC_NOODLE; ctx.stroke();
+  } else {
+    ell(0, 0, 140, 24, FC_MASH_D);
+  }
+  ctx.restore();
+}
+
+/** fork (steel, ink edge), tines pointing along rot (0 = tines up). ~40x220 px at s = 1, origin = the fork's middle */
+export function fcFork(x, y, s = 1, rot = 0) {
+  if (s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineJoin = 'round';
+  const P = () => { ctx.beginPath(); ctx.moveTo(-8, 110); ctx.lineTo(-6, -10); ctx.quadraticCurveTo(-24, -20, -24, -50); ctx.lineTo(-24, -110); ctx.lineTo(-16, -110); ctx.lineTo(-16, -56);
+    ctx.lineTo(-8, -56); ctx.lineTo(-8, -110); ctx.lineTo(0, -110); ctx.lineTo(0, -56); ctx.lineTo(8, -56); ctx.lineTo(8, -110); ctx.lineTo(16, -110); ctx.lineTo(16, -56);
+    ctx.lineTo(24, -110); ctx.lineTo(24, -50); ctx.quadraticCurveTo(24, -20, 6, -10); ctx.lineTo(8, 110); ctx.quadraticCurveTo(0, 118, -8, 110); ctx.closePath(); };
+  P(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = FC_STEEL; ctx.fill();
+  rr(-3, -4, 5, 100, 2); ctx.fillStyle = C.white; ctx.fill();
+  ctx.restore();
+}
+
+/** balance scale (ink graphic) with callback pans: post + base, beam tilting by tilt (rad, + = right side down), two pans that
+ *  stay level; left(x, y) / right(x, y) draw what sits on each pan (y = pan top). ~620x460 px at s = 1, origin = beam pivot */
+export function fcScale(x, y, s = 1, tilt = 0, { left = null, right = null, sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  line([[0, 0], [0, 380]], C.ink, 26); rr(-130, 370, 260, 40, 20); ctx.fillStyle = C.ink; ctx.fill(); rr(-118, 376, 236, 20, 10); ctx.fillStyle = '#4A4A52'; ctx.fill();
+  const L = 280, ends = [-1, 1].map((sd) => [sd * L * Math.cos(tilt), sd * L * Math.sin(tilt)]);
+  for (const [ex, ey] of ends) { line([[ex, ey], [ex - 90, ey + 160]], C.ink, 6); line([[ex, ey], [ex + 90, ey + 160]], C.ink, 6); }
+  line([ends[0], ends[1]], C.ink, 24); circle(0, 0, 26, C.ink); circle(0, 0, 13, C.yellow);
+  ends.forEach(([ex, ey], i) => {
+    ctx.beginPath(); ctx.moveTo(ex - 130, ey + 160); ctx.quadraticCurveTo(ex, ey + 230, ex + 130, ey + 160); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ex - 116, ey + 166); ctx.quadraticCurveTo(ex, ey + 216, ex + 116, ey + 166); ctx.closePath(); ctx.fillStyle = '#E9E2D3'; ctx.fill();
+    const fn = i ? right : left; if (fn) fn(ex, ey + 158);
+  });
+  ctx.restore();
+}
+
+/** a mountain of stacked turkey slices: rows of fcSlice from a wide base at y = base up to a peak h px higher, with a small
+ *  red flag on the summit. w = base width, sc = 0..1 builds it from the bottom up. Origin = base centre */
+export function fcMountain(x, base, h, { w = 900, sc = 1, flag = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  const rows = Math.max(3, Math.round(h / 46)), shown = Math.ceil(rows * clamp(sc));
+  for (let r = 0; r < shown; r++) {
+    const u = r / (rows - 1), y = base - 30 - u * (h - 60), rw = lerp(w, 140, u), n = Math.max(1, Math.round(rw / 120));
+    for (let i = 0; i < n; i++) {
+      const fx = n === 1 ? 0 : lerp(-rw / 2 + 60, rw / 2 - 60, i / (n - 1));
+      fcSlice(x + fx + (rnd(r * 13 + i) - 0.5) * 30, y + (rnd(r * 7 + i * 3) - 0.5) * 10, 0.72, (rnd(r * 5 + i * 11) - 0.5) * 0.5);
+    }
+  }
+  if (shown >= rows) { fcDrumstick(x - w * 0.31 + 40, base - 40, 0.55, { rot: -0.2 }); fcDrumstick(x + w * 0.36, base - 50, 0.5, { rot: 0.15 }); fcDrumstick(x - 20, base - h + 40, 0.42, { rot: -0.1 }); }
+  if (flag > 0 && shown >= rows) {
+    const ty = base - h; ctx.save(); ctx.globalAlpha = clamp(flag);
+    line([[x, ty + 20], [x, ty - 90]], C.ink, 8);
+    const wv = Math.sin(t * 6) * 8;
+    ctx.beginPath(); ctx.moveTo(x + 4, ty - 90); ctx.quadraticCurveTo(x + 40, ty - 84 + wv, x + 74, ty - 70); ctx.lineTo(x + 4, ty - 48); ctx.closePath();
+    ctx.fillStyle = C.red; ctx.fill(); ctx.restore();
+  }
+}
+
+/** detective spotlight overlay: darkens everything (navy, alpha) except a circle at (x, y) of radius r, with a pale yellow
+ *  rim ring. a = amount 0..1. Draw it over the scene, before labels */
+export function fcSpotlight(x, y, r, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = 0.72 * clamp(a);
+  ctx.beginPath(); ctx.rect(-400, -400, W + 800, H + 800); ctx.arc(x, y, r, 0, TAU, true); ctx.fillStyle = C.navy; ctx.fill('evenodd');
+  ctx.globalAlpha = 0.5 * clamp(a); ctx.beginPath(); ctx.arc(x, y, r - 6, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = C.yellow; ctx.stroke();
+  ctx.restore();
+}
+
+/** sleepy tryptophan molecule (cartoon, graphic): a white hexagon ring fused to a pentagon, ink edges, yellow atom dots at the
+ *  corners, a short side chain; a drowsy face in the hexagon (closed-eye arcs, small smile). ~300x200 px at s = 1, origin = hexagon
+ *  centre. t = film time (gentle bob + spin), sc = pop */
+export function fcMolecule(x, y, s = 1, { t = 0, sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y + Math.sin(t * 3) * 8 * s); ctx.rotate(Math.sin(t * 1.7) * 0.08); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const R = 70, hex = [...Array(6)].map((_, i) => [Math.cos(i * Math.PI / 3 + Math.PI / 6) * R, Math.sin(i * Math.PI / 3 + Math.PI / 6) * R]);
+  const a = hex[0], b = hex[5], mx = (a[0] + b[0]) / 2 + 58, pent = [a, [a[0] + 52, a[1] + 18], [mx + 20, 0], [b[0] + 52, b[1] - 18], b];
+  const chain = [pent[2], [mx + 84, -28], [mx + 140, 4]];
+  line(chain, C.ink, 16); line(chain, '#ECE6DA', 6);
+  for (const poly of [pent, hex]) { ctx.beginPath(); poly.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.closePath();
+    ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  for (const [px, py] of [...hex, ...pent.slice(1, 4), chain[1], chain[2]]) { circle(px, py, 15, C.ink); circle(px, py, 10, C.yellow); }
+  for (const ex of [-24, 24]) { ctx.beginPath(); ctx.arc(ex, -6, 12, 0.15 * Math.PI, 0.85 * Math.PI); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(0, 18, 12, 0.2 * Math.PI, 0.8 * Math.PI); ctx.lineWidth = 6; ctx.strokeStyle = C.mouth; ctx.stroke();
+  ctx.restore();
+}
+
+/** x-ray body window: ink-ringed navy lens with a cyan head + torso outline, a pink brain in the head and a pink stomach in the
+ *  belly. full 0..1 = the stomach swells, packed with food bits, on a flat yellow disc; dim 0..1 = the brain goes darker (navy
+ *  wash); blood 0..1 = red arrows stream from the chest down into the stomach and gut; r = lens radius (all contents scale with
+ *  it); tail = [x, y] screen point for a pointer tail (null = none); sc = pop; t = film time */
+export function fcBodyWin(x, y, r, { full = 1, dim = 0, blood = 0, t = 0, sc = 1, tail = null } = {}) {
+  if (sc <= 0) return;
+  if (tail) {
+    const dx = tail[0] - x, dy = tail[1] - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, k = r * 0.36;
+    ctx.save(); ctx.globalAlpha = clamp(sc);
+    ctx.beginPath(); ctx.moveTo(x + ux * r * 0.7 + nx * k, y + uy * r * 0.7 + ny * k); ctx.lineTo(x + ux * r * 0.7 - nx * k, y + uy * r * 0.7 - ny * k);
+    ctx.lineTo(tail[0], tail[1]); ctx.closePath();
+    ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.restore();
+  }
+  const k = r / 150;
+  lens(x, y, r, sc, () => {
+    ctx.save(); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // body outline: head, neck, torso
+    ctx.beginPath(); ctx.arc(0, -86, 40, 0, TAU); ctx.lineWidth = 6; ctx.strokeStyle = C.cyan; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-14, -48); ctx.lineTo(-14, -36); ctx.quadraticCurveTo(-70, -34, -80, -6); ctx.lineTo(-84, 160); ctx.moveTo(14, -48); ctx.lineTo(14, -36);
+    ctx.quadraticCurveTo(70, -34, 80, -6); ctx.lineTo(84, 160); ctx.stroke();
+    // brain + dimmer
+    brain(0, -90, 0.105, { t });
+    const dd = clamp(dim);
+    if (dd > 0) { ctx.save(); ctx.beginPath(); ctx.arc(0, -86, 37, 0, TAU); ctx.clip(); ctx.globalAlpha = 0.75 * dd; ctx.fillStyle = C.xnavy; ctx.fillRect(-40, -130, 80, 90); ctx.restore(); }
+    // stomach (full) + gut coil
+    const F = clamp(full), bob = Math.sin(t * 4) * 0.03 * F;
+    if (F > 0) circle(-4, 44, 48 * (0.8 + 0.2 * F), '#5C5A3A');
+    ctx.beginPath(); ctx.moveTo(-44, 100); ctx.lineTo(40, 100); ctx.quadraticCurveTo(54, 111, 40, 122); ctx.lineTo(-40, 122); ctx.quadraticCurveTo(-54, 133, -40, 144); ctx.lineTo(44, 144);
+    ctx.lineWidth = 13; ctx.strokeStyle = C.pinkDark; ctx.stroke(); ctx.lineWidth = 8; ctx.strokeStyle = C.pink; ctx.stroke();
+    stomach(-2, 42, 0.27 * (1 + 0.1 * F + bob), 0);
+    for (let i = 0; i < Math.round(3 * F); i++) circle(-12 + (i - 1) * 12, 56 + (i % 2) * 6, 4, FC_STUFF_D);
+    // blood arrows streaming down
+    const B = clamp(blood);
+    if (B > 0) {
+      ctx.globalAlpha = B;
+      for (const [ax, phs] of [[-34, 0], [30, 0.5]]) for (let j = 0; j < 2; j++) {
+        const u = ((t * 0.9 + phs + j * 0.5) % 1), yy = lerp(-30, 40, u);
+        flowArrow(ax, yy, 30, Math.PI / 2, Math.sin(u * Math.PI), C.red, 9, C.ink);
+      }
+      circle(0, -24, 7, C.red);
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+  }, C.xnavy);
+}
+
+/** blood-sugar screen (graphic): white monitor with an ink rim on a short stand, "BLOOD SUGAR" title, a grey dashed resting
+ *  line and a red trace that runs flat, spikes up, then crashes below the resting line. p 0..1 draws the trace left to right.
+ *  w x h px, origin = screen centre. Returns { at(u) } = screen point on the trace at u 0..1 */
+export function fcSugarScreen(x, y, w = 620, h = 420, { p = 1, sc = 1 } = {}) {
+  const L = x - w / 2 + 50, R = x + w / 2 - 50, T = y - h / 2 + 100, B = y + h / 2 - 40, base = lerp(T, B, 0.55);
+  const f = (u) => (u < 0.2 ? 0 : u < 0.42 ? Math.sin((u - 0.2) / 0.22 * Math.PI / 2) * 0.95 : u < 0.62 ? lerp(0.95, -0.7, (u - 0.42) / 0.2 * ((u - 0.42) / 0.2) * (3 - 2 * (u - 0.42) / 0.2)) : -0.7 + 0.04 * Math.sin((u - 0.62) * 20));
+  const at = (u) => [lerp(L, R, u), base - f(u) * (base - T) * (f(u) > 0 ? 1 : (B - base) / (base - T))];
+  if (sc <= 0) return { at };
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-x, -y);
+  rr(x - 40, y + h / 2, 80, 50, 0); ctx.fillStyle = C.ink; ctx.fill(); rr(x - 120, y + h / 2 + 40, 240, 26, 13); ctx.fill();
+  rr(x - w / 2 - 12, y - h / 2 - 12, w + 24, h + 24, 40); ctx.fillStyle = C.ink; ctx.fill();
+  rr(x - w / 2, y - h / 2, w, h, 30); ctx.fillStyle = C.white; ctx.fill();
+  ctx.font = '900 40px Inter'; ctx.letterSpacing = '2px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink;
+  ctx.fillText('BLOOD SUGAR', x, y - h / 2 + 52); ctx.letterSpacing = '0px';
+  ctx.save(); ctx.setLineDash([18, 14]); line([[L, base], [R, base]], '#B9B2A5', 6); ctx.restore();
+  const q = clamp(p), N = 80, pts = [];
+  for (let i = 0; i <= N * q; i++) pts.push(at(i / N));
+  if (pts.length > 1) { line(pts, C.ink, 20); line(pts, C.red, 11); const e = pts[pts.length - 1]; circle(e[0], e[1], 16, C.ink); circle(e[0], e[1], 10, C.red); }
+  ctx.restore();
+  return { at };
+}
+
+/** tiny cartoon worm (pink, ink rim) curling up out of a hole; up 0..1 = how far it has come out; t = film time (sway). Origin = the
+ *  hole; ~ 30 x 110 px at s = 1 when fully out. Dot eyes, no mouth */
+export function fcWorm(x, y, s = 1, { up = 1, t = 0 } = {}) {
+  const u = clamp(up); if (u <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  const sw = Math.sin(t * 5) * 10, P = []; const n = 10;
+  for (let i = 0; i <= n; i++) { const v = i / n; P.push([Math.sin(v * 5 + t * 4) * 16 * v + sw * v * v, -v * 100 * u]); }
+  line(P, C.ink, 34); line(P, FC_WORM, 24);
+  for (let i = 2; i < n; i += 2) { const [px, py] = P[i]; line([[px - 9, py], [px + 9, py]], FC_WORM_D, 4); }
+  const [hx, hy] = P[n]; circle(hx, hy, 19, C.ink); circle(hx, hy, 14, FC_WORM);
+  circle(hx - 5, hy - 2, 4, C.ink); circle(hx + 6, hy - 2, 4, C.ink);
+  ctx.restore();
+}
+
+/** x-ray tooth window: ink-ringed navy lens with a single cyan-outlined molar (two roots) and a tiny pink worm peeking out of a
+ *  dark spot on the crown (worm 0..1). r = lens radius, tail = [x, y] pointer tail target, sc = pop, t = film time */
+export function fcToothWin(x, y, r, { worm = 0, t = 0, sc = 1, tail = null } = {}) {
+  if (sc <= 0) return;
+  if (tail) {
+    const dx = tail[0] - x, dy = tail[1] - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, k = r * 0.36;
+    ctx.save(); ctx.globalAlpha = clamp(sc);
+    ctx.beginPath(); ctx.moveTo(x + ux * r * 0.7 + nx * k, y + uy * r * 0.7 + ny * k); ctx.lineTo(x + ux * r * 0.7 - nx * k, y + uy * r * 0.7 - ny * k);
+    ctx.lineTo(tail[0], tail[1]); ctx.closePath();
+    ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.restore();
+  }
+  const k = r / 150;
+  lens(x, y, r, sc, () => {
+    ctx.save(); ctx.scale(k, k); ctx.translate(0, 28); ctx.scale(0.82, 0.82); ctx.lineJoin = 'round';
+    const P = () => { ctx.beginPath(); ctx.moveTo(-70, -20); ctx.quadraticCurveTo(-76, -70, -40, -72); ctx.quadraticCurveTo(-20, -58, 0, -70); ctx.quadraticCurveTo(20, -58, 40, -72);
+      ctx.quadraticCurveTo(76, -70, 70, -20); ctx.quadraticCurveTo(64, 20, 50, 40); ctx.lineTo(40, 110); ctx.quadraticCurveTo(30, 124, 20, 110); ctx.lineTo(8, 50);
+      ctx.lineTo(-8, 50); ctx.lineTo(-20, 110); ctx.quadraticCurveTo(-30, 124, -40, 110); ctx.lineTo(-50, 40); ctx.quadraticCurveTo(-64, 20, -70, -20); ctx.closePath(); };
+    P(); ctx.fillStyle = '#16405E'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.cyan; ctx.stroke();
+    ctx.save(); P(); ctx.clip(); ell(-30, -40, 22, 12, '#2A6A8E', -0.3); ctx.restore();
+    ell(14, -62, 16, 8, C.ink);
+    ctx.restore(); ctx.save(); ctx.scale(k, k); ctx.translate(0, 28); ctx.scale(0.82, 0.82);
+    fcWorm(14, -62, 0.85, { up: worm, t });
+    ctx.restore();
+  }, C.xnavy);
+}
+
+/** tease badge: ink disc, white face, a white tooth with a tiny worm peeking out. r = badge radius, sc = pop, t = film time */
+export function fcWormBadge(x, y, r = 70, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r, C.ink); circle(0, 0, r - 9, C.white);
+  const k = (r - 9) / 150; ctx.scale(k, k); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-70, -10); ctx.quadraticCurveTo(-76, -60, -40, -62); ctx.quadraticCurveTo(-20, -48, 0, -60); ctx.quadraticCurveTo(20, -48, 40, -62);
+  ctx.quadraticCurveTo(76, -60, 70, -10); ctx.quadraticCurveTo(64, 30, 50, 50); ctx.lineTo(40, 112); ctx.quadraticCurveTo(30, 124, 20, 112); ctx.lineTo(8, 60);
+  ctx.lineTo(-8, 60); ctx.lineTo(-20, 112); ctx.quadraticCurveTo(-30, 124, -40, 112); ctx.lineTo(-50, 50); ctx.quadraticCurveTo(-64, 30, -70, -10); ctx.closePath();
+  ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.gumEdge; ctx.stroke();
+  ell(14, -52, 15, 7, C.ink); fcWorm(14, -52, 0.6, { up: 1, t });
+  ctx.restore();
+}
+
+/** innocent halo: flat yellow ring (ink edge) floating at (x, y). rx = half width, a = pop / alpha */
+export function fcHalo(x, y, rx = 90, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(clamp(a, 0, 1.3), clamp(a, 0, 1.3));
+  ctx.beginPath(); ctx.ellipse(0, 0, rx, rx * 0.28, 0, 0, TAU); ctx.lineWidth = 26; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.lineWidth = 14; ctx.strokeStyle = C.yellow; ctx.stroke();
+  ctx.restore();
+}
+
+/** two whistle notes (ink note heads + stems) drifting up and away from (x, y). dir 1 = to the right; t = film time; a = alpha */
+export function fcNotes(x, y, t = 0, a = 1, s = 1, dir = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a);
+  for (let i = 0; i < 2; i++) {
+    const u = ((t * 0.7 + i * 0.5) % 1), nx = x + dir * (20 + u * 120) * s, ny = y - (u * 130 + i * 10) * s, k = s * (0.8 + 0.3 * Math.sin(u * Math.PI));
+    ctx.save(); ctx.globalAlpha = clamp(a) * Math.sin(u * Math.PI); ctx.translate(nx, ny); ctx.scale(k, k);
+    ell(0, 0, 17, 12, C.ink, -0.4); line([[14, -4], [14, -62]], C.ink, 7);
+    if (i === 0) line([[14, -62], [36, -46]], C.ink, 7);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+// ═════════════════════════ END FOOD COMA SET ═════════════════════════
