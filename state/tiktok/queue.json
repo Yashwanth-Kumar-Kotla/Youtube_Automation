@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T09:31:16+00:00",
+  "updated": "2026-12-18T09:47:36+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -169,6 +169,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-16-body-04/2026-12-16-body-04.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-16-body-04/2026-12-16-body-04.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-18-body-01",
+      "title": "What Happens When You Catch the Flu?",
+      "caption": "What Happens When You Catch the Flu? #bodyfiles #flu #immunesystem #humanbody #shorts",
+      "length": 33.6,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-18-body-01/2026-12-18-body-01.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-18-body-01/2026-12-18-body-01.mp4",
       "approved": false
     }
   ]
