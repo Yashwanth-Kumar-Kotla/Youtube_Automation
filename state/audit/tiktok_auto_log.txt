@@ -15,5 +15,6 @@ skip 2026-12-15-body-01: already in the TikTok inbox
 skip 2026-12-16-body-01: already in the TikTok inbox
 skip 2026-12-16-body-02: already in the TikTok inbox
 skip 2026-12-16-body-03: already in the TikTok inbox
-draft sent 2026-12-16-body-04 -> v_inbox_file~v2.7719836684686379022  (What Happens When You Sleep 5 Hours Instead of 8?)
-52 drafts recorded in state/tiktok_drafts.json
+skip 2026-12-16-body-04: already in the TikTok inbox
+draft sent 2026-12-18-body-01 -> v_inbox_file~v2.7720578211403106317  (What Happens When You Catch the Flu?)
+53 drafts recorded in state/tiktok_drafts.json
