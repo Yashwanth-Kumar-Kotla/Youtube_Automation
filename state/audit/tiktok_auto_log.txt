@@ -16,5 +16,6 @@ skip 2026-12-16-body-01: already in the TikTok inbox
 skip 2026-12-16-body-02: already in the TikTok inbox
 skip 2026-12-16-body-03: already in the TikTok inbox
 skip 2026-12-16-body-04: already in the TikTok inbox
-draft sent 2026-12-18-body-01 -> v_inbox_file~v2.7720578211403106317  (What Happens When You Catch the Flu?)
-53 drafts recorded in state/tiktok_drafts.json
+skip 2026-12-18-body-01: already in the TikTok inbox
+draft sent 2026-12-18-body-02 -> v_inbox_file~v2.7720582197446658061  (What Happens in a Food Coma? (Blame the Turkey?))
+54 drafts recorded in state/tiktok_drafts.json
