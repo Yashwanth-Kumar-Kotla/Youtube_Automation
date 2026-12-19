@@ -18,5 +18,6 @@ skip 2026-12-16-body-03: already in the TikTok inbox
 skip 2026-12-16-body-04: already in the TikTok inbox
 skip 2026-12-18-body-01: already in the TikTok inbox
 skip 2026-12-18-body-02: already in the TikTok inbox
-draft sent 2026-12-19-body-01 -> v_inbox_file~v2.7720953081189550093  (What Causes a Toothache? (Is It a Worm?))
-55 drafts recorded in state/tiktok_drafts.json
+skip 2026-12-19-body-01: already in the TikTok inbox
+draft sent 2026-12-19-body-02 -> v_inbox_file~v2.7720956761921931277  (What Happens If You Plank Every Day?)
+56 drafts recorded in state/tiktok_drafts.json
