@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T10:01:31+00:00",
+  "updated": "2026-12-19T10:15:57+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -199,6 +199,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-19-body-01/2026-12-19-body-01.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-19-body-01/2026-12-19-body-01.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-19-body-02",
+      "title": "What Happens If You Plank Every Day?",
+      "caption": "What Happens If You Plank Every Day? #bodyfiles #plank #core #humanbody #shorts",
+      "length": 34.4,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-19-body-02/2026-12-19-body-02.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-19-body-02/2026-12-19-body-02.mp4",
       "approved": false
     }
   ]
