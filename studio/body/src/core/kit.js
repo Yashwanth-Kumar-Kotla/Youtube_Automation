@@ -16364,3 +16364,319 @@ export function fcNotes(x, y, t = 0, a = 1, s = 1, dir = 1) {
   ctx.restore();
 }
 // ═════════════════════════ END FOOD COMA SET ═════════════════════════
+
+// ═════════════════════════ TOOTHACHE SET (2026-12-19-body-1 "what happens when you get a toothache?", prefix tk) ═════════════════════════
+// The ice-cream zap: a chocolate ice-cream bar (with a bite), a layered molar cutaway (white enamel shell, cream dentin, pink pulp
+// with yellow nerve lines, a dark hole + decay channel, a red zap line from the pulp), its x-ray window, a full-frame layer slab
+// (enamel / dentin / pulp, acid pit), the tooth-surface macro (plaque film), yellow acid blobs, a white poof, an abstract clay
+// tablet, the tooth worm with a tiny straw, a one-side cheek puff, the planking hero (side view), a corset x-ray window, the
+// plank tease badge and the empty ice-cream wrapper with the tiny straw (rewatch detail).
+const TK_CHOC = '#6B3E26', TK_CHOC_D = '#55301D', TK_CHOC_L = '#8A5636', TK_CREAM = '#FFF4DA', TK_STICK = '#E3B877', TK_STICK_D = '#C99A5B',
+  TK_DENT = '#F1DDB0', TK_DENT_D = '#E0C48E', TK_CAV = '#4A3426', TK_CAV_L = '#8A6A4A', TK_MOUTH = '#7A2E3B', TK_MOUTH_D = '#66232F',
+  TK_PLAQUE = '#EADF9A', TK_ACID_D = '#E0B000', TK_CLAY = '#C99A6B', TK_CLAY_D = '#A97A4E', TK_CLAY_L = '#DDB78C', TK_FOIL = '#9DCBE0', TK_FOIL_D = '#7FB0CC';
+
+/** chocolate ice-cream bar on a wooden stick. Origin = the grip on the stick; the bar runs up (-y) ~330 px at s = 1 (body 140x260).
+ *  rot turns it round the grip. bite 0..1 takes two round bites out of the top-right corner (cream shows at the bite edge). sc = pop */
+export function tkIceBar(x, y, s = 1, { rot = 0, bite = 0, sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc);
+  rr(-17, -80, 34, 120, 15); ctx.fillStyle = TK_STICK_D; ctx.fill(); rr(-17, -80, 24, 120, [15, 0, 0, 15]); ctx.fillStyle = TK_STICK; ctx.fill();
+  const body = () => rr(-72, -330, 144, 262, 48);
+  const b = clamp(bite), bites = [[24, -340, 50 * b], [-30, -344, 40 * b]];
+  ctx.save(); body(); ctx.clip();
+  if (b > 0) { ctx.beginPath(); ctx.rect(-200, -400, 400, 400); for (const [bx, by, r] of bites) { ctx.moveTo(bx + r, by); ctx.arc(bx, by, r, 0, TAU); } ctx.clip('evenodd'); }
+  ctx.fillStyle = TK_CHOC; ctx.fillRect(-80, -340, 160, 280);
+  ctx.fillStyle = TK_CHOC_D; ctx.fillRect(36, -340, 50, 280);
+  ell(-38, -250, 14, 50, TK_CHOC_L, 0.05); ell(-40, -160, 8, 18, TK_CHOC_L);
+  if (b > 0) for (const [bx, by, r] of bites) circle(bx, by, r + 15, TK_CREAM);
+  ctx.restore(); ctx.restore();
+}
+
+/** tiny bendy straw (white with pink stripes, ink edge) from (x0, y0) to (x1, y1), w = width px */
+export function tkStraw(x0, y0, x1, y1, w = 14) {
+  const L = Math.hypot(x1 - x0, y1 - y0); if (L < 1) return;
+  ctx.save(); ctx.translate(x0, y0); ctx.rotate(Math.atan2(y1 - y0, x1 - x0));
+  rr(-w * 0.2, -w / 2 - 4, L + w * 0.4, w + 8, w / 2 + 4); ctx.fillStyle = C.ink; ctx.fill();
+  rr(0, -w / 2, L, w, w / 2); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(0, -w / 2, L, w, w / 2); ctx.clip(); ctx.fillStyle = C.pink;
+  for (let k = w * 0.6; k < L; k += w * 1.8) { ctx.beginPath(); ctx.moveTo(k, -w); ctx.lineTo(k + w * 0.7, -w); ctx.lineTo(k + w * 0.2, w); ctx.lineTo(k - w * 0.5, w); ctx.closePath(); ctx.fill(); }
+  ctx.restore(); ctx.restore();
+}
+
+/** local points of tkMolar (molar coords, crown centre = origin) for tags / rings */
+export const TK_PT = { hole: [8, -116], pulp: [0, -24], enamelL: [-100, -96], enamelR: [100, -96], crownTop: [-60, -140], root: [-52, 130] };
+
+/** layered molar cutaway (toothPath shape: crown top ≈ -150, gum line ≈ +30, root tips ≈ +165 at s = 1, ~230 px wide).
+ *  White enamel shell on the crown, cream dentin, pink pulp chamber + root canals with yellow nerve lines.
+ *  o = { hole 0..1 (dark hole in the central groove), decay 0..1 (dark channel from the hole down toward the pulp; 1 = right
+ *  above the pulp), nerve 0..1 (nerve lines flare: thicker, yellow halo), zap 0..1 (red jagged zap line from the PULP up and out
+ *  of the crown, flickers with t), enamelHi 0..1 (yellow ring round the enamel shell), plaque 0..1 (pale yellow film on the
+ *  crown top), gum (pink gum/bone block round the roots), outline colour (cyan on x-ray navy), zapShort (zap stops at the crown
+ *  top instead of leaving the tooth: big close-ups with pills above), t, sc } */
+export function tkMolar(x, y, s = 1, { hole = 0, decay = 0, nerve = 0, zap = 0, zapShort = false, enamelHi = 0, plaque = 0, gum = true, outline = C.cyan, t = 0, sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (gum) {
+    ctx.beginPath(); ctx.moveTo(-260, 60); ctx.quadraticCurveTo(-180, 4, -112, 22); ctx.lineTo(112, 22); ctx.quadraticCurveTo(180, 4, 260, 60);
+    ctx.lineTo(260, 260); ctx.lineTo(-260, 260); ctx.closePath(); ctx.fillStyle = C.pinkDark; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-260, 72); ctx.quadraticCurveTo(-180, 18, -112, 34); ctx.lineTo(112, 34); ctx.quadraticCurveTo(180, 18, 260, 72);
+    ctx.lineTo(260, 250); ctx.lineTo(-260, 250); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();
+  }
+  if (enamelHi > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(enamelHi); ctx.beginPath(); ctx.rect(-300, -300, 600, 336); ctx.clip();
+    toothPath(); ctx.lineWidth = 44; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 30; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore();
+  }
+  toothPath(); ctx.fillStyle = TK_DENT; ctx.fill();
+  ctx.save(); toothPath(); ctx.clip();
+  // enamel shell (crown only): outer shape minus a shrunken inner copy, cut off at the gum line
+  ctx.save(); ctx.beginPath(); ctx.moveTo(-200, 40); ctx.quadraticCurveTo(0, 20, 200, 40); ctx.lineTo(200, -300); ctx.lineTo(-200, -300); ctx.closePath(); ctx.clip();
+  ctx.fillStyle = C.white; ctx.fillRect(-200, -300, 400, 400);
+  ctx.save(); ctx.translate(0, 26); ctx.scale(0.74, 0.76); toothPath(); ctx.restore(); ctx.fillStyle = TK_DENT; ctx.fill();
+  ctx.restore();
+  for (const [px, py, l] of [[-60, -50, 30], [60, -50, 30], [-74, 10, 26], [74, 10, 26], [-40, 60, 24], [40, 60, 24]]) line([[px, py], [px + (px > 0 ? 6 : -6), py + l]], TK_DENT_D, 5);
+  // pulp: chamber + canals, yellow nerve lines
+  for (const [w, col] of [[30, C.pinkDark], [18, C.pink]]) { ctx.strokeStyle = col; ctx.lineWidth = w; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 26, -10); ctx.quadraticCurveTo(sd * 52, 60, sd * 50, 150); ctx.stroke(); } }
+  ell(0, -24, 58, 44, C.pinkDark); ell(0, -24, 48, 35, C.pink);
+  const nv = clamp(nerve), NL = [];
+  for (const sd of [-1, 1]) NL.push([[sd * 50, 160], [sd * 51, 90], [sd * 40, 20], [sd * 22, -16], [sd * 6, -30]]);
+  NL.push([[-22, -16], [-30, -44]], [[22, -16], [30, -44]], [[0, -30], [0, -52]]);
+  if (nv > 0) { ctx.save(); ctx.globalAlpha = 0.55 * nv; for (const P of NL) line(P, C.yellow, 5 + 16 * nv); ctx.restore(); }
+  for (const P of NL) line(P, nv > 0.5 ? C.white : C.yellow, 4 + 3 * nv);
+  // plaque film on the crown top
+  if (plaque > 0) { ctx.save(); ctx.globalAlpha = clamp(plaque); for (let k = 0; k < 9; k++) { const px = -100 + k * 25; circle(px, -132 + Math.abs(px) * 0.1 - (Math.abs(px) < 30 ? -14 : 0), 16 + 4 * rnd(k + 3), TK_PLAQUE); } ctx.restore(); }
+  // hole + decay channel (from the groove toward the pulp roof at -68)
+  const h = clamp(hole), dc = clamp(decay);
+  if (h > 0 || dc > 0) {
+    const [hx, hy] = TK_PT.hole, bot = lerp(hy + 22, -76, dc), hw = 22 * Math.max(h, dc > 0 ? 1 : 0);
+    if (dc > 0) {
+      ctx.beginPath(); ctx.moveTo(hx - hw - 4, hy - 10); ctx.quadraticCurveTo(hx - hw * 1.1, (hy + bot) / 2, hx - 6, bot); ctx.quadraticCurveTo(hx, bot + 10, hx + 6, bot);
+      ctx.quadraticCurveTo(hx + hw * 1.1, (hy + bot) / 2, hx + hw + 4, hy - 10); ctx.closePath(); ctx.fillStyle = TK_CAV_L; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(hx - hw + 2, hy - 10); ctx.quadraticCurveTo(hx - hw * 0.8, (hy + bot) / 2, hx - 3, bot - 6); ctx.quadraticCurveTo(hx, bot + 2, hx + 3, bot - 6);
+      ctx.quadraticCurveTo(hx + hw * 0.8, (hy + bot) / 2, hx + hw - 2, hy - 10); ctx.closePath(); ctx.fillStyle = TK_CAV; ctx.fill();
+    }
+    ell(hx, hy, 24 * Math.max(h, dc > 0 ? 1 : 0), 13 * Math.max(h, dc > 0 ? 1 : 0), TK_CAV);
+  }
+  ctx.restore();
+  toothPath(); ctx.lineWidth = 8; ctx.strokeStyle = outline; ctx.stroke();
+  // zap: from the pulp up through the crown and out (the pain starts at the core)
+  if (zap > 0) {
+    const z = clamp(zap), j = (i) => Math.sin(t * 37 + i * 2.3) * 7;
+    const P = [[0, -30], [-16 + j(1), -62], [14 + j(2), -92], [-6 + j(3), -126], [30 + j(4), -160], [16 + j(5), -196], [52 + j(6), -228]].slice(0, zapShort ? 5 : 7);
+    if (zapShort) P[4] = [26 + j(4), -146];
+    const n = Math.max(2, Math.round(P.length * Math.min(1, z * 1.4)));
+    ctx.save(); ctx.globalAlpha = Math.min(1, z * 1.5); line(P.slice(0, n), C.ink, 20); line(P.slice(0, n), C.red, 10); circle(0, -30, 13, C.ink); circle(0, -30, 8, C.red); ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** x-ray window with tkMolar inside (ink ring, navy). r = lens radius; tail = [x, y] pointer tail target; o = tkMolar options + sc.
+ *  The molar is drawn at r / 175 scale, crown centre a little above the lens centre */
+export function tkMolarWin(x, y, r, o = {}) {
+  const sc = o.sc ?? 1; if (sc <= 0) return;
+  if (o.tail) {
+    const tail = o.tail, dx = tail[0] - x, dy = tail[1] - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, k = r * 0.34;
+    ctx.save(); ctx.globalAlpha = clamp(sc);
+    ctx.beginPath(); ctx.moveTo(x + ux * r * 0.7 + nx * k, y + uy * r * 0.7 + ny * k); ctx.lineTo(x + ux * r * 0.7 - nx * k, y + uy * r * 0.7 - ny * k);
+    ctx.lineTo(tail[0], tail[1]); ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.restore();
+  }
+  lens(x, y, r, sc, () => { tkMolar(0, r * 0.02, r / 175 * 0.92, { ...o, sc: 1 }); }, C.xnavy);
+}
+
+/** full-frame cutaway slab of the tooth layers (seen side-on, like a wall cut open): dark mouth space above y = top, then the white
+ *  enamel band (en px, faint rods), cream dentin (den px, tubules), pink pulp below with a yellow nerve. pit 0..1.4 = an acid pit
+ *  dug down from the surface at pitX (1 = right through the enamel), pitW = half width; enamelHi 0..1 yellow frame round the enamel;
+ *  nerve 0..1 nerve flare; t = film time */
+export function tkLayers(t = 0, { top = 560, en = 300, den = 330, pit = 0, pitX = 540, pitW = 110, enamelHi = 0, nerve = 0 } = {}) {
+  fillAll(TK_MOUTH);
+  for (let i = 0; i < 5; i++) circle(rnd(i + 11) * W, 120 + rnd(i + 21) * (top - 200), 60 + rnd(i + 31) * 70, TK_MOUTH_D);
+  const y1 = top + en, y2 = y1 + den;
+  ctx.fillStyle = C.white; ctx.fillRect(-300, top, W + 600, en);
+  for (let x = -280; x < W + 300; x += 46) line([[x, top + 30], [x + 8, y1 - 24]], '#ECF2F4', 10);
+  ctx.fillStyle = TK_DENT; ctx.fillRect(-300, y1, W + 600, den);
+  for (let x = -260; x < W + 300; x += 70) { ctx.beginPath(); for (let k = 0; k <= 8; k++) { const yy = y1 + 30 + k * (den - 60) / 8, xx = x + Math.sin(k * 0.9 + x) * 8; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.strokeStyle = TK_DENT_D; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.stroke(); }
+  ctx.fillStyle = C.pink; ctx.fillRect(-300, y2, W + 600, H + 300);
+  ctx.beginPath(); for (let x = -300; x <= W + 300; x += 30) { const yy = y2 + Math.sin(x * 0.02) * 8; x === -300 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); } ctx.strokeStyle = C.pinkDark; ctx.lineWidth = 14; ctx.stroke();
+  const nv = clamp(nerve), NY = y2 + 110, NP = []; for (let x = -300; x <= W + 300; x += 30) NP.push([x, NY + Math.sin(x * 0.012 + 1) * 26]);
+  const BR = [[200, -1], [470, 1], [760, -1], [960, 1]].map(([bx, d]) => { const by = NY + Math.sin(bx * 0.012 + 1) * 26; return [[bx, by], [bx + 30 * d, by - 50], [bx + 10 * d, by - 80]]; });
+  if (nv > 0) { ctx.save(); ctx.globalAlpha = 0.5 * nv; line(NP, C.yellow, 12 + 26 * nv); for (const P of BR) line(P, C.yellow, 8 + 18 * nv); ctx.restore(); }
+  line(NP, C.yellow, 10 + 4 * nv); for (const P of BR) line(P, C.yellow, 7 + 3 * nv);
+  ctx.fillStyle = '#DDE7EA'; ctx.fillRect(-300, top, W + 600, 12);
+  const p = clamp(pit, 0, 1.6);
+  if (p > 0) {
+    const d = p * en, w = pitW * Math.min(1, 0.45 + p);
+    const shape = (k, dd) => { ctx.beginPath(); ctx.moveTo(pitX - w * k - 20, top - 2); ctx.bezierCurveTo(pitX - w * k, top + dd * 0.4, pitX - w * k * 0.6, top + dd, pitX, top + dd); ctx.bezierCurveTo(pitX + w * k * 0.6, top + dd, pitX + w * k, top + dd * 0.4, pitX + w * k + 20, top - 2); ctx.closePath(); };
+    shape(1, d + 14); ctx.fillStyle = TK_CAV_L; ctx.fill(); shape(0.84, d); ctx.fillStyle = TK_CAV; ctx.fill();
+  }
+  if (enamelHi > 0) { ctx.save(); ctx.globalAlpha = clamp(enamelHi); ctx.strokeStyle = C.ink; ctx.lineWidth = 26; ctx.strokeRect(-40, top + 10, W + 80, en - 20); ctx.strokeStyle = C.yellow; ctx.lineWidth = 14; ctx.strokeRect(-40, top + 10, W + 80, en - 20); ctx.restore(); }
+}
+
+/** yellow acid blob cluster (flat, darker yellow edge, two little bubbles). r = size, t = film time (wobble), a = pop/alpha */
+export function tkAcid(x, y, r, t = 0, a = 1) {
+  if (a <= 0 || r <= 0) return;
+  const w = Math.sin(t * 6 + x * 0.03) * 0.06;
+  ctx.save(); ctx.translate(x, y); ctx.scale(clamp(a, 0, 1.3) * (1 + w), clamp(a, 0, 1.3) * (1 - w));
+  const B = [[0, 0, 1], [-0.75, 0.2, 0.62], [0.72, 0.18, 0.6]];
+  for (const [px, py, k] of B) circle(px * r, py * r, k * r + 6, TK_ACID_D);
+  for (const [px, py, k] of B) circle(px * r, py * r, k * r, C.yellow);
+  ell(-r * 0.3, -r * 0.4, r * 0.28, r * 0.13, '#FFF1A8', -0.4);
+  for (let i = 0; i < 2; i++) { const u = (t * 0.9 + i * 0.5) % 1; ctx.globalAlpha = Math.sin(u * Math.PI); circle((i ? 0.5 : -0.4) * r, -r - u * r * 1.2, r * 0.16, C.yellow); }
+  ctx.restore();
+}
+
+/** white poof cloud (something vanishing). p 0..1 = progress (grows, then fades), r = size */
+export function tkPoof(x, y, r, p = 0) {
+  if (p <= 0 || p >= 1) return;
+  const g = eoTk(p), a = 1 - Math.max(0, (p - 0.45) / 0.55);
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
+  for (let k = 0; k < 7; k++) { const an = k / 7 * TAU, d = r * 0.55 * g; circle(Math.cos(an) * d, Math.sin(an) * d * 0.8, r * (0.34 + 0.12 * rnd(k + 5)) * (0.5 + 0.5 * g) + 6, C.gumEdge); }
+  for (let k = 0; k < 7; k++) { const an = k / 7 * TAU, d = r * 0.55 * g; circle(Math.cos(an) * d, Math.sin(an) * d * 0.8, r * (0.34 + 0.12 * rnd(k + 5)) * (0.5 + 0.5 * g), C.white); }
+  ctx.restore();
+}
+const eoTk = (u) => 1 - Math.pow(1 - clamp(u), 3);
+
+/** tooth-surface macro (full frame): dark mouth space above, the big white enamel surface of one tooth (top edge a gentle dome
+ *  peaking at y = surf), pink gum strip low in the frame; plaque 0..1 = pale yellow bumpy film along the surface. Returns
+ *  surfAt(x) = the surface y at x (where things sit) */
+export function tkSurface(t = 0, { surf = 800, plaque = 0, gumY = 1240 } = {}) {
+  fillAll(TK_MOUTH);
+  for (let i = 0; i < 5; i++) circle(rnd(i + 41) * W, 150 + rnd(i + 51) * (surf - 300), 60 + rnd(i + 61) * 80, TK_MOUTH_D);
+  const sAt = (x) => surf + Math.pow((x - 540) / 540, 2) * 90;
+  ctx.beginPath(); ctx.moveTo(-300, sAt(-300)); for (let x = -300; x <= W + 300; x += 30) ctx.lineTo(x, sAt(x)); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath();
+  ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.fillStyle = '#ECF2F4'; ctx.fillRect(760, surf - 100, 600, H); ell(260, surf + 110, 170, 26, '#F4F8FA', -0.05);
+  ctx.fillStyle = C.pink; ctx.fillRect(-300, gumY, W + 600, H); ctx.fillStyle = C.pinkDark; ctx.fillRect(-300, gumY, W + 600, 14); ctx.restore();
+  if (plaque > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(plaque);
+    for (let x = -280; x <= W + 280; x += 34) circle(x, sAt(x) + 4, 26 + 8 * rnd(x * 0.1), TK_PLAQUE);
+    ctx.fillStyle = TK_PLAQUE; ctx.beginPath(); ctx.moveTo(-300, sAt(-300)); for (let x = -300; x <= W + 300; x += 30) ctx.lineTo(x, sAt(x)); for (let x = W + 300; x >= -300; x -= 30) ctx.lineTo(x, sAt(x) + 26); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+  return sAt;
+}
+
+/** clay tablet (abstract marks only: rows of dots, dashes and zigzags; no real script). ~520x640 px at s = 1, origin = centre,
+ *  slight tilt rot. Has a dark little hole at the HOLE point (the worm's way out). shake 0..1 jiggles it. Returns the hole [x, y] */
+export function tkTablet(x, y, s = 1, { rot = -0.04, shake = 0, t = 0 } = {}) {
+  const j = shake > 0 ? Math.sin(t * 60) * 6 * clamp(shake) : 0, HOLE = [70, 120];
+  ctx.save(); ctx.translate(x + j, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rr(-260, -320, 520, 640, 70); ctx.fillStyle = TK_CLAY_D; ctx.fill();
+  rr(-260, -320, 500, 622, 70); ctx.fillStyle = TK_CLAY; ctx.fill();
+  ell(-170, -250, 60, 18, TK_CLAY_L, -0.3);
+  for (let row = 0; row < 8; row++) {
+    const ry = -230 + row * 64; if (Math.abs(ry - HOLE[1]) < 40) { for (let k = 0; k < 4; k++) circle(-200 + k * 52, ry, 9, TK_CLAY_D); continue; }
+    let px = -205;
+    for (let k = 0; px < 190; k++) {
+      const kind = Math.floor(rnd(row * 13 + k) * 3);
+      if (kind === 0) { for (let d = 0; d < 3; d++) circle(px + d * 22, ry, 8, TK_CLAY_D); px += 86; }
+      else if (kind === 1) { line([[px, ry], [px + 50, ry]], TK_CLAY_D, 12); px += 74; }
+      else { line([[px, ry + 10], [px + 14, ry - 10], [px + 28, ry + 10], [px + 42, ry - 10], [px + 56, ry + 10]], TK_CLAY_D, 9); px += 80; }
+    }
+  }
+  line([[150, -320], [120, -250], [146, -200]], TK_CLAY_D, 8);
+  ell(HOLE[0], HOLE[1], 40, 20, TK_CLAY_D); ell(HOLE[0], HOLE[1] + 3, 30, 13, '#3A2A1E');
+  ctx.restore();
+  const c = Math.cos(rot), sn = Math.sin(rot);
+  return [x + j + (HOLE[0] * c - HOLE[1] * sn) * s, y + (HOLE[0] * sn + HOLE[1] * c) * s];
+}
+
+/** fcWorm + a tiny straw held at its head, aimed along ang (rad) with length len*straw px (screen). Returns the straw tip */
+export function tkStrawWorm(x, y, s = 1, { up = 1, t = 0, straw = 1, len = 140, ang = 0 } = {}) {
+  fcWorm(x, y, s, { up, t });
+  const u = clamp(up), sw = Math.sin(t * 5) * 10, hx = x + (Math.sin(5 + t * 4) * 16 + sw) * s, hy = y - 100 * u * s;
+  if (straw <= 0 || u <= 0) return [hx, hy];
+  const L = len * clamp(straw), x0 = hx + Math.cos(ang) * 12 * s, y0 = hy + Math.sin(ang) * 12 * s, tip = [x0 + Math.cos(ang) * L, y0 + Math.sin(ang) * L];
+  tkStraw(x0, y0, tip[0], tip[1], 9 * s);
+  return tip;
+}
+
+/** one puffed cheek on the hero (food packed on that side). (x, y) = the cheek point on screen, r = size, puff 0..1, chew 0..1 bob */
+export function tkCheek(x, y, r, puff = 1, chew = 0) {
+  if (puff <= 0) return;
+  const k = clamp(puff), ry = r * (0.9 + 0.08 * chew);
+  ell(x, y, r * k, ry * k, C.skin);
+  ctx.save(); ctx.globalAlpha = 0.3; ell(x, y + ry * 0.25 * k, r * 0.55 * k, r * 0.3 * k, C.pink); ctx.restore();
+  ell(x - r * 0.2, y - r * 0.4 * k, r * 0.3 * k, r * 0.14 * k, '#F2CDB5', -0.4);
+}
+
+/** the hero in a forearm plank, side view facing left, head turned to camera. (x, floor) = his elbow on the floor; s = scale
+ *  (~1120 px long at s = 1: hands at x - 150, toes at x + 960). face = heroHead options. Returns { waist: [x, y], head: [x, y] } */
+export function tkPlankHero(x, floor, s = 1, { face = {}, t = 0, shake = 0 } = {}) {
+  const j = Math.sin(t * 40) * 2 * shake;
+  ctx.save(); ctx.translate(x, floor + j); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const SH = [0, -250], HIP = [470, -228], TOE = [960, -26];
+  // far arm (shade), legs, feet
+  line([[SH[0] + 30, SH[1]], [30, -30], [-120, -24]], C.skinShade, 48);
+  line([HIP, TOE], C.pantsShade, 104); line([[HIP[0], HIP[1] - 8], [TOE[0], TOE[1] - 6]], C.pants, 86);
+  ell(TOE[0] + 30, -22, 40, 22, '#5A4030');
+  // torso (shirt) as a thick rounded bar from shoulder to hip
+  line([SH, HIP], C.shirtShade, 190); line([[SH[0] + 6, SH[1] - 12], [HIP[0], HIP[1] - 14]], C.shirt, 160);
+  ctx.restore();
+  const hx = x + (SH[0] - 70) * s, hy = floor + (SH[1] - 120) * s + j;
+  heroHead(hx, hy, s * 0.95, face);
+  ctx.save(); ctx.translate(x, floor + j); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // near arm: upper arm down to the elbow, forearm along the floor, fist
+  line([[SH[0] + 10, SH[1] + 50], [0, -34], [-140, -30]], C.skin, 50);
+  line([[SH[0] + 12, SH[1] - 6], [SH[0] + 8, SH[1] + 70]], C.shirt, 78);
+  ell(-150, -32, 36, 28, C.skin); ell(-160, -46, 14, 9, '#F2CDB5');
+  ctx.restore();
+  return { waist: [x + 300 * s, floor + (-236 + 10) * s + j], head: [hx, hy] };
+}
+
+/** x-ray window on the belly: navy lens, cyan torso outline (front view), a pink muscle band wrapped round the waist like a corset
+ *  (fibre lines + white criss-cross laces). glow 0..1 = yellow ring round the band (it "tightens" a little). tail = [x, y] target */
+export function tkCorsetWin(x, y, r, { glow = 0, t = 0, sc = 1, tail = null } = {}) {
+  if (sc <= 0) return;
+  if (tail) {
+    const dx = tail[0] - x, dy = tail[1] - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, k = r * 0.34;
+    ctx.save(); ctx.globalAlpha = clamp(sc);
+    ctx.beginPath(); ctx.moveTo(x + ux * r * 0.7 + nx * k, y + uy * r * 0.7 + ny * k); ctx.lineTo(x + ux * r * 0.7 - nx * k, y + uy * r * 0.7 - ny * k);
+    ctx.lineTo(tail[0], tail[1]); ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.restore();
+  }
+  const k = r / 160, g = clamp(glow), sq = 1 - 0.05 * g;
+  lens(x, y, r, sc, () => {
+    ctx.save(); ctx.scale(k, k); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-120, -200); ctx.quadraticCurveTo(-130, -120, -96, -40); ctx.quadraticCurveTo(-80, 20, -104, 90); ctx.lineTo(-110, 220);
+    ctx.moveTo(120, -200); ctx.quadraticCurveTo(130, -120, 96, -40); ctx.quadraticCurveTo(80, 20, 104, 90); ctx.lineTo(110, 220);
+    ctx.strokeStyle = C.cyan; ctx.lineWidth = 9; ctx.stroke();
+    for (const ry of [-150, -112]) { ctx.beginPath(); ctx.moveTo(-96, ry); ctx.quadraticCurveTo(0, ry - 26, 96, ry); ctx.strokeStyle = C.cyan; ctx.lineWidth = 7; ctx.stroke(); }
+    ctx.save(); ctx.scale(sq, 1);
+    const band = () => { ctx.beginPath(); ctx.moveTo(-104, -40); ctx.quadraticCurveTo(0, -60, 104, -40); ctx.lineTo(112, 96); ctx.quadraticCurveTo(0, 116, -112, 96); ctx.closePath(); };
+    if (g > 0) { ctx.save(); ctx.globalAlpha = g; band(); ctx.lineWidth = 30; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 16; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore(); }
+    band(); ctx.fillStyle = C.pinkDark; ctx.fill();
+    ctx.save(); band(); ctx.clip(); ctx.fillStyle = C.pink; ctx.fillRect(-120, -60, 240, 140);
+    for (let yy = -36; yy < 110; yy += 22) { ctx.beginPath(); ctx.moveTo(-120, yy); ctx.quadraticCurveTo(0, yy - 20, 120, yy); ctx.strokeStyle = C.pinkLight; ctx.lineWidth = 5; ctx.stroke(); }
+    ctx.restore();
+    for (let i = 0; i < 4; i++) { const yy = -30 + i * 32; line([[-16, yy], [16, yy + 28]], C.white, 6); line([[16, yy], [-16, yy + 28]], C.white, 6); }
+    ctx.restore();
+    ctx.restore();
+  }, C.xnavy);
+}
+
+/** next-episode tease badge: ink disc, white face, a tiny planking figure with a pink corset band at the waist. pulse 0..1 = band flash */
+export function tkPlankBadge(x, y, r = 70, sc = 1, pulse = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, r, C.ink); circle(0, 0, r - 9, C.white);
+  const k = (r - 9) / 70; ctx.scale(k, k);
+  line([[-28, 22], [-46, 22]], C.skin, 10);
+  line([[-24, -2], [-24, 22], [-44, 22]], C.skin, 11);
+  line([[-22, -4], [26, 0]], C.shirt, 26);
+  line([[26, 0], [56, 20]], C.pants, 16);
+  circle(-40, -18, 16, C.skin); ell(-40, -27, 16, 9, C.hair);
+  ctx.save(); ctx.translate(6, -2); const p = 1 + 0.25 * clamp(pulse); ctx.scale(p, p); rr(-8, -15, 16, 30, 5); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(-5, -13, 10, 26, 4); ctx.fillStyle = C.pink; ctx.fill(); ctx.restore();
+  ctx.restore();
+}
+
+/** the opened ice-cream wrapper lying flat (pale blue foil, crimped ends, white stripe); bar = lay a bitten tkIceBar on it;
+ *  straw = the tiny straw lying in it (the worm's straw: rewatch detail). ~320x110 px at s = 1, origin = centre */
+export function tkWrapper(x, y, s = 1, { bar = true, straw = true } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  ell(0, 46, 170, 16, 'rgba(0,0,0,0.12)');
+  ctx.beginPath(); ctx.moveTo(-150, -30); for (let k = 0; k <= 6; k++) ctx.lineTo(-150 - (k % 2 ? 18 : 0), -30 + k * 12); ctx.lineTo(150, 42);
+  for (let k = 6; k >= 0; k--) ctx.lineTo(150 + (k % 2 ? 18 : 0), -30 + k * 12); ctx.closePath(); ctx.fillStyle = TK_FOIL_D; ctx.fill();
+  rr(-146, -36, 292, 70, 14); ctx.fillStyle = TK_FOIL; ctx.fill(); rr(-146, -10, 292, 16, 4); ctx.fillStyle = C.white; ctx.fill();
+  if (bar) tkIceBar(-120, -4, 0.42, { rot: Math.PI / 2 - 0.08, bite: 1 });
+  if (straw) tkStraw(30, 22, 120, -6, 9);
+  ctx.restore();
+}
+// ═════════════════════════ END TOOTHACHE SET ═════════════════════════

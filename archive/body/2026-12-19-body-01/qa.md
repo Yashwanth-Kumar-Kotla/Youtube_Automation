@@ -1,0 +1,5 @@
+PASS
+QA body / 2026-12-19-body-1 "What happens when you get a toothache?" (tooth worm, 34.42 s, loop, 16 shots), round 1
+Hook: hero mid-bite into an ice-cream bar, wincing, zap, x-ray molar bubble; caption from 0.35 s. Facts: plaque bacteria + sugar → acid attacks enamel, early decay silent, pain when decay nears the pulp nerves (NIDCR, Cleveland Clinic Cavities / Tooth Pulp); hardest substance, can't grow back (Cleveland Clinic Tooth Enamel); Babylonian tooth-worm spell (Univ. of Hamburg CSMC). No products/tools/treatment; only "see a dentist". No blood (empty straw); worm and tooth cute; tablet abstract marks only.
+No text crossed (grey X beside the A pill; SILENT fades before NERVES); no pill over a face; reveals on their words. Margins measured: pills ≤ y1147, feet/wrapper ≤ y1148 incl. punch-in, gutters ≥30 px (S01 body crop deliberate). Captions: 1-3 words, one yellow each, shortest ONE *BITE 0.30 s. Loop seam: frame 0 = last frame apart from end-card badges.
+Notes: answer at 67.8% of runtime (71.8% by words); S10 0.90 s; worm straw near its own head.

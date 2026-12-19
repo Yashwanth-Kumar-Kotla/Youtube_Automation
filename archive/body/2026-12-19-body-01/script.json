@@ -1,0 +1,67 @@
+{
+ "title": "What Causes a Toothache? (Is It a Worm?)",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "NIDCR (NIH), 'Tooth Decay' (checked 2026-12-19): 'When decay-causing bacteria come into contact with sugars and starches from foods and drinks, they form an acid'; acids 'attack the tooth's surface (enamel)'; 'This can lead to a small hole in a tooth, called a cavity' (line 6); 'As tooth decay advances, it can cause a toothache (tooth pain) or tooth sensitivity to sweets, hot, or cold' (line 2, the ice-cream zap); 'In early tooth decay, there are not usually any symptoms' (line 10 'The hole stays silent'); 'See a dentist for regular check-ups' (line 11): https://www.nidcr.nih.gov/health-info/tooth-decay",
+  "Cleveland Clinic, 'Cavities' (checked 2026-12-19): 'Plaque contains bacteria that turn sugar and starch from the foods you eat into acid' (line 6 'Germs in plaque turn sugar into acid'); 'Cavities form when bacteria in your mouth make acid that eats through your tooth enamel' (line 7 'eats through'); 'You might not feel a cavity until it reaches the dentin or pulp'; 'Your tooth starts to hurt when cavities reach the tooth pulp'; 'A toothache from a cavity means decay has spread to your tooth's deeper layers' (lines 9-10 answer 'Deep inside ... till it nears the nerves'): https://my.clevelandclinic.org/health/diseases/10946-cavities",
+  "Cleveland Clinic, 'Tooth Pulp' (checked 2026-12-19): pulp is 'the innermost layer of your tooth'; 'It contains nerves, blood vessels and specialized cells'; 'The nerves in your dental pulp detect changes in temperature and pressure' (line 10 'the nerves', deep inside; the cold zap): https://my.clevelandclinic.org/health/body/24659-tooth-pulp",
+  "Cleveland Clinic, 'Tooth Enamel' (checked 2026-12-19): enamel is 'the hardest substance in your body, even harder than your bones' (lines 7-8); 'Once it's gone, it doesn't grow back' (line 11 'Enamel can't grow back'): https://my.clevelandclinic.org/health/body/24798-tooth-enamel",
+  "University of Hamburg, Centre for the Study of Manuscript Cultures (CSMC), Mesopotamia manuscript of the month 2026-05-09 (checked 2026-12-19): the incantation against the tooth worm; the worm asks 'Make me go up between the tooth and the gum, make me live there!' and 'I want to suck the blood of the tooth'; 'several Babylonian versions date to the first half of the 1st millennium BCE'; tablet (c) British Museum (lines 3-4 'Babylon blamed a worm. In one spell, it asks to suck the tooth's blood.'; no year voiced): https://www.csmc.uni-hamburg.de/publications/mesopotamia/2026-05-09.html",
+  "Tease (next video, BACKLOG #16 'What happens to your body if you plank every day?'): Columbia University Irving Medical Center, ColumbiaDoctors Health Library, 'Inner core muscles': 'The transversus abdominis is like a corset around your abdomen. It's the muscle you work if you pull in your stomach.' (line 12 'Your belly hides a corset.'): https://www.columbiadoctors.org/health-library/multimedia/inner-core-muscles/"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you get a toothache?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *GET | A *TOOTHACHE?"
+  },
+  {
+   "text": "One bite of ice cream, and zap! From the hole, or deep inside?",
+   "caps": "ONE *BITE | OF ICE *CREAM, | AND *ZAP! | FROM THE *HOLE, | OR DEEP *INSIDE?"
+  },
+  {
+   "text": "Babylon blamed a worm.",
+   "caps": "*BABYLON BLAMED | A *WORM."
+  },
+  {
+   "text": "In one spell, it asks to suck the tooth's blood.",
+   "caps": "IN ONE *SPELL, | IT ASKS TO *SUCK | THE TOOTH'S *BLOOD."
+  },
+  {
+   "text": "Ever chewed on one side to dodge a sore tooth?",
+   "caps": "EVER *CHEWED | ON ONE *SIDE | TO *DODGE | A SORE *TOOTH?"
+  },
+  {
+   "text": "No worm. Germs in plaque turn sugar into acid.",
+   "caps": "NO *WORM. | GERMS IN *PLAQUE | TURN *SUGAR | INTO *ACID."
+  },
+  {
+   "text": "But here's the twist: that acid eats through the hardest stuff in your body.",
+   "caps": "*BUT HERE'S | THE *TWIST: | THAT *ACID | EATS *THROUGH | THE *HARDEST STUFF | IN YOUR *BODY."
+  },
+  {
+   "text": "Your enamel.",
+   "caps": "YOUR *ENAMEL."
+  },
+  {
+   "text": "The hole, or deep inside?",
+   "caps": "THE *HOLE, | OR DEEP *INSIDE?"
+  },
+  {
+   "text": "Deep inside. The hole stays silent till it nears the nerves.",
+   "caps": "DEEP *INSIDE. | THE *HOLE | STAYS *SILENT | TILL IT *NEARS | THE *NERVES."
+  },
+  {
+   "text": "Enamel can't grow back. See a dentist.",
+   "caps": "*ENAMEL CAN'T | GROW *BACK. | SEE A *DENTIST."
+  },
+  {
+   "text": "Next Body File: planking every day. Your belly hides a corset.",
+   "caps": "NEXT BODY *FILE: | *PLANKING EVERY DAY. | YOUR *BELLY | HIDES A *CORSET."
+  }
+ ]
+}
