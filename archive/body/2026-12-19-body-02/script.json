@@ -1,0 +1,63 @@
+{
+ "title": "What Happens If You Plank Every Day?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Columbia University Irving Medical Center, ColumbiaDoctors Health Library, 'Inner core muscles' (verified 2026-12-19 for the tease in work/2026-12-19-body-1): 'The transversus abdominis is like a corset around your abdomen. It's the muscle you work if you pull in your stomach.' (line 3 'Your belly hides a secret corset.'; line 5 'Ever sucked in your stomach for a photo? That's it.'): https://www.columbiadoctors.org/health-library/multimedia/inner-core-muscles/",
+  "Cleveland Clinic Health Essentials, 'Why You Should Start Doing Planks' (Katie Lawton, MEd, exercise physiologist, 2021-11-18; checked 2026-12-19): 'Plank exercises work your core muscles, which are located between your pelvic floor and diaphragm'; core list includes 'Transversus abdominis (a deep abdominal muscle that wraps around your sides and spine)' (line 4 'A deep muscle wraps around your sides and spine.'); 'These muscles support your movements and stabilize the spine'; 'When you see yourself getting stronger, it can be encouraging' (line 2 'Soon you'll hold longer'): https://health.clevelandclinic.org/plank-exercise-benefits",
+  "Harvard Health Publishing, 'Want a stronger core? Skip the sit-ups' (2026-01-12; checked 2026-12-19): plank exercises, 'in which you assume a position and hold it, are the gold standard for working your core'; they 'recruit a better balance of muscles on the front, sides, and back of the body' (line 6); 'A sturdy core acts as the central link between your upper and lower body' (line 7 re-hook 'your core links your top and bottom halves'): https://www.harvardhealth.org/exercise-and-fitness/want-a-stronger-core-skip-the-sit-ups",
+  "Skarabot J, Brownstein CG, Casolo A, Del Vecchio A, Ansdell P. 'The knowns and unknowns of neural adaptations to resistance training.' European Journal of Applied Physiology 2021 (online 2020-12-23), PMC7892509 (checked 2026-12-19): 'the initial (< 2-4 weeks) increases in force production are thought to be primarily underpinned by neural adaptations'; 'long-term resistance training is accompanied by modifications of muscle morphology' (line 9 answer 'Mostly nerves. The wiring upgrades first; bigger muscles show later.'; hedged 'mostly'; no week count voiced): https://pmc.ncbi.nlm.nih.gov/articles/PMC7892509/",
+  "Pethick J, Tallent J. 'The Neuromuscular Fatigue-Induced Loss of Muscle Force Control.' Sports (Basel) 2022;10(11):184, PMC9694672 (checked 2026-12-19): fatigue brings a 'greater magnitude and lower complexity' of force fluctuations, 'indicative of decreased force steadiness' (line 10 'The shake? Tired muscles lose fine control.'): https://pmc.ncbi.nlm.nih.gov/articles/PMC9694672",
+  "Tease (next video, BACKLOG #17 'When do you stop growing taller?'): Nemours KidsHealth, 'Growth Plates' (reviewed by Amy W. Anzilotti, MD): growth plates are 'a rubbery, flexible material', 'Most growth plates are near the ends of long bones', and as children grow they 'harden into solid bone' (line 11 'Rubbery plates turn to bone.'): https://www.nemours.org/kidshealth/parents/articles/growth-plates.html"
+ ],
+ "lines": [
+  {
+   "text": "What happens if you plank every day?",
+   "caps": "WHAT *HAPPENS | IF YOU *PLANK | EVERY *DAY?"
+  },
+  {
+   "text": "Shaking already? Soon you'll hold longer. Bigger muscles, or smarter nerves?",
+   "caps": "*SHAKING ALREADY? | *SOON YOU'LL | HOLD *LONGER. | BIGGER *MUSCLES, | OR SMARTER *NERVES?"
+  },
+  {
+   "text": "Your belly hides a secret corset.",
+   "caps": "YOUR *BELLY HIDES | A SECRET *CORSET."
+  },
+  {
+   "text": "A deep muscle wraps around your sides and spine.",
+   "caps": "A DEEP *MUSCLE | WRAPS *AROUND | YOUR *SIDES | AND *SPINE."
+  },
+  {
+   "text": "Ever sucked in your stomach for a photo? That's it.",
+   "caps": "EVER *SUCKED IN | YOUR *STOMACH | FOR A *PHOTO? | THAT'S *IT."
+  },
+  {
+   "text": "A plank works muscles on your front, sides and back.",
+   "caps": "A *PLANK WORKS | *MUSCLES ON YOUR | *FRONT, | *SIDES AND BACK."
+  },
+  {
+   "text": "But here's the twist: your core links your top and bottom halves.",
+   "caps": "*BUT HERE'S | THE *TWIST: | YOUR *CORE | LINKS YOUR *TOP | AND BOTTOM *HALVES."
+  },
+  {
+   "text": "So which wins?",
+   "caps": "SO WHICH *WINS?"
+  },
+  {
+   "text": "Mostly nerves. The wiring upgrades first; muscles grow later.",
+   "caps": "MOSTLY *NERVES. | THE *WIRING | *UPGRADES FIRST; | MUSCLES GROW *LATER."
+  },
+  {
+   "text": "The shake? Tired muscles lose fine control.",
+   "caps": "THE *SHAKE? | TIRED *MUSCLES | LOSE FINE *CONTROL."
+  },
+  {
+   "text": "Next Body File: when you stop growing. Rubbery plates turn to bone.",
+   "caps": "NEXT BODY *FILE: | WHEN YOU *STOP | *GROWING. | *RUBBERY PLATES | TURN TO *BONE."
+  }
+ ]
+}

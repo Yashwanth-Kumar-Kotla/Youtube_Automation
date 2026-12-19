@@ -16680,3 +16680,328 @@ export function tkWrapper(x, y, s = 1, { bar = true, straw = true } = {}) {
   ctx.restore();
 }
 // ═════════════════════════ END TOOTHACHE SET ═════════════════════════
+
+// ═════════════════════════ PLANK SET (2026-12-19-body-2 "what happens if you plank every day?", prefix pl) ═════════════════════════
+// The kitchen by the freezer (fridge left, a white door frame right with pencil height marks: the next video's rewatch plant), the
+// planking hero (side view, trembling, sweat drop, tiny nerve sparks along his back, zone highlights front / sides / back), the
+// ice-cream wrapper from the tooth-worm video, the corset muscle as a front-view x-ray torso, a 3/4 x-ray "wrap ring" (the band
+// wraps the sides and meets at the spine), a belly corset window, the split hero (top / bottom halves linked by the core), small
+// muscle / nerve icons, the spine-to-muscle wiring diagram, a LATER bar, a force-trace card and the x-ray knee growth-plate window.
+// tkPlankHero / tkCorsetWin / tkWrapper / tkIceBar / tkStraw from the TOOTHACHE SET are re-done here under pl names.
+const PL_TRIM = '#FFFFFF', PL_TRIM_D = '#DCD6CB', PL_HALL = '#E2DACA', PL_PENCIL = '#4A4A56', PL_FOIL = '#9DCBE0', PL_FOIL_D = '#7FB0CC',
+  PL_CHOC = '#6B3E26', PL_CHOC_D = '#55301D', PL_CREAM = '#FFF4DA', PL_STICK = '#E3B877', PL_STICK_D = '#C99A5B',
+  PL_BONE = '#D8F3F8', PL_BONE_D = '#9FDCE8', PL_VERT = '#16385A', PL_SPARK = '#FFF1A8';
+/** pencil height-mark y's (screen, floor 1130 frame): bunched up at the top = growth stopped. Top mark = the standing hero's head */
+export const PL_MARKS = [640, 585, 540, 505, 478, 460, 450];
+
+/** chocolate ice-cream bar on a stick (copy of tkIceBar). Origin = grip, bar runs up ~330 px at s = 1; bite 0..1 */
+export function plIceBar(x, y, s = 1, { rot = 0, bite = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-17, -80, 34, 120, 15); ctx.fillStyle = PL_STICK_D; ctx.fill(); rr(-17, -80, 24, 120, [15, 0, 0, 15]); ctx.fillStyle = PL_STICK; ctx.fill();
+  const b = clamp(bite), bites = [[24, -340, 50 * b], [-30, -344, 40 * b]];
+  ctx.save(); rr(-72, -330, 144, 262, 48); ctx.clip();
+  if (b > 0) { ctx.beginPath(); ctx.rect(-200, -400, 400, 400); for (const [bx, by, r] of bites) { ctx.moveTo(bx + r, by); ctx.arc(bx, by, r, 0, TAU); } ctx.clip('evenodd'); }
+  ctx.fillStyle = PL_CHOC; ctx.fillRect(-80, -340, 160, 280); ctx.fillStyle = PL_CHOC_D; ctx.fillRect(36, -340, 50, 280);
+  if (b > 0) for (const [bx, by, r] of bites) circle(bx, by, r + 15, PL_CREAM);
+  ctx.restore(); ctx.restore();
+}
+
+/** opened ice-cream wrapper lying flat with a bitten bar and a tiny pink-striped straw on it (the tooth-worm video's leftovers).
+ *  ~320x110 px at s = 1, origin = centre */
+export function plWrapper(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-150, -30); for (let k = 0; k <= 6; k++) ctx.lineTo(-150 - (k % 2 ? 18 : 0), -30 + k * 12); ctx.lineTo(150, 42);
+  for (let k = 6; k >= 0; k--) ctx.lineTo(150 + (k % 2 ? 18 : 0), -30 + k * 12); ctx.closePath(); ctx.fillStyle = PL_FOIL_D; ctx.fill();
+  rr(-146, -36, 292, 70, 14); ctx.fillStyle = PL_FOIL; ctx.fill(); rr(-146, -10, 292, 16, 4); ctx.fillStyle = C.white; ctx.fill();
+  plIceBar(-120, -4, 0.42, { rot: Math.PI / 2 - 0.08, bite: 1 });
+  ctx.save(); ctx.translate(30, 22); ctx.rotate(Math.atan2(-28, 90)); const L = 94, w = 9;
+  rr(-2, -w / 2 - 4, L + 4, w + 8, w); ctx.fillStyle = C.ink; ctx.fill(); rr(0, -w / 2, L, w, w / 2); ctx.fillStyle = C.white; ctx.fill();
+  ctx.fillStyle = C.pink; for (let k = 6; k < L - 6; k += 16) ctx.fillRect(k, -w / 2, 6, w);
+  ctx.restore(); ctx.restore();
+}
+
+/** white door frame (front view) with pencil height marks on its left post. x0 = left edge of the left post, floor = floor y.
+ *  Opening 230 px wide, top at y = 300. marks 0..1 = how many PL_MARKS show (from the bottom); hi 0..1 = yellow ring on the top
+ *  mark. Returns the top mark's [x, y] */
+export function plDoorFrame(x0, floor, { marks = 1, hi = 0 } = {}) {
+  const top = 300, tw = 40, ow = 230;
+  ctx.fillStyle = PL_HALL; ctx.fillRect(x0 + tw, top, ow, floor - top);
+  ctx.fillStyle = '#D3CAB8'; ctx.fillRect(x0 + tw, floor - 60, ow, 60);
+  rr(x0, top - tw, ow + 2 * tw, tw, 4); ctx.fillStyle = PL_TRIM_D; ctx.fill(); rr(x0, top - tw, ow + 2 * tw, tw - 8, 4); ctx.fillStyle = PL_TRIM; ctx.fill();
+  for (const px of [x0, x0 + tw + ow]) { ctx.fillStyle = PL_TRIM_D; ctx.fillRect(px, top - tw, tw, floor - top + tw); ctx.fillStyle = PL_TRIM; ctx.fillRect(px, top - tw, tw - 8, floor - top + tw); }
+  const n = Math.round(clamp(marks) * PL_MARKS.length);
+  for (let i = 0; i < n; i++) { const my = PL_MARKS[i]; line([[x0 + 5, my], [x0 + tw - 10, my]], PL_PENCIL, 5); circle(x0 + tw - 4, my, 3.5, PL_PENCIL); }
+  const tm = [x0 + tw / 2, PL_MARKS[PL_MARKS.length - 1]];
+  if (hi > 0) hiRing(tm[0], tm[1], 46, 30, hi);
+  return tm;
+}
+
+/** the plank kitchen (FRONT view): cream wall, the white fridge / freezer on the left (wrapper on top: the tooth-worm leftovers),
+ *  a small window, the white door frame with pencil height marks on the right, floor from y = floor. o = plDoorFrame options */
+export function plKitchen(floor = 1130, o = {}) {
+  fillAll(C.bg);
+  ctx.fillStyle = C.floor; ctx.fillRect(-300, floor, W + 600, H);
+  ctx.fillStyle = '#D8CFBC'; ctx.fillRect(-300, floor - 14, W + 600, 14);
+  rr(380, 330, 250, 230, 14); ctx.fillStyle = C.white; ctx.fill(); rr(398, 348, 214, 194, 8); ctx.fillStyle = C.sky; ctx.fill();
+  line([[505, 348], [505, 542]], C.white, 12); line([[398, 445], [612, 445]], C.white, 12);
+  fridge(90, floor - 400, 1.05);
+  plWrapper(110, floor - 826, 0.62);
+  return plDoorFrame(740, floor, o);
+}
+
+/** the hero in a forearm plank, side view facing left, head to camera (as tkPlankHero, more detail). (x, floor) = his elbow;
+ *  s = scale (fist ≈ x - 186 s, toes ≈ x + 1000 s, back top ≈ floor - 345 s, head top ≈ floor - 520 s).
+ *  o = { face (heroHead options), t, shake 0..1 (tremble + shake lines), sweat 0..1 (a drop falls from his brow on a loop),
+ *  spark 0..1 (tiny yellow nerve sparks zipping along his back: faster than anything moves), front / sides / back 0..1 (yellow zone
+ *  highlights on his torso: underside, middle, top), band 0..1 (a pink core band round the waist, for x-ray-free hints) }.
+ *  Returns { waist, head, back, belly, shoulder, feet } (screen) */
+export function plPlankHero(x, floor, s = 1, { face = {}, t = 0, shake = 0, sweat = 0, spark = 0, front = 0, sides = 0, back = 0, shakeA = null } = {}) {
+  const sh = clamp(shake), j = Math.sin(t * 43) * 2.4 * sh, ja = Math.sin(t * 57 + 1.3) * 3.2 * sh, jl = Math.sin(t * 49 + 2.1) * 2 * sh;
+  const SH = [0, -250], HIP = [470, -228], TOE = [960, -26];
+  const P = (px, py) => [x + px * s, floor + py * s + j];
+  ctx.save(); ctx.translate(x, floor + j); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  line([[SH[0] + 30, SH[1]], [30 + ja * 0.5, -30 - j / s], [-120, -24 - j / s]], C.skinShade, 48);
+  line([HIP, [TOE[0], TOE[1] + jl]], C.pantsShade, 104); line([[HIP[0], HIP[1] - 8], [TOE[0], TOE[1] - 6 + jl]], C.pants, 86);
+  ell(TOE[0] + 30, -22 - j / s, 40, 22, '#5A4030');
+  line([SH, HIP], C.shirtShade, 190); line([[SH[0] + 6, SH[1] - 12], [HIP[0], HIP[1] - 14]], C.shirt, 160);
+  // zone highlights (flat yellow strips, ink edge): back = top edge, sides = middle, front = underside
+  const zone = (a, y0, y1, w) => { if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); line([[34, y0], [440, y1]], C.ink, w + 14); line([[34, y0], [440, y1]], C.yellow, w); ctx.restore(); };
+  zone(back, -330, -308, 26); zone(sides, -252, -232, 44); zone(front, -170, -150, 26);
+  ctx.restore();
+  const hx = x + (SH[0] - 70) * s, hy = floor + (SH[1] - 120) * s + j;
+  heroHead(hx, hy, s * 0.95, face);
+  ctx.save(); ctx.translate(x, floor + j); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  line([[SH[0] + 10, SH[1] + 50], [ja, -34 - j / s], [-140, -30 - j / s]], C.skin, 50);
+  line([[SH[0] + 12, SH[1] - 6], [SH[0] + 8 + ja * 0.4, SH[1] + 70]], C.shirt, 78);
+  ell(-150, -32 - j / s, 36, 28, C.skin); ell(-160, -46 - j / s, 14, 9, '#F2CDB5');
+  // nerve sparks: three tiny yellow zigzags racing shoulder → hip along the back line
+  if (spark > 0) {
+    ctx.globalAlpha = clamp(spark);
+    for (let k = 0; k < 3; k++) {
+      const u = (t * 2.6 + k / 3) % 1, px = lerp(230, 450, u), py = lerp(-342, -326, u);
+      const Z = [[px - 26, py + 4], [px - 14, py - 8], [px - 2, py + 6], [px + 10, py - 8], [px + 22, py + 2]];
+      line(Z, C.ink, 13); line(Z, PL_SPARK, 6);
+    }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  if (sh > 0) { const sa = shakeA ?? sh; shakeLines(x + 4 * s, floor - 130 * s, 70 * s, 60 * s, t, sa, 10); { const bx = x + 660 * s, by = floor - 236 * s + j, ry = 70 * s; ctx.save(); ctx.globalAlpha = clamp(sa * 0.85);
+      for (let k = -1; k <= 1; k++) { const ph = (Math.sin(t * 20 + k * 1.9 + 1.4) + 1) / 2; line([[bx, by + k * ry * 0.7 - 14], [bx + 34 + ph * 14, by + k * ry * 0.7 + 14]], C.ink, 10); }
+      ctx.restore(); } }
+  if (sweat > 0) {
+    const u = (t * 0.75) % 1, sx = hx + 112 * s, sy0 = hy - 50 * s, sy = sy0 + (u < 0.35 ? 0 : (u - 0.35) / 0.65) ** 2 * (floor - sy0 - 20);
+    drop(sx, sy, 0.55 * s * (u < 0.35 ? 0.6 + u : 1), 0, clamp(sweat) * (u > 0.92 ? (1 - u) / 0.08 : 1));
+  }
+  return { waist: P(300, -236), head: [hx, hy], back: P(240, -330), belly: P(240, -160), shoulder: P(0, -250), feet: P(980, -26), elbow: P(0, -34) };
+}
+
+/** front-view x-ray torso close-up (graphic, x-ray film look; no head): cyan body outline, ribs, spine column, pelvis, and the
+ *  deep core band (pink muscle, fibre lines) round the waist. band 0..1 grows it in from both sides to the middle, lace 0..1
+ *  laces it up (white criss-cross down the middle), glow 0..1 yellow ring round it, tight 0..1 cinches it in a little.
+ *  Origin = navel, ~640x1000 px at s = 1. Returns the band's left / right / centre points (screen) */
+export function plCorsetTorso(x, y, s = 1, { band = 1, lace = 1, glow = 0, tight = 0, t = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const k = 1 - 0.07 * clamp(tight);
+  ctx.beginPath(); ctx.moveTo(-300, -560); ctx.quadraticCurveTo(-310, -330, -250 * k, -120); ctx.quadraticCurveTo(-230 * k, 20, -262, 170); ctx.lineTo(-290, 440);
+  ctx.moveTo(300, -560); ctx.quadraticCurveTo(310, -330, 250 * k, -120); ctx.quadraticCurveTo(230 * k, 20, 262, 170); ctx.lineTo(290, 440);
+  ctx.strokeStyle = C.cyan; ctx.lineWidth = 10; ctx.stroke();
+  for (let v = 0; v < 13; v++) { const vy = -540 + v * 62; rr(-26, vy, 52, 46, 12); ctx.fillStyle = PL_VERT; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  for (let r = 0; r < 6; r++) { const ry = -500 + r * 62; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 34, ry); ctx.bezierCurveTo(sd * 200, ry - 40, sd * 270, ry + 30, sd * (230 - r * 8), ry + 90 + r * 10); ctx.strokeStyle = C.cyan; ctx.lineWidth = 8; ctx.stroke(); } }
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 30, 270); ctx.bezierCurveTo(sd * 120, 200, sd * 250, 190, sd * 250, 280); ctx.bezierCurveTo(sd * 240, 360, sd * 150, 380, sd * 60, 400); ctx.strokeStyle = C.cyan; ctx.lineWidth = 9; ctx.stroke(); }
+  const b = clamp(band), g = clamp(glow);
+  const shape = () => { ctx.beginPath(); ctx.moveTo(-256 * k, -130); ctx.quadraticCurveTo(0, -170, 256 * k, -130); ctx.quadraticCurveTo(238 * k, 30, 266 * k, 170); ctx.quadraticCurveTo(0, 200, -266 * k, 170); ctx.quadraticCurveTo(-238 * k, 30, -256 * k, -130); ctx.closePath(); };
+  if (b > 0) {
+    ctx.save(); ctx.beginPath(); const gap = 280 * (1 - b); ctx.rect(-400, -300, 400 - gap, 600); ctx.rect(gap, -300, 400 - gap, 600); ctx.clip();
+    if (g > 0) { ctx.save(); ctx.globalAlpha = g; shape(); ctx.lineWidth = 40; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 22; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore(); }
+    shape(); ctx.fillStyle = C.pinkDark; ctx.fill();
+    ctx.save(); shape(); ctx.clip(); ctx.fillStyle = C.pink; ctx.fillRect(-300, -170, 600, 330);
+    for (let yy = -110; yy < 190; yy += 34) { ctx.beginPath(); ctx.moveTo(-300, yy); ctx.quadraticCurveTo(0, yy - 30, 300, yy); ctx.strokeStyle = C.pinkLight; ctx.lineWidth = 7; ctx.stroke(); }
+    ctx.restore(); ctx.restore();
+  }
+  const nl = Math.round(clamp(lace) * 5);
+  for (let i = 0; i < nl; i++) { const yy = -110 + i * 52; line([[-28, yy], [28, yy + 44]], C.ink, 14); line([[28, yy], [-28, yy + 44]], C.ink, 14); line([[-28, yy], [28, yy + 44]], C.white, 8); line([[28, yy], [-28, yy + 44]], C.white, 8); }
+  ctx.restore();
+  return { L: [x - 250 * s * k, y + 20 * s], R: [x + 250 * s * k, y + 20 * s], c: [x, y + 20 * s] };
+}
+
+/** 3/4 x-ray "wrap ring": the torso as a see-through cyan cylinder (rib rim on top, hip rim below) with the spine standing at the
+ *  back, and the pink core band wrapping round it from the belly (front) along both sides to the spine. wrap 0..1 = how far round
+ *  (1 = the two ends meet at the spine and tie on with white bands), rot = turn the view (rad, + = spine swings right),
+ *  sides 0..1 = yellow rings on both sides, spine 0..1 = yellow ring on the spine. Origin = waist centre, ~700x900 at s = 1.
+ *  Returns { L, R, spine } screen points */
+export function plWrapRing(x, y, s = 1, { wrap = 1, rot = 0, sides = 0, spine = 0, t = 0 } = {}) {
+  const RX = 300, RY = 96, HB = 110;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const rim = (yy, a) => { ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.ellipse(0, yy, RX, RY, 0, 0, TAU); ctx.strokeStyle = C.cyan; ctx.lineWidth = 8; ctx.stroke(); ctx.restore(); };
+  rim(-400, 0.9); rim(400, 0.9);
+  ctx.save(); ctx.globalAlpha = 0.9; line([[-RX, -400], [-RX, 400]], C.cyan, 8); line([[RX, -400], [RX, 400]], C.cyan, 8); ctx.restore();
+  const th = (a) => [RX * Math.cos(a), RY * Math.sin(a)];
+  const sa = -Math.PI / 2 + rot, sx = 0.72 * RX * Math.cos(sa), sy = 0.72 * RY * Math.sin(sa);
+  const quad = (a0, a1, col) => { const [x0, y0] = th(a0), [x1, y1] = th(a1); ctx.beginPath(); ctx.moveTo(x0, y0 - HB); ctx.lineTo(x1, y1 - HB); ctx.lineTo(x1, y1 + HB); ctx.lineTo(x0, y0 + HB); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); };
+  const w = clamp(wrap), fa = Math.PI / 2 + rot, N = 60;
+  const segs = []; for (let i = 0; i < N; i++) { const u0 = -w + 2 * w * i / N, u1 = -w + 2 * w * (i + 1) / N; segs.push([fa + u0 * Math.PI, fa + u1 * Math.PI]); }
+  for (const [a0, a1] of segs) if (Math.sin((a0 + a1) / 2) < 0) quad(a0, a1, '#8E3A52');
+  // spine (behind the front of the band)
+  for (let v = -6; v <= 6; v++) { const vy = sy + v * 62 - 23; rr(sx - 30, vy, 60, 46, 12); ctx.fillStyle = PL_VERT; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  if (w > 0.97) for (const sd of [-1, 1]) { const [ex, ey] = th(sa + sd * 0.12); line([[ex, ey - 40], [sx + sd * 26, sy - 30]], C.white, 10); line([[ex, ey + 40], [sx + sd * 26, sy + 30]], C.white, 10); }
+  for (const [a0, a1] of segs) if (Math.sin((a0 + a1) / 2) >= 0) { quad(a0, a1, C.pink); }
+  // fibre lines on the front face
+  ctx.save(); ctx.beginPath(); for (const [a0, a1] of segs) if (Math.sin((a0 + a1) / 2) >= 0) { const [x0, y0] = th(a0), [x1, y1] = th(a1); ctx.moveTo(x0, y0 - HB); ctx.lineTo(x1, y1 - HB); ctx.lineTo(x1, y1 + HB); ctx.lineTo(x0, y0 + HB); ctx.closePath(); } ctx.clip();
+  for (let k = -3; k <= 3; k++) { ctx.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI, [px, py] = th(a); i ? ctx.lineTo(px, py + k * 30) : ctx.moveTo(px, py + k * 30); } ctx.strokeStyle = C.pinkLight; ctx.lineWidth = 6; ctx.stroke(); }
+  ctx.restore();
+  ctx.restore();
+  const L = [x - RX * s, y], R = [x + RX * s, y], SP = [x + sx * s, y + sy * s];
+  if (sides > 0) { hiRing(L[0], L[1], 60 * s, 150 * s, sides); hiRing(R[0], R[1], 60 * s, 150 * s, sides); }
+  if (spine > 0) hiRing(SP[0], SP[1], 70 * s, 200 * s, spine);
+  return { L, R, spine: SP };
+}
+
+/** belly x-ray window (as tkCorsetWin): navy lens, cyan torso outline, the pink core band with white laces. glow 0..1 yellow ring,
+ *  squeeze 0..1 cinches the band in (the stomach pulled in), tail = [x, y] pointer target, sc = pop */
+export function plCorsetWin(x, y, r, { glow = 0, squeeze = 0, sc = 1, tail = null } = {}) {
+  if (sc <= 0) return;
+  if (tail) {
+    const dx = tail[0] - x, dy = tail[1] - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, k = r * 0.34;
+    ctx.save(); ctx.globalAlpha = clamp(sc); ctx.beginPath(); ctx.moveTo(x + ux * r * 0.7 + nx * k, y + uy * r * 0.7 + ny * k); ctx.lineTo(x + ux * r * 0.7 - nx * k, y + uy * r * 0.7 - ny * k);
+    ctx.lineTo(tail[0], tail[1]); ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.restore();
+  }
+  lens(x, y, r, sc, () => { plCorsetTorso(0, r * 0.1, r / 380, { band: 1, lace: 1, glow, tight: squeeze * 1.6 }); }, C.xnavy);
+}
+
+/** the split hero (front view, x-ray body, normal head): drawn as a top half (above the waist) and a bottom half (below), pulled
+ *  apart by gap px; link 0..1 = the pink core band bridges the gap and pulls them together; pulse = u 0..1 position of a yellow
+ *  push wave running shoulders → core → feet (outside 0..1 = none); hiTop / hiBot 0..1 = yellow outline glow on each half.
+ *  Same frame as man(): origin = chest centre. o = man() face options */
+export function plSplitHero(x, y, s = 1, { gap = 0, link = 0, pulse = -1, hiTop = 0, hiBot = 0, t = 0, ...o } = {}) {
+  const WY = y + 170 * s, g = gap;
+  const half = (top) => { ctx.save(); ctx.beginPath(); if (top) ctx.rect(-500, -500, W + 1000, WY + 500); else ctx.rect(-500, WY, W + 1000, H + 500); ctx.clip();
+    ctx.translate(0, top ? -g / 2 : g / 2); man({ x, y, s, xray: true, ...o }); ctx.restore(); };
+  for (const [a, top, y0, y1] of [[hiTop, true, y - 520 * s - g / 2, WY - g / 2], [hiBot, false, WY + g / 2, y + 640 * s + g / 2]]) {
+    if (a <= 0) continue; ctx.save(); ctx.globalAlpha = clamp(a) * 0.9; rr(x - 300 * s, y0 - 10, 600 * s, y1 - y0 + 20, 60 * s); ctx.lineWidth = 16; ctx.strokeStyle = C.yellow; ctx.setLineDash([30, 20]); ctx.stroke(); ctx.restore();
+  }
+  half(true); half(false);
+  const l = clamp(link);
+  if (l > 0) {
+    const bw = 250 * s, bh = (70 * s + g) * (0.4 + 0.6 * l);
+    ctx.save(); ctx.globalAlpha = Math.min(1, l * 2);
+    rr(x - bw / 2 - 8, WY - bh / 2 - 8, bw + 16, bh + 16, 22 * s); ctx.fillStyle = C.ink; ctx.fill();
+    rr(x - bw / 2, WY - bh / 2, bw, bh, 18 * s); ctx.fillStyle = C.pink; ctx.fill();
+    for (let k = 1; k < 4; k++) line([[x - bw / 2 + 12, WY - bh / 2 + k * bh / 4], [x + bw / 2 - 12, WY - bh / 2 + k * bh / 4]], C.pinkLight, 6 * s);
+    for (let i = 0; i < 3; i++) { const yy = WY - bh / 2 + 10 + i * (bh - 20) / 3, hh = (bh - 20) / 3; line([[x - 18 * s, yy], [x + 18 * s, yy + hh]], C.white, 7 * s); line([[x + 18 * s, yy], [x - 18 * s, yy + hh]], C.white, 7 * s); }
+    ctx.restore();
+  }
+  if (pulse >= 0 && pulse <= 1) {
+    const yTop = y - 230 * s - g / 2, yBot = y + 610 * s + g / 2, py = lerp(yTop, yBot, pulse), a = Math.sin(Math.PI * pulse);
+    ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.6);
+    for (const dx of [-70, 70]) { const px = x + dx * s * (pulse > 0.55 ? 1 : 1.6); ell(px, py, 40 * s, 22 * s, C.ink); ell(px, py, 30 * s, 14 * s, C.yellow); }
+    ctx.restore();
+  }
+  return { waist: [x, WY], top: [x, y - 230 * s - g / 2], feet: [x, y + 610 * s + g / 2] };
+}
+
+/** small muscle icon: pink spindle (two bundles of fibres, white tendon tips), horizontal. swell 0..1 fattens it. ~240x110 at s = 1 */
+export function plMuscleIcon(x, y, s = 1, { swell = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  const h = 52 * (1 + 0.45 * clamp(swell));
+  line([[-120, 0], [-84, 0]], C.white, 22); line([[84, 0], [120, 0]], C.white, 22);
+  ctx.beginPath(); ctx.moveTo(-96, 0); ctx.bezierCurveTo(-60, -h * 1.3, 60, -h * 1.3, 96, 0); ctx.bezierCurveTo(60, h * 1.3, -60, h * 1.3, -96, 0); ctx.closePath();
+  ctx.lineWidth = 14; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.pinkDark; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.fillStyle = C.pink; ctx.fillRect(-100, -h * 1.4, 200, h * 1.1);
+  for (const k of [-0.5, 0, 0.5]) { ctx.beginPath(); ctx.moveTo(-90, 0); ctx.quadraticCurveTo(0, k * h * 1.6, 90, 0); ctx.strokeStyle = C.pinkLight; ctx.lineWidth = 6; ctx.stroke(); }
+  ctx.restore(); ctx.restore();
+}
+
+/** small nerve icon: a cell body (yellow disc, ink edge) with a long axon to a branching end; fire 0..1 = signal blips running
+ *  along it (t = film time). ~260x110 at s = 1, origin = centre */
+export function plNerveIcon(x, y, s = 1, { fire = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  const A = [[-90, 0], [-40, -14], [10, 10], [60, -6], [96, 0]];
+  line(A, C.ink, 20); line(A, C.yellow, 10);
+  for (const [bx, by] of [[118, -30], [124, 0], [118, 30]]) { line([[96, 0], [bx, by]], C.ink, 14); line([[96, 0], [bx, by]], C.yellow, 7); }
+  for (const a of [-2.4, -1.6, 2.4, 1.7]) { const P = [[-100, 0], [-100 + Math.cos(a) * 44, Math.sin(a) * 44]]; line(P, C.ink, 14); line(P, C.yellow, 7); }
+  circle(-100, 0, 30, C.ink); circle(-100, 0, 22, C.yellow); circle(-100, 0, 9, '#E0B000');
+  if (fire > 0) { ctx.globalAlpha = clamp(fire); for (let k = 0; k < 2; k++) { const u = (t * 2.4 + k / 2) % 1, i = Math.min(3, Math.floor(u * 4)), f = u * 4 - i; const px = lerp(A[i][0], A[i + 1][0], f), py = lerp(A[i][1], A[i + 1][1], f); circle(px, py, 15, C.ink); circle(px, py, 10, C.white); } ctx.globalAlpha = 1; }
+  ctx.restore();
+}
+
+/** spine-to-core wiring diagram (x-ray film look): a vertical spine column on the left (x), yellow nerve lines branching from it to
+ *  a pink core muscle block on the right. wire 0..1 = how much of the nerves is drawn, sync 0..1 = signal blips fire all together
+ *  (0 = scattered), boost 0..1 = the nerves thicken and glow (upgrade), swell 0..1 = the muscle block grows. Returns the block centre */
+export function plWiring(x, y, s = 1, { wire = 1, sync = 0, boost = 0, swell = 0, t = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let v = -5; v <= 5; v++) { rr(-34, v * 70 - 26, 68, 52, 14); ctx.fillStyle = PL_VERT; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  const BX = 470, BY = 0, sw = 1 + 0.16 * clamp(swell);
+  // muscle block
+  ctx.save(); ctx.translate(BX, BY); ctx.scale(sw, sw);
+  rr(-150, -210, 300, 420, 70); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.pinkDark; ctx.fill();
+  ctx.save(); rr(-150, -210, 300, 420, 70); ctx.clip(); ctx.fillStyle = C.pink; ctx.fillRect(-150, -210, 250, 420);
+  for (let k = -3; k <= 3; k++) line([[-140, k * 56 - 10], [140, k * 56 + 10]], C.pinkLight, 8);
+  ctx.restore(); ctx.restore();
+  const NV = [-210, -90, 30, 150].map((ny, i) => { const ey = BY + (ny + 30) * 0.8 * sw; return [[34, ny], [140, ny + 20], [260, (ny + ey) / 2 + (i - 1.5) * 10], [BX - 150 * sw, ey]]; });
+  const wd = clamp(wire), bo = clamp(boost);
+  const part = (P, u) => { const L = P.length - 1, n = u * L, i = Math.min(L - 1, Math.floor(n)), f = n - i; const Q = P.slice(0, i + 1); Q.push([lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)]); return Q; };
+  for (const P of NV) { if (wd <= 0) break; const Q = part(P, wd);
+    if (bo > 0) { ctx.save(); ctx.globalAlpha = 0.5 * bo; line(Q, C.yellow, 30 + 20 * bo); ctx.restore(); }
+    line(Q, C.ink, 18 + 8 * bo); line(Q, C.yellow, 9 + 7 * bo); }
+  if (wd >= 1) NV.forEach((P, i) => { const ph = lerp(rnd(i + 3), 0, clamp(sync)), u = (t * 1.6 + ph) % 1, Q = part(P, Math.max(0.01, u)), [px, py] = Q[Q.length - 1]; circle(px, py, 16 + 4 * bo, C.ink); circle(px, py, 11 + 3 * bo, C.white); });
+  ctx.restore();
+  return [x + BX * s, y + BY * s];
+}
+
+/** slow progress bar (white track, ink edge) with a pink fill, a small muscle icon riding at the fill's end and a pill label at
+ *  the far right ("LATER"). fill 0..1, w = track width, origin = left end centre */
+export function plLaterBar(x, y, w, { fill = 0, label = 'LATER', sc = 1, size = 40, swell = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(sc);
+  rr(x, y - 26, w, 52, 26); ctx.fillStyle = C.ink; ctx.fill(); rr(x + 8, y - 18, w - 16, 36, 18); ctx.fillStyle = C.white; ctx.fill();
+  const f = clamp(fill); if (f > 0) { rr(x + 8, y - 18, Math.max(36, (w - 16) * f), 36, 18); ctx.fillStyle = C.pink; ctx.fill(); }
+  ctx.restore();
+  plMuscleIcon(x + 8 + Math.max(36, (w - 16) * f), y - 74, 0.42, { swell, sc });
+  ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px'; const lw = ctx.measureText(label).width + size * 1.1; ctx.letterSpacing = '0px';
+  pill(label, x + w + 20 + lw / 2, y, size, C.ink, C.white, sc);
+}
+
+/** force-trace card: white card (ink edge), a "FORCE" title pill and a live trace drawn left → right (p 0..1) whose wobble grows
+ *  from steady to shaky (grow 0..1 = how shaky it gets by the right end). w x h px, origin = centre. t = film time */
+export function plForceCard(x, y, w, h, { p = 1, grow = 1, t = 0, sc = 1, title = 'FORCE' } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rr(-w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 30); ctx.fillStyle = C.ink; ctx.fill(); rr(-w / 2, -h / 2, w, h, 24); ctx.fillStyle = C.white; ctx.fill();
+  const x0 = -w / 2 + 40, x1 = w / 2 - 40, ym = 26, n = 90, pp = clamp(p);
+  line([[x0, ym], [x1, ym]], '#E4DCCB', 6);
+  ctx.beginPath();
+  for (let i = 0; i <= n * pp; i++) { const u = i / n, px = lerp(x0, x1, u), a = (6 + 70 * clamp(grow) * u * u), py = ym + Math.sin(i * 1.9 + t * 9) * a * (0.6 + 0.4 * Math.sin(i * 0.7 + 1)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.strokeStyle = C.shirt; ctx.lineWidth = 9; ctx.stroke();
+  ctx.restore();
+  pill(title, x - w / 2 + 110, y - h / 2 + 4, 34, C.ink, C.white, sc);
+}
+
+/** x-ray knee window: navy lens, the thigh bone coming down and the shin bone going up (pale cyan, cyan edge) with a growth plate
+ *  near each bone end: a wobbly pink band (rubbery). bone 0..1 turns the plates into solid bone (pink → bone colour, wobble stops,
+ *  a faint line stays). r = lens radius, tail = [x, y] pointer target, t = film time, sc = pop */
+export function plKneeWin(x, y, r, { bone = 0, t = 0, sc = 1, tail = null } = {}) {
+  if (sc <= 0) return;
+  if (tail) {
+    const dx = tail[0] - x, dy = tail[1] - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, k = r * 0.3;
+    ctx.save(); ctx.globalAlpha = clamp(sc); ctx.beginPath(); ctx.moveTo(x + ux * r * 0.7 + nx * k, y + uy * r * 0.7 + ny * k); ctx.lineTo(x + ux * r * 0.7 - nx * k, y + uy * r * 0.7 - ny * k);
+    ctx.lineTo(tail[0], tail[1]); ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.restore();
+  }
+  const b = clamp(bone);
+  lens(x, y, r, sc, () => {
+    const k = r / 200; ctx.save(); ctx.scale(k, k); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const femur = () => { ctx.beginPath(); ctx.moveTo(-50, -260); ctx.lineTo(-56, -90); ctx.bezierCurveTo(-120, -70, -120, -12, -70, -6); ctx.quadraticCurveTo(0, 8, 70, -6); ctx.bezierCurveTo(120, -12, 120, -70, 56, -90); ctx.lineTo(50, -260); ctx.closePath(); };
+    const tibia = () => { ctx.beginPath(); ctx.moveTo(-46, 260); ctx.lineTo(-50, 100); ctx.bezierCurveTo(-112, 90, -116, 30, -84, 26); ctx.quadraticCurveTo(0, 18, 84, 26); ctx.bezierCurveTo(116, 30, 112, 90, 50, 100); ctx.lineTo(46, 260); ctx.closePath(); };
+    for (const f of [femur, tibia]) { f(); ctx.fillStyle = PL_BONE; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+    const plate = (yc, half) => {
+      const wob = (1 - b) * 7, P = [];
+      for (let i = 0; i <= 16; i++) { const u = i / 16, px = lerp(-half, half, u); P.push([px, yc + Math.sin(u * 9 + t * 7) * wob]); }
+      ctx.save(); ctx.globalAlpha = 1 - b; line(P, C.pinkDark, 30); line(P, C.pink, 20); ctx.restore();
+      if (b > 0) { ctx.save(); ctx.globalAlpha = 0.6 * b; line(P, PL_BONE_D, 5); ctx.restore(); }
+    };
+    plate(-62, 92); plate(62, 90);
+    ctx.restore();
+  }, C.xnavy);
+}
+// ═════════════════════════ END PLANK SET ═════════════════════════
