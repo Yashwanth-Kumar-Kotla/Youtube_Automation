@@ -20,5 +20,5 @@ skip 2026-12-18-body-01: already in the TikTok inbox
 skip 2026-12-18-body-02: already in the TikTok inbox
 skip 2026-12-19-body-01: already in the TikTok inbox
 skip 2026-12-19-body-02: already in the TikTok inbox
-draft sent 2026-12-20-body-01 -> v_inbox_file~v2.7721324236232591373  (When Do You Stop Growing Taller?)
+skip 2026-12-20-body-01: already in the TikTok inbox
 57 drafts recorded in state/tiktok_drafts.json
