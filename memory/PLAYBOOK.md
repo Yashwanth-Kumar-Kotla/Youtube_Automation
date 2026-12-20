@@ -1,5 +1,5 @@
 # PLAYBOOK: rules every video follows (the analyst edits this weekly; humans may too)
-_Last updated: 2026-12-13 (W50 review, reviews/2026-W50.md: owner Studio read 2026-12-13 of 49 Shorts; production resumed 12-11, 9 videos made on pb-419d8afe, 4 public at <1.5 days)_
+_Last updated: 2026-12-20 (W51 review, reviews/2026-W51.md: owner Studio read 2026-12-20 of 67 Shorts; 16 uploaded 12-14..12-20; TEST 11/12/13 closed, TEST 14 opened)_
 
 ## Hook (0-1.5 s): decides 70% of the outcome
 - Frame 1 is already mid-action and shows the premise. No intro, no logo, no "hey guys".
@@ -9,18 +9,26 @@ _Last updated: 2026-12-13 (W50 review, reviews/2026-W50.md: owner Studio read 20
   closeups 52.4% (n=6), and the week's best new video (burn your tongue, 1,202) opened on a closeup. W48's "no macro" rule is withdrawn.
   What still holds on two reads: **never lead with the quiz.** Heartburn opened on the pillow stack + pills → 28.6% stayed, the worst
   outside the 11-29 failure. Guess pills and number tags are secondary and never the main subject.
-- QA asks: "muted, frozen on frame 1, would a stranger feel 'ouch, I know that'?" Not only "is the hook on screen".
+- **Never a held pose, a measuring/setup scene or a text label as the subject of frame 1 (W51, n=3, the seed failures).** Plank (hero
+  holding a plank) got 1 view in its first 4 h; growing taller (pencil mark on a doorframe) 47; sore throat ("GERM TRAPS" label over the
+  tonsils) 20, against 770-1,100 for the felt-instant openers (ears ringing: hand cupped over the ear outside a concert, 895). Labels may
+  appear after 1.5 s. For a habit or slow-process topic, frame 1 is the felt instant inside it (the shake at second 40), not the routine.
+- QA asks: "muted, frozen on frame 1, would a stranger feel 'ouch, I know that'?" Not only "is the hook on screen". QA writes one line in
+  qa.md comparing frame 1 with bruise (shin smacking a table) and leg bouncing (knee bouncing under a desk); a "no" is a FAIL.
+- Frame 1 doubles as the thumbnail (the stock jpg is grabbed at 0.9 s): the felt moment fills the frame, any text reads on a TV.
 - Voice starts by 0.4 s. The first line is the question in under 8 words, concrete and visual ("What happens if you break your knuckle?").
 - Prefer premises with a body, danger, money or time stake.
 - **Minor-ouch lead (W49, moderate-weak):** a sudden small pain everyone has had (funny bone 1,586, paper cut 1,238, burn your tongue
   1,202) took the top 3 of the 21-video Nov 24-30 batch; older ouch videos also did well (knock out a tooth 1,446, charley horse 1,276).
   Rank these first when the backlog allows. "In your head" topics (déjà vu, recorded voice) have no clean read yet (11-29 day failure).
-- **Felt beats heard-of (W50, weak):** the three felt-moment videos of 12-12/13 (stubbed toe, leg bouncing, bruise) all opened at 1.1K
-  views in 4 h; the swallow-a-spider myth (nobody feels it) opened at 620 and had the lowest stayed of the trio (53.5% vs 57.0/60.2).
-  A myth topic is fine only when the myth is about something the viewer feels (toe: "it hurts this much, so it's broken").
-- **Verdict hooks in rotation (W50, owner directive 32, n=2 day one):** "Bad habit, or secretly good for you?" (leg, 1,233, best
-  stayed on the channel this read, 60.2%) and "Broken bone, or just screaming nerves?" (toe, 1,210) were the week's top two. About 1 in
-  every 3 videos uses a verdict-family hook (a judgment about the viewer's own body or habit), never twice in a row. Judge at n≥7.
+- **Felt beats heard-of (W50; weakened W51, tie-breaker only):** the swallow-a-spider myth opened slowest (620 at 4 h) but recovered to
+  1,252 views by 12-20, level with the felt videos. Prefer the felt topic when two are otherwise equal.
+- **Small felt moment you can check on yourself (W51, moderate-weak):** the week's top 3 were splinter 1,280, stop blinking 1,232 and
+  pimple 1,162 (oldest uploads, so age helps); scout W51 confirms the skin minor-ouch cluster (splinter 11.2x / 606,898 views, cut tongue
+  11.1x / 782,642, pimple 28.8x).
+- **Verdict hooks: allowed, no edge (W51, n=9).** At most 1 in 3 videos, never twice in a row, never forced. Dec 12-20 verdicts averaged
+  ~1,006 views (owner, n=6 mature), at the channel average; W51 mature verdicts 863 mean (n=3) vs 1,021 for the rest (n=5), and 2 of the 3
+  seed failures were verdicts (sore throat, growing taller).
 - **Numbers are neutral, not a lever (E1 closed W48: number hooks 1,261 views / 58.6% stayed vs 1,236 / 56.3% without, n=11 vs 11).**
   Use a number in line 2 only when it is the tension ("holds about two cups"); never force one in.
 - **Relatable first (owner, 2026-11-17):** pick topics most viewers have felt themselves (holding it in, everyday sensations,
@@ -33,9 +41,9 @@ _Last updated: 2026-12-13 (W50 review, reviews/2026-W50.md: owner Studio read 20
   Use `object-closeup` only for an extreme macro of one body part/object; a wider scene of objects (desk, mirror) is `object-scene`.
 - Rotate hook families for variety (no family twice in a row). The W47 "guess hooks are penalized" rule is retired: W48 guess hooks
   retained better (owner: 77.8% vs 69.2% viewed).
-- **Myth-fact cold open (TEST 11, production done W50, verdict W51):** arm A is complete (sneeze, stubbed toe, spider). Make no more
-  MYTH-stamp openers until it is judged. Line 1 stays the "What happens…" question (owner directive 1); the owner's newer "No, [claim]
-  isn't true" line-1 variant (directive 9) is not adopted unless TEST 11 favours myth opens. Facts still land in the last 30%, never in
+- **No MYTH stamp on frame 1 (TEST 11 stopped W51, no edge):** stamp opens 883 / 1,241 / 1,252 views (35.5 / 52.3 / 43.5% stayed) vs
+  guess opens 1,316 / 1,280 (65.2 / 48.0%), same read. A felt myth can still be the topic (shaving, toothache). Line 1 stays the
+  "What happens…" question; the "No, [claim] isn't true" line 1 (directive 9) is not adopted. Facts still land in the last 30%, never in
   line 2 (an early answer kills stayed, see Space 48.8%).
 
 ## Retention
@@ -47,7 +55,16 @@ _Last updated: 2026-12-13 (W50 review, reviews/2026-W50.md: owner Studio read 20
   opening question. It lifted the ceiling (stitch 108.1% viewed, sit all day 85.6%, snooze 85.4%), not the average (70.4% vs 70.0%).
 - Captions: 1-3 words, one highlighted keyword.
 
-## Baseline to beat (W50, owner Studio read 2026-12-13, PERFORMANCE_REVIEW.md)
+## Baseline to beat (W51, owner Studio read 2026-12-20, PERFORMANCE_REVIEW.md)
+- Channel (67 Shorts): 67.4% avg viewed, 54.3% stayed lifetime; 28 days 67.9% / 52.6%, 28 subs gained gross on 40,289 views (0.69 per 1k,
+  net +15). 7 shares and 20 comments lifetime. Search 8.4% of Shorts traffic (rising four reads in a row). Subscribers 46.
+- Full-cadence batch Dec 12-16 (3/day, n=15): 1,115 mean views, median 1,134. W51 uploads (n=16, <1-6 days): 850 mean, median 1,032,
+  52.4% stayed, 65.2% viewed, 0.45 subs per 1k (10 rows), 1 share, 2 comments.
+- By playbook version: pb-419d8afe (n=9) 1,186 mean, no dead seed: the best so far. pb-0e2e6c1d (n=13) 787 mean (961 on the 8 mature),
+  3 seed failures; cadence drop and age confound it.
+- First 4 h under ~200 views = dead or crippled seed (7 cases; toothache 22 → 803 the one recovery).
+
+## Previous baseline (W50, owner Studio read 2026-12-13)
 - Channel (49 Shorts): 67.6% avg viewed, 55.0% stayed, 1.4 subs per 1k views (28 days: 1.20), 6 shares and 17 comments lifetime,
   1,112 avg views per normal video (median 1,135). Search is 6.7% of Shorts traffic and rising three weeks running.
 - First W50 videos (pb-419d8afe, n=3, under 1.5 days): 1,110 avg views, 56.9% stayed, 65.0% viewed, 0 shares, 0 comments.
@@ -82,13 +99,15 @@ Every video has all five beats. They cost no extra length (target stays 30-40 s;
 4. **Rewatch detail:** one small on-screen detail that rewards a second look (a tiny sourced label, a background gag, a hidden
    object that matters later). Only sourced facts in text.
 5. **Loop ending:** the final image cuts back toward frame 1 (same framing/object), so the replay feels seamless. The tease line stays last.
-- **Comments:** the pinned comment asks for a **personal number** first, then the guess ("Be honest: how many times did you hit
-  snooze this morning? Give a number. And your guess before the reveal: A or B?"). It reaches YouTube only when the publisher matches
-  the upload; if it didn't, the owner pins it by hand (see OWNER_TODO 2026-11-29). Target 3+ comments per video at 7 days. One on-screen "COMMENT A OR B" pill may appear for ~1 s during the reveal, never voiced, never in the
+- **Comments:** meta.json keeps a `pinned_comment` with a **personal number** first, then the guess ("Be honest: how many times did you
+  hit snooze this morning? Give a number. And your guess before the reveal: A or B?"). **No pin has ever been live** (owner verified in
+  Studio 12-20), so TEST 12 is closed; a pin counts only once the owner confirms the uploader posts it (OWNER_TODO 2026-12-20).
+- **Final on-screen question (TEST 14, from W51):** arm A videos show a silent 1-3 word question in the last 3 s ("YOUR NUMBER?",
+  "A OR B?"), never voiced, never "comment below"; it sits on top of the loop-close image and does not replace the voiced tease. Odd videos
+  from cold shower on = A, even = B (control); log `exp_arm` in meta.json. One on-screen "COMMENT A OR B" pill may appear for ~1 s during the reveal, never voiced, never in the
   first 3 s. Never "like and subscribe", never "comment below for part 2", never fake urgency (YouTube treats that as engagement bait).
-- **Shares:** TEST 13 (SHARE-CLOSE) arm A is complete (bruise, wet hair, fart, teeth chatter, blood type: a spoken "Send this to
-  [specific person]" line + the same line first in the description). **Until it is judged (W51), new videos carry no share line**, voiced
-  or in the description, so they serve as controls. 0 shares on all 4 W50 public videos so far (bruise only 4 h old).
+- **Shares: no share line, voiced or in the description (TEST 13 closed W51):** "Send this to [specific person]" got 0 shares on 5 of 5
+  videos (5,585 views); controls got 1 share in 17 videos. Shares have to come from a fact worth sending, not an instruction.
 - Log in meta.json: `engagement: {guess: "A vs B", relatable: "...", rehook_line: <n>, rewatch_detail: "...", loop: "..."}`.
 
 ## Subscribe beat
@@ -99,7 +118,7 @@ Every video has all five beats. They cost no extra length (target stays 30-40 s;
 - `tease_next` stays on (owner directive; E4 parked in W48 because series_cta never got videos). The stocked chain must be posted in order.
 - The last line is the tease AND the loop: tease wording ends on words that lead into the opening question when the video replays.
 - A follow pill animates in during the payoff, never in the first 70% of the video.
-- Pinned comment: see Engagement (personal number + guess).
+- Pinned comment: see Engagement (written in meta; not live until the owner pins it).
 
 ## Titles and descriptions
 - Title = the hook question + an optional bracket ("(it's not what you think)"). Under 60 characters.
@@ -128,7 +147,8 @@ Every video has all five beats. They cost no extra length (target stays 30-40 s;
 - Post the same video on two of our channels. More than 3 videos/day per channel (the `slots` cap).
 - Trust the repo's stock status as proof of what's live: check Studio (W48: 27 of 30 "ready" were already public/scheduled;
   W49: all 30 are public, and the stale count has stopped production since 11-30; W50: 6 of 9 "ready" are public or scheduled by
-  Muse, none recorded). Every upload must be recorded with `python -m pipeline.stock posted body <id> ... youtube=<id>`, or stock
+  Muse, none recorded; W51: all 22 "ready" are public, 0 scheduled, and the stale count blocks skin/gut/sleep/blood/immune at the
+  cluster cap). Every upload must be recorded with `python -m pipeline.stock posted body <id> ... youtube=<id>`, or stock
   and cluster caps fill with live videos and production stops again.
 
 ## Scheduling notes for the uploader (owner's scheduler; the repo publisher does not choose slots)
@@ -139,3 +159,8 @@ Every video has all five beats. They cost no extra length (target stays 30-40 s;
   rank 2 of 10 on Sunday 12-13).
 - Never a zero day (11 zero days, 12-01..12-11, cost the most views of anything so far); bursts only for catch-up (directives 24/25).
 - Check views at 4 hours on publish day: under ~200 = dead seed. Log it; never re-upload; don't judge the topic (directive 35).
+- If supply can't fill 3 slots, publish 12 PM + 6 PM, never leave 6 PM empty (owner directives 37/38): 6 PM was empty 12-17..12-19.
+
+## Production under usage limits (W51)
+- The 5-hour and weekly usage limits cut runs to 1-2 videos (12-14..12-17). Finish one video through QA and `finish` before starting the
+  next; one director at a time. Every video Muse gets is uploaded at once, so the real buffer is what is not yet live, not STOCK.md's count.
