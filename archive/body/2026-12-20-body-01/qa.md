@@ -1,0 +1,5 @@
+PASS
+QA body / 2026-12-20-body-1 "What happens when you stop growing taller?" (34.94 s, loop, 17 shots), round 1
+Hook: hero at the doorframe with a pencil on his head + knee lens with growth plates, caption from 0.35 s. Facts: rubbery plates at the ends of long bones, nose tip same cartilage, harden into solid bone, girls usually 13-15 / boys 15-17 (Nemours KidsHealth); scaffolding fills with bone, growth past 18 rare and usually an inch or less (Cleveland Clinic, male-focused; hero is male, meta says "most guys"). No height products/advice.
+Reveals on their words (A check on "Locked", padlock on "in"); grey X beside B; COMMENT 0.45 s after the answer; no text crossed; no pill over a face; S05 finger on the nose tip is not rude and not near the mouth. Captions: 1-3 words, one yellow each, numbers as words, shortest 0.44 s. Margins estimated from frames: all within limits (GIRLS card ~85 px, shower head ~90 px). Loop seam: frame 0 = last frame apart from end-card badges.
+Notes: washed-out ~2 frames at the S05 cut (cosmetic); voice line on "past eighteen" is general while the source is male-focused.

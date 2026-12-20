@@ -169,3 +169,4 @@
 - 2026-12-18 04:01 · 2026-12-18-body-02 added · conf 0.7 · question+turkey-or-plate-blame-verdict · Why do you get sleepy after a big meal?
 - 2026-12-19 04:01 · 2026-12-19-body-01 added · conf 0.7 · question+hole-or-deep-location-guess · Is there really a worm in your tooth? (what really causes a toothache)
 - 2026-12-19 04:15 · 2026-12-19-body-02 added · conf 0.7 · question+muscles-or-nerves-progress-guess · What happens to your body if you plank every day? (the hidden corset muscle, and why the first gains are in your nerves)
+- 2026-12-20 04:01 · 2026-12-20-body-01 added · conf 0.7 · question+locked-or-growing-verdict · When do you stop growing taller? (growth plates: rubbery cartilage near the ends of long bones that hardens into solid bone, and then the bone stops getting longer)

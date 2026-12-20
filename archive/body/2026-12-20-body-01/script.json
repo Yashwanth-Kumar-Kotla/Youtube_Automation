@@ -1,0 +1,60 @@
+{
+ "title": "When Do You Stop Growing Taller?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Nemours KidsHealth, 'Growth Plates' (reviewed by Amy W. Anzilotti, MD, January 2019; checked 2026-12-20): growth plates are made of cartilage, 'a rubbery, flexible material (the nose, for instance, is made of cartilage)' (line 3 'rubbery and bendy', line 4 'Ever bent the tip of your nose? Same stuff.'); 'Most growth plates are near the ends of long bones' (line 3); 'As kids grow, the growth plates harden into solid bone' (line 6 'rubbery plates turn to bone', paying off the plank video's tease); 'For girls, this usually is when they're 13-15; for boys, it's when they're 15-17' (line 7); 'After a growth plate closes, the bones are no longer growing' (line 9 answer 'Locked in. Solid bone can't grow longer.'); 'The growth plate is weaker than solid bone' (description only): https://www.nemours.org/kidshealth/parents/articles/growth-plates.html",
+  "Cleveland Clinic Health Essentials, 'When Do Men Stop Growing?' (Joshua Coleman, MD, pediatrician; 2024-11-06; checked 2026-12-20): 'Your growth plates are areas of cartilage near the ends of bones'; they 'provide a sort of scaffolding that later gets filled in with bone tissue to make the bones longer' (line 5 'New bone fills in there, making bones longer.'); 'your growth plates gradually harden into bone until there's no cartilage left'; 'A man stops growing when his growth plates have fused, or closed'; 'Most males usually stop growing by age 18'; 'Some men continue to grow past age 18, but this is rare'; 'it's usually an inch or fewer' (line 10 'Growing past eighteen? It's rare, usually an inch or less.'); 'Growing at age 19 or 20 isn't necessarily a sign of a health problem, but ask your provider about it' (description only): https://health.clevelandclinic.org/when-do-men-stop-growing",
+  "Tease (next video, BACKLOG #19 'What happens when you take a cold shower?'): Cleveland Clinic Health Essentials, 'Are Cold Showers Good for You?' (Christopher Babiuch, MD): lists gasping, difficulty breathing, rapid heart rate and dizziness among cold shock symptoms (line 11 'The gasp you can't stop.'; the next writer re-verifies on the full page and adds NHS / a review paper): https://health.clevelandclinic.org/are-cold-showers-good-for-you"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you stop growing taller?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *STOP | GROWING *TALLER?"
+  },
+  {
+   "text": "Pencil marks up the doorframe. Your height: locked in, or still growing?",
+   "caps": "*PENCIL MARKS | UP THE *DOORFRAME. | YOUR *HEIGHT: | *LOCKED IN, | OR STILL *GROWING?"
+  },
+  {
+   "text": "Your long bones have growth plates: rubbery and bendy.",
+   "caps": "YOUR LONG *BONES | HAVE *GROWTH PLATES: | *RUBBERY AND BENDY."
+  },
+  {
+   "text": "Ever bent the tip of your nose? Same stuff.",
+   "caps": "EVER *BENT | THE *TIP OF | YOUR *NOSE? | SAME *STUFF."
+  },
+  {
+   "text": "New bone fills in there, making bones longer.",
+   "caps": "NEW *BONE | FILLS IN *THERE, | MAKING BONES *LONGER."
+  },
+  {
+   "text": "But here's the catch: rubbery plates turn to bone.",
+   "caps": "*BUT HERE'S | THE *CATCH: | *RUBBERY PLATES | TURN TO *BONE."
+  },
+  {
+   "text": "Girls usually at thirteen to fifteen, boys fifteen to seventeen.",
+   "caps": "*GIRLS USUALLY | AT *THIRTEEN | TO *FIFTEEN, | *BOYS FIFTEEN | TO *SEVENTEEN."
+  },
+  {
+   "text": "And the verdict?",
+   "caps": "AND THE *VERDICT?"
+  },
+  {
+   "text": "Locked in. Solid bone can't grow longer.",
+   "caps": "*LOCKED IN. | SOLID *BONE | CAN'T GROW *LONGER."
+  },
+  {
+   "text": "Growing past eighteen? It's rare, usually an inch or less.",
+   "caps": "GROWING PAST *EIGHTEEN? | IT'S *RARE, | USUALLY AN *INCH | OR *LESS."
+  },
+  {
+   "text": "Next Body File: cold showers. The gasp you can't stop.",
+   "caps": "NEXT BODY *FILE: | *COLD SHOWERS. | THE *GASP | YOU CAN'T *STOP."
+  }
+ ]
+}

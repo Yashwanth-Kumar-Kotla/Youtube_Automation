@@ -17005,3 +17005,193 @@ export function plKneeWin(x, y, r, { bone = 0, t = 0, sc = 1, tail = null } = {}
   }, C.xnavy);
 }
 // ═════════════════════════ END PLANK SET ═════════════════════════
+
+// ═════════════════════════ GROWTH PLATE SET (2026-12-20-body-1 "what happens when you stop growing taller?", prefix gp) ═════════════════════════
+// A pencil (for the doorframe height marks), the full x-ray leg (thigh + shin bones with a pink growth plate near each end, they
+// can grow longer), the growth-plate macro (cartilage scaffold with new bone filling in behind it), the hero's face close-up with a
+// bendable nose tip + pressing finger, an x-ray nose lens (pink cartilage tip), an age card (label + big age range + knee lens), a
+// padlock, the towel hero (wet hair, towel over the shoulders) and the cold-shower end-card badge. Reuses PL_* colours above.
+const GP_WOOD = '#F1D3A4', GP_PEN = '#F2B33D', GP_PEN_D = '#D9962A', GP_ERASER = '#E57A8A', GP_TOWEL = '#BFE3F2', GP_TOWEL_D = '#9DCBE0',
+  GP_NEW = '#FFFFFF', GP_CELL = '#F29AA7';
+
+/** a pencil lying flat, pointing right: eraser at x0, graphite tip at x0 + len, centred on y. ~len x 26 px (h = thickness) */
+export function gpPencil(x0, y, len = 200, { h = 26, rot = 0 } = {}) {
+  ctx.save(); ctx.translate(x0, y); ctx.rotate(rot); ctx.lineJoin = 'round';
+  const tipL = h * 1.5, body = len - tipL;
+  ctx.beginPath(); ctx.moveTo(0, -h / 2); ctx.lineTo(body, -h / 2); ctx.lineTo(len, 0); ctx.lineTo(body, h / 2); ctx.lineTo(0, h / 2); ctx.closePath();
+  ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(0, -h / 2, body, h, [h / 3, 0, 0, h / 3]); ctx.fillStyle = GP_PEN; ctx.fill(); ctx.fillStyle = GP_PEN_D; ctx.fillRect(h * 0.7, h / 6, body - h * 0.7, h / 3);
+  rr(0, -h / 2, h * 0.55, h, [h / 3, 0, 0, h / 3]); ctx.fillStyle = GP_ERASER; ctx.fill(); ctx.fillStyle = '#B3AA9A'; ctx.fillRect(h * 0.55, -h / 2, h * 0.3, h);
+  ctx.beginPath(); ctx.moveTo(body, -h / 2); ctx.lineTo(len, 0); ctx.lineTo(body, h / 2); ctx.closePath(); ctx.fillStyle = GP_WOOD; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(len - tipL * 0.38, -h * 0.19); ctx.lineTo(len, 0); ctx.lineTo(len - tipL * 0.38, h * 0.19); ctx.closePath(); ctx.fillStyle = PL_PENCIL; ctx.fill();
+  ctx.restore();
+}
+
+/** full x-ray leg (graphic on the xray() film): faint cyan leg outline, thigh bone (ball on top) and shin bone (+ thin fibula), pale
+ *  bone with cyan edges, and a wobbly pink growth plate near each bone end (4 plates). Origin = knee centre, ~1000 px tall at s = 1.
+ *  plates 0..1 = pop the plates in, wob 0..1 = extra rubbery wobble, bone 0..1 = plates turn to solid bone, grow 0..1 = both
+ *  bones get longer (+50 px each end), glow 0..1 = yellow outline on the bones. Returns the 4 plate centres (screen) top → bottom */
+export function gpLegBones(x, y, s = 1, { plates = 1, wob = 0, bone = 0, grow = 0, glow = 0, t = 0 } = {}) {
+  const g = 50 * clamp(grow), fT = -440 - g, tB = 440 + g;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.save(); ctx.globalAlpha = 0.16; ctx.beginPath(); ctx.moveTo(-150, fT - 90); ctx.quadraticCurveTo(-190, -260, -140, -40); ctx.quadraticCurveTo(-150, 120, -110, 260);
+  ctx.quadraticCurveTo(-90, tB - 40, -80, tB + 60); ctx.lineTo(90, tB + 60); ctx.quadraticCurveTo(100, tB - 40, 130, 260); ctx.quadraticCurveTo(160, 120, 140, -40);
+  ctx.quadraticCurveTo(190, -260, 160, fT - 90); ctx.closePath(); ctx.fillStyle = C.cyan; ctx.fill(); ctx.restore();
+  const femur = () => { ctx.beginPath(); ctx.moveTo(-40, fT + 70); ctx.lineTo(-50, -100); ctx.bezierCurveTo(-118, -78, -118, -14, -70, -8); ctx.quadraticCurveTo(0, 6, 70, -8);
+    ctx.bezierCurveTo(118, -14, 118, -78, 50, -100); ctx.lineTo(40, fT + 70); ctx.quadraticCurveTo(84, fT + 40, 76, fT); ctx.quadraticCurveTo(60, fT - 30, 20, fT - 10); ctx.lineTo(-20, fT + 10); ctx.closePath(); };
+  const head = () => { ctx.beginPath(); ctx.arc(-58, fT - 22, 46, 0, TAU); };
+  const neck = () => { ctx.beginPath(); ctx.moveTo(-70, fT + 4); ctx.lineTo(-20, fT + 46); ctx.lineTo(10, fT + 6); ctx.lineTo(-40, fT - 40); ctx.closePath(); };
+  const tibia = () => { ctx.beginPath(); ctx.moveTo(-46, tB - 60); ctx.lineTo(-50, 104); ctx.bezierCurveTo(-112, 92, -116, 32, -84, 28); ctx.quadraticCurveTo(0, 20, 84, 28);
+    ctx.bezierCurveTo(116, 32, 112, 92, 50, 104); ctx.lineTo(42, tB - 60); ctx.quadraticCurveTo(70, tB - 30, 64, tB); ctx.lineTo(-66, tB); ctx.quadraticCurveTo(-74, tB - 30, -46, tB - 60); ctx.closePath(); };
+  const fib = () => { rr(78, 120, 22, tB - 150, 11); };
+  const gl = clamp(glow);
+  if (gl > 0) { ctx.save(); ctx.globalAlpha = gl; for (const f of [femur, head, neck, tibia, fib]) { f(); ctx.lineWidth = 30; ctx.strokeStyle = C.yellow; ctx.stroke(); } ctx.restore(); }
+  for (const f of [fib, neck, head, femur, tibia]) { f(); ctx.fillStyle = PL_BONE; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  const pl = clamp(plates), b = clamp(bone), P = [[fT + 34, 52], [-66, 92], [66, 90], [tB - 44, 52]];
+  if (pl > 0) for (const [yc, half] of P) {
+    const amp = (1 - b) * (5 + 12 * clamp(wob)), Q = [];
+    for (let i = 0; i <= 16; i++) { const u = i / 16; Q.push([lerp(-half, half, u), yc + Math.sin(u * 9 + t * 7 + yc) * amp]); }
+    ctx.save(); ctx.globalAlpha = 1 - b; line(Q, C.pinkDark, 30 * pl); line(Q, C.pink, 20 * pl); ctx.restore();
+    if (b > 0) { ctx.save(); ctx.globalAlpha = 0.6 * b; line(Q, PL_BONE_D, 5); ctx.restore(); }
+  }
+  ctx.restore();
+  return P.map(([yc]) => [x, y + yc * s]);
+}
+
+/** growth-plate macro panel (graphic, rounded card with an ink edge): the bone end cap on top (spongy), the pink cartilage
+ *  scaffold (columns of flat cells, biggest at the bottom) and the bone shaft below. fill 0..1 = new bone fills in under the
+ *  scaffold row by row (white, speckled) while the scaffold + cap move up 2 rows: the bone gets longer. Origin = centre, w x h px.
+ *  Returns the y (screen) of the scaffold's bottom edge */
+export function gpScaffold(x, y, w, h, { fill = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return y;
+  const f = clamp(fill), R = 44, rows = 5, shift = f * 2 * R, b1 = 70 - shift, b0 = b1 - rows * R;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2 - 12, -h / 2 - 12, w + 24, h + 24, 46); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(-w / 2, -h / 2, w, h, 36); ctx.clip();
+  ctx.fillStyle = PL_BONE; ctx.fillRect(-w / 2, -h / 2, w, h);
+  for (let i = 0; i < 26; i++) { const px = -w / 2 + 30 + rnd(i + 2) * (w - 60), py = b0 - 30 - rnd(i + 9) * (h / 2 + b0); ell(px, py, 18 + rnd(i) * 14, 12 + rnd(i + 4) * 8, PL_BONE_D); }
+  for (let k = -3; k <= 3; k++) line([[k * w / 8, 130], [k * w / 8 + 6, h / 2]], PL_BONE_D, 6);
+  // new bone (white, speckled) where the scaffold used to be
+  if (f > 0) { ctx.fillStyle = GP_NEW; ctx.fillRect(-w / 2, b1, w, 70 - b1 + 2); for (let i = 0; i < 14; i++) { const px = -w / 2 + 24 + rnd(i + 30) * (w - 48), py = b1 + 8 + rnd(i + 41) * Math.max(0, 70 - b1 - 16); if (py < 70) circle(px, py, 6, PL_BONE_D); } }
+  // scaffold: pink band + columns of flat cells
+  ctx.fillStyle = C.pinkDark; ctx.fillRect(-w / 2, b0, w, b1 - b0);
+  const cols = 6, cw = w / cols;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const cx = -w / 2 + cw * (c + 0.5), cy = b0 + R * (r + 0.5), k = 0.55 + 0.45 * (r / (rows - 1)), wb = Math.sin(t * 6 + r + c * 1.3) * 2;
+    ell(cx, cy + wb, cw * 0.38 * (0.8 + 0.2 * k), R * 0.36 * k, GP_CELL); ell(cx - cw * 0.1, cy - R * 0.1 * k + wb, cw * 0.12, R * 0.1 * k, C.white);
+  }
+  ctx.restore(); ctx.restore();
+  return y + b1 * sc;
+}
+
+/** the hero's face close-up with a bendable nose tip: heroHead + a round skin nose tip (shade edge, two nostrils) that slides
+ *  left by bend 0..1 (squashes a little), and the hero's index finger coming in from the right (press 0..1 = how far in; the
+ *  forearm runs off to the lower right). Face centre (x, y), s = heroHead scale. face = heroHead options */
+export function gpNoseFace(x, y, s = 1, { bend = 0, press = 0, face = {} } = {}) {
+  heroHead(x, y, s, face);
+  const b = clamp(bend), p = clamp(press);
+  ctx.save(); ctx.translate(x, y - 12 * s); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ell(8, 38, 20, 18, C.skin);
+  const tx = 6 - 24 * b, ty = 40, rx = 21 * (1 - 0.12 * b), ry = 17;
+  ctx.beginPath(); ctx.moveTo(2, 4); ctx.quadraticCurveTo(tx * 0.5 + 4, 22, tx + 4, ty - ry + 2); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 6; ctx.stroke();
+  ell(tx, ty, rx + 3, ry + 3, C.skinShade); ell(tx - 1, ty - 1, rx, ry, C.skin); ell(tx - 7, ty - 7, 7, 4, '#F2CDB5', -0.4);
+  ell(tx - 9, ty + 10, 5, 3, C.mouth); ell(tx + 9, ty + 10, 5, 3, C.mouth);
+  if (p > 0) {
+    const fx = tx + rx + 2 + (1 - p) * 220, fy = ty - 2;
+    line([[fx + 210, fy + 60], [fx + 380, fy + 230]], C.shirt, 92);
+    line([[fx + 130, fy + 26], [fx + 330, fy + 190]], C.skinShade, 66); line([[fx + 130, fy + 20], [fx + 330, fy + 184]], C.skin, 58);
+    ell(fx + 128, fy + 22, 50, 40, C.skinShade); ell(fx + 126, fy + 18, 46, 36, C.skin);
+    for (const k of [0, 1, 2]) ell(fx + 106 + k * 18, fy + 46, 12, 9, C.skinShade);
+    rr(fx, fy - 15, 120, 30, 15); ctx.fillStyle = C.skinShade; ctx.fill(); rr(fx + 2, fy - 13, 116, 24, 12); ctx.fillStyle = C.skin; ctx.fill();
+    ell(fx + 14, fy - 2, 9, 7, '#F2CDB5'); line([[fx + 56, fy - 8], [fx + 56, fy + 6]], C.skinShade, 4);
+  }
+  ctx.restore();
+}
+
+/** x-ray nose lens (navy): cyan outline of the nose seen from the front, a pale bone bridge at the top and the pink rubbery
+ *  cartilage tip + wings (wob 0..1 makes them wobble). r = lens radius, sc = pop, t = film time, tail = pointer target */
+export function gpNoseLens(x, y, r, { wob = 0, t = 0, sc = 1, tail = null } = {}) {
+  if (sc <= 0) return;
+  if (tail) {
+    const dx = tail[0] - x, dy = tail[1] - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, nx = -uy, ny = ux, k = r * 0.3;
+    ctx.save(); ctx.globalAlpha = clamp(sc); ctx.beginPath(); ctx.moveTo(x + ux * r * 0.7 + nx * k, y + uy * r * 0.7 + ny * k); ctx.lineTo(x + ux * r * 0.7 - nx * k, y + uy * r * 0.7 - ny * k);
+    ctx.lineTo(tail[0], tail[1]); ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.restore();
+  }
+  lens(x, y, r, sc, () => {
+    const k = r / 200, w = clamp(wob) * 8; ctx.save(); ctx.scale(k, k); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const wv = (i) => Math.sin(t * 8 + i) * w;
+    ctx.beginPath(); ctx.moveTo(-30, -190); ctx.lineTo(30, -190); ctx.lineTo(40, -80); ctx.lineTo(-40, -80); ctx.closePath(); ctx.fillStyle = PL_BONE; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-40, -80); ctx.lineTo(40, -80); ctx.bezierCurveTo(54 + wv(1), 0, 70 + wv(2), 40, 96 + wv(3), 80); ctx.bezierCurveTo(118 + wv(4), 120, 70, 150, 34, 132);
+    ctx.quadraticCurveTo(0, 148 + wv(5), -34, 132); ctx.bezierCurveTo(-70, 150, -118 - wv(4), 120, -96 - wv(3), 80); ctx.bezierCurveTo(-70 - wv(2), 40, -54 - wv(1), 0, -40, -80); ctx.closePath();
+    ctx.fillStyle = C.pinkDark; ctx.fill(); ctx.save(); ctx.clip(); ell(-10 + wv(6), 60, 90, 70, C.pink); ell(-30, 30, 20, 34, C.pinkLight, -0.3); ctx.restore();
+    ell(-46, 112, 22, 12, C.xnavy); ell(46, 112, 22, 12, C.xnavy);
+    ctx.beginPath(); ctx.moveTo(-34, -200); ctx.lineTo(-44, -10); ctx.bezierCurveTo(-90, 40, -128, 110, -60, 140); ctx.quadraticCurveTo(0, 162, 60, 140); ctx.bezierCurveTo(128, 110, 90, 40, 44, -10); ctx.lineTo(34, -200);
+    ctx.strokeStyle = C.cyan; ctx.lineWidth = 9; ctx.stroke();
+    ctx.restore();
+  }, C.xnavy);
+}
+
+/** padlock (graphic): ink shackle + yellow body with an ink edge and keyhole. lock 0..1 drops the shackle shut. ~110x150 at s = 1,
+ *  origin = body centre */
+export function gpPadlock(x, y, s = 1, { lock = 1, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const up = (1 - clamp(lock)) * 30;
+  ctx.beginPath(); ctx.moveTo(-30, -30 - up); ctx.lineTo(-30, -60 - up); ctx.arc(0, -60 - up, 30, Math.PI, 0); ctx.lineTo(30, -30 - (lock < 1 ? up + 12 : 0));
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 26; ctx.stroke(); ctx.strokeStyle = '#8E877B'; ctx.lineWidth = 12; ctx.stroke();
+  rr(-56, -36, 112, 88, 18); ctx.fillStyle = C.ink; ctx.fill(); rr(-48, -28, 96, 72, 12); ctx.fillStyle = C.yellow; ctx.fill();
+  rr(14, -28, 34, 72, [0, 12, 12, 0]); ctx.fillStyle = '#E0B000'; ctx.fill();
+  circle(0, 0, 11, C.ink); rr(-5, 0, 10, 24, 3); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.restore();
+}
+
+/** age card (graphic): white rounded card with an ink edge, an ink label pill at the top ("GIRLS"), a big ink age range
+ *  (a + "-" + b; stage 0 = none, 1 = a only, 2 = a-b) and a small x-ray knee lens below whose plates turn to bone (bone 0..1).
+ *  hi 0..1 = yellow rim. Origin = centre, w x h px */
+export function gpAgeCard(x, y, w, h, { label = 'GIRLS', a = '13', b = '15', stage = 2, bone = 0, t = 0, sc = 1, hi = 0, size = 130 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  if (hi > 0) { ctx.save(); ctx.globalAlpha = clamp(hi); rr(-w / 2 - 22, -h / 2 - 22, w + 44, h + 44, 56); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
+  rr(-w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 46); ctx.fillStyle = C.ink; ctx.fill(); rr(-w / 2, -h / 2, w, h, 38); ctx.fillStyle = C.white; ctx.fill();
+  ctx.restore();
+  pill(label, x, y - h / 2 * sc + 70 * sc, 50 * sc, C.ink, C.white, 1);
+  if (stage > 0) {
+    ctx.save(); ctx.translate(x, y - h * 0.12 * sc); ctx.scale(sc, sc); ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '0px'; ctx.textBaseline = 'middle';
+    const full = a + '-' + b, fw = ctx.measureText(full).width; ctx.textAlign = 'left'; ctx.fillStyle = C.ink;
+    ctx.fillText(stage >= 2 ? full : a, -fw / 2, size * 0.05); ctx.restore();
+  }
+  plKneeWin(x, y + h * 0.24 * sc, Math.min(w * 0.3, h * 0.2) * sc, { bone, t, sc: 1 });
+}
+
+/** the towel hero: whWetHero (soaked hair, drips; arms down) with a pale-blue towel over his shoulders (white stripes, both ends
+ *  hanging down his front). o = whWetHero / man() options. Returns whWetHero's points */
+export function gpTowelHero(o) {
+  const r = whWetHero({ arm: ARM.down, armL: ARM.down, ...o });
+  const s = o.s || 1, t = o.t || 0, sh = clamp(o.shiver ?? 0), x = o.x + sh * (Math.sin(t * 47) * 3.2 + Math.sin(t * 29) * 1.6) * s;
+  ctx.save(); ctx.translate(x, o.y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-176, -110); ctx.quadraticCurveTo(-182, -214, -60, -226); ctx.quadraticCurveTo(0, -196, 60, -226); ctx.quadraticCurveTo(182, -214, 176, -110);
+  ctx.lineTo(150, -104); ctx.quadraticCurveTo(120, -180, 50, -188); ctx.quadraticCurveTo(0, -160, -50, -188); ctx.quadraticCurveTo(-120, -180, -150, -104); ctx.closePath();
+  ctx.fillStyle = GP_TOWEL_D; ctx.fill();
+  for (const sd of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(sd * 46, -206); ctx.quadraticCurveTo(sd * 110, -210, sd * 128, -150); ctx.lineTo(sd * 120, 150); ctx.lineTo(sd * 36, 156); ctx.quadraticCurveTo(sd * 22, -40, sd * 46, -206); ctx.closePath();
+    ctx.fillStyle = GP_TOWEL; ctx.fill();
+    ctx.fillStyle = C.white; for (const yy of [90, 116]) { ctx.beginPath(); ctx.moveTo(sd * 30, yy); ctx.lineTo(sd * 122, yy - 2); ctx.lineTo(sd * 122, yy + 10); ctx.lineTo(sd * 30, yy + 12); ctx.closePath(); ctx.fill(); }
+    ctx.beginPath(); ctx.moveTo(sd * 120, -140); ctx.lineTo(sd * 114, 150); ctx.lineTo(sd * 96, 152); ctx.lineTo(sd * 104, -150); ctx.closePath(); ctx.fillStyle = GP_TOWEL_D; ctx.fill();
+  }
+  ctx.restore();
+  return r;
+}
+
+/** end-card "next" badge (cold shower): white disc, ink ring, a shower head with pale-blue drops falling and a small snowflake.
+ *  ~300 px at s = 1. sc = pop, t = film time */
+export function gpShowerBadge(x, y, s = 1, { t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 136, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 136, 0, TAU); ctx.clip();
+  showerHead(-6, -28, 0.62, { flow: 1, t, fall: 170 });
+  ctx.restore();
+  snowflake(78, 64, 26, PL_FOIL_D, 8, t * 0.6);
+  ctx.restore();
+}
+// ═════════════════════════ END GROWTH PLATE SET ═════════════════════════

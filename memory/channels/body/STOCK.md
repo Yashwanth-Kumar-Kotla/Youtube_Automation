@@ -1,5 +1,5 @@
 # STOCK: body (generated from state/stock/body.json; change it with `python -m pipeline.stock`)
-_Updated 2026-12-19 04:15 · ready 21/30 · threshold 0.4 · max age 42 d_
+_Updated 2026-12-20 04:01 · ready 22/30 · threshold 0.4 · max age 42 d_
 
 | id | status | conf | topic | cluster | hook pattern | format | length | made | playbook | research |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -24,5 +24,6 @@ _Updated 2026-12-19 04:15 · ready 21/30 · threshold 0.4 · max age 42 d_
 | 2026-12-18-body-02 | ready | 0.7 | Why do you get sleepy after a big meal? | digestion | question+turkey-or-plate-blame-verdict | alibi check (the felt slump, the turkey accused, its alibi (same as chicken, you'd need a mountain), then the real culprit: the plate, blood to the gut, the carb dip) | 33.7s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 | 2026-12-19-body-01 | ready | 0.7 | Is there really a worm in your tooth? (what really causes a toothache) | teeth | question+hole-or-deep-location-guess | cold-case reopening (the felt zap, the ancient suspect: Babylon's tooth worm and its spell, cleared; the real culprits: plaque germs and acid through the enamel; then where the zap really comes from) | 34.4s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 | 2026-12-19-body-02 | ready | 0.7 | What happens to your body if you plank every day? (the hidden corset muscle, and why the first gains are in your nerves) | muscles | question+muscles-or-nerves-progress-guess | two-layer reveal (hidden-corset anatomy tour, then a first-weeks whodunit: who gets the credit when you hold longer) | 34.4s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
+| 2026-12-20-body-01 | ready | 0.7 | When do you stop growing taller? (growth plates: rubbery cartilage near the ends of long bones that hardens into solid bone, and then the bone stops getting longer) | bones | question+locked-or-growing-verdict | doorframe verdict (the felt pencil mark, then a tour inside the growth plate, the turn to bone, the age windows, and the verdict on your height) | 34.9s | 2026-W51 | pb-0e2e6c1d | research/2026-W50.md |
 
-Clusters in stock: blood ×2, digestion ×1, ears ×1, eyes ×1, fidget ×1, gut ×2, hair ×1, hormones ×1, immune ×2, muscles ×1, nerves ×1, skin ×2, sleep ×2, teeth ×1, temperature ×1, throat ×1
+Clusters in stock: blood ×2, bones ×1, digestion ×1, ears ×1, eyes ×1, fidget ×1, gut ×2, hair ×1, hormones ×1, immune ×2, muscles ×1, nerves ×1, skin ×2, sleep ×2, teeth ×1, temperature ×1, throat ×1

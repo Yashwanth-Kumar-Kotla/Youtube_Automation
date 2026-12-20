@@ -3542,6 +3542,50 @@
    "branch": "stock/body/2026-12-19-body-02",
    "history": [],
    "description": "A plank works your core, including a deep muscle that wraps around your sides and spine like a corset: the one you squeeze when you pull in your stomach (ColumbiaDoctors, Cleveland Clinic). Early strength gains are thought to come mostly from your nervous system; muscle changes build with longer training (Eur J Appl Physiol review). The shake: tired muscles lose fine force control. Back pain or any pain while exercising? Check with a doctor.\nNext Body File: when do you stop growing taller? Rubbery plates turn to bone.\nFollow Body Files for a new one every day.\n#bodyfiles #plank #core #humanbody #shorts\n\nSources:\nColumbiaDoctors, Inner core muscles: https://www.columbiadoctors.org/health-library/multimedia/inner-core-muscles/\nCleveland Clinic, Why You Should Start Doing Planks: https://health.clevelandclinic.org/plank-exercise-benefits\nHarvard Health, Want a stronger core? Skip the sit-ups: https://www.harvardhealth.org/exercise-and-fitness/want-a-stronger-core-skip-the-sit-ups\nSkarabot et al., The knowns and unknowns of neural adaptations to resistance training (PMC7892509): https://pmc.ncbi.nlm.nih.gov/articles/PMC7892509/\nPethick & Tallent 2022, The Neuromuscular Fatigue-Induced Loss of Muscle Force Control (PMC9694672): https://pmc.ncbi.nlm.nih.gov/articles/PMC9694672\nNemours KidsHealth, Growth Plates (next video): https://www.nemours.org/kidshealth/parents/articles/growth-plates.html"
+  },
+  "2026-12-20-body-01": {
+   "title": "When Do You Stop Growing Taller?",
+   "hashtags": [
+    "#bodyfiles",
+    "#growthplates",
+    "#height",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how old were you when you stopped growing? Give a number. And your guess before the reveal: is your height A) locked in or B) still growing?",
+   "series": "Body Files",
+   "topic": "When do you stop growing taller? (growth plates: rubbery cartilage near the ends of long bones that hardens into solid bone, and then the bone stops getting longer)",
+   "experiment_arm": "TEST13 SHARE-CLOSE control (no share line, voiced or in the description) + standard open, no MYTH stamp + verdict-hook rotation (directive 32: first verdict since food coma, 3 videos ago) + search-phrased title (directive 12) + len-33-35 + loop-close",
+   "experiment_note": "Control week per W50: no share line, no MYTH stamp. The felt moment comes first (the pencil mark on the doorframe), then the verdict. New verdict family: a 'locked or still open' judgment on the viewer's own height, different from the good-or-bad, broken-or-nerves, too-wet-or-dry, bad-sign, thicker-or-blunt and turkey-or-plate verdicts. Ages are voiced only as KidsHealth gives them (usually 13-15 / 15-17) and Cleveland Clinic's 'past eighteen is rare, usually an inch or fewer'. No years voiced. No height-increasing advice, products, supplements, stretches or posture tips.",
+   "teases": "What happens when you take a cold shower?",
+   "topic_cluster": "bones",
+   "topic_source": "backlog #17 (promised): mandatory (next_topic_must_be), promised by the plank video (work/2026-12-19-body-2) with 'Next Body File: when you stop growing. Rubbery plates turn to bone.'; the rubbery plates are paid off in lines 3-4 (KidsHealth 'rubbery, flexible material', nose = cartilage) and line 6 (re-hook: 'rubbery plates turn to bone').",
+   "hook_pattern": "question+locked-or-growing-verdict",
+   "format": "doorframe verdict (the felt pencil mark, then a tour inside the growth plate, the turn to bone, the age windows, and the verdict on your height)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Frame 1 (felt moment, never the quiz): the hero standing with his back against the kitchen doorframe, chin up, a pencil flat on his head making a new mark just above a ladder of old pencil marks (the same doorframe the plank video ended on); x-ray cyan window on his knee shows a glowing band near the end of the thigh bone. Guess pills small and secondary on line 2: 'A  LOCKED IN' / 'B  STILL GROWING'. Line 3: x-ray zoom into the knee: the band near the ends of the long bones (thigh, shin) glows soft and wobbly like rubber; tiny 'KidsHealth' tag. Line 4 (relatable): the hero presses the tip of his nose and it bends; the same rubbery texture overlay appears on the nose and the knee plate. Line 5: inside the plate, a scaffold of cartilage with new bone filling in behind it; the bone visibly lengthens one notch, and a new pencil mark appears on the doorframe; tiny 'Cleveland Clinic' tag. Line 6 (re-hook, clear visual change): hard cut to a time-lapse: the rubbery band stiffens and fills in white until it is solid bone. Line 7: two simple age rulers side by side, 'GIRLS 13-15' and 'BOYS 15-17', with the word 'USUALLY' small above them (numbers as on-screen labels only, captions spell them out). Line 8: the two pills pulse over the doorframe. Line 9 (answer, past 70%): pill A gets a check, pill B a grey X; the plate shows solid bone and a little padlock icon clicks shut over the knee; the pencil marks stop at the top mark; one 'COMMENT A OR B' pill for about 1 s, never voiced; follow pill animates in. Line 10: a tiny ruler adds one inch above the top mark, labelled 'RARE'. Line 11 (tease + loop): the hero, wet-haired and wrapped in a towel, gasps as a cold-shower drop hits his shoulder in the hallway, steps back against the doorframe and the pencil lands on his head: cut to the exact frame-1 shot. No height products, insoles, stretches, pills, posture tricks, growth charts with targets, or before/after heights.",
+   "safety": "No height-increasing advice, products, supplements, stretching or posture tips (BACKLOG #17 guard). Ages are hedged 'usually' and follow KidsHealth exactly (girls 13-15, boys 15-17); 'past eighteen' follows Cleveland Clinic (most males by 18, past 18 rare, usually an inch or fewer). The verdict 'Locked in. Solid bone can't grow longer.' follows KidsHealth 'After a growth plate closes, the bones are no longer growing' and is said only after the plates turn to bone. Not voiced: Cleveland Clinic's 'not past 25' line, acromegaly/growth-hormone conditions, shrinking with age, bone-age x-rays (no source checked), growth spurts. The 'ask your provider' pointer for growth at 19-20 and the growth-plate injury fact are in the description only. Not kid-directed: an adult hero at the doorframe; nothing aimed at children.",
+   "engagement": {
+    "guess": "A) locked in vs B) still growing, for your height once your growth plates have turned to bone (answer: A, locked in: Nemours KidsHealth 'After a growth plate closes, the bones are no longer growing'; Cleveland Clinic: growth past 18 is rare and usually an inch or fewer)",
+    "relatable": "Ever bent the tip of your nose? Same stuff.",
+    "rehook_line": 6,
+    "answer_line": 9,
+    "answer_word_position": "97 words by whitespace: 7+12+12+9+8+9+10+3 = 70 before the answer, then 7+10+10. The answer starts at word 71 = 72.2% (70/97 spoken before it). Re-hook starts at word 49 (49.5%), relatable at word 32. Two lines follow the answer (the rare late inch, the tease). If it voices over 35.5 s: line 3 becomes 'Your long bones have growth plates: rubbery and bendy.' (caps 'YOUR LONG *BONES | HAVE *GROWTH PLATES: | *RUBBERY AND BENDY.') = 67/94 = 71.3%. If under 33 s: line 5 becomes 'New bone fills in there, so your bones get longer.' (caps 'NEW *BONE | FILLS IN *THERE, | SO YOUR *BONES | GET *LONGER.') = 72/99 = 72.7%.",
+    "rewatch_detail": "The ladder of pencil marks on the doorframe gets closer together near the top in frame 1 (growth slowing), so the answer is hidden in the first shot; each mark has a tiny handwritten age; the planking spot by the freezer is visible in the background.",
+    "loop": "The tease ends on 'The gasp you can't stop.' as the towel-wrapped hero gasps and steps back against the doorframe, the pencil landing on his head, cutting to the exact frame-1 shot, so the replay's 'What happens when you stop growing taller?' picks up the word 'stop'."
+   },
+   "id": "2026-12-20-body-01",
+   "channel": "body",
+   "made_at": "2026-12-20T04:01-06:00",
+   "made_week": "2026-W51",
+   "playbook_version": "pb-0e2e6c1d",
+   "research_file": "research/2026-W50.md",
+   "length": 34.9,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-20-body-01",
+   "history": [],
+   "description": "Near the ends of your long bones sit growth plates, made of rubbery cartilage like the tip of your nose. They slowly harden into solid bone, usually around 13-15 for girls and 15-17 for boys, and after that those bones stop growing longer (Nemours KidsHealth). Most guys are done by 18; growing past that is rare and usually an inch or less (Cleveland Clinic). Growing at 19 or 20? Cleveland Clinic says ask your provider about it. Growth plates are weaker than solid bone, so they get hurt more easily.\nNext Body File: what happens when you take a cold shower? The gasp you can't stop.\nFollow Body Files for a new one every day.\n#bodyfiles #growthplates #height #humanbody #shorts\n\nSources:\nNemours KidsHealth, Growth Plates: https://www.nemours.org/kidshealth/parents/articles/growth-plates.html\nCleveland Clinic, When Do Men Stop Growing?: https://health.clevelandclinic.org/when-do-men-stop-growing\nCleveland Clinic, Are Cold Showers Good for You? (next video): https://health.clevelandclinic.org/are-cold-showers-good-for-you"
   }
  }
 }
