@@ -21,4 +21,5 @@ skip 2026-12-18-body-02: already in the TikTok inbox
 skip 2026-12-19-body-01: already in the TikTok inbox
 skip 2026-12-19-body-02: already in the TikTok inbox
 skip 2026-12-20-body-01: already in the TikTok inbox
-57 drafts recorded in state/tiktok_drafts.json
+draft sent 2026-12-21-body-01 -> v_inbox_file~v2.7721695357012428814  (What Happens When You Take a Cold Shower?)
+58 drafts recorded in state/tiktok_drafts.json
