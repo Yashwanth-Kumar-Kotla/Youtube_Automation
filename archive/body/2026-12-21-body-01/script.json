@@ -1,0 +1,63 @@
+{
+ "title": "What Happens When You Take a Cold Shower?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic Health Essentials, 'Are Cold Showers Good for You?' (quotes Christopher Babiuch, MD; dated 2025-04-18; full page opened and checked 2026-12-21): cold shock symptoms 'may include intense stress or fear, gasping, difficulty breathing, rapid heart rate or dizziness' (lines 2, 4, 5); 'The sudden exposure to cold can spike blood pressure and heart rate, potentially leading to irregular heartbeat' (line 7 'Your heart rate and blood pressure can spike.'); cold showers may not be a good idea if you 'Have heart disease or a heart condition' or 'Feel overwhelmed or lightheaded' (line 10 'Heart condition? Cleveland Clinic says think twice.'); 'Cold showers aren't a magic fix' (benefits not voiced): https://health.clevelandclinic.org/are-cold-showers-good-for-you",
+  "Eglin, Butt, Howden, Nash & Costello, 'Rapid habituation of the cold shock response', Extreme Physiology & Medicine 2015, 4(Suppl 1):A38: the cold shock response 'is stimulated by a rapid fall in skin temperature' and includes 'a reflex inspiratory gasp followed by uncontrollable hyperventilation' (line 3 skin temperature drops fast; line 4 the gasp before you decide; line 9 answer 'Your skin. The sudden chill fires a reflex gasp.'): https://pmc.ncbi.nlm.nih.gov/articles/PMC4580772",
+  "Mike Tipton (University of Portsmouth, Extreme Environments Laboratory), 'Cold water swimming: what you can do to acclimatise to the temperature', 2022-01-27: cold shock is 'uncontrollable gasping, breathing and increase in heart rate' that occurs 'for about 90 seconds when you first go in' (line 8 'In open water, this cold shock lasts about ninety seconds.'); cold showers are less effective for adapting because 'they don't cool the skin as much or as quickly' (supports the skin answer; description only): https://www.port.ac.uk/news-events-and-blogs/blogs/health-and-wellbeing/cold-water-swimming-what-you-can-do-to-acclimatise-to-the-temperature",
+  "Public Health Wales (NHS Wales), 'Public Health Wales warns of dangers of cold water shock when jumping into open water in the heatwave', 2026-06-29: cold water shock 'happens when people jump straight into cold water rather than getting in slowly'; 'their breathing rate increases rapidly', 'their heart rate spikes', 'people taking big gulps of air' (cross-check for lines 4-7; NHS-family cold water shock source): https://phw.nhs.wales/?p=70690",
+  "RoSPA, 'Cold water shock': 'a physical response to rapid entry into water that's 15°C or lower'; 'gasping for air and breathing up to 10 times faster than you would normally'; 'a spike in heart rate and blood pressure' (cross-check; the 10x figure is for open water and is NOT voiced for a shower): https://www.rospa.com/water-safety/cold-water-shock",
+  "Tease (next video, BACKLOG #20 'What happens when food or water goes down the wrong pipe?'): Cleveland Clinic, 'Epiglottis' (medically reviewed 2022-09-06): 'When you swallow, the free end of your epiglottis flips backward to cover the opening of your larynx' (line 11 'A tiny flap flips shut.'); food or fluid in the larynx makes you cough: https://my.clevelandclinic.org/health/body/24278-epiglottis"
+ ],
+ "lines": [
+  {
+   "text": "What happens in a cold shower?",
+   "caps": "WHAT *HAPPENS | IN A *COLD | *SHOWER?"
+  },
+  {
+   "text": "That gasp you can't stop: who pulls the trigger, your lungs or your skin?",
+   "caps": "THAT *GASP | YOU CAN'T *STOP: | WHO *PULLS | THE *TRIGGER, | YOUR *LUNGS | OR YOUR *SKIN?"
+  },
+  {
+   "text": "Icy water hits, and your skin temperature drops fast.",
+   "caps": "*ICY WATER HITS, | AND YOUR *SKIN | *TEMPERATURE | DROPS *FAST."
+  },
+  {
+   "text": "You gasp, one huge breath, before you decide to.",
+   "caps": "YOU *GASP, | ONE HUGE *BREATH, | *BEFORE YOU | *DECIDE TO."
+  },
+  {
+   "text": "Then you're panting like you sprinted up the stairs.",
+   "caps": "THEN YOU'RE *PANTING | LIKE YOU *SPRINTED | UP THE *STAIRS."
+  },
+  {
+   "text": "But here's the weird part: your heart joins in.",
+   "caps": "*BUT HERE'S | THE *WEIRD PART: | YOUR *HEART | JOINS *IN."
+  },
+  {
+   "text": "Your heart rate and blood pressure can spike.",
+   "caps": "YOUR HEART *RATE | AND BLOOD *PRESSURE | CAN *SPIKE."
+  },
+  {
+   "text": "In open water, this cold shock lasts about ninety seconds.",
+   "caps": "IN OPEN *WATER, | THIS COLD *SHOCK | *LASTS ABOUT | NINETY *SECONDS."
+  },
+  {
+   "text": "Your skin. The sudden chill fires a reflex gasp.",
+   "caps": "YOUR *SKIN. | THE SUDDEN *CHILL | FIRES A *REFLEX | *GASP."
+  },
+  {
+   "text": "Heart condition? Cleveland Clinic says think twice.",
+   "caps": "HEART *CONDITION? | *CLEVELAND CLINIC | SAYS THINK *TWICE."
+  },
+  {
+   "text": "Next Body File: down the wrong pipe. A tiny flap flips shut.",
+   "caps": "NEXT BODY *FILE: | DOWN THE *WRONG | *PIPE. | A TINY *FLAP | FLIPS *SHUT."
+  }
+ ]
+}

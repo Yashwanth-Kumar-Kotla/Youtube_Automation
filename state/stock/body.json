@@ -3682,6 +3682,51 @@
     }
    ],
    "description": "Near the ends of your long bones sit growth plates, made of rubbery cartilage like the tip of your nose. They slowly harden into solid bone, usually around 13-15 for girls and 15-17 for boys, and after that those bones stop growing longer (Nemours KidsHealth). Most guys are done by 18; growing past that is rare and usually an inch or less (Cleveland Clinic). Growing at 19 or 20? Cleveland Clinic says ask your provider about it. Growth plates are weaker than solid bone, so they get hurt more easily.\nNext Body File: what happens when you take a cold shower? The gasp you can't stop.\nFollow Body Files for a new one every day.\n#bodyfiles #growthplates #height #humanbody #shorts\n\nSources:\nNemours KidsHealth, Growth Plates: https://www.nemours.org/kidshealth/parents/articles/growth-plates.html\nCleveland Clinic, When Do Men Stop Growing?: https://health.clevelandclinic.org/when-do-men-stop-growing\nCleveland Clinic, Are Cold Showers Good for You? (next video): https://health.clevelandclinic.org/are-cold-showers-good-for-you"
+  },
+  "2026-12-21-body-01": {
+   "title": "What Happens When You Take a Cold Shower?",
+   "hashtags": [
+    "#bodyfiles",
+    "#coldshower",
+    "#coldshock",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many times a week do you end your shower on cold? Give a number. And your guess before the reveal: who pulls the trigger on that gasp, A) your lungs or B) your skin?",
+   "series": "Body Files",
+   "topic": "What happens when you take a cold shower? (the cold shock response: a rapid fall in skin temperature fires a reflex gasp and fast breathing; heart rate and blood pressure can spike)",
+   "experiment_arm": "TEST14-A (silent on-screen final question 'HOT OR COLD?' in the last 3 s, never voiced) + no share line + no MYTH stamp + non-verdict (growing taller was the verdict) + search-phrased title (directive 12, first of W52) + len-33-35 + loop-close",
+   "exp_arm": "TEST14-A",
+   "experiment_note": "TEST 14 arm A, the first arm-A video: in the last 3 s, over the loop-close image and under the voiced tease, a silent on-screen 'HOT OR COLD?' (asks the viewer's own shower habit, which the video does not answer, so it invites a comment). Never voiced, never 'comment below'. One 'COMMENT A OR B' pill may flash for about 1 s during the reveal (line 9), never voiced.",
+   "teases": "What happens when food or water goes down the wrong pipe?",
+   "topic_cluster": "temperature",
+   "topic_source": "backlog #19 (promised): mandatory (next_topic_must_be), promised by the growing-taller video (work/2026-12-20-body-1) with 'Next Body File: cold showers. The gasp you can't stop.'; the gasp is paid off in line 2 (the guess is about that gasp), line 4 (the reflex gasp) and line 9 (answer). Cleveland Clinic page opened in full and verified 2026-12-21; NHS Wales + RoSPA cold-water-shock sources added.",
+   "hook_pattern": "question+lungs-or-skin-trigger-guess",
+   "format": "first-seconds play-by-play (the icy hit, the reflex gasp, the panting, the heart joins in, then who pulled the trigger)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Frame 1 (sudden felt instant, never a pose or label): the hero just stepped under the shower, a blast of icy water (blue streaks) hitting his back and shoulders, whole body jolting, shoulders up, eyes wide, mouth snapping open in a gasp; tiny ice-blue droplets; x-ray cyan window on his chest shows the lungs mid-gasp, swelling. No text in the first 1.5 s. Line 2: two small guess pills 'A LUNGS' / 'B SKIN' pop beside him (secondary, never the subject). Line 3: macro of skin on his back, droplets landing, a skin-temperature dial needle swinging down fast. Line 4: x-ray lungs balloon in one huge breath; tiny 'reflex' tag. Line 5 (relatable): hero panting, hand on the tiled wall, breath puffs in quick rhythm; a ghost image of him sprinting up stairs. Line 6 (re-hook, clear visual change): hard zoom into the chest, the heart starts pounding. Line 7: heart-rate line jumps, a blood-pressure gauge needle climbs; tiny 'Cleveland Clinic' tag. Line 8: cut to the same hero at a cold lake edge, a ninety-second stopwatch ring draining; 'OPEN WATER' label. Line 9 (answer, past 70%): pill B gets a check, pill A a grey X; x-ray of skin cold sensors flashing, a signal line racing up to the brainstem and down to the lungs; 'COMMENT A OR B' pill about 1 s; follow pill animates in. Line 10: small heart icon with 'Cleveland Clinic: think twice' text, calm. Line 11 (tease + loop): the hero tips his head back to gulp shower water, coughs (a cyan flap flicks in his throat), the icy blast hits his back and we cut to the exact frame-1 gasp; silent 'HOT OR COLD?' on screen over the last 3 s. No benefit claims (weight, immunity, mood), no ice-bath challenge, no how-long-can-you-last framing, no open-water drowning imagery.",
+   "safety": "No benefits claimed or implied (Cleveland Clinic's possible benefits are not voiced). No challenge framing, no advice to take cold showers, no time targets. The heart line follows Cleveland Clinic (heart rate and blood pressure 'can spike'; cold showers may not be a good idea with heart disease or if lightheaded), voiced as 'Heart condition? Cleveland Clinic says think twice.' The ninety-second figure is scoped to open water (Tipton) and not claimed for showers. RoSPA's '10 times faster' breathing (open water, 15°C or lower) is NOT voiced. Irregular heartbeat and cardiac-arrest risk from open-water sources are not voiced (no scare framing); the 'end it and warm up' pointer is in the description.",
+   "engagement": {
+    "guess": "A) your lungs vs B) your skin pulls the trigger on the cold-shower gasp (answer: B, skin: Eglin et al. 2015 'stimulated by a rapid fall in skin temperature', 'a reflex inspiratory gasp'; Tipton: showers adapt you less because they don't cool the skin as much or as quickly)",
+    "relatable": "Then you're panting like you sprinted up the stairs.",
+    "rehook_line": 6,
+    "answer_line": 9,
+    "answer_word_position": "102 words by whitespace: 6+14+9+9+9+9+8+10 = 74 before the answer, then 9+7+12. The answer starts at word 75 = 72.5% (74/102 spoken before it). Re-hook starts at word 48 (46%), relatable at word 39. Two lines follow the answer (the heart-condition pointer, the tease). If it voices over 35.5 s: line 8 becomes 'In open water, it lasts about ninety seconds.' (caps 'IN OPEN *WATER, | IT *LASTS | ABOUT NINETY *SECONDS.') = 72/100 = 72.0%. If under 33 s: line 5 becomes 'Then you're panting like you just sprinted up the stairs.' (caps 'THEN YOU'RE *PANTING | LIKE YOU JUST *SPRINTED | UP THE *STAIRS.') = 75/103 = 72.8%.",
+    "rewatch_detail": "In frame 1 the skin-temperature dial is already visible on the tiled wall behind him, needle mid-swing, so the answer is in the first shot; the shower knob is turned all the way to the blue side.",
+    "loop": "The tease ends on 'A tiny flap flips shut.' as the hero gulps shower water, coughs, and the icy blast hits his back, cutting to the exact frame-1 gasp, so the replay's 'What happens in a cold shower?' lands on the same jolt."
+   },
+   "id": "2026-12-21-body-01",
+   "channel": "body",
+   "made_at": "2026-12-21T04:01-06:00",
+   "made_week": "2026-W52",
+   "playbook_version": "pb-61283661",
+   "research_file": "research/2026-W51.md",
+   "length": 35.4,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-21-body-01",
+   "history": [],
+   "description": "The gasp under a cold shower is a reflex: a rapid fall in skin temperature sets off a gasp and fast breathing before you choose to (Eglin et al. 2015). Heart rate and blood pressure can spike too (Cleveland Clinic). In open water this cold shock lasts about 90 seconds, and showers hit softer because they don't cool the skin as much or as quickly (Prof Mike Tipton, University of Portsmouth). Heart disease, or feeling lightheaded or overwhelmed? Cleveland Clinic says cold showers may not be a good idea: end it and warm up.\nNext Body File: what happens when food or water goes down the wrong pipe? A tiny flap flips shut.\nFollow Body Files for a new one every day.\n#bodyfiles #coldshower #coldshock #humanbody #shorts\n\nSources:\nCleveland Clinic, Are Cold Showers Good for You?: https://health.clevelandclinic.org/are-cold-showers-good-for-you\nEglin et al. 2015, Rapid habituation of the cold shock response, Extreme Physiology & Medicine: https://pmc.ncbi.nlm.nih.gov/articles/PMC4580772\nUniversity of Portsmouth (Tipton), Cold water swimming: https://www.port.ac.uk/news-events-and-blogs/blogs/health-and-wellbeing/cold-water-swimming-what-you-can-do-to-acclimatise-to-the-temperature\nPublic Health Wales (NHS Wales), cold water shock: https://phw.nhs.wales/?p=70690\nRoSPA, Cold water shock: https://www.rospa.com/water-safety/cold-water-shock\nCleveland Clinic, Epiglottis (next video): https://my.clevelandclinic.org/health/body/24278-epiglottis"
   }
  }
 }

@@ -17195,3 +17195,300 @@ export function gpShowerBadge(x, y, s = 1, { t = 0, sc = 1 } = {}) {
   ctx.restore();
 }
 // ═════════════════════════ END GROWTH PLATE SET ═════════════════════════
+
+// ═════════════════════════ COLD SHOWER SET (2026-12-21-body-1 "what happens in a cold shower?", prefix cs) ═════════════════════════
+const CS_TILE = '#7FA9C2', CS_TILE_D = '#6E98B1', CS_GROUT = '#A3C5D8', CS_ICE = '#E6F7FF', CS_ICE_M = '#A9DDF5', CS_ICE_D = '#3F8DBF',
+  CS_GLASS = '#EAF6FB', CS_CHROME = '#DCD6CB', CS_CHROME_D = '#B3AA9A', CS_SKIN_HI = '#F2CDB5', CS_LAKE = '#4F93BF', CS_LAKE_D = '#3F7FAA',
+  CS_HILL = '#9CC3A8', CS_HILL_D = '#86B394', CS_PINE = '#4E8A63', CS_PINE_D = '#3F7552';
+
+/** shower wall: steel-blue tiles (150 px) with lighter grout, filled far past the edges (camera zoom-outs) */
+export function csTiles() {
+  ctx.fillStyle = CS_TILE; ctx.fillRect(-900, -900, W + 1800, H + 1800);
+  ctx.fillStyle = CS_TILE_D; for (let y = -900; y < H + 900; y += 150) for (let x = -900; x < W + 900; x += 150) ctx.fillRect(x + 100, y + 6, 44, 138);
+  ctx.strokeStyle = CS_GROUT; ctx.lineWidth = 9;
+  for (let y = -900; y < H + 900; y += 150) { ctx.beginPath(); ctx.moveTo(-900, y); ctx.lineTo(W + 900, y); ctx.stroke(); }
+  for (let x = -900; x < W + 900; x += 150) { ctx.beginPath(); ctx.moveTo(x, -900); ctx.lineTo(x, H + 900); ctx.stroke(); }
+}
+
+/** wall-mounted SHOWER HEAD tilted toward the hero: chrome arm from off the left edge at height y - 110*s, a domed head whose
+ *  face points along rot (rot = 0: straight down; -0.6: down-right). Returns { src(u) → [x, y] } points on the nozzle face, u -1..1 */
+export function csShowerHead(x, y, s = 1, rot = -0.6) {
+  const R = (px, py) => [x + (px * Math.cos(rot) - py * Math.sin(rot)) * s, y + (px * Math.sin(rot) + py * Math.cos(rot)) * s];
+  const back = R(0, -112), py0 = y - 150 * s;
+  const P = [[-400, py0], [back[0] - 70 * s, py0], back];
+  line(P, C.ink, 46 * s); line(P, CS_CHROME, 30 * s); line([[-400, py0 - 6 * s], [back[0] - 80 * s, py0 - 6 * s]], C.white, 6 * s);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-118, 0); ctx.quadraticCurveTo(-108, -118, 0, -120); ctx.quadraticCurveTo(108, -118, 118, 0); ctx.closePath();
+  ctx.lineWidth = 12; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = CS_CHROME; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.fillStyle = CS_CHROME_D; ctx.fillRect(50, -130, 80, 140); ctx.restore();
+  ell(-46, -70, 30, 12, C.white, -0.5);
+  rr(-130, -8, 260, 34, 17); ctx.lineWidth = 10; ctx.stroke(); ctx.fillStyle = CS_CHROME_D; ctx.fill();
+  for (let k = 0; k < 7; k++) circle(-84 + k * 28, 10, 5, C.ink);
+  ctx.restore();
+  return { src: (u) => R(u * 90, 30) };
+}
+
+/** ICY WATER STREAMS: one stream from each source to its target (arrays of [x, y]), drawn as clear water jets (dark-blue edge,
+ *  pale ice core, white highlight dashes rushing along) with drops riding them. a = alpha 0..1, w = jet width, t = clock */
+export function csStreams(srcs, tgts, t, { a = 1, w = 20, speed = 900 } = {}) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.lineCap = 'round';
+  srcs.forEach((S, i) => {
+    const T = tgts[i], mx = (S[0] + T[0]) / 2, my = (S[1] + T[1]) / 2 + 24;
+    const path = () => { ctx.beginPath(); ctx.moveTo(S[0], S[1]); ctx.quadraticCurveTo(mx, my, T[0], T[1]); };
+    path(); ctx.strokeStyle = CS_ICE_D; ctx.lineWidth = w; ctx.stroke();
+    path(); ctx.strokeStyle = CS_ICE_M; ctx.lineWidth = w * 0.62; ctx.stroke();
+    ctx.setLineDash([w * 1.6, w * 3.4]); ctx.lineDashOffset = -(t * speed + i * 37);
+    path(); ctx.strokeStyle = C.white; ctx.lineWidth = w * 0.3; ctx.stroke(); ctx.setLineDash([]);
+    const ang = Math.atan2(T[1] - S[1], T[0] - S[0]);
+    for (let k = 0; k < 2; k++) {
+      const u = (t * 2.1 + rnd(i * 5 + k) + k * 0.5) % 1, q = 1 - u;
+      const px = q * q * S[0] + 2 * q * u * mx + u * u * T[0], py = q * q * S[1] + 2 * q * u * my + u * u * T[1];
+      drop(px + Math.cos(ang + 1.57) * w * 0.9, py + Math.sin(ang + 1.57) * w * 0.9, w / 60, ang - Math.PI / 2, Math.min(1, u * 6, (1 - u) * 6) * a);
+    }
+  });
+  ctx.restore();
+}
+
+/** SPLASH where water hits: drops flying up and out of (x, y) and falling back (pure function of t).
+ *  dir -1 = spray mostly to the left, 1 = right, 0 = both. s = size, a = alpha */
+export function csSplash(x, y, s = 1, t = 0, { a = 1, dir = 0, n = 9, seed = 0 } = {}) {
+  if (a <= 0) return;
+  for (let k = 0; k < n; k++) {
+    const u = (t * 2.3 + rnd(k + seed * 13)) % 1;
+    const side = dir === 0 ? (k % 2 ? 1 : -1) : (k % 4 === 3 ? -dir : dir);
+    const an = -Math.PI / 2 + side * (0.35 + rnd(k + 3 + seed) * 0.95), d = (30 + u * 150 * (0.6 + rnd(k + 9) * 0.6)) * s;
+    drop(x + Math.cos(an) * d, y + Math.sin(an) * d + u * u * 140 * s, 0.24 * s, 0, a * Math.min(1, (1 - u) * 3, u * 12));
+  }
+}
+
+/** torso outline with the shoulders lifted by `lift` px (hero local coords, same as man()) */
+function csTorso(lift = 0) {
+  ctx.beginPath(); ctx.moveTo(-50, -214 - lift * 0.3);
+  ctx.bezierCurveTo(-130, -214 - lift, -162, -196 - lift, -164, -120 - lift * 0.4); ctx.lineTo(-140, 192); ctx.quadraticCurveTo(-138, 210, -120, 210);
+  ctx.lineTo(120, 210); ctx.quadraticCurveTo(138, 210, 140, 192); ctx.lineTo(164, -120 - lift * 0.4); ctx.bezierCurveTo(162, -196 - lift, 130, -214 - lift, 50, -214 - lift * 0.3); ctx.closePath();
+}
+
+/** bare arm (hero local coords): skin upper arm + forearm with a soft shade edge so it reads over the bare chest */
+function csArm(side, pose, lift, xr) {
+  const sx = side, sh = [140 * sx, -170 - lift], e = [pose.e[0] * sx, pose.e[1] - lift * 0.5], h = [pose.h[0] * sx, pose.h[1] - lift * 0.3];
+  if (xr) { ctx.save(); ctx.translate(0, -lift * 0.5); arm(side, pose, null, true); ctx.restore(); return; }
+  const ang = Math.atan2(h[1] - e[1], h[0] - e[0]);
+  line([sh, e], C.skinShade, 62); line([e, h], C.skinShade, 54);
+  line([sh, e], C.skin, 52); line([e, h], C.skin, 44);
+  ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang); ell(6, 0, 38, 32, C.skinShade); ell(6, 0, 34, 28, C.skin); ell(-2, -sx * 22, 15, 10, C.skin, -0.5 * sx); ctx.restore();
+}
+
+/** the SHOWER HERO: bare-shouldered bust (draw the frosted glass csGlass over his waist). o = { x, y (chest centre, man() origin),
+ *  s, face: man() face options, arm / armL poses (default WH_HUG), jolt 0..1 (shoulders snap up, head sinks), shiver 0..1, t,
+ *  xray (body becomes x-ray: ribs, spine, lungs; head stays normal), breath 0..1 (x-ray lungs swell), sensors 0..1 (yellow cold
+ *  sensors flash along the left shoulder skin), drips 0..1 (water on his hair) }.
+ *  Returns { mouth, head, shoulderL, shoulderR, neck, chest, lungs, sensor(i) } in canvas px */
+export function csHero(o) {
+  const s = o.s || 1, t = o.t || 0, sh = clamp(o.shiver ?? 0), j = clamp(o.jolt ?? 0), XR = !!o.xray;
+  const x = o.x + sh * (Math.sin(t * 47) * 3.2 + Math.sin(t * 29) * 1.6) * s, y = o.y;
+  const lift = 26 * j, hd = 10 * j;
+  const P = (px, py) => [x + px * s, y + py * s];
+  const SENS = [[-150, -150], [-140, -188], [-112, -210], [-80, -220]];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // neck
+  rr(-36, -252 + hd, 72, 70, 20); ctx.fillStyle = XR ? C.xnavy : C.skin; ctx.fill();
+  if (XR) for (let yy = -246 + hd; yy < -196; yy += 22) { rr(-13, yy, 26, 16, 6); ctx.fillStyle = C.cyan; ctx.fill(); }
+  else { rr(14, -252 + hd, 22, 70, [0, 20, 20, 0]); ctx.fillStyle = C.skinShade; ctx.fill(); }
+  csArm(-1, o.armL || WH_HUG, lift, XR);
+  if (XR) {
+    csTorso(lift); ctx.fillStyle = C.xnavy; ctx.fill();
+    ctx.save(); csTorso(lift); ctx.clip();
+    const b = clamp(o.breath ?? 0);
+    lungs(0, -40, 1 + 0.16 * b, 0);
+    for (let yy = -192; yy < 200; yy += 32) { rr(-14, yy, 28, 24, 7); ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.9; ctx.fill(); }
+    ctx.globalAlpha = 1; ctx.strokeStyle = C.cyan;
+    for (const sd of [-1, 1]) {
+      ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(sd * 22, -186 - lift * 0.3); ctx.quadraticCurveTo(sd * 80, -202 - lift, sd * 146, -180 - lift); ctx.stroke();
+      for (let i = 0; i < 6; i++) { const yy = -150 + i * 37; ctx.lineWidth = 11; ctx.globalAlpha = 0.75; ctx.beginPath(); ctx.moveTo(sd * 18, yy); ctx.quadraticCurveTo(sd * 152, yy - 26, sd * 116, yy + 56); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    csTorso(lift); ctx.strokeStyle = C.cyan; ctx.lineWidth = 7; ctx.stroke();
+  } else {
+    csTorso(lift); ctx.fillStyle = C.skin; ctx.fill();
+    ctx.save(); csTorso(lift); ctx.clip(); ctx.beginPath(); ctx.moveTo(100, -240); ctx.quadraticCurveTo(76, 0, 104, 230); ctx.lineTo(220, 230); ctx.lineTo(220, -240); ctx.closePath(); ctx.fillStyle = C.skinShade; ctx.fill(); ctx.restore();
+    ctx.strokeStyle = C.skinShade; ctx.lineWidth = 9;
+    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 30, -188 - lift * 0.3); ctx.quadraticCurveTo(sd * 70, -176 - lift * 0.6, sd * 112, -192 - lift * 0.9); ctx.stroke(); }
+    ell(-60, -60, 34, 12, CS_SKIN_HI, -0.2);
+  }
+  if ((o.sensors ?? 0) > 0) {
+    const f = clamp(o.sensors);
+    for (const [k, [sx2, sy2]] of SENS.entries()) {
+      const yy = sy2 - lift * (sy2 < -170 ? 0.9 : 0.4);
+      ctx.save(); ctx.globalAlpha = f; circle(sx2, yy, 20, C.ink); circle(sx2, yy, 13, C.yellow); ctx.restore();
+      if (f > 0.5) { ctx.save(); ctx.globalAlpha = (f - 0.5) * 2 * (0.5 + 0.5 * Math.sin(t * 18 + k)); ctx.beginPath(); ctx.arc(sx2, yy, 32, 0, TAU); ctx.strokeStyle = C.yellow; ctx.lineWidth = 6; ctx.stroke(); ctx.restore(); }
+    }
+  }
+  ctx.save(); ctx.translate(0, hd); head({ eyes: 'n', mouth: 'flat', ...(o.face || {}), hairCol: '#2B1E16', browCol: C.hair }); ctx.restore();
+  // wet hair: shine streaks + drops sliding off the side locks (pure function of t)
+  for (const [a2, b2] of [[[-70, -440 + hd], [-30, -458 + hd]], [[40, -458 + hd], [76, -440 + hd]]]) line([a2, b2], 'rgba(255,255,255,0.5)', 7);
+  const dr = clamp(o.drips ?? 1);
+  if (dr > 0) for (const [k, hx, hy] of [[0, -104, -318], [1, 106, -318]]) {
+    const u = (t * 1.1 + k * 0.45) % 1; drop(hx, hy + hd + u * u * 120, 0.26, 0, dr * Math.min(1, (1 - u) * 4));
+  }
+  csArm(1, o.arm || WH_HUG, lift, XR);
+  ctx.restore();
+  return { mouth: P(0, -270 + hd), head: P(0, -350 + hd), neck: P(0, -225), shoulderL: P(-130, -205 - lift), shoulderR: P(130, -205 - lift),
+    chest: P(0, -60), lungs: P(0, -40), sensor: (i) => P(SENS[i][0], SENS[i][1] - lift * (SENS[i][1] < -170 ? 0.9 : 0.4)) };
+}
+
+/** frosted SHOWER SCREEN across the frame from y top downward (chrome rail on top, frosted pale glass, white glints, a few
+ *  drops sliding down). Hides the hero's waist. t = clock */
+export function csGlass(top, t = 0) {
+  ctx.save(); ctx.globalAlpha = 0.9; ctx.fillStyle = CS_GLASS; ctx.fillRect(-900, top, W + 1800, H + 900); ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.7; ctx.strokeStyle = C.white; ctx.lineCap = 'round';
+  for (const gx of [60, 330, 700, 960]) { ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(gx, top + 60); ctx.lineTo(gx + 90, top + 150); ctx.stroke(); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(gx + 40, top + 50); ctx.lineTo(gx + 80, top + 90); ctx.stroke(); }
+  ctx.restore();
+  for (const [k, gx] of [[0, 220], [1, 520], [2, 820]]) { const u = (t * 0.25 + k * 0.37) % 1; drop(gx, top + 50 + u * 70, 0.3, 0, Math.min(1, (1 - u) * 5)); }
+  rr(-900, top - 14, W + 1800, 28, 14); ctx.fillStyle = C.ink; ctx.fill(); rr(-900, top - 9, W + 1800, 18, 9); ctx.fillStyle = CS_CHROME; ctx.fill();
+  ctx.fillStyle = C.white; ctx.fillRect(-900, top - 6, W + 1800, 4);
+}
+
+/** SKIN TEMPERATURE dial (graphic, no text): ink rim, white face, a cold → warm track (ice blue, pale pink, pink), a snowflake at
+ *  the cold end, a warm sun dot at the other, a little skin patch (peach, pores) at the bottom; ink needle at level (1 = warm,
+ *  0 = cold). r = face radius. sc = pop-in */
+export function csSkinDial(x, y, r = 90, { level = 0.5, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc * r / 100, sc * r / 100); ctx.lineCap = 'butt';
+  circle(0, 0, 114, C.ink); circle(0, 0, 100, C.white);
+  const A0 = Math.PI * 0.8, A1 = Math.PI * 2.2, an = (v) => lerp(A0, A1, clamp(v));
+  for (const [a2, b2, col] of [[0, 0.45, CS_ICE_D], [0.45, 0.7, C.pinkLight], [0.7, 1, C.pink]]) { ctx.beginPath(); ctx.arc(0, 0, 78, an(a2), an(b2)); ctx.strokeStyle = col; ctx.lineWidth = 22; ctx.stroke(); }
+  snowflake(Math.cos(an(0.04)) * 52 + 10, Math.sin(an(0.04)) * 52 - 4, 14, CS_ICE_D, 5);
+  circle(Math.cos(an(0.96)) * 52 - 10, Math.sin(an(0.96)) * 52 - 4, 9, C.red);
+  rr(-30, 44, 60, 34, 10); ctx.fillStyle = C.skin; ctx.fill(); rr(-30, 66, 60, 12, [0, 0, 10, 10]); ctx.fillStyle = C.skinShade; ctx.fill();
+  for (const [px, py] of [[-14, 54], [4, 58], [18, 52]]) circle(px, py, 3, C.skinShade);
+  ctx.save(); ctx.rotate(an(level)); rr(-6, -7, 76, 14, 7); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore();
+  circle(0, 0, 14, C.ink); circle(0, 0, 6, C.gumEdge);
+  ctx.restore();
+}
+
+/** shower MIXER KNOB (graphic): chrome plate with a blue (cold, left) and red (hot, right) arc, a lever pointing at level
+ *  (0 = all the way to cold/blue, 1 = hot/red). ~150 px at s = 1 */
+export function csKnob(x, y, s = 1, { level = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  circle(0, 0, 78, C.ink); circle(0, 0, 70, CS_CHROME); ell(-24, -34, 22, 9, C.white, -0.5);
+  ctx.beginPath(); ctx.arc(0, 0, 56, Math.PI * 0.62, Math.PI * 1.38); ctx.strokeStyle = CS_ICE_D; ctx.lineWidth = 14; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 56, -Math.PI * 0.38, Math.PI * 0.38); ctx.strokeStyle = C.red; ctx.stroke();
+  const an = lerp(Math.PI, 0, clamp(level));
+  ctx.save(); ctx.rotate(an); rr(-10, -14, 92, 28, 14); ctx.fillStyle = C.ink; ctx.fill(); rr(-4, -8, 80, 16, 8); ctx.fillStyle = CS_CHROME_D; ctx.fill(); ctx.restore();
+  circle(0, 0, 22, C.ink); circle(0, 0, 14, CS_CHROME);
+  ctx.restore();
+}
+
+/** x-ray LUNG LENS: ink + cyan ring, navy inside, faint ribs, the pink lungs (breath 0..1 swells them), air 0..1 = white
+ *  chevrons rushing down the windpipe (the gasp). r = radius, sc = pop-in, t = clock */
+export function csLungLens(x, y, r, { breath = 0, air = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 24, C.ink); circle(0, 0, r + 13, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip(); ctx.fillStyle = C.xnavy; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+  ctx.strokeStyle = 'rgba(79,209,232,0.25)'; ctx.lineWidth = r * 0.06; ctx.lineCap = 'round';
+  for (const yy of [-0.45, -0.1, 0.25, 0.6]) for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * r * 0.06, yy * r); ctx.quadraticCurveTo(sd * r * 0.95, yy * r - r * 0.18, sd * r * 0.8, yy * r + r * 0.3); ctx.stroke(); }
+  const ls = r / 205 * (1 + 0.2 * clamp(breath));
+  lungs(0, r * 0.2, ls, 0);
+  if (air > 0) {
+    ctx.globalAlpha = clamp(air);
+    for (let k = 0; k < 3; k++) { const u = (t * 2.6 + k / 3) % 1, cy = r * 0.2 - 190 * ls + u * 110 * ls; ctx.beginPath(); ctx.moveTo(-16 * ls, cy - 12 * ls); ctx.lineTo(0, cy); ctx.lineTo(16 * ls, cy - 12 * ls); ctx.strokeStyle = C.white; ctx.lineWidth = 7 * ls; ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore(); ctx.restore();
+}
+
+/** SKIN MACRO (close-up of the hero's shoulder/back): tile wall above, a huge skin surface from the curved edge at `top` down
+ *  (pores, highlight), water beading on it; chill 0..1 spreads pale ice-blue cold patches out from the impact points `hits`
+ *  ([[x, y], ...] on the skin edge). t = clock */
+export function csSkinMacro(top, t = 0, { chill = 0, hits = [] } = {}) {
+  const edge = () => { ctx.beginPath(); ctx.moveTo(-300, top + 90); ctx.quadraticCurveTo(540, top - 90, W + 300, top + 90); ctx.lineTo(W + 300, H + 600); ctx.lineTo(-300, H + 600); ctx.closePath(); };
+  edge(); ctx.fillStyle = C.skinShade; ctx.fill();
+  ctx.save(); ctx.translate(0, 16); edge(); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore();
+  ctx.save(); edge(); ctx.clip();
+  ctx.save(); ctx.translate(0, 40); ctx.beginPath(); ctx.moveTo(-300, top + 90); ctx.quadraticCurveTo(540, top - 90, W + 300, top + 90); ctx.strokeStyle = CS_SKIN_HI; ctx.lineWidth = 22; ctx.stroke(); ctx.restore();
+  for (let k = 0; k < 34; k++) { const px = rnd(k * 3 + 1) * 1080, py = top + 120 + rnd(k * 3 + 2) * 900; ell(px, py, 7, 5, C.skinShade); }
+  const c = clamp(chill);
+  if (c > 0) for (const [k, [hx, hy]] of hits.entries()) {
+    const rr2 = 60 + 380 * c * (0.85 + 0.15 * rnd(k));
+    ctx.save(); ctx.globalAlpha = 0.5; ell(hx, hy + 40, rr2, rr2 * 0.75, CS_ICE_M); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.6; ell(hx, hy + 30, rr2 * 0.55, rr2 * 0.4, CS_ICE); ctx.restore();
+  }
+  for (let k = 0; k < 9; k++) { const px = 80 + rnd(k + 40) * 920, u = (t * 0.18 + rnd(k + 50)) % 1, py = top + 140 + rnd(k + 60) * 700 + u * 120; drop(px, py, 0.55, 0, Math.min(1, (1 - u) * 5, u * 8)); }
+  ctx.restore();
+}
+
+/** breath PUFF (pale cloud) leaving (x, y) toward dir (1 right, -1 left), p 0..1 = travel (grows + fades) */
+export function csPuff(x, y, p, dir = 1, s = 1) {
+  if (p <= 0 || p >= 1) return;
+  ctx.save(); ctx.globalAlpha = 0.85 * Math.min(1, (1 - p) * 2.5, p * 8);
+  const cx = x + dir * (30 + 110 * p) * s, cy = y - 10 * p * s, k = (0.5 + 0.8 * p) * s;
+  for (const [dx, dy, r] of [[0, 0, 34], [dir * 30, -14, 26], [dir * 26, 18, 22], [-dir * 22, 10, 22]]) circle(cx + dx * k, cy + dy * k, r * k, C.white);
+  ctx.restore();
+}
+
+/** COLD LAKE (real world): pale sky, soft hills, a pine line at the far shore, lake water from `water` down with drifting
+ *  white ripple lines. csLakeFront draws the water again in front of a swimmer (from `water`), with rings round x */
+export function csLake(water = 860, t = 0) {
+  fillAll(C.sky);
+  ctx.fillStyle = CS_HILL_D; ctx.beginPath(); ctx.moveTo(-300, water - 120); ctx.quadraticCurveTo(200, water - 330, 560, water - 150); ctx.quadraticCurveTo(860, water - 300, W + 300, water - 130); ctx.lineTo(W + 300, water); ctx.lineTo(-300, water); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = CS_HILL; ctx.beginPath(); ctx.moveTo(-300, water - 60); ctx.quadraticCurveTo(400, water - 200, W + 300, water - 70); ctx.lineTo(W + 300, water); ctx.lineTo(-300, water); ctx.closePath(); ctx.fill();
+  for (let k = 0; k < 16; k++) { const px = -40 + k * 76 + rnd(k) * 30, h = 90 + rnd(k + 20) * 70; ctx.beginPath(); ctx.moveTo(px - 28, water - 4); ctx.lineTo(px, water - h); ctx.lineTo(px + 28, water - 4); ctx.closePath(); ctx.fillStyle = k % 2 ? CS_PINE : CS_PINE_D; ctx.fill(); }
+  ctx.fillStyle = CS_LAKE; ctx.fillRect(-300, water, W + 600, H + 600);
+  ctx.fillStyle = CS_LAKE_D; ctx.fillRect(-300, water, W + 600, 14);
+  ctx.save(); ctx.globalAlpha = 0.45; ctx.strokeStyle = C.white; ctx.lineCap = 'round'; ctx.lineWidth = 8;
+  for (let k = 0; k < 10; k++) { const yy = water + 60 + k * 70, xx = ((rnd(k) * 1200 + t * (30 + k * 6)) % 1400) - 200; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + 120 + rnd(k + 5) * 80, yy); ctx.stroke(); }
+  ctx.restore();
+}
+export function csLakeFront(water, x, t = 0, s = 1) {
+  ctx.fillStyle = CS_LAKE; ctx.fillRect(-300, water, W + 600, H + 600);
+  ctx.save(); ctx.lineCap = 'round';
+  for (let k = 0; k < 3; k++) { const u = (t * 0.5 + k / 3) % 1; ctx.globalAlpha = 0.7 * (1 - u); ctx.beginPath(); ctx.ellipse(x, water + 6, (190 + 260 * u) * s, (24 + 30 * u) * s, 0, 0, TAU); ctx.strokeStyle = C.white; ctx.lineWidth = 8; ctx.stroke(); }
+  ctx.globalAlpha = 0.9; ctx.beginPath(); ctx.ellipse(x, water + 4, 180 * s, 18 * s, 0, 0, TAU); ctx.strokeStyle = C.white; ctx.lineWidth = 10; ctx.stroke();
+  ctx.restore();
+}
+
+/** x-ray THROAT FLAP lens (tease: the wrong pipe): side view, face to the left. The pink throat comes down from the top and splits
+ *  into the windpipe (front/left, cyan walls + rings) and the food pipe (back/right, pink). The epiglottis (a small pink flap
+ *  hinged at the front of the windpipe) points up when open (flap 0) and flips back over the windpipe opening (flap 1).
+ *  drop = a water drop's path 0..1 (mouth → throat → 0.5 = hovering over the windpipe opening → food pipe; < 0 hidden), wrong 0..1 = the windpipe glows red (danger),
+ *  hi 0..1 = yellow ring round the flap. r = radius, sc = pop-in */
+export function csFlapLens(x, y, r, { flap = 0, drop: du = -1, wrong = 0, hi = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc * r / 300, sc * r / 300); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const R = 300;
+  circle(0, 0, R + 24 * 300 / r, C.ink); circle(0, 0, R + 13 * 300 / r, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip(); ctx.fillStyle = C.xnavy; ctx.fillRect(-R - 10, -R - 10, 2 * R + 20, 2 * R + 20);
+  const WX = -84, FX = 70, TOP = -40;
+  // throat funnel
+  ctx.beginPath(); ctx.moveTo(-60, -340); ctx.quadraticCurveTo(-150, -150, -140, TOP); ctx.lineTo(115, TOP); ctx.quadraticCurveTo(110, -170, 70, -340); ctx.closePath();
+  ctx.fillStyle = C.pinkDark; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-40, -340); ctx.quadraticCurveTo(-124, -150, -116, TOP); ctx.lineTo(92, TOP); ctx.quadraticCurveTo(88, -170, 50, -340); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();
+  // food pipe (back)
+  rr(FX - 44, TOP - 4, 88, 360, 30); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(FX - 32, TOP, 64, 360, 24); ctx.fillStyle = C.pink; ctx.fill();
+  line([[FX - 10, TOP + 30], [FX - 10, TOP + 300]], C.pinkLight, 8);
+  // windpipe (front): cyan walls + rings
+  const wr = clamp(wrong), wcol = wr > 0 ? C.red : C.cyan;
+  rr(WX - 56, TOP - 4, 112, 360, 26); ctx.fillStyle = C.navy; ctx.fill();
+  ctx.save(); ctx.globalAlpha = 1; rr(WX - 56, TOP - 4, 112, 360, 26); ctx.strokeStyle = wr > 0 ? C.red : C.cyan; ctx.lineWidth = 12 + 8 * wr; ctx.stroke(); ctx.restore();
+  for (let yy = TOP + 30; yy < TOP + 340; yy += 34) line([[WX - 40, yy], [WX + 40, yy]], wcol, 9);
+  // the drop
+  if (du >= 0 && du <= 1) {
+    const pts = [[-10, -330], [-40, -170], [-80, -66], [FX, -66], [FX, 260]];
+    const seg3 = du * 4, i = Math.min(3, Math.floor(seg3)), k = seg3 - i, a = pts[i], b = pts[i + 1];
+    drop(lerp(a[0], b[0], k), lerp(a[1], b[1], k), 0.9, 0, Math.min(1, (1 - du) * 8));
+  }
+  ctx.restore();
+  // flap (hinged at the windpipe's front top edge), drawn above the clip so the hi ring can spill
+  const fa = lerp(-Math.PI / 2 - 0.15, 0.08, clamp(flap)), HX0 = WX - 58, HY0 = TOP - 6;
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
+  ctx.save(); ctx.translate(HX0, HY0); ctx.rotate(fa);
+  ell(78, 0, 90, 32, C.ink); ell(78, 0, 82, 25, C.pinkDark); ell(76, -3, 72, 18, C.pinkLight); ell(98, -9, 24, 6, C.white + 'CC');
+  ctx.restore(); circle(HX0, HY0, 14, C.pinkDark);
+  ctx.restore();
+  if (hi > 0) { const cx = HX0 + Math.cos(fa) * 78, cy = HY0 + Math.sin(fa) * 78; hiRing(cx, cy, 130, 80, hi, fa); }
+  ctx.restore();
+}
+// ═════════════════════════ END COLD SHOWER SET ═════════════════════════
