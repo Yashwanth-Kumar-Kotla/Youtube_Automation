@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T05:34:27+00:00",
+  "updated": "2026-12-21T10:01:56+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -219,6 +219,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-20-body-01/2026-12-20-body-01.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-20-body-01/2026-12-20-body-01.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-21-body-01",
+      "title": "What Happens When You Take a Cold Shower?",
+      "caption": "What Happens When You Take a Cold Shower? #bodyfiles #coldshower #coldshock #humanbody #shorts",
+      "length": 35.4,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-21-body-01/2026-12-21-body-01.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-21-body-01/2026-12-21-body-01.mp4",
       "approved": false
     }
   ]
