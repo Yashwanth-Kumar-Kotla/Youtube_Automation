@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T06:41:02+00:00",
+  "updated": "2026-12-22T10:02:16+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -229,6 +229,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-21-body-01/2026-12-21-body-01.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-21-body-01/2026-12-21-body-01.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-22-body-01",
+      "title": "What Happens When Food Goes Down the Wrong Pipe?",
+      "caption": "What Happens When Food Goes Down the Wrong Pipe? #bodyfiles #wrongpipe #epiglottis #humanbody #shorts",
+      "length": 34.4,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-22-body-01/2026-12-22-body-01.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-22-body-01/2026-12-22-body-01.mp4",
       "approved": false
     }
   ]
