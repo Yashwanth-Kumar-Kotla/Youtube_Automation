@@ -1,0 +1,60 @@
+{
+ "title": "What Happens When Food Goes Down the Wrong Pipe?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic, 'Pharynx' (medically reviewed, last updated 2023-08-24; full page opened 2026-12-22): 'Air, food and fluid all pass through your oropharynx'; the lowest section 'regulates how food moves to your esophagus ... and how air moves to your lungs' (line 2 'Two pipes share your throat.'): https://my.clevelandclinic.org/health/body/21869-pharynx",
+  "Cleveland Clinic, 'Trachea' (last updated 2026-05-15; full page opened 2026-12-22): the esophagus is 'a tube that sits behind the trachea' (guess answer, line 8 'And in front? The air pipe.'); the epiglottis 'closes and blocks the path to your lungs (including your trachea) when you eat' (line 8 'Food slides past its door.'); when irritants reach the trachea its muscles contract to 'force out whatever's annoying it' (line 7): https://my.clevelandclinic.org/health/body/21828-trachea",
+  "Cleveland Clinic, 'Epiglottis' (medically reviewed, last updated 2022-09-06; full page opened 2026-12-22): 'a small, leaf-shaped sheet of elastic cartilage' that guards the voice box; 'When you swallow, the free end of your epiglottis flips backward to cover the opening of your larynx' (line 4, pays off the previous tease 'A tiny flap flips shut.'); food or fluid in the larynx: 'Your body reacts by making you cough so your larynx can dislodge the food and fluid' (lines 6-7); reaching the lungs 'is aspiration, which can cause serious medical issues, such as pneumonia' (description only): https://my.clevelandclinic.org/health/body/24278-epiglottis",
+  "Cleveland Clinic Health Essentials, 'What's Going On When Something Goes Down the Wrong Pipe?' (Karl Elser, DO, urgent care; 2025-07-02; full page opened 2026-12-22): aspiration is 'more likely to happen when you're distracted, eating quickly' or 'if you're talking or laughing while you eat' (line 5); 'A gag or cough reflex will start automatically, and this often fixes the problem' (lines 6-7, hedged 'often'); 'if you're still coughing two to four hours after an episode of aspiration, call a doctor' (line 9 'Coughing hours later? Call a doctor.'); complete choking 'is a medical emergency' (description only); first-aid steps are NOT used: https://health.clevelandclinic.org/whats-going-on-when-something-goes-down-the-wrong-pipe",
+  "Cleveland Clinic, 'Aspiration' (last updated 2025-03-03; full page opened 2026-12-22): 'Aspiration is when something other than air gets into your airways'; 'Most of the time, your body will force out or absorb small particles or liquid'; call 911 / emergency care if 'You're short of breath or feel like you can't breathe' (description emergency pointer only, not voiced): https://my.clevelandclinic.org/health/diseases/aspiration",
+  "Martin-Harris B., 'Clinical implications of respiratory-swallowing interactions', Current Opinion in Otolaryngology & Head and Neck Surgery 2008;16(3):194-199 (PMC3408079, opened 2026-12-22): 'there is an obligate pause in respiration that occurs to accommodate swallowing'; 'averages between 1.0 and 1.5 s during liquid swallows in most healthy adults' (line 3 'your breathing pauses for a second or so'): https://pmc.ncbi.nlm.nih.gov/articles/PMC3408079",
+  "Tease (next video, BACKLOG #21 'What happens when you bite your tongue?'): Houston Methodist On Health, 'Why Does Biting Your Tongue Hurt So Much?' (2021-11-03): the tongue has a 'dense cluster of nerve endings' (line 10 'It's packed with nerves.'): https://houstonmethodist.org/blog/articles/2021/nov/why-does-biting-your-tongue-hurt-so-much"
+ ],
+ "lines": [
+  {
+   "text": "What happens when a sip goes wrong?",
+   "caps": "WHAT *HAPPENS | WHEN A *SIP | GOES *WRONG?"
+  },
+  {
+   "text": "Two pipes share your throat. Which one's in front: air or food?",
+   "caps": "TWO *PIPES | SHARE YOUR *THROAT. | WHICH *ONE'S | IN *FRONT: | *AIR OR | *FOOD?"
+  },
+  {
+   "text": "Every time you swallow, your breathing pauses for a second or so.",
+   "caps": "*EVERY TIME | YOU *SWALLOW, | YOUR *BREATHING | *PAUSES FOR | A *SECOND | OR *SO."
+  },
+  {
+   "text": "A tiny flap, your epiglottis, flips shut over your voice box.",
+   "caps": "A TINY *FLAP, | YOUR *EPIGLOTTIS, | FLIPS *SHUT OVER | YOUR *VOICE BOX."
+  },
+  {
+   "text": "Ever laughed mid-drink? That's when a sip can sneak past.",
+   "caps": "EVER *LAUGHED | *MID-DRINK? | THAT'S *WHEN | A *SIP | CAN *SNEAK PAST."
+  },
+  {
+   "text": "But here's the weird part: the coughing fit often fixes it.",
+   "caps": "*BUT HERE'S | THE *WEIRD PART: | THE *COUGHING FIT | OFTEN *FIXES IT."
+  },
+  {
+   "text": "Your windpipe sounds the alarm, and a cough fires automatically.",
+   "caps": "YOUR *WINDPIPE | SOUNDS THE *ALARM, | AND A *COUGH | FIRES *AUTOMATICALLY."
+  },
+  {
+   "text": "And in front? The air pipe. Food slides past its door.",
+   "caps": "AND IN *FRONT? | THE *AIR PIPE. | FOOD *SLIDES | PAST ITS *DOOR."
+  },
+  {
+   "text": "Coughing hours later? Call a doctor.",
+   "caps": "*COUGHING | *HOURS LATER? | CALL A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: biting your tongue. It's packed with nerves.",
+   "caps": "NEXT BODY *FILE: | *BITING YOUR | *TONGUE. | IT'S *PACKED | WITH *NERVES."
+  }
+ ]
+}

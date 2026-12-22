@@ -17492,3 +17492,299 @@ export function csFlapLens(x, y, r, { flap = 0, drop: du = -1, wrong = 0, hi = 0
   ctx.restore();
 }
 // ═════════════════════════ END COLD SHOWER SET ═════════════════════════
+
+// ═════════════════════════ WRONG PIPE SET (2026-12-22-body-1 "what happens when food goes down the wrong pipe?", prefix wp) ═════════════════════════
+const WP_WATER = '#9AD3EE', WP_WATER_D = '#4E9FC9', WP_FOOD = '#D9A066', WP_FOOD_D = '#A9733F', WP_HEADX = '#123552', WP_TUN = '#C9566E',
+  WP_TUN_D = '#8E2F47', WP_TUN_L = '#F29AA7', WP_BREAD = '#E8C07A', WP_BREAD_D = '#C99A4E';
+
+/** the hero (man()) in another tee colour: shirt = [fill, shade]. For the friend across the table. Same options as man() */
+const wpSeg = (t, a, b) => clamp((t - a) / ((b - a) || 1e-6));
+
+export function wpMan(o, shirt = ['#4FA36B', '#3F8A58']) { _shirt = shirt; man(o); }
+
+/** WATER SPRAY out of a coughing mouth at (x, y): a short clear-water jet at the lips + a fan of pale-blue water drops (white
+ *  glints) flying toward dir (-1 left, 1 right) and falling with gravity. p 0..1 = progress (drops gone by p = 1). s = size */
+export function wpSpray(x, y, s = 1, p = 0.5, dir = -1, { a = 1, n = 14, seed = 0 } = {}) {
+  if (p <= 0 || p >= 1 || a <= 0) return;
+  ctx.save(); ctx.lineCap = 'round';
+  if (p < 0.3) {   // the jet right at the lips
+    const k = 1 - p / 0.3, len = (60 + 160 * p / 0.3) * s;
+    ctx.globalAlpha = a * Math.min(1, k * 2);
+    const P = [[x, y], [x + dir * len * 0.5, y - 8 * s], [x + dir * len, y + 10 * s]];
+    line(P, WP_WATER_D, 34 * s * (0.6 + 0.4 * k)); line(P, WP_WATER, 22 * s * (0.6 + 0.4 * k)); line(P.slice(0, 2), C.white, 6 * s);
+    ctx.globalAlpha = 1;
+  }
+  for (let k = 0; k < n; k++) {
+    const an = -0.55 + 1.15 * rnd(k * 7 + seed) , v = (260 + 300 * rnd(k * 3 + 1 + seed)) * s, q = clamp(p * (0.9 + 0.2 * rnd(k + 11 + seed)));
+    const vx = Math.cos(an) * v * dir, vy = Math.sin(an) * v - 60 * s;
+    const px = x + vx * q, py = y + vy * q + 420 * s * q * q;
+    const rot = Math.atan2(vy + 840 * s * q, vx) + Math.PI * 1.5;
+    drop(px, py, (0.22 + 0.26 * rnd(k + 5 + seed)) * s, rot, a * Math.min(1, (1 - p) * 4, q * 20));
+  }
+  for (let k = 0; k < 10; k++) {   // fine mist dots
+    const an = -0.4 + 0.9 * rnd(k * 5 + 3 + seed), v = (180 + 200 * rnd(k + 21 + seed)) * s;
+    ctx.globalAlpha = a * Math.min(1, (1 - p) * 3); circle(x + Math.cos(an) * v * p * dir, y + Math.sin(an) * v * p + 200 * s * p * p, 7 * s, WP_WATER);
+  }
+  ctx.restore();
+}
+
+/** lens rim helper: ink ring + cyan band, `fill` inside, clip active (balance with two ctx.restore()) */
+function wpLensOpen(x, y, r, sc, fill = C.xnavy) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 24, C.ink); circle(0, 0, r + 13, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip(); ctx.fillStyle = fill; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+}
+
+/** point along a polyline (u 0..1, equal share per segment) */
+function wpAlong(P, u) { const n = P.length - 1, k = clamp(u) * n, i = Math.min(n - 1, Math.floor(k)), f = k - i; return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)]; }
+
+/** leaf-shaped FLAP (the epiglottis), hinged at (0, 0), pointing along +x, length L */
+function wpLeaf(L) {
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(L * 0.45, -L * 0.34, L, -L * 0.04); ctx.quadraticCurveTo(L * 0.5, L * 0.3, 0, 0); ctx.closePath();
+  ctx.lineWidth = L * 0.09; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fillStyle = C.pinkLight; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(L * 0.1, 0); ctx.quadraticCurveTo(L * 0.5, -L * 0.1, L * 0.86, -L * 0.04); ctx.strokeStyle = C.pinkDark; ctx.lineWidth = L * 0.05; ctx.stroke();
+  ell(L * 0.42, -L * 0.13, L * 0.14, L * 0.04, C.white + 'CC', -0.2);
+}
+
+/** a food lump (chewed bite): rounded tan blob with a darker edge and crumbs. ~60 px at s = 1 */
+export function wpBolus(x, y, s = 1, a = 1) {
+  if (a <= 0 || s <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-30, 0); ctx.bezierCurveTo(-32, -30, 26, -34, 30, -4); ctx.bezierCurveTo(34, 26, -26, 32, -30, 0); ctx.closePath();
+  ctx.lineWidth = 7; ctx.strokeStyle = WP_FOOD_D; ctx.stroke(); ctx.fillStyle = WP_FOOD; ctx.fill();
+  circle(-8, -8, 5, WP_FOOD_D); circle(10, 6, 4, WP_FOOD_D); ell(-12, -16, 9, 4, '#F2D3A6', -0.3);
+  ctx.restore();
+}
+
+/** SIDE VIEW x-ray neck lens (face profile looking LEFT, so FRONT = left). The mouth leads back into the throat, which splits into
+ *  the AIR PIPE in front (left: navy with cyan rings) and the FOOD PIPE behind (right: pink). The leaf flap (epiglottis) is
+ *  hinged at the air pipe's front rim: flap 0 = standing up (open), 1 = folded back over the air pipe (shut).
+ *  drop 0..1 = a water drop: mouth → throat → INTO the air pipe (< 0 hidden); bolus 0..1 = a food lump: mouth → throat → down
+ *  the food pipe; air / food 0..1 = yellow glow round that pipe; wrong 0..1 = air pipe walls turn red. r = radius, sc = pop-in */
+export function wpSideNeck(x, y, r, { flap = 0, drop: du = -1, bolus = -1, air = 0, food = 0, wrong = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const k = r / 300;
+  wpLensOpen(x, y, r, sc);
+  ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // head + neck silhouette (profile facing left)
+  const head = () => {
+    ctx.beginPath(); ctx.moveTo(-40, -340); ctx.bezierCurveTo(-150, -330, -190, -260, -186, -200); ctx.lineTo(-238, -138); ctx.lineTo(-192, -116);
+    ctx.lineTo(-200, -94); ctx.lineTo(-186, -78); ctx.lineTo(-198, -62); ctx.quadraticCurveTo(-200, -18, -170, -4); ctx.quadraticCurveTo(-130, 14, -112, 40);
+    ctx.lineTo(-112, 360); ctx.lineTo(160, 360); ctx.lineTo(160, -10); ctx.quadraticCurveTo(220, -120, 210, -230); ctx.lineTo(210, -340); ctx.closePath();
+  };
+  head(); ctx.fillStyle = WP_HEADX; ctx.fill(); head(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 10; ctx.stroke();
+  // spine (back of the neck)
+  for (let yy = -60; yy < 320; yy += 46) { rr(118, yy, 34, 36, 8); ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.55; ctx.fill(); }
+  ctx.globalAlpha = 1;
+  // mouth cavity → throat (pink channel)
+  const TOP = 20, AX = -62, FX = 62;
+  ctx.beginPath(); ctx.moveTo(-190, -92); ctx.lineTo(10, -100); ctx.quadraticCurveTo(100, -100, 104, -20); ctx.lineTo(104, TOP); ctx.lineTo(-108, TOP);
+  ctx.quadraticCurveTo(-90, -30, -60, -50); ctx.lineTo(-190, -62); ctx.closePath(); ctx.fillStyle = C.pinkDark; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-182, -84); ctx.lineTo(10, -88); ctx.quadraticCurveTo(88, -88, 90, -20); ctx.lineTo(90, TOP + 4); ctx.lineTo(-92, TOP + 4);
+  ctx.quadraticCurveTo(-76, -36, -50, -60); ctx.lineTo(-182, -70); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();
+  // food pipe (behind)
+  const fg = clamp(food);
+  if (fg > 0) { ctx.save(); ctx.globalAlpha = fg; rr(FX - 58, TOP - 10, 116, 380, 40); ctx.strokeStyle = C.yellow; ctx.lineWidth = 16; ctx.stroke(); ctx.restore(); }
+  rr(FX - 42, TOP - 4, 84, 380, 30); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(FX - 30, TOP, 60, 380, 24); ctx.fillStyle = C.pink; ctx.fill();
+  line([[FX - 8, TOP + 30], [FX - 8, TOP + 340]], C.pinkLight, 8);
+  // air pipe (in front)
+  const ag = clamp(air), wr = clamp(wrong), wc = wr > 0.5 ? C.red : C.cyan;
+  if (ag > 0) { ctx.save(); ctx.globalAlpha = ag; rr(AX - 64, TOP - 12, 128, 380, 40); ctx.strokeStyle = C.yellow; ctx.lineWidth = 18; ctx.stroke(); ctx.restore(); }
+  rr(AX - 46, TOP - 2, 92, 380, 24); ctx.fillStyle = C.navy; ctx.fill(); ctx.strokeStyle = wc; ctx.lineWidth = 10 + 6 * wr; ctx.stroke();
+  for (let yy = TOP + 30; yy < TOP + 360; yy += 32) line([[AX - 32, yy], [AX + 32, yy]], wc, 9);
+  // bolus + drop
+  if (bolus >= 0 && bolus <= 1) { const [bx, by] = wpAlong([[-160, -78], [20, -78], [70, -10], [FX, 70], [FX, 300]], bolus); wpBolus(bx, by, 0.95, Math.min(1, (1 - bolus) * 6)); }
+  if (du >= 0 && du <= 1) { const [dx, dy] = wpAlong([[-160, -78], [10, -78], [-20, -20], [AX, 40], [AX, 300]], du); drop(dx, dy, 0.7, 0, Math.min(1, (1 - du) * 6)); }
+  // the flap
+  const fa = lerp(-Math.PI / 2 - 0.12, 0.04, clamp(flap));
+  ctx.save(); ctx.translate(AX - 50, TOP - 6); ctx.rotate(fa); wpLeaf(112); ctx.restore(); circle(AX - 50, TOP - 6, 12, C.pinkDark);
+  ctx.restore(); ctx.restore();
+}
+
+/** FRONT VIEW x-ray throat lens (schematic, does NOT show which pipe is in front): the pink throat funnel comes down from the top
+ *  and splits into two pipes side by side, left = AIR PIPE (navy, cyan rings, the voice box at its top), right = FOOD PIPE (pink).
+ *  neutral = both pipes drawn the same (plain pink, no rings: the guess). flap 0 = standing up open, 1 = shut over the air pipe.
+ *  drop 0..1 = a water drop down the funnel into `path` ('air' | 'food'; < 0 hidden); bolus 0..1 = a food lump into the food pipe;
+ *  red 0..1 = air pipe walls red; squeeze 0..1 = air pipe walls clench; blast 0..1 = white chevrons rushing UP the air pipe;
+ *  alarm 0..1 = red alarm light on the air pipe wall; hiFlap / hiBox / hiA / hiB = yellow rings; q 0..1 = "?" between the pipes */
+export function wpFrontThroat(x, y, r, { neutral = false, flap = 0, drop: du = -1, path = 'air', bolus = -1, red = 0, squeeze = 0, blast = 0,
+  alarm = 0, hiFlap = 0, hiBox = 0, hiA = 0, hiB = 0, q = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const k = r / 300;
+  wpLensOpen(x, y, r, sc);
+  ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // neck walls + collarbones (faint cyan)
+  ctx.save(); ctx.globalAlpha = 0.45; ctx.strokeStyle = C.cyan; ctx.lineWidth = 12;
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 215, -320); ctx.quadraticCurveTo(sd * 200, 0, sd * 230, 180); ctx.quadraticCurveTo(sd * 250, 230, sd * 330, 240); ctx.stroke(); }
+  ctx.restore();
+  const AX = -86, FX = 86, TOP = -40, AW = 100, FW = 92;
+  // funnel
+  ctx.beginPath(); ctx.moveTo(-96, -340); ctx.quadraticCurveTo(-110, -150, -150, TOP + 4); ctx.lineTo(150, TOP + 4); ctx.quadraticCurveTo(110, -150, 96, -340); ctx.closePath(); ctx.fillStyle = C.pinkDark; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-78, -340); ctx.quadraticCurveTo(-92, -150, -128, TOP + 4); ctx.lineTo(128, TOP + 4); ctx.quadraticCurveTo(92, -150, 78, -340); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill();
+  line([[-30, -320], [-50, -120]], C.pinkLight, 10);
+  // food pipe (right)
+  if (hiB > 0) { ctx.save(); ctx.globalAlpha = clamp(hiB); rr(FX - FW / 2 - 18, TOP - 14, FW + 36, 400, 44); ctx.strokeStyle = C.yellow; ctx.lineWidth = 18; ctx.stroke(); ctx.restore(); }
+  rr(FX - FW / 2, TOP - 4, FW, 380, 30); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(FX - FW / 2 + 12, TOP, FW - 24, 380, 24); ctx.fillStyle = C.pink; ctx.fill();
+  line([[FX - 10, TOP + 30], [FX - 10, TOP + 340]], C.pinkLight, 8);
+  // air pipe (left)
+  const sq = clamp(squeeze), aw = AW * (1 - 0.22 * sq), rd = clamp(red);
+  if (hiA > 0) { ctx.save(); ctx.globalAlpha = clamp(hiA); rr(AX - AW / 2 - 18, TOP - 14, AW + 36, 400, 44); ctx.strokeStyle = C.yellow; ctx.lineWidth = 18; ctx.stroke(); ctx.restore(); }
+  if (neutral) {
+    rr(AX - FW / 2, TOP - 4, FW, 380, 30); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(AX - FW / 2 + 12, TOP, FW - 24, 380, 24); ctx.fillStyle = C.pink; ctx.fill();
+    line([[AX - 10, TOP + 30], [AX - 10, TOP + 340]], C.pinkLight, 8);
+  } else {
+    const wc = rd > 0.5 ? C.red : C.cyan;
+    rr(AX - aw / 2, TOP - 2, aw, 380, 26); ctx.fillStyle = C.navy; ctx.fill(); ctx.strokeStyle = wc; ctx.lineWidth = 12 + 6 * rd; ctx.stroke();
+    for (let yy = TOP + 34; yy < TOP + 370; yy += 34) line([[AX - aw / 2 + 14, yy], [AX + aw / 2 - 14, yy]], wc, 9);
+    if (sq > 0) for (const sd of [-1, 1]) { ctx.save(); ctx.globalAlpha = sq; line([[AX + sd * (aw / 2 + 26), TOP + 120], [AX + sd * (aw / 2 + 10), TOP + 150]], C.white, 8); line([[AX + sd * (aw / 2 + 26), TOP + 220], [AX + sd * (aw / 2 + 10), TOP + 250]], C.white, 8); ctx.restore(); }
+    if (blast > 0) {
+      ctx.save(); ctx.globalAlpha = clamp(blast * 1.5);
+      for (let i = 0; i < 4; i++) { const u = (t * 2.4 + i / 4) % 1, cy = TOP + 330 - u * 520; if (cy < -330) continue; ctx.beginPath(); ctx.moveTo(AX - 30, cy + 18); ctx.lineTo(AX, cy - 6); ctx.lineTo(AX + 30, cy + 18); ctx.strokeStyle = C.white; ctx.lineWidth = 12; ctx.stroke(); }
+      ctx.restore();
+    }
+  }
+  if (bolus >= 0 && bolus <= 1) { const [bx, by] = wpAlong([[0, -330], [10, -160], [FX, -60], [FX, 300]], bolus); wpBolus(bx, by, 1, Math.min(1, (1 - bolus) * 6)); }
+  if (du >= 0 && du <= 1) { const X = path === 'food' ? FX : AX; const [dx, dy] = wpAlong([[0, -330], [0, -160], [X, -60], [X, 300]], du); drop(dx, dy, 0.85, 0, Math.min(1, (1 - du) * 6, du * 12)); }
+  if (!neutral) {
+    const fa = lerp(-Math.PI / 2 - 0.25, 0.02, clamp(flap)), hx = AX - AW / 2 - 6, hy = TOP - 8;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(fa); wpLeaf(AW + 46); ctx.restore(); circle(hx, hy, 12, C.pinkDark);
+    if (hiFlap > 0) { const L = (AW + 46) * 0.55; hiRing(hx + Math.cos(fa) * L, hy + Math.sin(fa) * L, 96, 62, hiFlap, fa); }
+    if (hiBox > 0) hiRing(AX, TOP + 40, AW * 0.85, 60, hiBox);
+    if (alarm > 0) {
+      const ax = AX - AW / 2 - 70, ay = TOP + 140, on = clamp(alarm);
+      line([[AX - AW / 2 - 4, ay], [ax + 20, ay]], C.ink, 10);
+      alarmBulb(ax, ay, 34, on * (0.6 + 0.4 * Math.abs(Math.sin(t * 9))), t);
+    }
+  }
+  if (q > 0) bigText('?', 0, 150, 170, C.yellow, 0, clamp(q));
+  ctx.restore(); ctx.restore();
+}
+
+/** INSIDE THE WINDPIPE (full-frame macro, looking down the tube): pink walls with pale cartilage rings receding to a dark centre
+ *  at (cx, cy), drifting outward with t. shake px jolts it; alarm 0..1 = red light flashing on the wall (top right) + red wash;
+ *  gust 0..1 = white air streaks rushing out from the centre toward the camera (the cough), kept above clipY */
+export function wpTunnel(t, { cx = 540, cy = 640, shake = 0, alarm = 0, gust = 0, clipY = 1e9 } = {}) {
+  const sx = cx + Math.sin(t * 53) * shake, sy = cy + Math.cos(t * 41) * shake * 0.7;
+  ctx.fillStyle = WP_TUN; ctx.fillRect(-600, -600, W + 1200, H + 1200);
+  const N = 9, ph = (t * 0.35) % 1;
+  for (let i = N; i >= 0; i--) {
+    const z = (i + 1 - ph) / N, R = 40 + 1500 * Math.pow(z, 2.2);
+    ctx.beginPath(); ctx.ellipse(sx, sy, R, R * 0.92, 0, 0, TAU); ctx.fillStyle = i % 2 ? WP_TUN : '#D66A80'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(sx, sy, R * 0.96, R * 0.88, 0, Math.PI * 0.62, Math.PI * 2.38); ctx.strokeStyle = WP_TUN_L; ctx.lineWidth = Math.max(3, R * 0.07); ctx.lineCap = 'round'; ctx.stroke();
+  }
+  circle(sx, sy, 46, WP_TUN_D); circle(sx, sy, 26, '#5E1F31');
+  const al = clamp(alarm);
+  if (al > 0) {
+    const fl = 0.5 + 0.5 * Math.sin(t * 12);
+    ctx.save(); ctx.globalAlpha = 0.18 * al * fl; ctx.fillStyle = C.red; ctx.fillRect(-600, -600, W + 1200, H + 1200); ctx.restore();
+  }
+  const g = clamp(gust);
+  if (g > 0) {
+    ctx.save(); ctx.beginPath(); ctx.rect(-600, -600, W + 1200, clipY + 600); ctx.clip(); ctx.globalAlpha = g; ctx.lineCap = 'round';
+    for (let i = 0; i < 14; i++) {
+      const an = i / 14 * TAU + 0.2, u = (t * 2.2 + rnd(i)) % 1, d0 = 80 + u * 700, d1 = d0 + 120 + u * 180;
+      line([[sx + Math.cos(an) * d0, sy + Math.sin(an) * d0 * 0.92], [sx + Math.cos(an) * d1, sy + Math.sin(an) * d1 * 0.92]], C.white, 8 + 14 * u);
+    }
+    ctx.restore();
+  }
+}
+
+/** BREATHING card (graphic): white card with an ink rim, a small pink lungs icon on the left swelling with each breath, and a blue
+ *  breathing wave scrolling right to left (newest at the right edge). While film time is inside [p0, p1] the wave goes flat
+ *  (the swallow pause) and that flat stretch sits on a pale yellow band. w x h card, origin = centre. sc = pop-in */
+export function wpBreathCard(x, y, w, h, { t = 0, p0 = 1e9, p1 = 1e9, span = 3, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const env = (tau) => 1 - Math.min(wpSeg(tau, p0 - 0.12, p0), 1 - wpSeg(tau, p1, p1 + 0.15));
+  const sig = (tau) => Math.sin(tau * TAU * 0.55) * env(tau);
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2, -h / 2, w, h, 36); ctx.fillStyle = C.ink; ctx.fill(); rr(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 26); ctx.fillStyle = C.white; ctx.fill();
+  const LW = 220, gx0 = -w / 2 + LW, gx1 = w / 2 - 40, amp = h * 0.28;
+  const breathNow = 0.5 + 0.5 * sig(t);
+  lungs(-w / 2 + LW / 2 + 10, 16, 0.42 * (0.9 + 0.16 * breathNow), 0);
+  line([[gx0 - 20, -h / 2 + 40], [gx0 - 20, h / 2 - 40]], '#E4DCCB', 6);
+  ctx.save(); ctx.beginPath(); ctx.rect(gx0, -h / 2 + 14, gx1 - gx0, h - 28); ctx.clip();
+  const xAt = (tau) => gx1 - (t - tau) / span * (gx1 - gx0);
+  if (t > p0 - 0.05) { const a = xAt(p0), b = xAt(Math.min(t, p1)); ctx.fillStyle = '#FFF1B8'; ctx.fillRect(a, -h / 2 + 30, Math.max(0, b - a), h - 60); }
+  ctx.beginPath();
+  for (let i = 0; i <= 120; i++) { const px = lerp(gx0, gx1, i / 120), tau = t - (1 - i / 120) * span, py = -sig(tau) * amp; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.strokeStyle = C.shirt; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.restore();
+  circle(gx1, -sig(t) * amp, 14, C.ink); circle(gx1, -sig(t) * amp, 8, C.shirt);
+  ctx.restore();
+}
+
+/** sandwich (side view): two bread slices with lettuce + a tomato slice between. bite 0..1 bites a scallop out of the right end.
+ *  ~220x120 px at s = 1, origin = centre */
+export function wpSandwich(x, y, s = 1, rot = 0, bite = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  if (bite > 0) { ctx.beginPath(); ctx.rect(-200, -200, 400, 400); for (const [bx, by] of [[110, -30], [118, 10], [108, 44]]) { ctx.moveTo(bx + 36 * bite, by); ctx.arc(bx, by, 36 * bite, 0, TAU, true); } ctx.clip('evenodd'); }
+  rr(-110, 8, 220, 46, 18); ctx.fillStyle = WP_BREAD_D; ctx.fill(); rr(-104, 12, 208, 34, 14); ctx.fillStyle = WP_BREAD; ctx.fill();
+  ctx.beginPath(); for (let i = 0; i <= 10; i++) { const px = -116 + i * 23.2, py = i % 2 ? -2 : 12; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.lineTo(116, 18); ctx.lineTo(-116, 18); ctx.closePath(); ctx.fillStyle = C.leaf; ctx.fill();
+  rr(-96, -14, 192, 18, 9); ctx.fillStyle = C.red; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-110, -12); ctx.quadraticCurveTo(-112, -66, 0, -68); ctx.quadraticCurveTo(112, -66, 110, -12); ctx.closePath(); ctx.fillStyle = WP_BREAD_D; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-100, -18); ctx.quadraticCurveTo(-100, -58, 0, -58); ctx.quadraticCurveTo(100, -58, 100, -18); ctx.closePath(); ctx.fillStyle = WP_BREAD; ctx.fill();
+  ell(-40, -44, 26, 7, '#F6DDA6', -0.1);
+  ctx.restore();
+}
+
+/** TONGUE NERVES lens (tease): cream lens with the pink tongue (rnTongue) and a branching yellow nerve net lighting up from its
+ *  root (nerves 0..1 = how far the net has spread); zap 0..1 = a yellow "ouch" spark on the tongue's right edge (the bite spot,
+ *  no wound). r = radius, sc = pop-in */
+export function wpTongueLens(x, y, r, { nerves = 0, zap = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const k = r / 300;
+  wpLensOpen(x, y, r, sc, '#FFF1E0');
+  ctx.scale(k, k);
+  rnTongue(0, 10, 1.25, { t });
+  const n = clamp(nerves);
+  if (n > 0) {
+    const BR = [[[0, 230], [0, 120], [-50, 20], [-90, -90]], [[0, 120], [50, 20], [90, -90]], [[0, 120], [0, -20], [0, -150]], [[-50, 20], [-120, -10]], [[50, 20], [120, -10]],
+      [[-90, -90], [-110, -150]], [[-90, -90], [-40, -140]], [[90, -90], [110, -150]], [[90, -90], [40, -140]], [[0, -20], [-60, -60]], [[0, -20], [60, -60]]];
+    ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    BR.forEach((P, i) => {
+      const a = clamp(n * 3 - i * 0.18); if (a <= 0) return;
+      const cut = []; const m = (P.length - 1) * a; for (let j = 0; j <= Math.floor(m); j++) cut.push(P[j]);
+      if (m % 1 > 0 && Math.floor(m) < P.length - 1) { const j = Math.floor(m), f = m - j; cut.push([lerp(P[j][0], P[j + 1][0], f), lerp(P[j][1], P[j + 1][1], f)]); }
+      if (cut.length > 1) { line(cut, C.ink, 18); line(cut, C.yellow, 9); }
+      if (a >= 1) { const e = P[P.length - 1]; circle(e[0], e[1], 13, C.ink); circle(e[0], e[1], 8 + 2 * Math.sin(t * 10 + i), C.yellow); }
+    });
+    ctx.restore();
+  }
+  if (zap > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(zap); ctx.translate(150, -20);
+    for (let i = 0; i < 5; i++) { const an = -1.1 + i * 0.55, r0 = 30, r1 = 70 + 14 * Math.sin(t * 20 + i); line([[Math.cos(an) * r0, Math.sin(an) * r0], [Math.cos(an) * (r0 + r1) * 0.6 + 8, Math.sin(an) * (r0 + r1) * 0.6 - 8], [Math.cos(an) * r1 + 30, Math.sin(an) * r1]], C.ink, 16); }
+    for (let i = 0; i < 5; i++) { const an = -1.1 + i * 0.55, r0 = 30, r1 = 70 + 14 * Math.sin(t * 20 + i); line([[Math.cos(an) * r0, Math.sin(an) * r0], [Math.cos(an) * (r0 + r1) * 0.6 + 8, Math.sin(an) * (r0 + r1) * 0.6 - 8], [Math.cos(an) * r1 + 30, Math.sin(an) * r1]], C.yellow, 8); }
+    ctx.restore();
+  }
+  ctx.restore(); ctx.restore();
+}
+
+/** next-topic badge (bitten tongue): white disc, ink ring, the pink tongue with a yellow nerve net + a small yellow spark. sc = pop-in */
+export function wpTongueBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 112, C.ink); circle(0, 0, 98, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 98, 0, TAU); ctx.clip();
+  rnTongue(0, 8, 0.42, { t });
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const P of [[[0, 84], [0, 40], [-26, 4], [-40, -36]], [[0, 40], [26, 4], [40, -36]], [[0, 40], [0, -44]], [[-26, 4], [-52, 2]], [[26, 4], [52, 2]], [[-40, -36], [-26, -58]], [[40, -36], [26, -58]]]) { line(P, C.ink, 9); line(P, C.yellow, 5); }
+  for (const [px, py] of [[-52, 2], [52, 2], [-26, -58], [26, -58], [0, -44]]) { circle(px, py, 7, C.ink); circle(px, py, 4, C.yellow); }
+  ctx.restore();
+  ctx.translate(70, -60);
+  for (let i = 0; i < 3; i++) { const an = -0.9 + i * 0.6; line([[Math.cos(an) * 16, Math.sin(an) * 16], [Math.cos(an) * 46, Math.sin(an) * 46]], C.ink, 13); line([[Math.cos(an) * 16, Math.sin(an) * 16], [Math.cos(an) * 46, Math.sin(an) * 46]], C.yellow, 6); }
+  ctx.restore();
+}
+
+/** joke bubble (graphic, no words): white speech bubble with abstract squiggle glyphs (loops, zigzag, dots) and a yellow "!" burst.
+ *  Tail toward (tx, ty). w x h, origin = centre. sc = pop-in, t wiggles the glyphs */
+export function wpJokeBubble(x, y, w, h, tx, ty, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  bubble(x, y, w, h, tx, ty, sc);
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 9;
+  const j = Math.sin(t * 14) * 3;
+  ctx.beginPath(); for (let i = 0; i <= 24; i++) { const a = i / 24 * TAU * 2, px = -w * 0.32 + i * 3 + Math.cos(a) * 16, py = -12 + Math.sin(a) * 16 + j; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+  ctx.beginPath(); for (let i = 0; i <= 6; i++) { const px = -w * 0.06 + i * 16, py = -10 + (i % 2 ? -16 : 12) - j; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke();
+  for (let i = 0; i < 3; i++) circle(w * 0.2 + i * 22, 0, 7, C.ink);
+  ctx.restore();
+}
+// ═════════════════════════ END WRONG PIPE SET ═════════════════════════
