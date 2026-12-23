@@ -1,0 +1,57 @@
+{
+ "title": "Your Tongue Dodges Every Chew. Forward or Back?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "MSD Manual Consumer Version, 'Tongue Injury' (full page opened 2026-12-23): tongue injury is the most common cause of tongue discomfort because the tongue 'has many nerve endings' and is more sensitive than most body parts (line 3 'packed with nerve endings, more sensitive than most of your body', pays off the previous tease 'It's packed with nerves.'); 'The tongue is frequently bitten accidentally but heals quickly'; shallow injuries heal fairly quickly, deeper ones usually last no more than about 3 weeks (description only): https://www.msdmanuals.com/home/mouth-and-dental-disorders/lip-and-tongue-disorders/tongue-injury",
+  "Stanek E, Cheng S, Takatoh J, Han B-X, Wang F. 'Monosynaptic premotor circuit tracing reveals neural substrates for oro-motor coordination', eLife 2014;3:e02511 (PMC4041139, opened 2026-12-23): Introduction (background from earlier studies): 'the tongue-protruding and jaw-opening muscles are co-active during jaw opening, while tongue-retracting and jaw-closing muscles are co-active during jaw closing' (line 7, the answer 'back'); eLife digest: mapped 'in mice' (neonatal); shared premotor neurons connect to motoneurons for jaw closing and tongue retraction, and for jaw opening and tongue protrusion (line 6 'In baby mice, Duke scientists found brain cells wired to both jaw and tongue'); digest: the jaw rhythm lets the teeth grind food 'without injuring the tongue itself'; Results: simultaneous activation 'could result in biting of the tongue' (an interpretation of anatomy, NOT voiced as a proven cause of tongue bites): https://pmc.ncbi.nlm.nih.gov/articles/PMC4041139",
+  "Duke Today, 'Complex Neural Circuitry Keeps You From Biting Your Tongue' (Marla Vacek Broadfoot, 2014-06-03; opened 2026-12-23): chewing needs the tongue to move out of the way each time the jaw closes; mapped in mice with a genetically disabled, fluorescent-tagged rabies virus (rewatch label only); only two muscles studied: https://today.duke.edu/2014/06/chewnerves",
+  "ScienceDaily, 'Complex neural circuitry keeps you from biting your tongue' (2014-06-03, Duke University release; opened 2026-12-23): the tongue moves 'out of the way every time the jaw clamps down' (lines 2 and 5); one group of premotor neurons connects to jaw-opening and tongue-protrusion motoneurons, 'another group that connects to both motoneurons that regulate jaw closing and those responsible for tongue retraction' (lines 6-7): https://www.sciencedaily.com/releases/2014/06/140603162138.htm",
+  "Houston Methodist On Health, 'Why Does Biting Your Tongue Hurt So Much?' (Shaina Huntsberry, 2021-11-03; opened 2026-12-23): the tongue's taste, temperature, texture and pain senses are very acute (supports line 3); see a doctor for major tissue damage or continuous bleeding (line 8 'Bleeding won't stop? See a doctor.'); the '8,000 motor units' figure is NOT voiced: https://houstonmethodist.org/blog/articles/2021/nov/why-does-biting-your-tongue-hurt-so-much",
+  "Kaiser Permanente / Healthwise, 'Tongue Injury: Care Instructions' (current as of 2026-02-24; opened 2026-12-23): 'A cut or tear to the tongue can bleed a lot' (description only); call your doctor right away for new or worse bleeding or signs of infection (line 8 + description): https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.tongue-injury-care-instructions.aby3895",
+  "Cleveland Clinic Health Essentials, 'Why Does My Tongue Hurt?' (Sanford Timen, MD; 2026-11-11; opened 2026-12-23): lists biting your tongue under injury; see a provider 'if your pain is severe or doesn't resolve within a few weeks' (description only): https://health.clevelandclinic.org/why-does-my-tongue-hurt",
+  "Tease (next video, BACKLOG #22 broken bones): Nemours KidsHealth, 'How Broken Bones Heal' (reviewed by Amy W. Anzilotti, MD, 2023-01; opened 2026-12-23): cells form a blood clot around the broken bone, the first bridge between the pieces, later replaced by a soft then hard callus (line 9 'First bridge? A blood clot.'): https://www.nemours.org/kidshealth/parents/articles/fractures-heal.html"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you bite your tongue?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *BITE | YOUR *TONGUE?"
+  },
+  {
+   "text": "Every chew, your jaw clamps down. Does your tongue dodge forward or back?",
+   "caps": "EVERY *CHEW, | YOUR *JAW | CLAMPS *DOWN. | DOES YOUR *TONGUE | DODGE *FORWARD | OR *BACK?"
+  },
+  {
+   "text": "Your tongue is packed with nerve endings, more sensitive than most of your body.",
+   "caps": "YOUR *TONGUE IS | *PACKED WITH | *NERVE ENDINGS, | MORE *SENSITIVE | THAN *MOST | OF YOUR *BODY."
+  },
+  {
+   "text": "Ever chomped it mid-sentence and had to stop talking for a second?",
+   "caps": "EVER *CHOMPED IT | *MID-SENTENCE AND | HAD TO *STOP | *TALKING | FOR A *SECOND?"
+  },
+  {
+   "text": "But here's the weird part: it's supposed to dodge every chew.",
+   "caps": "*BUT HERE'S | THE *WEIRD PART: | IT'S *SUPPOSED | TO *DODGE | EVERY *CHEW."
+  },
+  {
+   "text": "In baby mice, Duke scientists found brain cells wired to both jaw and tongue.",
+   "caps": "IN BABY *MICE, | *DUKE SCIENTISTS | FOUND BRAIN *CELLS | WIRED TO *BOTH | *JAW AND | *TONGUE."
+  },
+  {
+   "text": "Answer: back. As your jaw shuts, muscles pull your tongue back.",
+   "caps": "*ANSWER: | *BACK. | AS YOUR *JAW | *SHUTS, | MUSCLES *PULL | YOUR TONGUE *BACK."
+  },
+  {
+   "text": "Bleeding won't stop? See a doctor.",
+   "caps": "*BLEEDING | WON'T *STOP? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: broken bones. First bridge? A blood clot.",
+   "caps": "NEXT BODY *FILE: | *BROKEN BONES. | FIRST *BRIDGE? | A BLOOD *CLOT."
+  }
+ ]
+}

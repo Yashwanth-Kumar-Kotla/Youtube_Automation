@@ -17788,3 +17788,323 @@ export function wpJokeBubble(x, y, w, h, tx, ty, sc = 1, t = 0) {
   ctx.restore();
 }
 // ═════════════════════════ END WRONG PIPE SET ═════════════════════════
+
+// ═════════════════════════ BITTEN TONGUE SET (2026-12-23-body-1 "what happens when you bite your tongue?", prefix btb) ═════════════════════════
+// (The plain "bt" prefix belongs to the BURNED TONGUE SET, so this set uses btb.) Teeth are always a clean, friendly row of
+// rounded white blocks (never pointed); the tongue is a pink rounded tongue. No blood or wounds anywhere.
+const BTB_TOOTH_E = '#D9D3C8', BTB_FLESH = '#16385A', BTB_FLESH_D = '#112E4A', BTB_MOUTH_IN = '#5A2430', BTB_GUM = '#E58C9A', BTB_GUM_D = '#C9566E',
+  BTB_ICE = '#D6EEF7', BTB_ICE_D = '#A9D6E8', BTB_WALK = '#C9CED6', BTB_WALK_D = '#AEB5BF';
+
+/** a clean tooth row (graphic): n rounded white blocks side by side from x0 to x1, top y, height h; grey seams. dir = 1 (row hangs
+ *  down from y) or -1 (row grows up from y) only changes which corners are rounder */
+export function btbTeethRow(x0, x1, y, h, n = 4, { edge = BTB_TOOTH_E, lw = 4 } = {}) {
+  const w = (x1 - x0) / n;
+  for (let i = 0; i < n; i++) { rr(x0 + i * w + 1.5, y, w - 3, h, Math.min(w, h) * 0.32); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = edge; ctx.stroke(); }
+}
+
+/** cyan nerve sparks (graphic): n zigzag bolts flaring out of (x, y) over the angle fan [a0, a1], length len px, flicker on t.
+ *  a = strength 0..1 (length + alpha). Ink-edged so they read on skin */
+export function btbSparks(x, y, len, a, t = 0, { n = 7, a0 = -2.6, a1 = 0.6, w = 7, seed = 0, r0 = 0.18 } = {}) {
+  if (a <= 0) return;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let i = 0; i < n; i++) {
+    const an = lerp(a0, a1, n > 1 ? i / (n - 1) : 0.5) + (rnd(i + seed) - 0.5) * 0.25;
+    const fl = 0.75 + 0.25 * Math.sin(t * 23 + i * 2.1 + seed), L = len * a * fl * (0.75 + 0.5 * rnd(i + 7 + seed));
+    const pts = []; const c = Math.cos(an), s = Math.sin(an), nx = -s, ny = c;
+    for (let k = 0; k <= 4; k++) { const d = len * r0 + L * k / 4, o = (k % 2 ? 1 : -1) * w * 1.3 * (k ? 1 : 0); pts.push([x + c * d + nx * o, y + s * d + ny * o]); }
+    ctx.globalAlpha = clamp(a * 1.4);
+    line(pts, C.ink, w + 6); line(pts, C.cyan, w); line(pts, C.white, w * 0.35);
+  }
+  ctx.restore();
+}
+
+/** head-local BITTEN-TONGUE mouth (draw inside head coords: man/heroHead origin moved to the head, see btbHero): lips pressed in a
+ *  wince on the right, the pink tongue tip poking out of the left corner, caught between a short upper and lower row of clean
+ *  teeth; zap 0..1 = cyan nerve sparks flaring from the bite spot + cyan nerve lines glowing inside the tongue. snap 0..1 =
+ *  teeth still closing (0 = shut on the tongue) */
+function btbBiteMouth(zap = 1, t = 0, snap = 0) {
+  ctx.save(); ctx.lineCap = 'round';
+  // ONE mouth, inside the face: a clenched grimace with the tongue tip pinched between the two tooth rows (left half)
+  const g = 7 * snap;
+  const mouthShape = () => rr(-62, 62, 124, 62, 27);
+  mouthShape(); ctx.fillStyle = C.mouth; ctx.fill();
+  ctx.save(); mouthShape(); ctx.clip(); btbTeethRow(-66, 66, 98 + g, 24, 5, { lw: 2.5 }); ctx.restore();   // lower row (behind the tongue)
+  const tongue = () => { ctx.beginPath(); ctx.moveTo(-54, 80); ctx.lineTo(-6, 80); ctx.bezierCurveTo(2, 118, -10, 136, -30, 136); ctx.bezierCurveTo(-52, 136, -62, 116, -54, 80); ctx.closePath(); };
+  tongue(); ctx.fillStyle = C.pink; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.pinkDark; ctx.stroke();
+  line([[-30, 104], [-30, 124]], C.pinkDark, 3.5);
+  ctx.save(); mouthShape(); ctx.clip(); btbTeethRow(-66, 66, 66 - g, 28, 5, { lw: 2.5 }); ctx.restore();   // upper row clamps down ON the tongue
+  ctx.lineWidth = 5; ctx.strokeStyle = C.skinShade; mouthShape(); ctx.stroke();
+  ctx.restore();
+  btbSparks(-50, 100, 44, zap, t, { n: 5, a0: 2.2, a1: 3.9, w: 4, r0: 0.55 });
+}
+
+/** the hero with an extra face option: o = man() options plus bite 0..1 (the bitten-tongue mouth replaces o.mouth), zap 0..1 (nerve
+ *  sparks at the bite), snap 0..1 (teeth still closing), scrunch 0..1 (rosy scrunched cheeks of a wince), t = film time.
+ *  Same origin / scale as man(). Returns the bite spot in the caller's coords */
+export function btbHero(o) {
+  const s = o.s || 1, b = (o.bite || 0) > 0;
+  man({ ...o, mouth: b ? 'none' : o.mouth });
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.translate(0, -350);
+  if (o.scrunch > 0) { ctx.save(); ctx.globalAlpha = 0.35 * clamp(o.scrunch); for (const sd of [-1, 1]) ell(sd * 60, 42, 30, 16, C.red); ctx.restore(); }
+  if (b) btbBiteMouth(o.zap ?? 1, o.t || 0, o.snap || 0);
+  ctx.restore();
+  return [o.x - 40 * s, o.y + (-350 + 84) * s];
+}
+
+/** SIDE-VIEW x-ray head (face profile looking LEFT, so FRONT = left, BACK = right), drawn on top of xray(): pale navy head and
+ *  neck, cyan skull + jaw bone, a clean upper and lower row of teeth, the pink tongue on the floor of the mouth.
+ *  o = { open 0..1 (jaw hinge open), back 0..1 (tongue pulled back toward the throat), fwd 0..1 (tongue pushed forward),
+ *  arrows 0..1 (two equal neutral arrows on the tongue: forward + back, the guess), q 0..1 (a "?" over the tongue),
+ *  pull 0..1 (the back muscle from the tongue root to the skull base glows yellow), hiJaw 0..1 (yellow rim on the jaw bone),
+ *  hiTongue 0..1, clack 0..1 (yellow bite flash where the teeth meet), t, sc }. ~620 x 1300 px at s = 1, origin = the middle
+ *  of the teeth (the mouth). Returns { hinge, tongue, tip, root, muscle } in canvas px */
+export function btbJaw(x, y, s = 1, { open = 0, back = 0, fwd = 0, arrows = 0, q = 0, pull = 0, hiJaw = 0, hiTongue = 0, clack = 0, t = 0, sc = 1 } = {}) {
+  const k = s * sc, H0 = [200, -110], ang = -0.32 * clamp(open);
+  const P = (px, py) => [x + px * k, y + py * k];
+  const out = { hinge: P(H0[0], H0[1]) };
+  if (sc <= 0) return out;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // neck + head flesh (lighter navy), cyan rim
+  const headPath = () => {
+    ctx.beginPath(); ctx.moveTo(-150, -470); ctx.quadraticCurveTo(-200, -420, -205, -330); ctx.lineTo(-215, -290); ctx.quadraticCurveTo(-230, -250, -280, -175);
+    ctx.quadraticCurveTo(-285, -150, -222, -140); ctx.lineTo(-226, -92); ctx.quadraticCurveTo(-232, -72, -200, -66); ctx.lineTo(100, -66); ctx.lineTo(100, -560);
+    ctx.bezierCurveTo(10, -600, -110, -560, -150, -470); ctx.closePath(); };
+  rr(70, -100, 290, 900, 60); ctx.fillStyle = BTB_FLESH; ctx.fill();
+  ell(110, -300, 280, 265, BTB_FLESH); headPath(); ctx.fillStyle = BTB_FLESH; ctx.fill();
+  ctx.save(); ctx.globalAlpha = 0.6; ctx.strokeStyle = C.cyan; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(-150, -470); ctx.quadraticCurveTo(-200, -420, -205, -330); ctx.lineTo(-215, -290); ctx.quadraticCurveTo(-230, -250, -280, -175); ctx.quadraticCurveTo(-285, -150, -222, -140); ctx.lineTo(-226, -92); ctx.quadraticCurveTo(-232, -72, -200, -66); ctx.stroke(); ctx.beginPath(); ctx.ellipse(110, -300, 280, 265, 0, -2.25, 1.05); ctx.stroke(); ctx.beginPath(); ctx.moveTo(360, 0); ctx.lineTo(360, 800); ctx.stroke(); ctx.restore();
+  // skull bone: cranium arc + cheek bone + upper jaw
+  ctx.strokeStyle = C.cyan; ctx.lineWidth = 16; ctx.beginPath(); ctx.ellipse(110, -310, 235, 215, 0, -2.2, 0.55); ctx.stroke();
+  ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(-170, -280); ctx.quadraticCurveTo(-60, -230, 120, -215); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-190, -120); ctx.quadraticCurveTo(-40, -130, 120, -120); ctx.stroke();
+  ell(-60, -330, 46, 34, C.cyan + '55');
+  // spine
+  for (let i = 0; i < 9; i++) { rr(275, -150 + i * 88, 70, 70, 14); ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.85; ctx.fill(); } ctx.globalAlpha = 1;
+  // throat (pink tube behind the tongue)
+  line([[170, 40], [175, 260], [180, 800]], C.pinkDark, 62); line([[170, 40], [175, 260], [180, 800]], BTB_MOUTH_IN, 40);
+  // the two tongue muscles (equal; only `pull` lights the back one)
+  const dx = 70 * clamp(back) - 60 * clamp(fwd);
+  const ROOT = [130 + dx * 0.35, 40], MUS0 = [110 + dx * 0.6, -40], MUS1 = [250, -175];
+  // lower jaw group (rotates about the hinge)
+  ctx.save(); ctx.translate(H0[0], H0[1]); ctx.rotate(ang); ctx.translate(-H0[0], -H0[1]);
+  ctx.beginPath(); ctx.moveTo(-200, -60); ctx.lineTo(-222, -40); ctx.quadraticCurveTo(-232, -14, -200, -6); ctx.quadraticCurveTo(-214, 50, -190, 92);
+  ctx.quadraticCurveTo(-120, 130, 40, 112); ctx.quadraticCurveTo(160, 100, 215, 40); ctx.lineTo(240, -120); ctx.lineTo(100, -120); ctx.lineTo(100, -60); ctx.closePath();
+  ctx.fillStyle = BTB_FLESH; ctx.fill();
+  ctx.save(); ctx.globalAlpha = 0.6; ctx.strokeStyle = C.cyan; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-200, -60); ctx.lineTo(-222, -40); ctx.quadraticCurveTo(-232, -14, -200, -6); ctx.quadraticCurveTo(-214, 50, -190, 92); ctx.quadraticCurveTo(-120, 130, 40, 112); ctx.quadraticCurveTo(160, 100, 215, 40); ctx.stroke(); ctx.restore();
+  // tongue (in the jaw group: it rides on the floor of the mouth)
+  const tg = () => { ctx.beginPath(); ctx.moveTo(-150 + dx, -26); ctx.bezierCurveTo(-150 + dx, -60, -60 + dx, -58, 20 + dx, -56); ctx.bezierCurveTo(100 + dx, -54, 150 + dx * 0.4, -20, ROOT[0] + 20, ROOT[1] + 40);
+    ctx.lineTo(ROOT[0] - 40, ROOT[1] + 60); ctx.quadraticCurveTo(-40 + dx, 10, -150 + dx, -26); ctx.closePath(); };
+  tg(); ctx.fillStyle = C.pinkDark; ctx.fill(); ctx.save(); ctx.translate(4, 6); ctx.scale(0.97, 0.9); tg(); ctx.fillStyle = C.pink; ctx.fill(); ctx.restore();
+  ell(-60 + dx, -42, 40, 8, C.pinkLight);
+  if (hiTongue > 0) { ctx.save(); ctx.globalAlpha = clamp(hiTongue); tg(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 12; ctx.stroke(); ctx.restore(); }
+  // jaw bone (mandible) + lower teeth
+  const jb = () => { ctx.beginPath(); ctx.moveTo(-185, -20); ctx.quadraticCurveTo(-195, 60, -170, 80); ctx.quadraticCurveTo(-60, 96, 120, 80); ctx.quadraticCurveTo(170, 70, 190, 20); ctx.lineTo(H0[0] + 6, H0[1] + 10); };
+  if (hiJaw > 0) { ctx.save(); ctx.globalAlpha = clamp(hiJaw); jb(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 34; ctx.stroke(); ctx.restore(); }
+  jb(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 18; ctx.stroke(); circle(H0[0], H0[1], 20, C.cyan);
+  btbTeethRow(-182, 60, -62, 36, 6, { edge: C.cyan, lw: 4 });
+  ctx.restore();
+  // upper teeth (fixed)
+  btbTeethRow(-188, 60, -102, 38, 6, { edge: C.cyan, lw: 4 });
+  // the back muscle (tongue root → skull base): pink spindle with stripes
+  const mus = (glow) => { const [ax, ay] = MUS0, [bx, by] = MUS1, mx = (ax + bx) / 2, my = (ay + by) / 2, an = Math.atan2(by - ay, bx - ax), L = Math.hypot(bx - ax, by - ay);
+    ctx.save(); ctx.translate(mx, my); ctx.rotate(an); ell(0, 0, L / 2, 20, glow > 0 ? C.yellow : C.pinkDark); ell(0, -2, L / 2 - 6, 15, glow > 0.5 ? '#FFE680' : C.pink);
+    for (const u of [-0.5, -0.15, 0.2, 0.5]) line([[u * L / 2, -10], [u * L / 2 + 6, 10]], glow > 0.5 ? '#E0B520' : C.pinkDark, 3); ctx.restore(); };
+  mus(pull);
+  if (pull > 0) { ctx.save(); ctx.globalAlpha = clamp(pull) * (0.6 + 0.4 * Math.sin(t * 14)); const [ax, ay] = MUS0, [bx, by] = MUS1; line([[ax, ay], [bx, by]], C.yellow, 50); ctx.restore(); mus(1); }
+  // clack flash where the teeth meet
+  if (clack > 0) { ctx.save(); ctx.globalAlpha = clamp(clack); ctx.strokeStyle = C.yellow; ctx.lineWidth = 9;
+    for (const an of [-2.6, -2.1, -1.6, 2.6, 2.1, 1.6]) { ctx.beginPath(); ctx.moveTo(-200 + Math.cos(an) * 30, -64 + Math.sin(an) * 30); ctx.lineTo(-200 + Math.cos(an) * 80, -64 + Math.sin(an) * 80); ctx.stroke(); } ctx.restore(); }
+  ctx.restore();
+  // points (tongue rides the jaw: rotate its anchor about the hinge)
+  const rot = (px, py) => { const c = Math.cos(ang), sn = Math.sin(ang), rx = px - H0[0], ry = py - H0[1]; return P(H0[0] + rx * c - ry * sn, H0[1] + rx * sn + ry * c); };
+  out.tongue = rot(-20 + dx, -44); out.tip = rot(-150 + dx, -30); out.root = rot(ROOT[0], ROOT[1]); out.muscle = P((MUS0[0] + MUS1[0]) / 2, (MUS0[1] + MUS1[1]) / 2);
+  // neutral guess arrows + "?" (screen-aligned, over the tongue)
+  if (arrows > 0) {
+    const [tx, ty] = out.tongue;
+    btbArrow(tx - 105 * k, ty + 18 * k, 140 * k, Math.PI, arrows); btbArrow(tx + 105 * k, ty + 18 * k, 140 * k, 0, arrows);
+  }
+  if (q > 0) { const [tx, ty] = out.tongue; bigText('?', tx, ty + 14 * k, 96 * k, C.yellow, 0, q); }
+  return out;
+}
+
+/** white block arrow with an ink rim (graphic), centred at (x, y), pointing along ang, len px. sc = pop-in */
+export function btbArrow(x, y, len, ang = 0, sc = 1, col = C.white) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(sc, sc);
+  const h = len * 0.2, hh = len * 0.36, hl = len * 0.42;
+  ctx.beginPath(); ctx.moveTo(-len / 2, -h / 2); ctx.lineTo(len / 2 - hl, -h / 2); ctx.lineTo(len / 2 - hl, -hh / 2 - h / 2); ctx.lineTo(len / 2, 0);
+  ctx.lineTo(len / 2 - hl, hh / 2 + h / 2); ctx.lineTo(len / 2 - hl, h / 2); ctx.lineTo(-len / 2, h / 2); ctx.closePath();
+  ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = col; ctx.fill();
+  ctx.restore();
+}
+
+/** BIG TONGUE, top view on x-ray film (graphic): a pink tongue (tip down) with a centre groove and a dense nerve net that lights up
+ *  from the root: yellow branches + many glowing ending dots. lit 0..1 = how far the net has spread (root → tip), pulse 0..1 =
+ *  all endings flash brighter. ~560 x 760 px at s = 1, origin = tongue centre. sc = pop-in. Returns the tip point */
+const BTB_NET = (() => {   // branches: [x0, y0, x1, y1, depth] in tongue coords (root at y -330, tip at y +360)
+  const B = [];
+  const grow = (x, y, an, len, d) => { const x1 = x + Math.sin(an) * len, y1 = y + Math.cos(an) * len; B.push([x, y, x1, y1, d]); if (d < 4) { grow(x1, y1, an - 0.42, len * 0.72, d + 1); grow(x1, y1, an + 0.42, len * 0.72, d + 1); } };
+  grow(-70, -330, 0.18, 170, 0); grow(70, -330, -0.18, 170, 0); return B; })();
+const BTB_DOTS = (() => { const D = []; for (let i = 0; i < 150; i++) { const u = rnd(i * 3 + 1), v = rnd(i * 7 + 2); const y = -300 + v * 640, half = (y < 200 ? 250 : 250 * Math.sqrt(Math.max(0, 1 - ((y - 200) / 170) ** 2))) - 30; if (half < 10) continue; D.push([(u * 2 - 1) * half, y]); } return D; })();
+function btbTonguePath() { ctx.beginPath(); ctx.moveTo(-250, -360); ctx.lineTo(250, -360); ctx.lineTo(260, 180); ctx.bezierCurveTo(260, 330, 130, 380, 0, 380); ctx.bezierCurveTo(-130, 380, -260, 330, -260, 180); ctx.closePath(); }
+export function btbNerveTongue(x, y, s = 1, { lit = 1, pulse = 0, sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return [x, y];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  btbTonguePath(); ctx.fillStyle = C.pinkDark; ctx.fill();
+  ctx.save(); ctx.translate(0, -6); ctx.scale(0.95, 0.97); btbTonguePath(); ctx.fillStyle = C.pink; ctx.fill(); ctx.restore();
+  line([[0, -340], [0, 250]], C.pinkDark, 12);
+  ell(-120, -120, 50, 16, C.pinkLight, -0.2);
+  const reach = -360 + lit * 760;   // y the net has reached
+  for (const [x0, y0, x1, y1, d] of BTB_NET) {
+    if (y0 > reach) continue;
+    const f = clamp((reach - y0) / Math.max(1, y1 - y0)), ex = lerp(x0, x1, f), ey = lerp(y0, y1, f);
+    line([[x0, y0], [ex, ey]], C.ink, 16 - d * 2.2); line([[x0, y0], [ex, ey]], C.yellow, 10 - d * 1.6);
+  }
+  for (let i = 0; i < BTB_DOTS.length; i++) { const [dx, dy] = BTB_DOTS[i]; if (dy > reach) continue;
+    const p = clamp((reach - dy) / 80), tw = 0.75 + 0.25 * Math.sin(t * 9 + i);
+    circle(dx, dy, (9 + 5 * pulse) * p, C.ink); circle(dx, dy, (6.5 + 4 * pulse) * p * tw, pulse > 0.3 ? C.white : C.yellow); }
+  ctx.restore();
+  return [x, y + 380 * s * sc];
+}
+
+/** small x-ray body (graphic) with only a few nerve-ending dots (the "most of your body" side of the comparison): man({ xray })
+ *  at scale s with ~12 sparse yellow dots. lit 0..1 shows the dots. Origin = man() chest */
+export function btbSparseBody(x, y, s = 0.6, { lit = 1, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-x, -y);
+  man({ x, y, s, xray: true, eyes: 'n', mouth: 'flat' });
+  const D = [[-100, -120], [90, -60], [-40, 60], [120, 140], [-150, 10], [60, 300], [-60, 420], [80, 520], [-180, -40], [170, -10], [-250, -120], [250, -100]];
+  if (lit > 0) for (const [dx, dy] of D) { circle(x + dx * s, y + dy * s, 12 * lit, C.ink); circle(x + dx * s, y + dy * s, 8 * lit, C.yellow); }
+  ctx.restore();
+}
+
+/** SLOW-MO NEAR MISS (re-hook, graphic macro, front view of one side of the mouth): dark mouth inside, a pink gum band with 3
+ *  clean molar blocks on top and another on the bottom, closing like a gate on a chew cycle; the pink tongue edge lies over the
+ *  lower teeth and slips down out of the gap just before they meet (neutral: down, not forward or back), then comes back up.
+ *  ph = chew phase (any real; each whole number = one chew, teeth meet at ph + 0.5). Fills x0..x1, y0..y1. Returns
+ *  { shut 0..1 (teeth meeting now), n (chews completed) } */
+export function btbGate(ph, { x0 = 90, x1 = 990, y0 = 300, y1 = 1100, t = 0 } = {}) {
+  const f = ((ph % 1) + 1) % 1, close = Math.sin(Math.PI * f) ** 4, n = Math.floor(ph + 0.5);
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = x1 - x0, gap = lerp(250, 0, close);
+  ctx.save(); rr(x0, y0, w, y1 - y0, 60); ctx.clip();
+  ctx.fillStyle = BTB_MOUTH_IN; ctx.fillRect(x0, y0, w, y1 - y0);
+  ell(cx, cy, w * 0.42, 120, '#4A1C26');
+  // tongue: dodges down out of the gap as the teeth close (lags the jaw a little, so it is always clear)
+  const dodge = clamp((close - 0.55) / 0.35);
+  const ty = cy + 10 + dodge * 210;
+  ctx.save(); ctx.translate(cx + 40, ty); rr(-w * 0.44, -60, w * 0.88, 260, 120); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(-w * 0.43, -52, w * 0.86, 250, 112); ctx.fillStyle = C.pink; ctx.fill();
+  ell(-120, -20, 90, 16, C.pinkLight); ctx.restore();
+  // upper gum + molars (top), lower gum + molars (bottom)
+  const th = 170, topY = cy - gap / 2 - th, botY = cy + gap / 2;
+  ctx.fillStyle = BTB_GUM; ctx.fillRect(x0, y0, w, topY - y0 + 20); ctx.fillStyle = BTB_GUM_D; ctx.fillRect(x0, topY - 4, w, 24);
+  btbTeethRow(x0 + 60, x1 - 60, topY + 10, th - 10, 3, { lw: 8 });
+  ctx.fillStyle = BTB_GUM; ctx.fillRect(x0, botY + th - 20, w, y1 - botY); ctx.fillStyle = BTB_GUM_D; ctx.fillRect(x0, botY + th - 20, w, 24);
+  btbTeethRow(x0 + 60, x1 - 60, botY, th - 10, 3, { lw: 8 });
+  ctx.restore();
+  ctx.save(); rr(x0, y0, w, y1 - y0, 60); ctx.lineWidth = 14; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.restore();
+  return { shut: close, n };
+}
+
+/** BABY-MOUSE WIRING MAP (graphic lens, x-ray navy): a mouse head in side view facing LEFT (cyan outline, round ear, eye, pink
+ *  nose, whiskers), the pink brain, ONE glowing brain cell low in the brain (yellow star with little branches), and two yellow
+ *  wires leaving it: one to the jaw muscle (pink spindle on the cheek, behind the mouth), one to the muscle at the ROOT (back end)
+ *  of the tongue: the rewatch detail. o = { cell 0..1 (cell glows), wire 0..1 (both wires draw), jaw 0..1 (jaw muscle lights),
+ *  tongue 0..1 (tongue-root muscle lights), t, sc }. r = lens radius. Returns { cell, jaw, tongue, tongueMid, brain } canvas pts */
+export function btbMouseMap(x, y, r, { cell = 1, wire = 1, jaw = 0, tongue = 0, t = 0, sc = 1 } = {}) {
+  const k = r / 400, P = (px, py) => [x + px * k * sc, y + py * k * sc];
+  const C0 = [90, 10], JM = [175, 150], TM = [10, 165];
+  const out = { cell: P(C0[0], C0[1]), jaw: P(JM[0], JM[1]), tongue: P(TM[0], TM[1]), tongueMid: P(-120, 130), brain: P(120, -70) };
+  if (sc <= 0) return out;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 14, C.ink); circle(0, 0, r + 4, C.cyan); circle(0, 0, r - 6, C.xnavy);
+  ctx.beginPath(); ctx.arc(0, 0, r - 6, 0, TAU); ctx.clip();
+  ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const FL = '#1E4A70';
+  // ear (behind the head)
+  circle(180, -250, 120, FL); ctx.lineWidth = 9; ctx.strokeStyle = C.cyan; ctx.beginPath(); ctx.arc(180, -250, 120, 0, TAU); ctx.stroke(); circle(180, -250, 74, '#2D618C');
+  // head: pointed snout to the left, round back, neck off the bottom right
+  const head = () => { ctx.beginPath(); ctx.moveTo(-350, 60); ctx.bezierCurveTo(-300, -40, -160, -160, 20, -190); ctx.bezierCurveTo(200, -215, 360, -110, 370, 60);
+    ctx.lineTo(420, 500); ctx.lineTo(80, 500); ctx.quadraticCurveTo(40, 300, -60, 240); ctx.bezierCurveTo(-180, 190, -300, 140, -350, 60); ctx.closePath(); };
+  head(); ctx.fillStyle = FL; ctx.fill(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 9; ctx.stroke();
+  circle(-352, 58, 22, C.pinkLight);
+  ctx.save(); ctx.globalAlpha = 0.75; for (const [dy, ey] of [[-6, -40], [4, 10], [14, 60]]) line([[-300, 70 + dy], [-430, 70 + ey]], C.cyan, 4); ctx.restore();
+  circle(-150, -60, 22, C.ink); circle(-143, -67, 8, C.white);
+  // brain (pink, top back)
+  ell(130, -80, 170, 105, C.pinkDark); ell(126, -86, 160, 95, C.pink);
+  ctx.save(); ctx.strokeStyle = C.pinkDark; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(40, -150); ctx.quadraticCurveTo(80, -110, 50, -70); ctx.moveTo(150, -170); ctx.quadraticCurveTo(190, -120, 150, -80); ctx.moveTo(240, -130); ctx.quadraticCurveTo(260, -80, 230, -40); ctx.stroke(); ctx.restore();
+  // lower jaw bone + tongue inside the mouth (tip at the front/left, root at the back/right)
+  ctx.beginPath(); ctx.moveTo(-290, 120); ctx.quadraticCurveTo(-120, 215, 60, 235); ctx.quadraticCurveTo(170, 240, 190, 90); ctx.strokeStyle = C.cyan; ctx.lineWidth = 14; ctx.stroke();
+  const tg = () => { ctx.beginPath(); ctx.moveTo(-250, 118); ctx.quadraticCurveTo(-120, 92, -10, 122); ctx.quadraticCurveTo(40, 140, 30, 190); ctx.quadraticCurveTo(-110, 190, -250, 132); ctx.closePath(); };
+  tg(); ctx.fillStyle = C.pinkDark; ctx.fill(); ctx.save(); ctx.translate(2, 3); ctx.scale(0.98, 0.98); tg(); ctx.fillStyle = C.pink; ctx.fill(); ctx.restore();
+  // muscles: jaw (cheek, upright) and tongue root (back end of the tongue)
+  const spindle = (cx, cy, L, wd, an, lit) => { ctx.save(); ctx.translate(cx, cy); ctx.rotate(an);
+    if (lit > 0) { ctx.globalAlpha = clamp(lit) * (0.55 + 0.25 * Math.sin(t * 12)); ell(0, 0, L + 22, wd + 22, C.yellow); ctx.globalAlpha = 1; }
+    ell(0, 0, L, wd, lit > 0.5 ? '#E0B520' : C.pinkDark); ell(0, -2, L - 6, wd - 6, lit > 0.5 ? C.yellow : C.pink);
+    for (const u of [-0.5, 0, 0.5]) line([[u * L, -wd + 8], [u * L + 6, wd - 8]], lit > 0.5 ? '#E0B520' : C.pinkDark, 4); ctx.restore(); };
+  spindle(JM[0], JM[1], 62, 26, 1.35, jaw); spindle(TM[0], TM[1], 44, 22, 0.75, tongue);
+  // the shared brain cell + its two wires
+  const W1 = [C0, [140, 50], [170, 100]], W2 = [C0, [60, 70], [22, 140]];
+  const draw = (pts, p) => { if (p <= 0) return; const L = []; for (let i = 1; i < pts.length; i++) L.push(Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const tot = L.reduce((a, b) => a + b, 0); let rem = tot * clamp(p); const q = [pts[0]];
+    for (let i = 1; i < pts.length && rem > 0; i++) { const f = Math.min(1, rem / L[i - 1]); q.push([lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]); rem -= L[i - 1]; }
+    line(q, C.ink, 22); line(q, C.yellow, 12); const e = q[q.length - 1]; if (p < 1) circle(e[0], e[1], 13, C.white); };
+  draw(W1, wire); draw(W2, wire);
+  if (cell > 0) { ctx.save(); ctx.globalAlpha = clamp(cell);
+    for (let i = 0; i < 6; i++) { const an = i * TAU / 6 - 0.6; line([[C0[0], C0[1]], [C0[0] + Math.cos(an) * 46, C0[1] + Math.sin(an) * 46], [C0[0] + Math.cos(an + 0.35) * 64, C0[1] + Math.sin(an + 0.35) * 64]], C.ink, 12); }
+    for (let i = 0; i < 6; i++) { const an = i * TAU / 6 - 0.6; line([[C0[0], C0[1]], [C0[0] + Math.cos(an) * 46, C0[1] + Math.sin(an) * 46], [C0[0] + Math.cos(an + 0.35) * 64, C0[1] + Math.sin(an + 0.35) * 64]], C.yellow, 6); }
+    circle(C0[0], C0[1], 32, C.ink); circle(C0[0], C0[1], 25, C.yellow); circle(C0[0] - 8, C0[1] - 8, 7, C.white); ctx.restore(); }
+  ctx.restore();
+  return out;
+}
+
+/** ICY SIDEWALK (real world, winter): pale sky, a far snowy hill, a grey sidewalk band from y = top down to the frame bottom with
+ *  slab seams, a pale-blue ice patch (white glints) centred at iceX, snowbanks on both edges. Fills past the frame */
+export function btbIceStreet(t = 0, { top = 1010, iceX = 540, iceW = 520 } = {}) {
+  rnWinterBg(top - 40, 1);
+  ctx.fillStyle = C.white; ctx.fillRect(-300, top - 60, W + 600, 80);
+  ctx.fillStyle = BTB_WALK; ctx.fillRect(-300, top, W + 600, H);
+  ctx.fillStyle = BTB_WALK_D; ctx.fillRect(-300, top, W + 600, 14);
+  for (let sx = -200; sx < W + 300; sx += 300) line([[sx, top + 14], [sx - 90, H]], BTB_WALK_D, 6);
+  ell(iceX, top + 70, iceW / 2, 46, BTB_ICE_D); ell(iceX, top + 64, iceW / 2 - 10, 38, BTB_ICE);
+  ctx.save(); ctx.globalAlpha = 0.9; line([[iceX - iceW * 0.3, top + 52], [iceX - iceW * 0.15, top + 46]], C.white, 8); line([[iceX + iceW * 0.08, top + 78], [iceX + iceW * 0.2, top + 72]], C.white, 6); ctx.restore();
+  for (const [bx, bw] of [[-60, 260], [W + 60, 260]]) ell(bx, top - 10, bw, 70, C.white);
+}
+
+/** next-topic badge (broken bones): white disc, ink ring, a cartoon bone in two pieces with a small gap; clot 0..1 = a soft red
+ *  blob grows across the gap (the first bridge: a blood clot, drawn as a simple flat red bridge, no wound). sc = pop-in */
+export function btbBoneBadge(x, y, s = 1, sc = 1, { clot = 0, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.white);
+  ctx.rotate(-0.5);
+  const half = (sd) => { ctx.save(); ctx.translate(sd * 12, 0);
+    rr(sd > 0 ? 0 : -52, -13, 52, 26, 6); ctx.fillStyle = C.gum; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+    for (const dy of [-16, 16]) { circle(sd * 58, dy, 19, C.ink); circle(sd * 58, dy, 14, C.gum); }
+    rr(sd > 0 ? 0 : -50, -9, 50, 18, 5); ctx.fillStyle = C.gum; ctx.fill();
+    ctx.restore(); };
+  half(-1); half(1);
+  // jagged break edges
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 12, -13); ctx.lineTo(sd * 12 + sd * 5, -4); ctx.lineTo(sd * 12 - sd * 2, 4); ctx.lineTo(sd * 12 + sd * 3, 13); ctx.stroke(); }
+  if (clot > 0) { const c = clamp(clot) * (1 + 0.05 * Math.sin(t * 6)); ell(0, 0, 24 * c, 20 * c, '#A81E2D'); ell(0, -2, 19 * c, 15 * c, C.red); ell(-6, -7, 6 * c, 3 * c, '#F07A86'); }
+  ctx.restore();
+}
+
+/** talk bubble (graphic, no words): white speech bubble with an ink rim and a row of abstract squiggle glyphs (loops, zigzags,
+ *  dots) written out to prog 0..1; cut 0..1 = the sentence breaks off: the last glyph stops and three dots trail. Tail to (tx, ty) */
+export function btbTalkBubble(x, y, w, h, tx, ty, { prog = 1, cut = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-x, -y);
+  bubble(x, y, w, h, tx, ty, 1);
+  ctx.save(); ctx.translate(x - w / 2 + 50, y); ctx.strokeStyle = C.ink; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const n = 5, gw = (w - 100) / n, shown = prog * n;
+  for (let i = 0; i < n; i++) { if (i >= shown) break; const g = i % 3, ox = i * gw;
+    ctx.save(); ctx.translate(ox, 0); ctx.beginPath();
+    if (g === 0) { for (let k = 0; k <= 20; k++) { const an = k / 20 * TAU * 1.5; const px = k / 20 * gw * 0.7 + Math.cos(an) * 10, py = Math.sin(an) * 16; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } }
+    else if (g === 1) { for (let k = 0; k <= 5; k++) { const px = k * gw * 0.14, py = k % 2 ? -16 : 14; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } }
+    else { ctx.moveTo(0, 10); ctx.quadraticCurveTo(gw * 0.2, -30, gw * 0.4, 10); ctx.quadraticCurveTo(gw * 0.55, 30, gw * 0.7, -6); }
+    ctx.stroke(); ctx.restore(); }
+  if (cut > 0) { ctx.globalAlpha = clamp(cut); for (let i = 0; i < 3; i++) circle(Math.min(shown, n) * gw + 6 + i * 26, 14, 7, C.ink); }
+  ctx.restore(); ctx.restore();
+}
+// ═════════════════════════ END BITTEN TONGUE SET ═════════════════════════
