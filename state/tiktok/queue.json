@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T05:57:37+00:00",
+  "updated": "2026-12-23T10:07:08+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -239,6 +239,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-22-body-01/2026-12-22-body-01.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-22-body-01/2026-12-22-body-01.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-23-body-01",
+      "title": "Your Tongue Dodges Every Chew. Forward or Back?",
+      "caption": "Your Tongue Dodges Every Chew. Forward or Back? #bodyfiles #bityourtongue #tongue #humanbody #shorts",
+      "length": 33.4,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-23-body-01/2026-12-23-body-01.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-23-body-01/2026-12-23-body-01.mp4",
       "approved": false
     }
   ]
