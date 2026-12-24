@@ -1,0 +1,64 @@
+{
+ "title": "Break a Bone: Stronger After, or Just the Same?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "University of Southern Denmark (SDU), Department of Clinical Research, 'Bone fractures: Why do bones break, and how do they heal?' (Nana Olejank Hansen, 2026, interviewing Prof. Bjarke Viberg, clinical professor of orthopaedic traumatology, Odense University Hospital; opened 2026-12-24): 'First, blood collects around the fracture' (line 3); 'a kind of plaster made of cartilage and connective tissue, which holds the pieces of bone together' (line 4); 'Over the following weeks to months, this plaster is replaced by new bone'; 'Finally, the bone undergoes remodelling over a period of months to years, becoming as strong as it was before the fracture' (line 9, the answer); 'It is a myth that a bone becomes stronger at the site of a previous fracture' (the verdict): https://www.sdu.dk/en/om-sdu/institutter-centre/klinisk-institut/nyheder-2026/knoglebrud-hvorfor-braekker-knogler-og-hvordan-vokser-de-sammen-igen",
+  "Hackensack Meridian Health HealthU, 'Do Broken Bones Heal Stronger?' (2021-08-02, source Michael Lu, MD; opened 2026-12-24): the idea that healed bone is tougher 'isn't actually true'; once fully healed the bone 'should be just as strong as the rest of your bones' (line 9); a blood clot forms first, within days a soft collagen callus forms and hardens with calcium (lines 3-6); casting immobilizes the limb and the surrounding bone weakens from lack of use, while the calcium-fortified break site may briefly be stronger than the surrounding bone (lines 7-8); once reconnected the callus breaks down so the bone keeps its original shape (line 9); a previous fracture doesn't protect against breaking the same bone again (description only): https://www.hackensackmeridianhealth.org/HealthU/2021/08/02/do-broken-bones-heal-stronger",
+  "McGill University Office for Science and Society, 'Broken Bones Grow Back Stronger... Sort Of' (Ada McVean, 2018-04-19; opened 2026-12-24): 'there is a period when the break site is stronger than it ever has been' (line 7 'that spot can be stronger'); 'the rest of the bone surrounding the break site actually demineralizes because of inactivity' (line 8); remodelling 'can take between 3 weeks and 5 years' (description); the bone 'will return to basically the strength it was before ... no stronger, or weaker' (line 9): https://www.mcgill.ca/oss/node/7026",
+  "Nemours KidsHealth, 'How Broken Bones Heal' (reviewed by Amy W. Anzilotti, MD, 2023-01; opened 2026-12-23 and 2026-12-24): cells form a blood clot around the break, 'This is the first bridge between the pieces of the broken bone' (line 3, pays off the previous tease 'First bridge? A blood clot.'); a soft callus replaces the clot about a week after the injury (line 4); 'By about 2-6 weeks, this hard callus is strong enough for the body part to be used' (line 6); remodeling starts around 6 weeks and over the next few months the bone is reshaped back to how it looked (line 9): https://www.nemours.org/kidshealth/parents/articles/fractures-heal.html",
+  "AAOS OrthoInfo, 'Fracture Healing (video)' (American Academy of Orthopaedic Surgeons; opened 2026-12-24): the body 'forms a protective blood clot and callus around the fracture' (line 3); threads of new bone cells grow toward each other across the break; the callus is absorbed as the fracture closes (line 9); 'this healing process may take up to a year' (description): https://www.orthoinfo.org/en/recovery/fracture-healing-video",
+  "Cleveland Clinic, 'Bone Fractures' (medically reviewed, last updated 2026-01-15; opened 2026-12-24): 'Go to the emergency room if you think you have a broken bone' (line 10 'Think it's broken? Get it checked.'); casts typically six to eight weeks (description). This page does NOT say whether healed bone is stronger: https://my.clevelandclinic.org/health/diseases/15241-bone-fractures",
+  "Tease (next video, BACKLOG #24 one blocked nostril): Cleveland Clinic Health Essentials, 'Why Do I Sometimes Get Congested in One Nostril?' (Michael Benninger, MD, 2023-10-06; opened 2026-12-24): 'every four to six hours, one side of the nose becomes more congested, and the other side decongests' (line 11 'It swaps every few hours.'): https://health.clevelandclinic.org/why-do-i-sometimes-get-stuffy-in-one-nostril"
+ ],
+ "lines": [
+  {
+   "text": "What happens when you break a bone?",
+   "caps": "WHAT *HAPPENS | WHEN YOU *BREAK | A *BONE?"
+  },
+  {
+   "text": "Does it grow back stronger, or just the same?",
+   "caps": "DOES IT *GROW | BACK *STRONGER, | OR *JUST | THE *SAME?"
+  },
+  {
+   "text": "First, blood clots around the break: the first bridge.",
+   "caps": "FIRST, BLOOD *CLOTS | AROUND THE *BREAK: | THE FIRST *BRIDGE."
+  },
+  {
+   "text": "Within days, soft cartilage starts holding the pieces together.",
+   "caps": "WITHIN *DAYS, | SOFT *CARTILAGE | STARTS *HOLDING | THE *PIECES | *TOGETHER."
+  },
+  {
+   "text": "Ever had a cast itch where you can't reach?",
+   "caps": "*EVER HAD A | CAST *ITCH | WHERE *YOU | CAN'T *REACH?"
+  },
+  {
+   "text": "By about two to six weeks, it hardens into bone.",
+   "caps": "BY ABOUT *TWO | TO SIX *WEEKS, | IT *HARDENS | INTO *BONE."
+  },
+  {
+   "text": "But here's the twist: right then, that spot can be stronger.",
+   "caps": "*BUT HERE'S | THE *TWIST: | RIGHT *THEN, | THAT *SPOT | CAN BE *STRONGER."
+  },
+  {
+   "text": "Meanwhile, the bone around it weakens in the cast.",
+   "caps": "MEANWHILE, THE *BONE | *AROUND IT | *WEAKENS | IN THE *CAST."
+  },
+  {
+   "text": "Answer: the same. Months of reshaping leave it as strong as before.",
+   "caps": "*ANSWER: THE | *SAME. | MONTHS OF *RESHAPING | *LEAVE IT | AS *STRONG | AS *BEFORE."
+  },
+  {
+   "text": "Think it's broken? Get it checked.",
+   "caps": "THINK IT'S *BROKEN? | GET IT *CHECKED."
+  },
+  {
+   "text": "Next Body File: one blocked nostril. It swaps every few hours.",
+   "caps": "NEXT BODY *FILE: | ONE *BLOCKED | *NOSTRIL. | IT *SWAPS | EVERY FEW *HOURS."
+  }
+ ]
+}

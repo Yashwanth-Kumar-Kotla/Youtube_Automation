@@ -18108,3 +18108,281 @@ export function btbTalkBubble(x, y, w, h, tx, ty, { prog = 1, cut = 0, sc = 1 } 
   ctx.restore(); ctx.restore();
 }
 // ═════════════════════════ END BITTEN TONGUE SET ═════════════════════════
+
+// ═════════════════════════ BROKEN BONE SET (2026-12-24-body-1 "what happens when you break a bone?", prefix bnb) ═════════════════════════
+// The slip-on-ice hero (wrist slammed flat on the ice, an x-ray lens on the forearm with a thin crack line: no bone through skin,
+// no blood), a horizontal x-ray bone with a healing break (clot → soft cartilage → hard bone callus → reshaped), the x-ray forearm
+// (radius + ulna + hand) with an optional cast, a strength meter, the arms-folded cast hero (itchy cast / holding the wrist) and the
+// one-blocked-nostril next-topic badge.
+const BNB_CLOT = '#A81E2D', BNB_CLOT_D = '#7E1622', BNB_CLOT_HI = '#E0505F', BNB_CART = '#8FD0F0', BNB_CART_D = '#4E9FCB',
+  BNB_CAST = '#F7F4EE', BNB_CAST_D = '#D9D2C4', BNB_MARROW = '#BFE6EE', BNB_PORE = '#5C8FA3';
+
+// jagged break edge (x offsets in units of the shaft half-thickness th, from top -1 to bottom +1)
+const BNB_EDGE = [[0.06, -1.15], [0.16, -0.62], [-0.1, -0.24], [0.13, 0.14], [-0.08, 0.52], [0.1, 1.15]];
+
+/** internal: one horizontal bone shaft from x0 to x1 at yc, half-thickness th (canvas px, drawn in the current transform), with a
+ *  break at bx. o = { gap (half-gap, in th units, default 0.22), knobL / knobR (draw a rounded joint end), clot, bridge, cart, hard,
+ *  bump, glow, weak, remodel, crack (thin hairline instead of an open gap, 0..1), t }. Returns nothing */
+function bnbShaft(x0, x1, yc, th, bx, o = {}) {
+  const { gap = 0.22, knobL = false, knobR = false, clot = 0, bridge = 0, cart = 0, hard = 0, bump = 1, glow = 0, weak = 0, remodel = 0, crack = 0, t = 0, broken = true } = o;
+  const rm = clamp(remodel), g = gap * th * (1 - rm), lw = Math.max(3, th * 0.09);
+  const body = () => { rr(x0, yc - th, x1 - x0, th * 2, th * 0.5);
+    if (knobL) { ctx.moveTo(x0 + th * 0.4, yc); ctx.ellipse(x0 + th * 0.4, yc, th * 1.45, th * 1.35, 0, 0, TAU); }
+    if (knobR) { ctx.moveTo(x1 - th * 0.4, yc); ctx.ellipse(x1 - th * 0.4, yc, th * 1.45, th * 1.35, 0, 0, TAU); } };
+  const edge = (dx) => BNB_EDGE.map(([ex, ey]) => [bx + ex * th + dx, yc + ey * th]);
+  const clipSide = (sd) => { const E = edge(sd * g); ctx.beginPath(); ctx.moveTo(sd < 0 ? x0 - th * 3 : x1 + th * 3, yc - th * 3);
+    for (const [px, py] of E) ctx.lineTo(px, py); ctx.lineTo(sd < 0 ? x0 - th * 3 : x1 + th * 3, yc + th * 3); ctx.closePath(); ctx.clip(); };
+  const split = broken && rm < 1 && crack <= 0;
+  const piece = (sd) => {
+    ctx.save(); if (split) clipSide(sd);
+    body(); ctx.lineWidth = lw * 2; ctx.strokeStyle = C.cyan; ctx.stroke(); body(); ctx.fillStyle = PL_BONE; ctx.fill('nonzero');
+    rr(x0 + th * 0.6, yc - th * 0.42, x1 - x0 - th * 1.2, th * 0.84, th * 0.4); ctx.fillStyle = BNB_MARROW; ctx.fill();
+    if (weak > 0) {   // disuse: the shaft away from the break turns paler with porous dots
+      ctx.save(); const keep = th * (2.2 + 0.6 * bump);
+      ctx.beginPath(); ctx.rect(x0 - th * 3, yc - th * 3, bx - keep - x0 + th * 3, th * 6); ctx.rect(bx + keep, yc - th * 3, x1 + th * 3 - bx - keep, th * 6); ctx.clip();
+      ctx.globalAlpha = 0.55 * clamp(weak); body(); ctx.fillStyle = C.white; ctx.fill(); ctx.globalAlpha = clamp(weak);
+      for (let i = 0; i < 60; i++) { const px = lerp(x0, x1, rnd(i * 3 + 1)), py = yc + (rnd(i * 5 + 2) * 2 - 1) * th * 0.75; circle(px, py, th * (0.07 + 0.06 * rnd(i + 9)), BNB_PORE); }
+      ctx.restore();
+    }
+    if (split) { const E = edge(sd * g); line(E, C.cyan, lw); }
+    ctx.restore();
+  };
+  piece(-1); if (split) piece(1);
+  if (crack > 0 && broken) {   // hairline crack (frame 1): dark zigzag + bright cyan-white core
+    const E = edge(0), n = Math.max(2, Math.round(E.length * clamp(crack))), P = E.slice(0, n).map(([px, py]) => [px, clamp(py, yc - th * 1.02, yc + th * 1.02)]);
+    line(P, C.xnavy, lw * 2.4); line(P, C.white, lw * 0.8);
+  }
+  // healing patch in the gap
+  const cl = clamp(clot) * (1 - 0.9 * clamp(cart)) * (1 - rm), br = clamp(bridge);
+  if (cl > 0) {
+    const rx = (g + th * (0.45 + 0.9 * br)) * (0.4 + 0.6 * cl), ry = th * (0.62 + 0.4 * br) * (0.5 + 0.5 * cl), wob = 1 + 0.03 * Math.sin(t * 5);
+    ctx.save(); ctx.globalAlpha = Math.min(1, cl * 1.6);
+    const L = []; for (let i = 0; i < 7; i++) { const u = i / 6 * 2 - 1; L.push([bx + u * rx * 0.78 * wob, yc + (rnd(i + 21) - 0.5) * ry * 0.35, ry * (0.6 + 0.3 * rnd(i + 31)) * (1 - 0.3 * Math.abs(u))]); }
+    for (const [lx2, ly2, r2] of L) circle(lx2, ly2, r2 + lw * 1.2, BNB_CLOT_D);
+    for (const [lx2, ly2, r2] of L) circle(lx2, ly2, r2, BNB_CLOT);
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, rr2 = 0.6 * rnd(i + 3); ell(bx + Math.cos(a) * rx * rr2, yc + Math.sin(a) * ry * rr2 * 0.6, th * 0.11, th * 0.07, BNB_CLOT_HI, a); }
+    ell(bx - rx * 0.3, yc - ry * 0.45, rx * 0.2, ry * 0.1, '#F07A86');
+    ctx.restore();
+  }
+  const k = clamp(cart), h = clamp(hard);
+  const cRx = g + th * (1.05 + 0.25 * bump) , cRy = th * (1 + 0.32 * bump);
+  const rx = lerp(cRx, th * 1.2, rm), ry = lerp(cRy, th, rm);
+  if (k > 0 || h > 0) {
+    // soft mass (cartilage blue) → hard callus (white bone); remodel shrinks it back into the shaft
+    const a = Math.max(k, h) * (1 - rm);
+    if (glow > 0) { ctx.save(); ctx.globalAlpha = clamp(glow) * (0.75 + 0.25 * Math.sin(t * 9)); ell(bx, yc, rx + th * 0.55, ry + th * 0.55, C.yellow); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = a * (0.55 + 0.45 * h);
+    ell(bx, yc, rx, ry, mixHex(BNB_CART, PL_BONE, h)); ctx.restore();
+    ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.ellipse(bx, yc, rx, ry, 0, 0, TAU); ctx.lineWidth = lw; ctx.strokeStyle = mixHex(BNB_CART_D, C.cyan, h); ctx.stroke(); ctx.restore();
+    if (h > 0) { ctx.save(); ctx.globalAlpha = h * (1 - rm); for (let i = 0; i < 16; i++) { const an = rnd(i + 40) * TAU, rr3 = Math.sqrt(rnd(i + 50)) * 0.8; circle(bx + Math.cos(an) * rx * rr3, yc + Math.sin(an) * ry * rr3, th * 0.06, PL_BONE_D); } ctx.restore(); }
+    // weaving strands (cartilage): drawn in as k grows, fade as it hardens
+    const sa = k * (1 - h);
+    if (sa > 0) {
+      ctx.save(); ctx.lineCap = 'round';
+      const N = 9, shown = k * N;
+      for (let i = 0; i < N; i++) { if (i >= shown) break; const f = clamp(shown - i), y0 = yc + (rnd(i + 70) * 1.6 - 0.8) * th, y1 = yc + (rnd(i + 80) * 1.6 - 0.8) * th;
+        const xa = bx - g - th * 0.55, xb = lerp(xa, bx + g + th * 0.55, f);
+        const P = []; for (let j = 0; j <= 10; j++) { const u = j / 10, px = lerp(xa, xb, u); P.push([px, lerp(y0, lerp(y0, y1, f), u) + Math.sin(u * Math.PI * 2 + i) * th * 0.12]); }
+        ctx.globalAlpha = sa; line(P, BNB_CART_D, th * 0.16); line(P, C.white, th * 0.06); }
+      ctx.restore();
+    }
+  }
+  if (glow > 0 && k <= 0 && h <= 0 && cl <= 0) { ctx.save(); ctx.globalAlpha = clamp(glow); ell(bx, yc, th * 1.3, th * 1.2, C.yellow); ctx.restore(); }
+}
+
+/** BIG BONE CLOSE-UP (graphic on the xray() film): a horizontal bone shaft across the frame (pale bone, marrow channel, cyan edge)
+ *  broken in the middle with jagged edges. Origin = the break. s = scale (shaft 190 px thick at s = 1), len = half-length px.
+ *  o = { gap (in shaft half-widths), pull 0..1 (pieces drawn together), clot 0..1 (dark-red clot fills the gap), bridge 0..1 (it
+ *  stretches over both ends: the first bridge), cart 0..1 (soft blue cartilage strands weave across), hard 0..1 (turns into a white
+ *  bone callus), bump 0..1 (callus bulge), glow 0..1 (yellow halo on the patch), weak 0..1 (shaft away from the patch paler + porous),
+ *  remodel 0..1 (bump shrinks, seam disappears), t, sc }. Returns { gap: [x, y], top: [x, y] (top of the patch), left, right } */
+export function bnbBone(x, y, s = 1, { len = 760, gap = 0.22, pull = 0, sc = 1, ...o } = {}) {
+  const th = 95 * s * sc, out = { gap: [x, y], top: [x, y - th * 1.3], left: [x - th * 3.2, y], right: [x + th * 3.2, y] };
+  if (sc <= 0) return out;
+  bnbShaft(x - len * sc, x + len * sc, y, th, x, { gap: gap * (1 - 0.55 * clamp(pull)), ...o });
+  return out;
+}
+
+/** X-RAY FOREARM (graphic on the xray() film), horizontal: elbow at the left, wrist + hand bones at the right (fingers pointing
+ *  right), faint cyan arm outline. Radius (top bone, thumb side) has the break at its far third; the ulna (bottom) is whole.
+ *  Origin = forearm centre; ~1000 px long incl. the hand at s = 1. o = the bnbShaft healing options for the break (gap, clot, cart,
+ *  hard, bump, glow, weak, remodel, crack) + cast 0..1 (a pale plaster cast around wrist + forearm), castHi 0..1 (yellow cast rim),
+ *  sc. Returns { brk: [x, y] (the break), shaft: [x, y] (radius middle away from the break), ulna: [x, y], cast: [x, y, w, h] } */
+export function bnbForearm(x, y, s = 1, { cast = 0, castHi = 0, sc = 1, weak = 0, ...o } = {}) {
+  const k = s * sc, P = (px, py) => [x + px * k, y + py * k];
+  const out = { brk: P(150, -46), shaft: P(-210, -46), ulna: P(-120, 50), cast: [x - 120 * k, y, 640 * k, 300 * k], hand: P(470, 0) };
+  if (sc <= 0) return out;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // arm + hand outline
+  const arm = () => { ctx.beginPath(); ctx.moveTo(-640, -120); ctx.quadraticCurveTo(-200, -112, 300, -84); ctx.lineTo(370, -98); ctx.lineTo(430, -156); ctx.quadraticCurveTo(470, -196, 510, -188); ctx.quadraticCurveTo(540, -170, 512, -144); ctx.lineTo(466, -112); ctx.lineTo(455, -90); ctx.lineTo(640, -70);
+    ctx.quadraticCurveTo(670, 0, 640, 70); ctx.lineTo(430, 86); ctx.quadraticCurveTo(380, 104, 300, 96); ctx.quadraticCurveTo(-200, 128, -640, 140); ctx.closePath(); };
+  ctx.save(); ctx.globalAlpha = 0.14; arm(); ctx.fillStyle = C.cyan; ctx.fill(); ctx.globalAlpha = 0.5; ctx.lineWidth = 6; ctx.strokeStyle = C.cyan; ctx.stroke(); ctx.restore();
+  // ulna (whole) and radius (broken)
+  bnbShaft(-560, 300, 50, 24, 9999, { knobL: true, knobR: true, broken: false, weak, bump: 0 });
+  bnbShaft(-520, 330, -46, 28, 150, { knobL: true, knobR: true, weak, ...o });
+  // wrist (carpals) + hand bones fanning right
+  for (const [cx, cy, r] of [[370, -40, 22], [372, 6, 20], [368, 50, 19], [412, -52, 18], [416, -6, 19], [414, 40, 18]]) { circle(cx, cy, r + 4, C.cyan); circle(cx, cy, r, PL_BONE); }
+  for (const [ang, len, w] of [[-0.24, 120, 12], [-0.08, 140, 12], [0.06, 135, 12], [0.2, 118, 11]]) {
+    const ax = 440, ay = ang * 120, bx = ax + Math.cos(ang) * len, by = ay + Math.sin(ang) * len;
+    line([[ax, ay], [bx, by]], C.cyan, w + 8); line([[ax, ay], [bx, by]], PL_BONE, w);
+    const cx2 = bx + Math.cos(ang) * 70, cy2 = by + Math.sin(ang) * 70; line([[bx + Math.cos(ang) * 10, by + Math.sin(ang) * 10], [cx2, cy2]], C.cyan, w + 4); line([[bx + Math.cos(ang) * 10, by + Math.sin(ang) * 10], [cx2, cy2]], PL_BONE, w - 3);
+  }
+  line([[400, -70], [450, -130], [500, -160]], C.cyan, 20); line([[400, -70], [450, -130], [500, -160]], PL_BONE, 11);
+  // the cast: pale plaster sleeve from mid-forearm over the wrist to the knuckles
+  if (cast > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(cast);
+    if (castHi > 0) { ctx.save(); ctx.globalAlpha = clamp(cast) * clamp(castHi); rr(-445, -165, 1010, 330, 120); ctx.lineWidth = 34; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = 0.2 * clamp(cast); rr(-440, -160, 1000, 320, 115); ctx.fillStyle = C.white; ctx.fill(); ctx.restore();
+    rr(-440, -160, 1000, 320, 115); ctx.lineWidth = 12; ctx.strokeStyle = C.white; ctx.stroke();
+    ctx.save(); rr(-440, -160, 1000, 320, 115); ctx.clip(); ctx.globalAlpha = 0.22 * clamp(cast); for (let i = -8; i < 14; i++) line([[-440 + i * 80, -170], [-380 + i * 80, 170]], C.white, 6); ctx.restore();
+    ctx.restore();
+  }
+  ctx.restore();
+  return out;
+}
+
+/** strength meter (graphic): a vertical rounded tube (white inside, ink rim), filled from the bottom to level 0..1 in col, a
+ *  label pill under it. mark = optional dashed reference level (null = none, markA = its alpha). hi 0..1 = yellow rim flash.
+ *  Origin = tube bottom centre; tube w x h px. sc = pop-in */
+export function bnbMeter(x, y, h, level, { w = 110, col = C.yellow, label = '', size = 40, sc = 1, hi = 0, mark = null, markA = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-x, -y);
+  if (hi > 0) { ctx.save(); ctx.globalAlpha = clamp(hi); rr(x - w / 2 - 18, y - h - 18, w + 36, h + 36, w / 2 + 18); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
+  rr(x - w / 2 - 8, y - h - 8, w + 16, h + 16, w / 2 + 8); ctx.fillStyle = C.ink; ctx.fill();
+  rr(x - w / 2, y - h, w, h, w / 2); ctx.fillStyle = C.white; ctx.fill();
+  const lv = clamp(level), fh = Math.max(0, (h - 12) * lv);
+  if (fh > 0) { ctx.save(); rr(x - w / 2, y - h, w, h, w / 2); ctx.clip(); rr(x - w / 2 + 8, y - 6 - fh, w - 16, fh, Math.min((w - 16) / 2, fh / 2)); ctx.fillStyle = col; ctx.fill(); ctx.restore(); }
+  if (mark != null && markA > 0) { ctx.save(); ctx.globalAlpha = clamp(markA); ctx.setLineDash([14, 10]); const my = y - 6 - (h - 12) * mark; line([[x - w / 2 - 26, my], [x + w / 2 + 26, my]], C.ink, 8); ctx.setLineDash([]); ctx.restore(); }
+  if (label) pill(label, x, y + 30 + size * 0.8, size, C.ink, C.white, 1);
+  ctx.restore();
+}
+
+/** internal: a flat skin hand lying palm-down, pointing along ang (rad), wrist at (0, 0) of the current transform; spread 0..1 */
+function bnbFlatHand(ang, sk = C.skin, spread = 1) {
+  ctx.save(); ctx.rotate(ang);
+  for (const [dy, len] of [[-22, 92], [-7, 104], [8, 100], [22, 84]]) line([[40, dy * (0.8 + 0.3 * spread)], [len, dy * (0.9 + 0.5 * spread)]], C.skinShade, 22);
+  for (const [dy, len] of [[-22, 92], [-7, 104], [8, 100], [22, 84]]) line([[40, dy * (0.8 + 0.3 * spread)], [len, dy * (0.9 + 0.5 * spread)]], sk, 15);
+  ell(34, 0, 44, 30, C.skinShade); ell(32, -2, 40, 26, sk);
+  line([[18, -24], [44, -46 - 8 * spread]], C.skinShade, 22); line([[18, -24], [44, -46 - 8 * spread]], sk, 15);
+  ctx.restore();
+}
+
+/** THE SLIP (hero, frame 1): the hero falls on the icy sidewalk, front view: torso tipped to the right (lean rad), legs kicked out
+ *  to the left (one boot up in the air), left arm flung out, right arm straight down with the palm slammed flat on the ice.
+ *  Origin = chest centre (as man()). o = { s, lean, slam 0..1 (0 = mid-fall, hand still above the ice; 1 = palm flat on the ice),
+ *  kick 0..1 (legs fly out), flail 0..1 (left arm swing), face options of man() (eyes, mouth, brow, sad), lens 0..1 (cyan x-ray
+ *  window over the forearm showing radius + ulna), crack 0..1 (thin crack line across the radius near the wrist), ring 0..1 (red
+ *  ring round the crack), flash 0..1 (white-yellow spark at the crack), lensR (px, default 130), mag (lens zoom, 2.6), lensAt
+ *  ([x, y] lens centre, world px; a cyan cone joins it to the wrist end of the forearm), t }.
+ *  Returns { wrist, hand, lens: [x, y, r], crack, focus } in canvas px */
+export function bnbFallHero(o) {
+  const s = o.s || 1, lean = o.lean ?? 0.4, sl = clamp(o.slam ?? 1), kick = clamp(o.kick ?? 1), fl = o.flail ?? 0;
+  const R = (px, py) => { const c = Math.cos(lean), sn = Math.sin(lean); return [o.x + (px * c - py * sn) * s, o.y + (px * sn + py * c) * s]; };
+  const SH = [140, -170], EL = [lerp(250, 252, sl), lerp(-95, -62, sl)], WR = [lerp(330, 334, sl), lerp(-10, 54, sl)];
+  const hAng = lerp(0.9, -lean, sl);
+  const lensC = [lerp(EL[0], WR[0], 0.6), lerp(EL[1], WR[1], 0.6)];
+  const out = { wrist: R(WR[0], WR[1]), hand: R(WR[0] + Math.cos(hAng) * 60, WR[1] + Math.sin(hAng) * 60), lens: [...R(lensC[0], lensC[1]), o.lensR || 140] };
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.rotate(lean); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // legs (drawn first): local angles; the left one kicks up, the right one slides out along the ice
+  const leg = (hx, ang, L) => { ctx.save(); ctx.translate(hx, 190); ctx.rotate(ang);
+    rr(-60, -20, 120, L, 44); ctx.fillStyle = C.pants; ctx.fill(); rr(10, -20, 50, L, [0, 44, 30, 0]); ctx.fillStyle = C.pantsShade; ctx.fill();
+    ell(-14, L - 18, 80, 40, BOOT); ell(-34, L - 30, 30, 12, '#7A5A44'); ctx.restore(); };
+  leg(60, lerp(-0.22, 0.86, kick), lerp(330, 560, kick));
+  leg(-60, lerp(0.5, 1.55, kick) + 0.08 * Math.sin(fl * 6), lerp(320, 560, kick));
+  // neck + left arm (behind the torso), flung out
+  rr(-36, -250, 72, 60, 20); ctx.fillStyle = C.skin; ctx.fill();
+  const fa = 0.5 + 0.5 * Math.sin(fl * 7);
+  arm(-1, { e: [lerp(240, 236, fa), lerp(-170, -215, fa)], h: [lerp(345, 330, fa), lerp(-150, -250, fa)] }, null, false);
+  // torso
+  torsoPath(); ctx.fillStyle = C.shirt; ctx.fill();
+  ctx.save(); torsoPath(); ctx.clip(); ctx.beginPath(); ctx.moveTo(95, -220); ctx.quadraticCurveTo(70, 0, 100, 220); ctx.lineTo(200, 220); ctx.lineTo(200, -220); ctx.closePath(); ctx.fillStyle = C.shirtShade; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.ellipse(0, -214, 46, 26, 0, 0, Math.PI); ctx.fillStyle = C.skin; ctx.fill(); ctx.strokeStyle = C.shirtShade; ctx.lineWidth = 12; ctx.stroke();
+  head(o);
+  // right arm: straight down to the ice, palm flat
+  line([SH, EL], C.skin, 50); line([EL, WR], C.skin, 44);
+  line([SH, [lerp(SH[0], EL[0], 0.55), lerp(SH[1], EL[1], 0.55)]], C.shirt, 72);
+  ctx.save(); ctx.translate(WR[0], WR[1]); ctx.scale(1.15, 1.15); bnbFlatHand(hAng, C.skin, sl); ctx.restore();
+  ctx.restore();
+  // x-ray lens: a magnifier beside the forearm (lensAt, world px) joined to the wrist end of the forearm by a pale cyan cone;
+  // inside, the distal radius + ulna (along the forearm direction) with the crack at the lens centre
+  const la = clamp(o.lens || 0);
+  if (la > 0) {
+    const r = (o.lensR || 130) * (0.6 + 0.4 * la), mag = (o.mag || 2.5) * s, dirL = Math.atan2(WR[1] - EL[1], WR[0] - EL[0]), A = lean + dirL;
+    const uL = [Math.cos(dirL), Math.sin(dirL)], FL = [WR[0] - uL[0] * 62, WR[1] - uL[1] * 62], F = R(FL[0], FL[1]);
+    const [lx, ly] = o.lensAt || [F[0] + 150, F[1] - 190];
+    out.lens = [lx, ly, r]; out.crack = [lx, ly]; out.focus = F;
+    ctx.save(); ctx.globalAlpha = Math.min(1, la * 2); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // cone from the focus ring on the forearm to the lens
+    const ang = Math.atan2(ly - F[1], lx - F[0]), nx = -Math.sin(ang), ny = Math.cos(ang), fr = 26;
+    ctx.save(); ctx.globalAlpha *= 0.25; ctx.beginPath(); ctx.moveTo(F[0] + nx * fr, F[1] + ny * fr); ctx.lineTo(lx + nx * r, ly + ny * r); ctx.lineTo(lx - nx * r, ly - ny * r); ctx.lineTo(F[0] - nx * fr, F[1] - ny * fr); ctx.closePath(); ctx.fillStyle = C.cyan; ctx.fill(); ctx.restore();
+    line([[F[0] + nx * fr, F[1] + ny * fr], [lx + nx * r, ly + ny * r]], C.cyan, 6); line([[F[0] - nx * fr, F[1] - ny * fr], [lx - nx * r, ly - ny * r]], C.cyan, 6);
+    circle(lx, ly, r + 16, C.ink); circle(lx, ly, r + 8, C.cyan); circle(lx, ly, r, C.xnavy);
+    ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, r, 0, TAU); ctx.clip();
+    ctx.translate(lx, ly); ctx.rotate(A); ctx.scale(mag, mag);
+    const dw = 30;   // the wrist sits at +dw along the forearm from the lens centre
+    ctx.save(); ctx.globalAlpha = 0.18; rr(-200, -26, 200 + dw + 10, 52, 24); ctx.fillStyle = C.cyan; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.5; ctx.strokeStyle = C.cyan; ctx.lineWidth = 2; rr(-200, -26, 200 + dw + 10, 52, 24); ctx.stroke(); ctx.restore();
+    const ck = clamp(o.crack || 0); bnbShaft(-200, dw - 4, -9, 8.5, 0, ck > 0 ? { knobR: true, gap: 0.3 * ck, t: o.t || 0 } : { knobR: true, broken: false });
+    bnbShaft(-200, dw - 10, 11, 7, 9999, { knobR: true, broken: false });
+    for (const [cx, cy] of [[dw + 10, -12], [dw + 12, 3], [dw + 10, 17], [dw + 25, -8], [dw + 26, 9]]) { circle(cx, cy, 6.5, C.cyan); circle(cx, cy, 5, PL_BONE); }
+    const rg = clamp(o.ring || 0);
+    if (rg > 0) { ctx.save(); ctx.globalAlpha = rg; ctx.beginPath(); ctx.arc(0, -9, 17 + 1.2 * Math.sin((o.t || 0) * 8), 0, TAU); ctx.lineWidth = 4.5; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 2.6; ctx.strokeStyle = C.red; ctx.stroke(); ctx.restore(); }
+    const fx = clamp(o.flash || 0);
+    if (fx > 0) { ctx.save(); ctx.globalAlpha = fx; for (let i = 0; i < 6; i++) { const an = i * TAU / 6 + 0.3; line([[Math.cos(an) * 7, -9 + Math.sin(an) * 7], [Math.cos(an) * (13 + 8 * fx), -9 + Math.sin(an) * (13 + 8 * fx)]], C.yellow, 2.6); } circle(0, -9, 4 * fx, C.white); ctx.restore(); }
+    ctx.restore();
+    ctx.restore();
+  }
+  return out;
+}
+
+/** ARMS-FOLDED CAST HERO: man() whose right forearm lies across the chest in a white plaster cast (cast 0..1; 0 = bare forearm),
+ *  and whose left hand comes across in front: scratch 0..1 = the fingers scratch back and forth on the cast (phase from t),
+ *  hold 0..1 = the left hand clasps the right wrist instead. itch 0..1 = red itch zigzags flicker on the cast. o = man() options.
+ *  Returns { cast: [x, y] (cast middle), wrist: [x, y] } in canvas px */
+export function bnbCastHero(o) {
+  const s = o.s || 1, t = o.t || 0, cs = clamp(o.cast ?? 1), sc = clamp(o.scratch || 0), hd = clamp(o.hold || 0), it = clamp(o.itch || 0);
+  const RE = [215, 40], RH = [-10, -40];
+  man({ ...o, arm: { e: RE, h: RH }, armL: { e: [120, 0], h: [90, 60] } });
+  const L = (px, py) => [o.x + px * s, o.y + py * s];
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.lineCap = 'round';
+  const c0 = [lerp(RE[0], RH[0], 0.1), lerp(RE[1], RH[1], 0.1)], c1 = [lerp(RE[0], RH[0], 0.86), lerp(RE[1], RH[1], 0.86)];
+  if (cs > 0) { ctx.save(); ctx.globalAlpha = cs; line([c0, c1], BNB_CAST_D, 96); line([c0, c1], BNB_CAST, 82);
+    line([[c0[0] - 4, c0[1] - 26], [c1[0], c1[1] - 26]], C.white, 14);
+    for (const u of [0.0, 1.0]) { const p = [lerp(c0[0], c1[0], u), lerp(c0[1], c1[1], u)]; ell(p[0], p[1], 14, 44, BNB_CAST_D, -0.33); }
+    ctx.restore(); }
+  if (it > 0) { ctx.save(); ctx.globalAlpha = it;
+    for (const [u, dy, ph] of [[0.35, -8, 0], [0.55, 12, 1.7], [0.72, -14, 3.1]]) { const p = [lerp(c0[0], c1[0], u), lerp(c0[1], c1[1], u) + dy]; const f = 0.6 + 0.4 * Math.abs(Math.sin(t * 9 + ph));
+      const Z = []; for (let j = 0; j <= 4; j++) Z.push([p[0] - 22 * f + j * 11 * f, p[1] + (j % 2 ? -10 : 10) * f]); line(Z, C.red, 7); }
+    ctx.restore(); }
+  // left arm in front: scratching across the cast, or holding the wrist
+  const swing = Math.sin(t * 16) * 26 * sc;
+  const hS = [70 + swing, -28], hH = [RH[0] + 62, RH[1] + 22];
+  const hx = lerp(hS[0], hH[0], hd), hy = lerp(hS[1], hH[1], hd);
+  arm(-1, { e: [205, 50], h: [-hx, hy] }, null, false);
+  
+  ctx.restore();
+  return { cast: L(lerp(c0[0], c1[0], 0.5), lerp(c0[1], c1[1], 0.5)), wrist: L(RH[0], RH[1]) };
+}
+
+/** next-topic badge (one blocked nostril): white disc, ink ring, a front cartoon nose with two nostrils; one side is swollen shut
+ *  (pink, a small red bar), the other is open with little air dashes flowing in. swap 0..1 moves the blockage from the left side
+ *  to the right one. sc = pop-in, t = film time. ~190 px at s = 1 */
+export function bnbNoseBadge(x, y, s = 1, sc = 1, { swap = 0, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.white);
+  // nose: bridge + wings + tip
+  ctx.beginPath(); ctx.moveTo(-14, -64); ctx.quadraticCurveTo(-20, -10, -44, 18); ctx.quadraticCurveTo(-62, 44, -40, 52); ctx.lineTo(40, 52); ctx.quadraticCurveTo(62, 44, 44, 18); ctx.quadraticCurveTo(20, -10, 14, -64); ctx.closePath();
+  ctx.fillStyle = C.skin; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.skinShade; ctx.stroke();
+  ell(0, 22, 26, 22, C.skin); ell(-6, 14, 9, 6, '#F2CDB5');
+  const sw = clamp(swap);
+  for (const sd of [-1, 1]) {
+    const blocked = sd < 0 ? 1 - sw : sw, nx = sd * 24, ny = 42;
+    ell(nx, ny, 13, 8, C.mouth);
+    if (blocked > 0) { ctx.save(); ctx.globalAlpha = blocked; ell(nx, ny, 14, 9, C.pink); line([[nx - 9, ny], [nx + 9, ny]], C.red, 5); ctx.restore(); }
+    const op = 1 - blocked;
+    if (op > 0) { ctx.save(); ctx.globalAlpha = op; for (let k = 0; k < 2; k++) { const u = ((t * 1.4 + k * 0.5) % 1); const yy = lerp(86, 52, u); ctx.globalAlpha = op * Math.sin(u * Math.PI); line([[nx + sd * 6, yy + 10], [nx + sd * 2, yy]], C.cyan, 5); } ctx.restore(); }
+  }
+  ctx.restore();
+}
+// ═════════════════════════ END BROKEN BONE SET ═════════════════════════
