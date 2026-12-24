@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T01:26:40+00:00",
+  "updated": "2026-12-24T10:04:47+00:00",
   "videos": [
     {
       "id": "2026-12-11-body-01",
@@ -249,6 +249,16 @@
       "status": "ready",
       "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-23-body-01/2026-12-23-body-01.jpg",
       "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-23-body-01/2026-12-23-body-01.mp4",
+      "approved": false
+    },
+    {
+      "id": "2026-12-24-body-01",
+      "title": "Break a Bone: Stronger After, or Just the Same?",
+      "caption": "Break a Bone: Stronger After, or Just the Same? #bodyfiles #brokenbone #bones #humanbody #shorts",
+      "length": 34.0,
+      "status": "ready",
+      "cover": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-24-body-01/2026-12-24-body-01.jpg",
+      "video": "https://raw.githubusercontent.com/Yashwanth-Kumar-Kotla/Youtube_Automation/stock/body/2026-12-24-body-01/2026-12-24-body-01.mp4",
       "approved": false
     }
   ]
