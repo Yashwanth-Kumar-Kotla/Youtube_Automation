@@ -18367,7 +18367,7 @@ export function bnbCastHero(o) {
 /** next-topic badge (one blocked nostril): white disc, ink ring, a front cartoon nose with two nostrils; one side is swollen shut
  *  (pink, a small red bar), the other is open with little air dashes flowing in. swap 0..1 moves the blockage from the left side
  *  to the right one. sc = pop-in, t = film time. ~190 px at s = 1 */
-export function bnbNoseBadge(x, y, s = 1, sc = 1, { swap = 0, t = 0 } = {}) {
+export function bnbNoseBadge(x, y, s = 1, sc = 1, { swap = 0, t = 0, blk = 1 } = {}) {
   if (sc <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   circle(0, 0, 92, C.ink); circle(0, 0, 84, C.white);
@@ -18377,12 +18377,340 @@ export function bnbNoseBadge(x, y, s = 1, sc = 1, { swap = 0, t = 0 } = {}) {
   ell(0, 22, 26, 22, C.skin); ell(-6, 14, 9, 6, '#F2CDB5');
   const sw = clamp(swap);
   for (const sd of [-1, 1]) {
-    const blocked = sd < 0 ? 1 - sw : sw, nx = sd * 24, ny = 42;
+    const blocked = (sd < 0 ? 1 - sw : sw) * blk, nx = sd * 24, ny = 42;
     ell(nx, ny, 13, 8, C.mouth);
-    if (blocked > 0) { ctx.save(); ctx.globalAlpha = blocked; ell(nx, ny, 14, 9, C.pink); line([[nx - 9, ny], [nx + 9, ny]], C.red, 5); ctx.restore(); }
+    if (blocked > 0) { ctx.save(); ctx.globalAlpha = blocked; ell(nx - sd * 1, ny - 2, 21, 16, '#D9475E'); line([[nx - 11, ny], [nx + 9, ny]], '#7A1420', 5); ctx.restore(); }
     const op = 1 - blocked;
-    if (op > 0) { ctx.save(); ctx.globalAlpha = op; for (let k = 0; k < 2; k++) { const u = ((t * 1.4 + k * 0.5) % 1); const yy = lerp(86, 52, u); ctx.globalAlpha = op * Math.sin(u * Math.PI); line([[nx + sd * 6, yy + 10], [nx + sd * 2, yy]], C.cyan, 5); } ctx.restore(); }
+    if (op > 0) { ctx.save(); ctx.globalAlpha = op; const yy = 55 + 3 * Math.sin(t * 6); line([[nx, yy + 20], [nx, yy]], C.cyan, 6); line([[nx - 7, yy + 7], [nx, yy], [nx + 7, yy + 7]], C.cyan, 6); ctx.restore(); }
   }
   ctx.restore();
 }
 // ═════════════════════════ END BROKEN BONE SET ═════════════════════════
+
+// ═════════════════════════ NASAL CYCLE SET (2026-12-25-body-1 "is one side of your nose blocked right now?", prefix nc) ═════════════════════════
+// The night bedroom (wall shelf with a digital clock + a bedside lamp with a metal switch), the hero lying on his side in bed
+// (close-up, face to camera, a big cartoon nose with two nostrils: one pinched flat = blocked, one open; failed-sniff scrunch;
+// optional arm reaching up to the lamp switch), a FRONT x-ray of the nasal cavity (septum + three ridges per side that swell red
+// and shrink, blood vessels, airflow dashes up the open side), a kitchen timer, the static-shock next-topic badge, a close-up of
+// a fingertip at the lamp's metal switch with a spark, a cycle-arrows ring and sock feet for the hero's walk.
+const NC_WALL = '#33405A', NC_WALL_D = '#2A3550', NC_SHELF = '#7A5A3A', NC_SHELF_D = '#5A4030', NC_LAMP = '#F2E6C9', NC_LAMP_D = '#D9C9A3',
+  NC_LAMP_ON = '#FFE680', NC_STEEL = '#C3C8CF', NC_STEEL_D = '#8A95A0', NC_STEEL_L = '#EEF0F3', NC_CAV = '#123250', NC_RIDGE_OPEN = '#F29AA7',
+  NC_RIDGE_SW = '#D9475E', NC_CARPET = '#4A5470', NC_CARPET_D = '#3F4862', NC_SOCK = '#F7F4EE', NC_SOCK_D = '#D6D0C4';
+const ncMix = (a, b, k) => {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), m = (sh) => Math.round(lerp((pa >> sh) & 255, (pb >> sh) & 255, clamp(k)));
+  return '#' + ((1 << 24) + (m(16) << 16) + (m(8) << 8) + m(0)).toString(16).slice(1);
+};
+/** where the lamp's metal switch sits in ncBedroom (canvas px) */
+export const NC_SWITCH = [893, 577];
+
+/** NIGHT BEDROOM wall (frame-1 framing): flat navy wall, a darker skirting band at floorY, a wooden wall shelf on the right
+ *  (top y 600) holding a digital bedside clock (clock = text, e.g. '2:00') and a bedside lamp whose base has a round metal
+ *  switch on its left side (NC_SWITCH). lamp 0..1 = lamp on (yellow shade + a flat pale light cone); clockSc = clock scale
+ *  (1 = normal), clockHi 0..1 = yellow ring round the clock. Returns { clock: [x, y], lamp: [x, y], sw: NC_SWITCH } */
+export function ncBedroom(t = 0, { clock = '2:00', lamp = 0, floorY = 1160, clockHi = 0, shelf = true } = {}) {
+  fillAll(NC_WALL);
+  ctx.fillStyle = NC_WALL_D; ctx.fillRect(-300, floorY - 40, W + 600, 40);
+  ctx.fillStyle = NC_CARPET; ctx.fillRect(-300, floorY, W + 600, H);
+  if (!shelf) return { clock: [780, 558], lamp: [950, 430], sw: NC_SWITCH };
+  const L = clamp(lamp);
+  if (L > 0) {   // flat light cone from the shade down the wall
+    ctx.save(); ctx.globalAlpha = 0.16 * L; ctx.beginPath(); ctx.moveTo(880, 470); ctx.lineTo(1020, 470); ctx.lineTo(1200, 1160); ctx.lineTo(700, 1160); ctx.closePath(); ctx.fillStyle = NC_LAMP_ON; ctx.fill(); ctx.restore();
+  }
+  // shelf + brackets
+  rr(690, 600, 460, 28, 6); ctx.fillStyle = NC_SHELF; ctx.fill(); rr(690, 616, 460, 12, [0, 0, 6, 6]); ctx.fillStyle = NC_SHELF_D; ctx.fill();
+  for (const bx of [730, 1000]) { ctx.beginPath(); ctx.moveTo(bx, 628); ctx.lineTo(bx + 40, 628); ctx.lineTo(bx, 690); ctx.closePath(); ctx.fillStyle = NC_SHELF_D; ctx.fill(); }
+  // lamp: base, stem, shade
+  rr(890, 548, 120, 52, 18); ctx.fillStyle = NC_LAMP_D; ctx.fill(); rr(890, 548, 104, 44, 18); ctx.fillStyle = NC_LAMP; ctx.fill();
+  rr(944, 466, 14, 86, 6); ctx.fillStyle = NC_STEEL_D; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(900, 380); ctx.lineTo(1000, 380); ctx.lineTo(1040, 476); ctx.lineTo(860, 476); ctx.closePath();
+  ctx.fillStyle = L > 0 ? ncMix(NC_LAMP_D, NC_LAMP_ON, L) : NC_LAMP_D; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(900, 380); ctx.lineTo(968, 380); ctx.lineTo(990, 476); ctx.lineTo(860, 476); ctx.closePath();
+  ctx.fillStyle = L > 0 ? ncMix(NC_LAMP, '#FFF3B8', L) : NC_LAMP; ctx.fill();
+  // metal switch knob on the base's left side
+  const [sx, sy] = NC_SWITCH;
+  rr(sx - 6, sy - 9, 14, 18, 4); ctx.fillStyle = NC_STEEL_D; ctx.fill();
+  circle(sx - 8, sy, 15, NC_STEEL_D); circle(sx - 9, sy - 1, 12, NC_STEEL); ell(sx - 13, sy - 5, 5, 3, NC_STEEL_L, -0.5);
+  // clock
+  hbClock(765, 558, 0.55, { text: clock, pm: '' });
+  if (clockHi > 0) hiRing(765, 558, 92, 56, clockHi);
+  return { clock: [765, 558], lamp: [950, 430], sw: NC_SWITCH };
+}
+
+/** internal: the big cartoon nose (front view) in head-local coords (face centre = 0,0, as heroHead draws it): tip + two wings,
+ *  two nostrils at about (±18, 37). blockSd = which nostril is pinched (+1 / -1, head-local x side), block 0..1 = how flat it is
+ *  (squeezed to a thin closed curve + a pink swollen wing), sniff 0..1 = cyan air dashes going into the OPEN nostril only,
+ *  swapK (0..1 or null) = moves the blockage from the -1 side to the +1 side (overrides blockSd), t = film time */
+function ncNose(blockSd, block, sniff, t, swapK = null, air = true) {
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const bk = (sd) => swapK == null ? (sd === blockSd ? clamp(block) : 0) : clamp(sd < 0 ? 1 - swapK : swapK) * clamp(block);
+  ctx.save(); ctx.translate(0, 8); ctx.scale(1.85, 1.85);
+  ell(3, 6, 11, 11, _sk);   // hides the default nose stroke
+  for (const sd of [-1, 1]) {
+    const b = bk(sd), wx = sd * (18 - 2 * b), wy = 8;
+    ell(wx, wy, 11 - b, 9.5 - b, C.skinShade); ell(wx - sd * 0.8, wy - 1.5, 9.8 - b, 8.2 - b, _sk);
+    if (b > 0) { ctx.save(); ctx.globalAlpha = 0.95 * b; ell(wx, wy - 1, 9.5, 8, '#D9475E'); ctx.restore(); }
+  }
+  ell(0, 1, 16, 15, C.skinShade); ell(0, -0.5, 15, 14, _sk); ell(-5, -6, 5.5, 3.6, '#F2CDB5');
+  for (const sd of [-1, 1]) {
+    const b = bk(sd), nx = sd * 10.5, ny = 15;
+    if (b < 0.75) ell(nx, ny, 6.5, 4.2 * (1 - b / 0.75) + 0.8, C.mouth, sd * 0.3);
+    if (b > 0.3) { ctx.save(); ctx.globalAlpha = clamp((b - 0.3) / 0.45); ctx.beginPath(); ctx.moveTo(nx - 6.5, ny - 0.5); ctx.quadraticCurveTo(nx, ny + 2.2, nx + 6.5, ny - 0.5); ctx.strokeStyle = C.mouth; ctx.lineWidth = 2.6; ctx.stroke(); ctx.restore(); }
+  }
+  ctx.restore();
+  const sn = clamp(sniff);
+  if (sn > 0) { ctx.save(); ctx.globalAlpha = sn; for (const [yy, w] of [[-27, 9], [-35, 6]]) line([[-w, yy], [w, yy]], C.skinShade, 5); ctx.restore(); }   // scrunch wrinkles
+  if (sn > 0 && air) for (const sd of [-1, 1]) {   // air dashes into the open nostril only
+    const op = 1 - bk(sd); if (op <= 0.05) continue;
+    for (let k = 0; k < 2; k++) { const u = (((t * 1.8 + k / 2) % 1) + 1) % 1, yy = lerp(86, 44, u), xx = sd * (24 + 46 * (1 - u));
+      ctx.save(); ctx.globalAlpha = Math.max(0, sn * op * Math.sin(u * Math.PI)); line([[xx + sd * 14, yy + 18], [xx, yy]], C.ink, 11); line([[xx + sd * 14, yy + 18], [xx, yy]], C.cyan, 6); ctx.restore(); }
+  }
+  ctx.restore();
+}
+
+/** the hero's head with the big nostril nose (see ncNose). o = heroHead face options (eyes, mouth, brow, sad, look ...) +
+ *  { blockSd = -1, block = 1, sniff = 0, t, swap = null (0..1 moves the blockage from the -1 side to +1; overrides blockSd) } */
+export function ncHead(x, y, s, o = {}, rot = 0) {
+  heroHead(x, y, s, o, rot);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ncNose(o.blockSd ?? -1, o.block ?? 1, o.sniff || 0, o.t || 0, o.swap ?? null, false);
+  ctx.restore();
+}
+
+/** HERO LYING ON HIS SIDE (close-up, frame-1 framing, canvas px): headboard at the far left (x 40-92), a white pillow, his head
+ *  on it at (hx, hy) with the top to the left (rot = -PI/2 + 0.18), the big nostril nose (blockSd -1 = the LOWER nostril, the one
+ *  facing the pillow), a blue blanket over the shoulder and body running off to the right, white mattress + wooden rail
+ *  (bottom edge y 1150). o: face (heroHead options), block 0..1, blockSd, swap, sniff 0..1, t, reach 0..1 (his top arm comes out
+ *  of the blanket at the shoulder and reaches toward `to` = [x, y], index finger out), flinch 0..1 (hand jerks back a little),
+ *  breathe 0..1 (blanket rises gently). Returns { head, nose, noseLo, noseHi, hand, shoulder } in canvas px */
+export function ncSleeper(o = {}) {
+  const { hx = 400, hy = 790, hs = 1.5, rot = -1.0, face = {}, block = 1, blockSd = -1, swap = null, sniff = 0, t = 0, reach = 0, to = NC_SWITCH, flinch = 0, breathe = 0, mattress = 990 } = o;
+  const M = mattress, b = breathe * 8 * Math.sin(t * 2.2);
+  const P = (lx, ly) => [hx + (lx * Math.cos(rot) - ly * Math.sin(rot)) * hs, hy + (lx * Math.sin(rot) + ly * Math.cos(rot)) * hs];
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // headboard
+  rr(36, 560, 58, 600, [22, 22, 8, 8]); ctx.fillStyle = WOOD; ctx.fill(); rr(36, 560, 20, 600, [22, 0, 0, 8]); ctx.fillStyle = WOOD_D; ctx.fill();
+  // mattress + rail
+  rr(70, M, 1200, 96, 26); ctx.fillStyle = C.white; ctx.fill(); rr(70, M + 64, 1200, 32, [0, 0, 26, 26]); ctx.fillStyle = C.gumEdge; ctx.fill();
+  rr(60, M + 96, 1220, 54, 14); ctx.fillStyle = WOOD; ctx.fill(); rr(60, M + 132, 1220, 18, [0, 0, 14, 14]); ctx.fillStyle = WOOD_D; ctx.fill();
+  // pillow
+  rr(100, M - 165, 500, 183, 76); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(100, M - 173, 500, 175, 76); ctx.fillStyle = C.white; ctx.fill();
+  ell(210, M - 140, 74, 14, C.gum, -0.05);
+  // neck + shirt shoulder peeking above the blanket
+  const nk = P(0, 150);
+  line([P(0, 60), nk], C.skin, 80 * hs / 1.3);
+  ell(nk[0] + 40, nk[1] + 30, 76, 60, C.shirtShade); ell(nk[0] + 34, nk[1] + 24, 70, 54, C.shirt);
+  // head
+  ncHead(hx, hy, hs, { ...face, blockSd, block, sniff, t, swap }, rot);
+  // blanket over the shoulder + body
+  const sh = [740, 770 - b], x0 = nk[0] + 4;
+  const top = () => { ctx.moveTo(x0, M + 10); ctx.lineTo(x0, nk[1] + 26); ctx.quadraticCurveTo(x0 + 50, sh[1] - 10, sh[0], sh[1]); };
+  const blanket = () => { ctx.beginPath(); top(); ctx.quadraticCurveTo(820, sh[1] + 6, 880, 810 - b * 0.6);
+    ctx.quadraticCurveTo(980, 785 - b * 0.6, 1140, 800); ctx.lineTo(1140, M + 30); ctx.closePath(); };
+  blanket(); ctx.fillStyle = BLANKET_D; ctx.fill();
+  ctx.save(); ctx.translate(0, 10); blanket(); ctx.fillStyle = BLANKET; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(x0 + 8, M + 4); ctx.lineTo(x0 + 8, nk[1] + 40); ctx.quadraticCurveTo(x0 + 56, sh[1] + 6, sh[0], sh[1] + 16); ctx.strokeStyle = C.white; ctx.lineWidth = 22; ctx.stroke();   // turned-down hem
+  for (const [xa, xb] of [[800, 830], [960, 1000]]) line([[xa, 850], [xb, M - 10]], BLANKET_D, 9);
+  ell(790, sh[1] + 44, 46, 12, C.white + '55', -0.2);
+  // reaching arm
+  let hand = null;
+  const rc = clamp(reach);
+  if (rc > 0) {
+    const s0 = [nk[0] + 50, nk[1] + 34], fl = clamp(flinch);
+    const tgt = [lerp(s0[0], to[0] - 40, rc) - 40 * fl, lerp(s0[1], to[1] + 30, rc) + 50 * fl];
+    const el = [lerp(s0[0], tgt[0], 0.62) + 40, lerp(s0[1], tgt[1], 0.62) + 50];
+    line([s0, el], C.shirtShade, 74); line([s0, el], C.shirt, 62);
+    line([el, tgt], C.skinShade, 50); line([el, tgt], C.skin, 42);
+    const ang = Math.atan2(to[1] - tgt[1], to[0] - tgt[0]);
+    ctx.save(); ctx.translate(tgt[0], tgt[1]); ctx.rotate(ang);
+    ell(4, 0, 32, 26, C.skin); rr(10, -9, 52, 18, 9); ctx.fillStyle = C.skin; ctx.fill(); ell(-6, 18, 16, 10, C.skinShade);
+    ctx.restore();
+    hand = [tgt[0] + Math.cos(ang) * 60, tgt[1] + Math.sin(ang) * 60];
+  }
+  ctx.restore();
+  return { head: [hx, hy], nose: P(0, 18), noseLo: P(-17, 37), noseHi: P(17, 37), hand, shoulder: sh };
+}
+
+/** FRONT X-RAY of the nasal cavity (graphic, draw on navy): faint cyan nose outline, the septum down the middle, two dark airways,
+ *  three pink ridges on each outer wall. swL / swR 0..1 = that side's ridges swell (longer, fatter, red) and close the airway
+ *  (0 = shrunk, open); ridges 0..1 = ridges pop in (scale), ridgeHi 0..1 = yellow outline flash on the ridges; vessels 0..1 =
+ *  red blood-vessel squiggles drawn over the ridges; flow 0..1 = cyan air dashes running up each side, scaled by how open it
+ *  is; t = film time. Origin = cavity centre; ~460x560 px at s = 1. Returns { L: [x, y] mid left ridge, R, septum } */
+export function ncCavity(x, y, s = 1, { swL = 0.3, swR = 0.3, ridges = 1, ridgeHi = 0, vessels = 0, flow = 0, t = 0, outline = true } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const shape = () => { ctx.beginPath(); ctx.moveTo(-46, -290); ctx.lineTo(-200, 200); ctx.quadraticCurveTo(-212, 268, -140, 272); ctx.lineTo(140, 272); ctx.quadraticCurveTo(212, 268, 200, 200); ctx.lineTo(46, -290); ctx.quadraticCurveTo(0, -310, -46, -290); ctx.closePath(); };
+  if (outline) { shape(); ctx.fillStyle = 'rgba(79,209,232,0.10)'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  // airways
+  ctx.save(); shape(); ctx.clip();
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * 16, -260); ctx.lineTo(sd * 40, -262); ctx.lineTo(sd * 186, 206); ctx.quadraticCurveTo(sd * 190, 250, sd * 140, 252); ctx.lineTo(sd * 16, 252); ctx.closePath(); ctx.fillStyle = NC_CAV; ctx.fill(); }
+  ctx.restore();
+  // septum
+  rr(-15, -280, 30, 548, 15); ctx.fillStyle = C.cyan; ctx.fill(); rr(-8, -270, 16, 528, 8); ctx.fillStyle = '#BFE6EE'; ctx.fill();
+  // ridges
+  const wallX = (yy) => lerp(44, 190, (yy + 262) / 468) - 6;
+  const R = clamp(ridges), pts = {};
+  for (const sd of [-1, 1]) {
+    const sw = clamp(sd < 0 ? swL : swR);
+    const col = ncMix(NC_RIDGE_OPEN, NC_RIDGE_SW, sw), colD = ncMix(C.pinkDark, '#A81E2D', sw);
+    [-150, -10, 130].forEach((ry, i) => {
+      const wx = wallX(ry) * sd, len = lerp(62, 132, sw) + i * 14 * (1 - sw * 0.3), th = lerp(22, 46, sw) + i * 4;
+      const maxLen = Math.abs(wx) - 22; const L = Math.min(len, maxLen);
+      ctx.save(); ctx.translate(wx, ry); ctx.scale(R, R); ctx.rotate(sd * 0.22);
+      if (ridgeHi > 0) { ctx.save(); ctx.globalAlpha = clamp(ridgeHi); ell(-sd * L / 2, 0, L / 2 + 14, th / 2 + 14, C.yellow); ctx.restore(); }
+      ell(-sd * L / 2, 0, L / 2 + 4, th / 2 + 4, colD); ell(-sd * L / 2, -2, L / 2, th / 2, col);
+      ell(-sd * L / 2 - sd * 6, -th * 0.22, L * 0.28, th * 0.13, ncMix(C.pinkLight, '#F07A85', sw));
+      if (vessels > 0) {
+        ctx.save(); ctx.globalAlpha = clamp(vessels); ctx.beginPath();
+        for (let k = 0; k <= 10; k++) { const u = k / 10, px = -sd * (6 + u * (L - 12)), py = th * 0.12 + Math.sin(u * 9 + i) * th * 0.16; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+        ctx.strokeStyle = '#A81E2D'; ctx.lineWidth = 4 + 2 * sw; ctx.stroke();
+        ctx.beginPath(); for (let k = 0; k <= 6; k++) { const u = k / 6, px = -sd * (14 + u * (L - 34)), py = -th * 0.18 + Math.cos(u * 7 + i) * th * 0.1; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+        ctx.lineWidth = 3 + sw; ctx.stroke(); ctx.restore();
+      }
+      ctx.restore();
+      if (i === 1) pts[sd < 0 ? 'L' : 'R'] = [x + (wx - sd * L / 2) * s, y + ry * s];
+    });
+  }
+  // airflow dashes up each side (only through the open gap)
+  if (flow > 0) for (const sd of [-1, 1]) {
+    const op = 1 - clamp(sd < 0 ? swL : swR); if (op < 0.15) continue;
+    for (let k = 0; k < 4; k++) { const u = (((t * 0.9 + k / 4 + (sd > 0 ? 0.12 : 0)) % 1) + 1) % 1, yy = lerp(240, -240, u), xx = sd * (34 + 18 * Math.sin(u * 6));
+      ctx.save(); ctx.globalAlpha = flow * op * Math.sin(u * Math.PI); line([[xx, yy + 26], [xx, yy - 26]], C.white, 12); line([[xx, yy + 26], [xx, yy - 26]], C.cyan, 7);
+      ctx.beginPath(); ctx.moveTo(xx - 12, yy - 16); ctx.lineTo(xx, yy - 34); ctx.lineTo(xx + 12, yy - 16); ctx.strokeStyle = C.cyan; ctx.lineWidth = 6; ctx.stroke(); ctx.restore(); }
+  }
+  ctx.restore();
+  return { L: pts.L, R: pts.R, septum: [x, y] };
+}
+
+/** ncCavity inside a small x-ray lens (navy inside, ink rim). r = lens radius, sc = pop-in, ring 0..1 = yellow ring round it;
+ *  other options = ncCavity's */
+export function ncCavityLens(x, y, r, { sc = 1, ring = 0, ...o } = {}) {
+  if (sc <= 0) return;
+  lens(x, y, r, sc, () => { ncCavity(0, 40, r / 265, { ...o }); }, C.xnavy);
+  if (ring > 0) hiRing(x, y, (r + 30) * sc, (r + 30) * sc, ring);
+}
+
+/** KITCHEN TIMER (graphic): red round body with a darker base, white dial with ticks, an ink hand at ang (rad, 0 = up), a ring
+ *  knob on top and two little bells; ring 0..1 = the bells shake + yellow ring dashes; sc = pop-in. ~520x600 px at s = 1 */
+export function ncTimer(x, y, s = 1, { ang = 0, ring = 0, sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  const rg = clamp(ring), sh = rg * Math.sin(t * 60) * 0.06;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.rotate(sh); ctx.lineCap = 'round';
+  for (const sd of [-1, 1]) { ctx.save(); ctx.rotate(sd * (0.62 + rg * 0.12 * Math.sin(t * 50 + sd))); ell(0, -300, 74, 50, '#A81E2D'); ell(0, -306, 68, 44, C.red); ell(-22, -322, 22, 10, '#F07A85', -0.3); ctx.restore(); }
+  rr(-28, -320, 56, 60, 14); ctx.fillStyle = C.ink; ctx.fill();
+  for (const sd of [-1, 1]) { rr(sd * 150 - 40, 210, 80, 60, 20); ctx.fillStyle = C.ink; ctx.fill(); }
+  circle(0, 0, 262, '#A81E2D'); circle(0, -8, 254, C.red); ell(-130, -150, 60, 26, '#F07A85', -0.7);
+  circle(0, 0, 196, C.ink); circle(0, 0, 182, C.white);
+  for (let i = 0; i < 24; i++) { ctx.save(); ctx.rotate(i * TAU / 24); rr(-5, -170, 10, i % 6 === 0 ? 40 : 22, 5); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore(); }
+  ctx.save(); ctx.rotate(ang); rr(-11, -150, 22, 170, 11); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore();
+  circle(0, 0, 26, C.ink); circle(0, 0, 11, C.red);
+  if (rg > 0) { ctx.save(); ctx.globalAlpha = rg; for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + sd * (0.75 + k * 0.28); line([[Math.cos(a) * 300, Math.sin(a) * 300 - 40], [Math.cos(a) * 360, Math.sin(a) * 360 - 40]], C.yellow, 14); } ctx.restore(); }
+  ctx.restore();
+}
+
+/** circular "cycle" arrows (graphic): two yellow arcs with ink edges and arrow heads chasing each other round (x, y), radius r,
+ *  rotating with t. sc = pop-in */
+export function ncCycleRing(x, y, r, { t = 0, sc = 1, speed = 1.2 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(t * speed); ctx.lineCap = 'round';
+  for (let k = 0; k < 2; k++) {
+    const a0 = k * Math.PI + 0.25, a1 = a0 + Math.PI - 0.7;
+    ctx.beginPath(); ctx.arc(0, 0, r, a0, a1); ctx.strokeStyle = C.ink; ctx.lineWidth = 34; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, r, a0, a1); ctx.strokeStyle = C.yellow; ctx.lineWidth = 20; ctx.stroke();
+    const hx = Math.cos(a1) * r, hy = Math.sin(a1) * r, ta = a1 + Math.PI / 2;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(ta);
+    ctx.beginPath(); ctx.moveTo(30, 0); ctx.lineTo(-14, -34); ctx.lineTo(-14, 34); ctx.closePath(); ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.yellow; ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** internal: a cyan zigzag spark bolt from a to b (ink-edged), jittering on t; w = width */
+function ncBolt(a, b, t, w = 10, n = 6, amp = 18) {
+  const pts = [a]; const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  for (let i = 1; i < n; i++) { const u = i / n, j = (i % 2 ? 1 : -1) * amp * (0.6 + 0.4 * Math.sin(t * 40 + i * 2.1)); pts.push([a[0] + dx * u + nx * j, a[1] + dy * u + ny * j]); }
+  pts.push(b); line(pts, C.ink, w + 8); line(pts, C.cyan, w); line(pts, C.white, Math.max(2, w * 0.35));
+}
+
+/** NEXT-TOPIC BADGE (static shock): white disc, ink ring; a fingertip coming in from the lower left toward a round metal knob on
+ *  the right, a little cyan zigzag spark jumping the gap (flickers on t). sc = pop-in. ~190 px at s = 1 */
+export function ncSparkBadge(x, y, s = 1, sc = 1, { t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 84, 0, TAU); ctx.clip();
+  // knob plate + knob (right)
+  rr(36, -50, 70, 100, 14); ctx.fillStyle = NC_STEEL_D; ctx.fill();
+  circle(44, 0, 26, NC_STEEL_D); circle(42, -2, 21, NC_STEEL); ell(34, -10, 8, 5, NC_STEEL_L, -0.5);
+  // finger (lower left → toward the knob)
+  ctx.save(); ctx.translate(-34, 30); ctx.rotate(-0.45);
+  rr(-120, -20, 120, 40, 20); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-120, -20, 116, 34, 18); ctx.fillStyle = C.skin; ctx.fill();
+  rr(-30, -18, 22, 14, 6); ctx.fillStyle = '#F2CDB5'; ctx.fill();
+  rr(-160, -40, 60, 80, 16); ctx.fillStyle = C.shirt; ctx.fill();
+  ctx.restore();
+  ncBolt([-6, 16], [20, 0], t, 6, 4, 8);
+  ctx.restore();
+  ctx.restore();
+}
+
+/** CLOSE-UP of the lamp base with its round metal switch (left part of the frame) and the hero's hand coming up from the lower
+ *  left, index finger out toward it. reach 0..1 = finger travels in (tip ends 22 px short of the knob at 1); crackle 0..1 = tiny
+ *  cyan sparks flickering at the fingertip (charge building); spark 0..1 = a big zigzag bolt jumps knob → fingertip + yellow
+ *  burst; flinch 0..1 = the hand jerks back; t = film time. Origin = knob centre; ~1000 px wide at s = 1.
+ *  Returns { tip: [x, y], knob: [x, y] } */
+export function ncSwitchClose(x, y, s = 1, { reach = 0, crackle = 0, spark = 0, flinch = 0, t = 0, lamp = 1 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // lamp base (right) + stem
+  rr(40, -330, 50, 190, 16); ctx.fillStyle = NC_STEEL_D; ctx.fill(); rr(40, -330, 22, 190, [16, 0, 0, 16]); ctx.fillStyle = NC_STEEL; ctx.fill();
+  rr(-30, -180, 520, 300, 70); ctx.fillStyle = NC_LAMP_D; ctx.fill(); rr(-30, -180, 480, 272, 70); ctx.fillStyle = NC_LAMP; ctx.fill();
+  ell(120, -130, 120, 22, '#FFFBEF', -0.04);
+  rr(-80, 120, 640, 40, 10); ctx.fillStyle = NC_SHELF; ctx.fill(); rr(-80, 146, 640, 14, [0, 0, 10, 10]); ctx.fillStyle = NC_SHELF_D; ctx.fill();
+  // switch: plate + metal knob (origin)
+  rr(-14, -40, 60, 80, 14); ctx.fillStyle = NC_STEEL_D; ctx.fill();
+  circle(0, 0, 54, C.ink); circle(0, 0, 46, NC_STEEL_D); circle(-4, -4, 40, NC_STEEL); ell(-18, -20, 16, 9, NC_STEEL_L, -0.6);
+  // hand + finger
+  const rc = 1 - Math.pow(1 - clamp(reach), 3), fl = clamp(flinch);
+  const tip = [lerp(-470, -76, rc) - 160 * fl, lerp(150, 30, rc) + 140 * fl];
+  const ang = Math.atan2(0 - tip[1], 0 - tip[0]);
+  ctx.save(); ctx.translate(tip[0], tip[1]); ctx.rotate(ang);
+  rr(-560, -110, 300, 220, 40); ctx.fillStyle = C.shirtShade; ctx.fill(); rr(-560, -110, 300, 196, 40); ctx.fillStyle = C.shirt; ctx.fill();   // sleeve
+  rr(-330, -80, 200, 170, 70); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-330, -84, 196, 160, 70); ctx.fillStyle = C.skin; ctx.fill();   // back of hand
+  for (const k of [0, 1, 2]) { rr(-190, -40 + k * 40, 90, 40, 20); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-190, -42 + k * 40, 86, 34, 17); ctx.fillStyle = C.skin; ctx.fill(); }   // curled fingers
+  rr(-200, -86, 200, 44, 22); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-200, -88, 196, 38, 19); ctx.fillStyle = C.skin; ctx.fill();   // index finger out
+  rr(-40, -84, 30, 24, 10); ctx.fillStyle = '#F2CDB5'; ctx.fill();
+  ctx.restore();
+  const ft = [tip[0] + Math.cos(ang) * 0 - Math.sin(ang) * -66, tip[1] + Math.sin(ang) * 0 + Math.cos(ang) * -66];
+  if (crackle > 0) btbSparks(ft[0], ft[1], 46, clamp(crackle), t, { n: 5, a0: ang - 1.2, a1: ang + 1.2, w: 5, seed: 3, r0: 0.3 });
+  if (spark > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(spark * 2); burst(-26, 0, 1.6, 1); ncBolt([-40, 0], ft, t, 12, 5, 16); ctx.restore();
+  }
+  ctx.restore();
+  return { tip: [x + ft[0] * s, y + ft[1] * s], knob: [x, y] };
+}
+
+/** the big nostril nose (ncNose) laid over a standing/sitting man(): call right after man(o) with the same o (x, y, s).
+ *  n = { block 0..1, blockSd, sniff 0..1, t, swap } */
+export function ncManNose(o, { block = 0, blockSd = -1, sniff = 0, t = 0, swap = null, air = true } = {}) {
+  const s = o.s || 1;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.translate(0, -338);
+  ncNose(blockSd, block, sniff, t, swap, air);
+  ctx.restore();
+}
+
+/** white socks over the hero's feet: call right after man({ x, y, s, step }) with the same o (step = leg swing in rad, or 0) */
+export function ncSocks(o) {
+  const s = o.s || 1, LEG = 440, st = o.step || 0;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s);
+  for (const sd of [-1, 1]) {
+    ctx.save();
+    if (st) { ctx.translate(sd * 67, 200); ctx.rotate(-sd * st * (sd > 0 ? 1 : 0.8)); ell(sd * 10, LEG - 22, 76, 36, NC_SOCK_D); ell(sd * 10, LEG - 26, 72, 31, NC_SOCK); rr(-56, LEG - 90, 112, 56, 20); ctx.fillStyle = NC_SOCK; ctx.fill(); }
+    else { const fx = sd < 0 ? -67 : 67; ell(fx + sd * 10, 180 + LEG - 22, 76, 36, NC_SOCK_D); ell(fx + sd * 10, 180 + LEG - 26, 72, 31, NC_SOCK); }
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** carpet floor for the wide bedroom (draw after ncBedroom with the same floorY): pile flecks so it reads as carpet */
+export function ncCarpet(floorY = 1060) {
+  ctx.fillStyle = NC_CARPET; ctx.fillRect(-300, floorY, W + 600, H);
+  for (let i = 0; i < 40; i++) { const px = rnd(i + 5) * 1200 - 60, py = floorY + 14 + rnd(i + 11) * 80; if (py > 1150) continue; line([[px, py], [px + 6, py - 10]], NC_CARPET_D, 5); }
+}
+// ═════════════════════════ END NASAL CYCLE SET ═════════════════════════

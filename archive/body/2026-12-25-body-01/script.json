@@ -1,0 +1,62 @@
+{
+ "title": "Is One Side of Your Nose Blocked Right Now?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic Health Essentials, 'Why Do I Sometimes Get Congested in One Nostril?' (2023-10-06, expert quoted: Michael Benninger, MD, otolaryngologist; no reviewer named; opened in full 2026-12-25): 'Your nasal passages are lined with blood vessels known as nasal turbinates' (line 3); 'These turbinates can also swell and shrink alternately in each nostril' (lines 4-5); 'every four to six hours, one side of the nose becomes more congested, and the other side decongests' (line 8, pays off the previous tease 'It swaps every few hours.'); 'It's common to have stuffiness in the nostril that's facing down on the pillow when you sleep on your side' (line 6); 'if this cycle is running smoothly, you shouldn't even notice this switcheroo happening' (line 9); 'If your stuffy nose isn't going away or is getting worse' see a provider (line 11). NOTE: the page lists 'whistling while breathing' among see-a-provider symptoms, so no whistling nostril on screen: https://health.clevelandclinic.org/why-do-i-sometimes-get-stuffy-in-one-nostril",
+  "Pendolino AL, Scarpa B, Ottaviano G. 'Relationship Between Nasal Cycle, Nasal Symptoms and Nasal Cytology.' American Journal of Rhinology & Allergy, 2019 (PMC7207008; opened in full 2026-12-25): 'almost 70% to 80% of adults experience a regular NC' (line 10 'Most adults run this cycle'; hedged 'Probably yes'), with the caveat 'a true periodicity/reciprocity exists only in 21% to 39% of the population' (not voiced); 'Congestion and decongestion of the nasal venous cavernous tissue is under the control of the autonomous nervous system' (line 8 'your nervous system swaps sides'); the hypothalamus 'is believed to play as the central regulator' (not voiced, hedged in the source); in the classic pattern 'the reciprocal congestion/decongestion of the 2 sides is generally associated with a constant total nasal airflow' (line 9 'total airflow barely changes'); most people 'are not conscious to experience an NC, but tend to notice it occasionally' (line 9 'you rarely notice'): https://pmc.ncbi.nlm.nih.gov/articles/PMC7207008",
+  "Pendolino AL, Lund VJ, Nardello E, Ottaviano G. 'The nasal cycle: a comprehensive review.' Rhinology Online 2018;1:67-76, doi:10.4193/RHINOL/18.021 (abstract via search: the cycle is 'present in almost 70-80% of healthy adults'; full page could not be opened, 403/404, cross-check only, nothing voiced rests on it alone)",
+  "Tease (next video, BACKLOG #26 static shock): University of Kentucky Dept. of Physics & Astronomy SciWorks, 'In the winter you sometimes get a shock from static electricity. Why does this only happen in the winter?' (opened 2026-12-25): static voltages are 'thousands of volts!' though 'the amount of charge and energy that are involved is small'; dry indoor winter air stops the thin water film that carries charge away (line 12 'Thousands of volts, one fingertip.'): https://www.pa.uky.edu/sciworks/courses/heat/static.htm",
+  "Tease cross-check: McGill Office for Science and Society, 'How can I stop getting static shocks?' (Ada McVean, 2020-02-20; opened 2026-12-25): 'in the winter, when the air is drier, the charges simply sit on your skin, waiting for you to approach another conductor': https://www.mcgill.ca/oss/article/environment-general-science/how-can-i-stop-getting-static-shocks"
+ ],
+ "lines": [
+  {
+   "text": "What happens when one nostril just quits?",
+   "caps": "WHAT *HAPPENS | WHEN ONE *NOSTRIL | JUST *QUITS?"
+  },
+  {
+   "text": "Check: is one side blocked? Yes or no?",
+   "caps": "*CHECK: IS | ONE *SIDE | *BLOCKED? | *YES | OR *NO?"
+  },
+  {
+   "text": "Inside: ridges lined with blood vessels.",
+   "caps": "*INSIDE: | *RIDGES LINED | WITH BLOOD *VESSELS."
+  },
+  {
+   "text": "One side swells up while the other opens.",
+   "caps": "ONE SIDE *SWELLS | *UP WHILE | THE OTHER *OPENS."
+  },
+  {
+   "text": "Ever lie on your side and the bottom one clogs?",
+   "caps": "*EVER LIE | ON YOUR *SIDE | AND THE *BOTTOM | ONE *CLOGS?"
+  },
+  {
+   "text": "But here's the weird part: it's on a timer.",
+   "caps": "*BUT HERE'S | THE *WEIRD | *PART: IT'S | ON A *TIMER."
+  },
+  {
+   "text": "Every four to six hours, your nervous system swaps sides.",
+   "caps": "EVERY *FOUR | TO SIX *HOURS, | YOUR *NERVOUS | SYSTEM *SWAPS | *SIDES."
+  },
+  {
+   "text": "Total airflow barely changes, so you rarely notice.",
+   "caps": "TOTAL *AIRFLOW | *BARELY | *CHANGES, | SO YOU *RARELY | *NOTICE."
+  },
+  {
+   "text": "Blocked right now? Probably yes. Most adults run this cycle.",
+   "caps": "*BLOCKED RIGHT | *NOW? | *PROBABLY | *YES. | MOST *ADULTS | RUN THIS *CYCLE."
+  },
+  {
+   "text": "Won't clear? See a doctor.",
+   "caps": "WON'T *CLEAR? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: static shock. Thousands of volts, one fingertip.",
+   "caps": "NEXT BODY *FILE: | *STATIC | *SHOCK. | *THOUSANDS | OF *VOLTS, | ONE *FINGERTIP."
+  }
+ ]
+}
