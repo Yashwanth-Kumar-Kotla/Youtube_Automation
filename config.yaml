@@ -5,7 +5,7 @@
 timezone: America/Chicago
 # Production: two scheduled runs a day (3:37 and 8:37 AM CT) fill the stock.
 production:
-  max_videos_per_run: 4      # protects your own Claude usage; raise it to make more per run
+  max_videos_per_run: 2      # lowered 2026-12-25: 4/run kept hitting usage limits mid-run and netted ~1/day; 2/run fits one usage window
 
 # Stock: videos are made ahead, scored, and posted best-first (docs/AUTOPILOT.md, "Stock").
 stock:
@@ -42,7 +42,7 @@ channels:
       category_id: "27"        # Education
       publish_hour_local: 17
     tiktok:
-      enabled: true
+      enabled: false           # PAUSED 2026-12-25: 25 straight posts at exactly 0 views; resume only after owner Account Check + manual phone test
       mode: draft              # draft until the TikTok app passes review, then: direct
       post_hour_local: 19     # TikTok post hour (the analyst tunes this from data)
       auto_draft_since: "2026-11-16"   # owner request: every video stocked on/after this date goes to the TikTok inbox right away (tiktok-auto-drafts workflow)
