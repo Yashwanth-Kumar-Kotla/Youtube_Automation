@@ -1,2 +1,13 @@
 mode: draft  privacy: default  record: True
+Traceback (most recent call last):
+  File "/home/runner/work/Youtube_Automation/Youtube_Automation/pipeline/tiktok_bulk.py", line 60, in main
+    pid = tiktok.upload(ch, os.path.join(tmp, f"{vid}.mp4"), cap, mode, privacy)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Youtube_Automation/Youtube_Automation/pipeline/tiktok.py", line 60, in upload
+    tok = _token(channel)
+          ^^^^^^^^^^^^^^^
+  File "/home/runner/work/Youtube_Automation/Youtube_Automation/pipeline/tiktok.py", line 33, in _token
+    raise RuntimeError(f"TikTok token refresh failed: {j}")
+RuntimeError: TikTok token refresh failed: {'error': 'invalid_grant', 'error_description': 'Refresh token is invalid or expired.', 'log_id': '2026122610083448B223DC1D92C358A731'}
+stopped at 2026-12-26-body-01; the rest can be sent by re-running
 62 drafts recorded in state/tiktok_drafts.json
