@@ -4238,6 +4238,56 @@
    "branch": "stock/body/2026-12-26-body-01",
    "history": [],
    "description": "A static zap can hit thousands of volts but carries only a tiny bit of energy (University of Kentucky Physics). The charge builds up on YOU: dry winter air can't leak it away through the thin water film humid air leaves on everything, so it sits on your skin until you reach for metal (McGill OSS, University of Alaska Geophysical Institute). Fingertips are filled with nerve endings (Ohio State Wexner), and knuckles have fewer, so a knuckle-first touch stings less (Northeastern physics). Static is generally harmless.\nNext Body File: chapped lips. Licking them makes them dry out faster.\nFollow Body Files for a new one every day.\n#bodyfiles #staticshock #winter #humanbody #shorts\n\nSources:\nUniversity of Kentucky Physics & Astronomy, static electricity in winter: https://www.pa.uky.edu/sciworks/courses/heat/static.htm\nMcGill OSS, How can I stop getting static shocks? (McVean 2020): https://www.mcgill.ca/oss/article/environment-general-science/how-can-i-stop-getting-static-shocks\nUniversity of Alaska Fairbanks Geophysical Institute, The Wintertime Static Jump-Start: https://www.gi.alaska.edu/alaska-science-forum/wintertime-static-jump-start\nNortheastern Global News, How to get rid of static (Dimitrova 2025): https://news.northeastern.edu/2025/01/24/get-rid-of-static-tips/\nOhio State Wexner, Why do paper cuts hurt so much?: https://health.osu.edu/health/general-health/why-do-papercuts-hurt\nCleveland Clinic, How To Get Rid of Chapped Lips (next video): https://health.clevelandclinic.org/how-to-get-rid-of-chapped-lips/"
+  },
+  "2026-12-26-body-02": {
+   "title": "Why Do Your Lips Get Chapped in Winter?",
+   "hashtags": [
+    "#bodyfiles",
+    "#chappedlips",
+    "#winter",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many times have you licked your lips today? Give a number. And your guess before the reveal: compared with your cheeks, do your lips have A) fewer oil glands or B) zero?",
+   "series": "Body Files",
+   "onscreen_hook": "WHY DO LIPS CRACK?",
+   "onscreen_hook_note": "Owner directive 2026-12-25: 'WHY DO LIPS CRACK?' is on screen from frame 1 through the first 2 s, big and TV-readable, layered over the felt moment (tongue sweeping over cracked winter lips), never the subject itself and never the A/B quiz. It must read on the 0.9 s thumbnail grab.",
+   "end_question": "LICKED THEM TODAY?",
+   "end_question_note": "TEST 14 arm A: silent 3-word on-screen question in the last 3 s, on top of the loop-close image, never voiced, never 'comment below'. It does not replace the voiced tease. It echoes the pinned comment's personal number.",
+   "topic": "What happens when you get chapped lips in winter? (lips have no oil glands while the face has the most; lip skin is thinner and more sensitive; dry winter air indoors and out makes lip moisture evaporate faster; cracks can sting; licking backfires: saliva makes lips dry out faster and its digestive enzymes can irritate)",
+   "experiment_arm": "TEST14-A (silent on-screen 'LICKED THEM TODAY?' in the last 3 s) + no share line + no MYTH stamp + non-verdict (verdict was broken bones 12-24) + quantity guess 'fewer or zero' (not culprit A/B like static, not yes/no like nose) + search-phrased title + on-screen hook question in the first 2 s (owner 2026-12-25) + len-33-35 + loop-close",
+   "exp_arm": "TEST14-A",
+   "experiment_note": "TEST 14 arm A (cold shower A, wrong pipe B, tongue A, broken bones B, nose A, static B, this A). Silent end question 'LICKED THEM TODAY?' in the last 3 s. One 'COMMENT A OR B' pill may flash for about 1 s during the reveal (line 8), never voiced, never in the first 3 s.",
+   "comment_ab_note": "Owner 2026-12-25: make the A/B choice unmissable. Line 2: two BIG pills 'A  FEWER' (left) and 'B  ZERO' (right), each popping on its spoken word and held for the whole of line 2, over a split close-up: cheek skin with a few cyan oil glands glowing vs the lip with a big '?' where glands would be. After line 2 the pills shrink into a small persistent A/B tracker in a top corner (TV-safe) and stay until the reveal. Line 8 ('Answer: zero.'): the tracker grows back to full size, pill B gets a big check on 'zero', pill A a grey X; the optional 'COMMENT A OR B' pill flashes for about 1 s. Never voiced, never 'comment below'.",
+   "teases": "Why do you feel sleepy when it gets dark so early?",
+   "topic_cluster": "skin",
+   "topic_source": "backlog #9 (promised): mandatory (next_topic_must_be), promised by the static-shock video (work/2026-12-26-body-1) with 'Next Body File: chapped lips. Licking them dries them faster.'; paid off in line 7 (Cleveland Clinic, Piliang). bin/episode.sh room could not be run by the writer (no shell tool); topic given as mandatory by the caller; caller says no clusters are full.",
+   "hook_pattern": "question+fewer-or-zero-quantity-guess",
+   "format": "two-skin comparison (lip vs cheek side by side: what the cheek has that the lip lacks, why winter air and thin skin crack it, the quick fix that backfires, then the count reveal)",
+   "first_frame": "object-closeup",
+   "structure_note": "Frame 1 (the felt instant, big): extreme macro of the hero's lips in winter (frost on his scarf at the frame edge), tongue sweeping across cracked, flaky lower lip, a small crack opening as the corners lift, a cyan x-ray window on the lip showing thin skin layers with moisture specks drifting off. On-screen question 'WHY DO LIPS CRACK?' big from frame 1 through 2 s. No blood, no split-lip gore. Line 2: split close-up cheek vs lip (cheek with a few glowing cyan oil glands, lip with a '?'), A/B pills big (see comment_ab_note). Line 3: pull out: hero walking from snowy street into a heated office; vapor specks lift off his lips in both places. Line 4: x-ray cross-section, lip skin layer visibly thinner than the neighbouring face skin. Line 5 (relatable): hero laughs at a coworker's joke, winces, hand to mouth (crack sting flash, cyan spark, no blood). Line 6 (re-hook, clear visual change): hard zoom into the mouth, tongue rising like a mop 'to the rescue'. Line 7: saliva layer shimmers then evaporates fast, leaving the lip drier; tiny cartoon enzyme 'scissors' nibble the surface. Line 8 (answer, past 70%): back to the cheek-vs-lip split: cheek glands glowing and coating the skin, the lip side stays bare: '0' counter; pill B check; follow pill animates in. Line 9: the cracked lip on a calendar ticking a few days, still cracked, a small 'see a doctor' card. Line 10 (tease + loop): the hero at an office window already dark at 4:30 PM, yawning; the cold glass dries his lips, he licks them, cut to the exact frame-1 tongue-over-cracked-lips macro with the end question 'LICKED THEM TODAY?' on top.",
+   "safety": "No product names, no lip balm or ingredient recommendations, no humidifier or water-drinking advice (sources mention them; not voiced). 'See a doctor' only as Cleveland Clinic says ('get worse or don't heal'). No blood, no split-lip gore, no picking/peeling visuals. 'Lips have no oil glands' quotes two opened pages (Cleveland Clinic Chapped Lips + Ohio State Wexner dermatologist Massick 2026). Caveat: Cleveland Clinic's general Sebaceous Glands page says only palms and soles lack them, and Fordyce spots (visible oil glands on some people's lips) exist; the script follows the two chapped-lips pages and does NOT say 'at all' or 'everyone'. NOT voiced: Cleveland Clinic's '10 times faster' (refers to 'skin around your mouth'; a 2004 study found ~3x lip vs cheek water loss), healing time ('two to three weeks' severe cases), sun/SPF, cheilitis causes/conditions, saliva acidity. Tease: Cleveland Clinic melatonin facts only, no sleep or supplement advice.",
+   "engagement": {
+    "guess": "A) fewer oil glands vs B) zero, lips compared with cheeks (answer: B, zero: Cleveland Clinic 'your lips don't contain any oil glands'; Ohio State Wexner 'Lips have no oil glands'; the face has the most oil glands, Cleveland Clinic Sebaceous Glands)",
+    "relatable": "Ever smiled and felt a crack sting?",
+    "rehook_line": 6,
+    "answer_line": 8,
+    "answer_word_position": "92 words, 10 lines. Answer line 8 starts at word 67 = 71.7% (66/92 before it); after it: line 9 safety, line 10 tease. Re-hook line 6 starts at word 46 (49%). Relatable line 5 at word 39 (42%).",
+    "rewatch_detail": "In frame 1 the cyan x-ray window on the lip already shows the neighbouring face skin with tiny glowing oil glands that stop dead at the lip line, the answer hiding in plain sight (keep it small so the guess stays open). Also: the office thermostat in line 3 reads 'HEAT ON' (no number).",
+    "loop": "The tease ends on 'Blame your sunset hormone.' as the yawning hero at the dark window licks his dry lips; the cut lands on the exact frame-1 tongue-over-cracked-lips macro, so the replay's 'What happens when winter cracks your lips?' fires on the same lick."
+   },
+   "id": "2026-12-26-body-02",
+   "channel": "body",
+   "made_at": "2026-12-26T04:21-06:00",
+   "made_week": "2026-W52",
+   "playbook_version": "pb-61283661",
+   "research_file": "research/2026-W51.md",
+   "length": 34.2,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-26-body-02",
+   "history": [],
+   "description": "Your lips have no oil glands, while your face has more oil glands than almost anywhere else, so lips can't coat themselves to hold in moisture (Cleveland Clinic, Ohio State Wexner). Lip skin is thinner and more sensitive, dry winter air pulls moisture out faster indoors and out, and licking backfires: saliva makes lips dry out faster and its digestive enzymes can irritate them (Cleveland Clinic dermatologist Melissa Piliang, MD). If chapped lips get worse or don't heal, talk with a healthcare provider.\nNext Body File: why you get sleepy when it gets dark so early.\nFollow Body Files for a new one every day.\n#bodyfiles #chappedlips #winter #humanbody #shorts\n\nSources:\nCleveland Clinic, Chapped Lips (Cheilitis): https://my.clevelandclinic.org/health/diseases/22005-chapped-lips\nOhio State Wexner, Kiss chapped lips goodbye (Massick 2026): https://health.osu.edu/health/skin-and-body/kiss-chapped-lips-goodbye\nCleveland Clinic, How To Get Rid of Chapped Lips (Piliang 2025): https://health.clevelandclinic.org/how-to-get-rid-of-chapped-lips/\nCleveland Clinic, Sebaceous Glands: https://my.clevelandclinic.org/health/body/24538-sebaceous-glands\nCleveland Clinic, Melatonin (next video): https://my.clevelandclinic.org/health/articles/23411-melatonin"
   }
  }
 }

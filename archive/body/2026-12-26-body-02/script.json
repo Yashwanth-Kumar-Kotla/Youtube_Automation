@@ -1,0 +1,58 @@
+{
+ "title": "Why Do Your Lips Get Chapped in Winter?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic, 'Chapped Lips (Cheilitis)' (medically reviewed, last updated 2024-02-16; opened in full 2026-12-26): 'The skin on your lips is thinner and more sensitive than the skin on the rest of your body' (line 4); 'your lips don't contain any oil glands' (line 8 answer 'Lips have no oil glands'); 'wintertime can be especially brutal on your lips when the air is cold and dry' (line 3); 'The skin on your lips is prone to cracking, and untreated chapped lips may bleed and cause pain and stinging' (line 5 relatable 'felt a crack sting'); 'If your chapped lips get worse or don't heal after treating them, talk with your healthcare provider' (line 9): https://my.clevelandclinic.org/health/diseases/22005-chapped-lips",
+  "The Ohio State University Wexner Medical Center, 'Kiss chapped lips goodbye: Why your lips get dry, and how to fix it' (Susan Massick, MD, dermatologist, 2026-03-17; opened in full 2026-12-26): 'Lips have no oil glands and lose water faster than the rest of your facial skin' (line 8, second source for the answer); 'Saliva doesn't add moisture to your skin, and frequent lip licking actually causes more irritation and worsens dryness' (line 7 cross-check): https://health.osu.edu/health/skin-and-body/kiss-chapped-lips-goodbye",
+  "Cleveland Clinic Health Essentials, 'How To Get Rid of Chapped Lips' (2025-09-30, quoting dermatologist Melissa Piliang, MD; opened in full 2026-12-26): licking 'has the opposite effect'; 'Once you put saliva on your lips, it actually makes them dry out faster and makes them drier overall' (line 7, pays off the static-shock tease 'Licking them dries them faster'); 'enzymes in saliva that help you digest food can be irritating to your lips' (line 7 'digestive enzymes can irritate'); 'Dry air causes moisture in your lips (and your skin in general) to evaporate more quickly'; chapped lips are 'more common during cold winter months when humidity levels are low both outside and indoors' (line 3). Its '10 times faster' figure is about 'the delicate skin around your mouth' and conflicts with a ~3x lip-vs-cheek study, so it is NOT voiced: https://health.clevelandclinic.org/how-to-get-rid-of-chapped-lips/",
+  "Cleveland Clinic, 'Sebaceous Glands' (last updated 2022-12-14; opened 2026-12-26): 'You have the most sebaceous glands on your face and scalp'; sebum 'provides a protective coating for your skin to help it retain moisture' (line 2: cheeks have oil glands, so 'fewer or zero' is the real question): https://my.clevelandclinic.org/health/body/24538-sebaceous-glands",
+  "Tease (next video, BACKLOG #23 sleepy when it gets dark early): Cleveland Clinic, 'Melatonin' (last updated 2025-04-28; opened 2026-12-26): 'Your pineal gland releases the most melatonin when there's darkness'; 'This usually happens when the sun goes down'; melatonin 'makes you feel tired at the end of the day' (line 10 'Blame your sunset hormone'): https://my.clevelandclinic.org/health/articles/23411-melatonin"
+ ],
+ "lines": [
+  {
+   "text": "What happens when winter cracks your lips?",
+   "caps": "WHAT *HAPPENS | WHEN *WINTER | *CRACKS | YOUR *LIPS?"
+  },
+  {
+   "text": "Lips versus cheeks: fewer oil glands, or zero?",
+   "caps": "*LIPS VERSUS | *CHEEKS: | *FEWER OIL | *GLANDS, OR | *ZERO?"
+  },
+  {
+   "text": "Dry winter air, indoors and out, makes lip moisture evaporate faster.",
+   "caps": "*DRY WINTER | *AIR, | *INDOORS | AND *OUT, | MAKES LIP *MOISTURE | *EVAPORATE | *FASTER."
+  },
+  {
+   "text": "And lip skin is thinner and more sensitive than your other skin.",
+   "caps": "AND LIP *SKIN | IS *THINNER | AND MORE *SENSITIVE | THAN YOUR *OTHER | *SKIN."
+  },
+  {
+   "text": "Ever smiled and felt a crack sting?",
+   "caps": "EVER *SMILED | AND *FELT | A *CRACK | *STING?"
+  },
+  {
+   "text": "But here's the weird part: your quick fix makes it worse.",
+   "caps": "*BUT HERE'S | THE *WEIRD | *PART: | YOUR QUICK *FIX | *MAKES IT | *WORSE."
+  },
+  {
+   "text": "Licking? Saliva dries lips faster, and digestive enzymes can irritate.",
+   "caps": "*LICKING? | *SALIVA DRIES | LIPS *FASTER, | AND *DIGESTIVE | *ENZYMES | CAN *IRRITATE."
+  },
+  {
+   "text": "Answer: zero. Lips have no oil glands.",
+   "caps": "*ANSWER: | *ZERO. | LIPS HAVE *NO | OIL *GLANDS."
+  },
+  {
+   "text": "Still not healing? See a doctor.",
+   "caps": "STILL NOT *HEALING? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: sleepy when it gets dark early. Blame your sunset hormone.",
+   "caps": "NEXT BODY *FILE: | *SLEEPY WHEN | IT GETS *DARK | *EARLY. | *BLAME YOUR SUNSET | *HORMONE."
+  }
+ ]
+}

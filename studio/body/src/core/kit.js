@@ -19027,3 +19027,376 @@ export function ssFilmSkin(t = 0, { humid = 1, film = 0, leak = 0, stuck = 0, ga
   return { top, tip: [cx + 105 * s, cy] };
 }
 // ═════════════════════════ END STATIC SHOCK SET ═════════════════════════
+
+// ═════════════════════════ CHAPPED LIPS SET (2026-12-26-body-2 "why do your lips get chapped in winter?", prefix cl) ═════════════════════════
+// Big cartoon closed lips (smile stretch, dry flakes, one thin red crack + yellow sting sparkle, tongue-tip lick, wet sheen),
+// the hero's face close-up with a scarf, lips on man(), a moisture-wisp helper, the skin cross-section panels (cheek with hair
+// follicles + oil glands vs lip with none), a lip-surface section (moisture specks, saliva film, flakes, irritation), a skin
+// thickness block, an office with a "HEAT ON" thermostat, a dusk window, a moon end badge, and copies of the static-shock
+// A/B pills / frame-1 question pill (clQPill, clChoice, clXBadge, clAbWidth).
+const CL_LIP = '#D9707E', CL_LIP_D = '#B85364', CL_LIP_L = '#EC9AA5', CL_LIP_DRY = '#E9A7AD', CL_FLAKE = '#F3C3C6', CL_TONGUE = '#F28C9B',
+  CL_TONGUE_D = '#CF6478', CL_WATER = '#7EC3E0', CL_WATER_L = '#BFE6F4', CL_SCARF = '#E8B04A', CL_SCARF_D = '#C9902F', CL_GREY = '#9AA0A8',
+  CL_AIR = '#EAF4F8', CL_DERM = '#F5D3C2', CL_LIPDERM = '#F0AEB6', CL_LIPEPI = '#E58C99', CL_GLAND = '#F6D77A', CL_GLAND_D = '#D9A93E',
+  CL_SEBUM = '#FFE58A', CL_NERVE = '#FFF1C9', CL_WALL = '#EFE6D6', CL_WALL_D = '#E2D6C1', CL_NIGHT = '#22304A', CL_DUSK = '#E9A07A';
+
+function clMix(a, b, k) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(k)).toString(16).padStart(2, '0')).join('');
+}
+
+/** BIG CARTOON LIPS (closed mouth, never teeth). Centre of the mouth seam = (x, y), hw = half width px.
+ *  o: smile 0..1 (corners lift + stretch wider + thinner), dry 0..1 (paler + crack ticks + pale flakes), crack 0..1 (thin red
+ *  split on the lower lip, left of centre, opens with the stretch), spark 0..1 (yellow sting sparkle on the crack), lick 0..1
+ *  (tongue tip out over the lower lip at lickX -1..1), wet 0..1 (white shine glints), pale 0..1 (extra blanch), t = film time.
+ *  Returns canvas points { crack, mouth } */
+export function clBigLips(x, y, hw, { smile = 0, dry = 1, crack = 0, spark = 0, lick = 0, lickX = 0, wet = 0, pale = 0, t = 0 } = {}) {
+  const k = hw / 100, S = clamp(smile);
+  const HW = 100 * (1 + 0.12 * S), TU = 26 * (1 - 0.22 * S), TL = 36 * (1 - 0.25 * S);
+  const seam = (px) => { const u = px / HW; return -S * 24 * u * u + S * 4; };
+  const top = (px) => { const u = px / HW, f = Math.sqrt(Math.max(0, 1 - u * u)); return seam(px) - TU * f * (1 - 0.3 * Math.exp(-((u / 0.11) ** 2))) * (1 + 0.12 * Math.exp(-(((Math.abs(u) - 0.3) / 0.2) ** 2))); };
+  const bot = (px) => { const u = px / HW; return seam(px) + TL * Math.pow(Math.max(0, 1 - u * u), 0.62); };
+  const N = 40, xs = []; for (let i = 0; i <= N; i++) xs.push(-HW + (2 * HW * i) / N);
+  const col = clMix(CL_LIP, CL_LIP_DRY, clamp(0.4 * dry + 0.6 * clamp(pale)));
+  const colD = clMix(CL_LIP_D, CL_LIP, clamp(0.25 * dry + 0.4 * clamp(pale)));
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const shape = (fn, dy = 0) => { ctx.beginPath(); ctx.moveTo(-HW, seam(-HW) + dy); xs.forEach((px) => ctx.lineTo(px, fn(px) + dy)); ctx.lineTo(HW, seam(HW) + dy); xs.slice().reverse().forEach((px) => ctx.lineTo(px, seam(px) + dy)); ctx.closePath(); };
+  // lower lip: shade rim, fill, highlight
+  shape(bot, 5); ctx.fillStyle = colD; ctx.fill();
+  shape(bot); ctx.fillStyle = col; ctx.fill();
+  ctx.save(); shape(bot); ctx.clip(); ell(-18, seam(-18) + TL * 0.5, 34, 7, clMix(CL_LIP_L, CL_FLAKE, 0.3 * dry)); ctx.restore();
+  // upper lip: darker tone (flat shading)
+  shape(top, -3); ctx.fillStyle = colD; ctx.fill();
+  shape(top); ctx.fillStyle = clMix(col, colD, 0.45); ctx.fill();
+  // dry: crack ticks + pale flakes lifting
+  if (dry > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(dry);
+    ctx.globalAlpha = 0.6 * clamp(dry);
+    for (const u of [-0.6, 0.12, 0.5]) { const px = u * HW, b = bot(px) - 6; line([[px, b - 12], [px + 2, b]], colD, 3); }
+    for (const u of [-0.5, 0.4]) { const px = u * HW, a = top(px) + 4; line([[px, a], [px + 2, a + 9]], colD, 3); }
+    ctx.globalAlpha = clamp(dry);
+    for (const [u, fy, r] of [[-0.55, 0.5, -0.35], [0.14, 0.72, 0.2], [0.52, 0.45, 0.4], [-0.3, -0.5, -0.15], [0.34, -0.55, 0.25]]) {
+      const px = u * HW, py = fy > 0 ? seam(px) + (bot(px) - seam(px)) * fy : seam(px) - (seam(px) - top(px)) * -fy;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(r);
+      ctx.beginPath(); ctx.moveTo(-10, 1); ctx.quadraticCurveTo(-3, -5, 4, -2); ctx.quadraticCurveTo(9, -3, 11, -7); ctx.quadraticCurveTo(10, 2, 2, 3); ctx.quadraticCurveTo(-4, 4, -10, 1); ctx.closePath();
+      ctx.fillStyle = CL_FLAKE; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = colD; ctx.stroke(); ctx.restore();
+    }
+    ctx.restore();
+  }
+  // mouth seam (closed)
+  ctx.beginPath(); xs.forEach((px, i) => (i ? ctx.lineTo(px, seam(px)) : ctx.moveTo(px, seam(px)))); ctx.strokeStyle = C.mouth; ctx.lineWidth = 6; ctx.stroke();
+  for (const sd of [-1, 1]) circle(sd * HW, seam(sd * HW), 4, C.mouth);
+  // wet sheen
+  if (wet > 0) { ctx.save(); ctx.globalAlpha = 0.85 * clamp(wet); ell(26, seam(26) + TL * 0.42, 16, 4.5, C.white, -0.08); ell(-40, seam(-40) - TU * 0.5, 10, 3.5, C.white, 0.1); ell(52, seam(52) + TL * 0.3, 5, 3, C.white); ctx.restore(); }
+  // the crack: thin red split from the seam into the lower lip (no blood)
+  const cxu = -0.24 * HW, cr = clamp(crack);
+  const cTop = seam(cxu) + 3, cLen = (TL - 6) * (0.35 + 0.55 * cr);
+  if (cr > 0) line([[cxu, cTop], [cxu - 5, cTop + cLen * 0.35], [cxu + 4, cTop + cLen * 0.68], [cxu - 1, cTop + cLen]], C.red, 5 + 2.5 * cr * (0.6 + 0.4 * S));
+  // tongue out over the lower lip (drawn above the seam)
+  if (lick > 0) {
+    const lx = clamp(lickX, -1, 1) * HW * 0.42, q = clamp(lick * 1.6), y0 = seam(lx) - 1, len = (TL + 14) * q;
+    const tg = (w, l, c) => { ctx.beginPath(); ctx.moveTo(lx - w, y0); ctx.lineTo(lx - w, y0 + l - w); ctx.arc(lx, y0 + Math.max(0, l - w), w, Math.PI, 0, true); ctx.lineTo(lx + w, y0); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); };
+    ctx.save(); ctx.beginPath(); ctx.rect(-HW - 40, y0, 2 * HW + 80, 200); ctx.clip();
+    tg(30, len + 4, CL_TONGUE_D); tg(26, len, CL_TONGUE);
+    line([[lx, y0 + 6], [lx, y0 + len * 0.7]], CL_TONGUE_D, 4); ell(lx - 12, y0 + len * 0.55, 6, 5, '#F7B3BE', -0.3);
+    ctx.restore();
+  }
+  const sp = clamp(spark);
+  if (sp > 0) {
+    const sx = cxu - 52, sy = cTop - 4;
+    ctx.save(); ctx.globalAlpha = Math.min(1, sp * 2);
+    for (let i = 0; i < 5; i++) { const an = -Math.PI * 0.95 + i * 0.42, r0 = 24 + 4 * sp, r1 = r0 + 18 * sp; line([[sx + Math.cos(an) * r0, sy + Math.sin(an) * r0], [sx + Math.cos(an) * r1, sy + Math.sin(an) * r1]], C.yellow, 5); }
+    ctx.restore();
+    sparkle4(sx, sy, 22 * sp, 1, 0.2);
+    sparkle4(sx - 26, sy - 24, 10 * sp, 1, -0.3);
+  }
+  ctx.restore();
+  return { crack: [x + cxu * k, y + (cTop + cLen * 0.5) * k], mouth: [x, y + seam(0) * k] };
+}
+
+/** tiny EVAPORATION wisps rising from a point (pale blue squiggles drifting up and fading on t). a = alpha, s = size */
+export function clEvap(x, y, s = 1, t = 0, a = 1, speed = 1, n = 3) {
+  if (a <= 0) return;
+  ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const u = (t * 0.9 * speed + i / n) % 1, px = x + (i - (n - 1) / 2) * 26 * s, py = y - u * 90 * s;
+    ctx.globalAlpha = clamp(a) * Math.min(1, u * 4, (1 - u) * 3);
+    ctx.beginPath(); for (let k = 0; k <= 8; k++) { const yy = py - k * 4 * s, xx = px + Math.sin(k * 0.9 + t * 6 + i) * 6 * s; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+    ctx.strokeStyle = CL_WATER; ctx.lineWidth = 5 * s; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** mustard winter SCARF round the neck, in face units (call inside a transform where the face centre = 0, 0, 1 unit = s px) */
+function clScarfLocal(knot = true) {
+  rr(-104, 96, 208, 62, 30); ctx.fillStyle = CL_SCARF_D; ctx.fill(); rr(-104, 92, 208, 56, 28); ctx.fillStyle = CL_SCARF; ctx.fill();
+  for (const sx of [-70, -30, 10, 50]) line([[sx, 102], [sx + 8, 140]], CL_SCARF_D, 6);
+  if (knot) { rr(30, 130, 58, 120, 20); ctx.fillStyle = CL_SCARF_D; ctx.fill(); rr(34, 130, 50, 112, 18); ctx.fillStyle = CL_SCARF; ctx.fill(); for (const fx of [40, 54, 68, 80]) line([[fx, 244], [fx, 262]], CL_SCARF_D, 6); }
+}
+
+/** the HOOK FACE close-up: the hero's head (heroHead look) + neck + mustard scarf, with BIG chapped lips (clBigLips) instead
+ *  of the line mouth. Face centre (x, y), s = head scale (face ~204*s wide). o = face options (eyes, brow, sad, look, frown) +
+ *  lip options (smile, dry, crack, spark, lick, lickX, wet, pale, t) + evap 0..1 (moisture wisps off the lips), lipK (lip size).
+ *  Returns { mouth, crack, lips: [x, y, hw] } canvas px */
+export function clFace(x, y, s, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-150, 128, 300, 600, 90); ctx.fillStyle = C.shirt; ctx.fill();
+  rr(-44, 70, 88, 90, 30); ctx.fillStyle = C.skinShade; ctx.fill();
+  ctx.restore();
+  heroHead(x, y, s, { eyes: o.eyes || 'n', brow: o.brow || 0, sad: o.sad || 0, look: o.look || 0, frown: o.frown, tired: o.tired || 0, mouth: 'none' });
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); clScarfLocal(o.knot !== false); ctx.restore();
+  const hw = 44 * s * (o.lipK || 1), my = y + 64 * s;
+  const R = clBigLips(x, my, hw, o);
+  if ((o.evap || 0) > 0) clEvap(x + 10 * s, my - 34 * s, s * 0.55, o.t || 0, o.evap, 1.1);
+  return { ...R, lips: [x, my, hw] };
+}
+
+/** chapped lips on a man() (call after man({ ..., mouth: 'none' })): clBigLips at his mouth. lipK = size (1 = natural).
+ *  Returns clBigLips' points */
+export function clManLips(o, lo = {}) {
+  const s = o.s || 1;
+  return clBigLips(o.x, o.y - 276 * s, 30 * s * (lo.lipK || 1), lo);
+}
+
+/** scarf on a man() (call after man/hfCoatMan): the mustard scarf round his neck */
+export function clManScarf(o) {
+  const s = o.s || 1;
+  ctx.save(); ctx.translate(o.x, o.y - 338 * s); ctx.scale(s, s); ctx.translate(0, 5); clScarfLocal(true); ctx.restore();
+}
+
+/** the big FRAME-1 QUESTION pill: ink pill (white rim), white text with yellow words. words = [['WHY', 0], ['CRACK?', 1]]. Origin = centre */
+export function clQPill(words, x, y, size, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px';
+  const sp = size * 0.3, ws = words.map(([w]) => ctx.measureText(w).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  const w = tw + size * 1.2, h = size * 1.62;
+  rr(-w / 2 - 8, -h / 2 - 8, w + 16, h + 16, h / 2 + 8); ctx.fillStyle = C.white; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; let px = -tw / 2;
+  words.forEach(([wd, hi], i) => { ctx.fillStyle = hi ? C.yellow : C.white; ctx.fillText(wd, px, size * 0.05); px += ws[i] + sp; });
+  ctx.letterSpacing = '0px'; ctx.restore();
+}
+/** full width of clQPill at sc 1 */
+export function clQWidth(words, size) {
+  ctx.save(); ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px';
+  const tw = words.map(([w]) => ctx.measureText(w).width).reduce((a, b) => a + b, 0) + size * 0.3 * (words.length - 1); ctx.letterSpacing = '0px'; ctx.restore();
+  return tw + size * 1.2 + 16;
+}
+
+/** full width of abPill(letter, text, …, size) incl. its ink rim (px at sc 1) */
+export function clAbWidth(text, size) {
+  ctx.save(); ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px'; const tw = ctx.measureText(text).width; ctx.letterSpacing = '0px'; ctx.restore();
+  return size * 1.7 + tw + size * 0.9 + 14;
+}
+
+/** grey "wrong" X badge (ink ring, grey disc, white X). ~120 px at s = 1 */
+export function clXBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 60, C.ink); circle(0, 0, 50, CL_GREY);
+  line([[-20, -20], [20, 20]], C.white, 14); line([[20, -20], [-20, 20]], C.white, 14);
+  ctx.restore();
+}
+
+/** A/B CHOICE: abPill with its LEFT edge at x (centre y) + check (right answer) or grey X badge (wrong) to its right.
+ *  o = { sc, check, wrong, dim, hi }. Returns its width */
+export function clChoice(letter, text, x, y, size, { sc = 1, check = 0, wrong = 0, dim = 0, hi = 0 } = {}) {
+  if (sc <= 0) return 0;
+  const w = clAbWidth(text, size), cx = x + w * sc / 2;
+  abPill(letter, text, cx, y, size, { sc, check, dim, hi });
+  if (wrong > 0) clXBadge(cx + (w / 2 - 7 + size * 0.55) * sc * (1 + 0.08 * clamp(hi)), y, size / 70 * sc, clamp(wrong));
+  return w * sc;
+}
+
+/** one OIL GLAND (sebaceous): a small lobed cluster (4 lobes, gold, darker rim) with a short duct. glow 0..1 = pale yellow halo
+ *  + lighter lobes. Origin = cluster centre, ~70 px at s = 1. dir = side the duct leaves toward (-1 left, 1 right) */
+export function clGland(x, y, s = 1, { glow = 0, dir = -1 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (glow > 0) { ctx.save(); ctx.globalAlpha = 0.45 * clamp(glow); circle(0, 4, 62, CL_SEBUM); ctx.restore(); }
+  line([[dir * 14, -10], [dir * 46, -24]], CL_GLAND_D, 14);
+  const L = [[0, 0, 22], [18, 16, 17], [-14, 18, 16], [16, -14, 15], [-6, -16, 13]];
+  for (const [dx, dy, r] of L) circle(dx, dy, r + 4, CL_GLAND_D);
+  const fill = glow > 0 ? clMix(CL_GLAND, CL_SEBUM, clamp(glow)) : CL_GLAND;
+  for (const [dx, dy, r] of L) circle(dx, dy, r, fill);
+  ell(-6, -6, 7, 4, C.white, -0.4);
+  ctx.restore();
+}
+
+/** SKIN CROSS-SECTION PANEL (graphic window with an ink rim): air on top, the skin surface, epidermis + dermis.
+ *  kind 'cheek' = skin tone, two fine hairs in follicles, an oil gland beside each (clGland); kind 'lip' = thinner pink lip
+ *  skin, no hairs, no glands. o: glow 0..1 (glands light up), oil 0..1 (oil travels up the follicles + a gold sheen coats the
+ *  surface), q 0..1 (big "?" in the lip dermis, pop), zero 0..1 ("0" in a white disc replaces it), t. Returns { surf, glands } */
+export function clSkinPanel(x0, y0, w, h, kind = 'cheek', { glow = 0, oil = 0, q = 0, zero = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return null;
+  const cx = x0 + w / 2, cy = y0 + h / 2;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+  rr(x0 - 10, y0 - 10, w + 20, h + 20, 40); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(x0, y0, w, h, 32); ctx.clip();
+  const lip = kind === 'lip', surf = y0 + h * 0.26, epi = lip ? h * 0.055 : h * 0.11;
+  ctx.fillStyle = CL_AIR; ctx.fillRect(x0, y0, w, surf - y0);
+  ctx.fillStyle = lip ? CL_LIPDERM : CL_DERM; ctx.fillRect(x0, surf, w, h);
+  ctx.fillStyle = lip ? CL_LIPEPI : C.skin; ctx.fillRect(x0, surf, w, epi);
+  ctx.beginPath(); for (let px = x0; px <= x0 + w; px += 20) { const py = surf + epi + Math.sin(px * 0.06) * 6; px === x0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); }
+  ctx.strokeStyle = lip ? CL_LIP_D : C.skinShade; ctx.lineWidth = 6; ctx.stroke();
+  line([[x0, surf], [x0 + w, surf]], lip ? CL_LIP_D : C.skinShade, 7);
+  const glands = [];
+  if (!lip) {
+    for (const [fx, sd] of [[0.3, 1], [0.72, -1]]) {
+      const px = x0 + w * fx, dep = h * 0.46;
+      rr(px - 18, surf - 2, 36, dep, 14); ctx.fillStyle = C.skinShade; ctx.fill(); rr(px - 11, surf - 2, 22, dep - 4, 10); ctx.fillStyle = '#E9B79C'; ctx.fill();
+      circle(px, surf + dep, 24, C.skinShade); circle(px, surf + dep + 2, 17, C.pink);
+      line([[px, surf + dep - 10], [px + 6, surf - 70], [px + 14, surf - 118]], C.hair, 8);
+      const gx = px - sd * 72, gy = surf + dep * 0.5;
+      clGland(gx, gy, h / 330, { glow, dir: sd });
+      glands.push([gx, gy]);
+      if (oil > 0) for (let i = 0; i < 3; i++) {
+        const u = (t * 0.7 + i / 3) % 1, oy = lerp(gy - 18, surf - 6, u);
+        ctx.save(); ctx.globalAlpha = clamp(oil) * Math.min(1, (1 - u) * 4); circle(px + (u < 0.15 ? -sd * 30 * (1 - u / 0.15) : 0), oy, 8, CL_GLAND_D); circle(px + (u < 0.15 ? -sd * 30 * (1 - u / 0.15) : 0), oy, 5.5, CL_SEBUM); ctx.restore();
+      }
+    }
+    if (oil > 0) { const th = 14 * clamp(oil); rr(x0 - 4, surf - th, (w + 8) * clamp(oil * 1.4), th + 2, 6); ctx.fillStyle = CL_GLAND_D; ctx.fill(); rr(x0 - 4, surf - th + 3, (w + 8) * clamp(oil * 1.4), th - 3, 5); ctx.fillStyle = CL_SEBUM; ctx.fill(); }
+  }
+  ctx.restore();
+  if (lip) {
+    const qy = surf + (y0 + h - surf) * 0.5, qx = cx;
+    const qs = q > 0 ? clamp(q) : 0, z = clamp(zero);
+    if (qs > 0 && z < 1) bigText('?', qx, qy, h * 0.34, C.white, 0, qs * (1 - z));
+    if (z > 0) { ctx.save(); ctx.translate(qx, qy); ctx.scale(z, z); circle(0, 0, h * 0.2, C.ink); circle(0, 0, h * 0.2 - 9, C.white); ctx.restore(); bigText('0', qx, qy + 4, h * 0.26, C.yellow, 0, z); }
+  }
+  ctx.restore();
+  return { surf, glands };
+}
+
+/** SKIN THICKNESS BLOCK (cross-section graphic, ink rim): air, the top skin layer (epi px, rows of flat cells) over the dermis
+ *  with nerve endings reaching up (pale lines with round tips). lip = pink lip colours. lit 0..1 = nerve tips flash yellow.
+ *  Returns { surf, base } (y of the surface and of the bottom of the top layer) */
+export function clThickBlock(x0, y0, w, h, epi, { lip = false, lit = 0, sc = 1 } = {}) {
+  if (sc <= 0) return null;
+  const cx = x0 + w / 2, cy = y0 + h / 2;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+  rr(x0 - 10, y0 - 10, w + 20, h + 20, 36); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(x0, y0, w, h, 28); ctx.clip();
+  const surf = y0 + h * 0.2;
+  ctx.fillStyle = CL_AIR; ctx.fillRect(x0, y0, w, surf - y0);
+  ctx.fillStyle = lip ? CL_LIPDERM : CL_DERM; ctx.fillRect(x0, surf, w, h);
+  ctx.fillStyle = lip ? CL_LIPEPI : C.skin; ctx.fillRect(x0, surf, w, epi);
+  const RH = 26; ctx.strokeStyle = lip ? CL_LIP_D : C.skinShade; ctx.lineWidth = 4;
+  for (let yy = surf + RH; yy < surf + epi - 6; yy += RH) { ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x0 + w, yy); ctx.stroke(); }
+  line([[x0, surf + epi], [x0 + w, surf + epi]], lip ? CL_LIP_D : C.skinShade, 7);
+  line([[x0, surf], [x0 + w, surf]], lip ? CL_LIP_D : C.skinShade, 7);
+  const tipY = surf + epi + 22;
+  for (let i = 0; i < 4; i++) {
+    const nx = x0 + w * (0.17 + i * 0.22);
+    line([[nx - 20, y0 + h + 10], [nx - 6, lerp(y0 + h, tipY, 0.5)], [nx, tipY]], lip ? '#C9566E' : '#C98A70', 9);
+    line([[nx - 20, y0 + h + 10], [nx - 6, lerp(y0 + h, tipY, 0.5)], [nx, tipY]], CL_NERVE, 5);
+    circle(nx, tipY, 12, lit > 0 ? clMix(CL_NERVE, C.yellow, clamp(lit)) : CL_NERVE);
+    if (lit > 0) { ctx.save(); ctx.globalAlpha = clamp(lit); ctx.beginPath(); ctx.arc(nx, tipY, 22, 0, TAU); ctx.strokeStyle = C.yellow; ctx.lineWidth = 6; ctx.stroke(); ctx.restore(); }
+  }
+  ctx.restore(); ctx.restore();
+  return { surf, base: surf + epi };
+}
+
+/** LIP SURFACE SECTION (fills the frame width, screen px): pale winter air above, pink lip skin from y = surf with moisture
+ *  specks (pale-blue drops) in its top layer. o: evap 0..1 (specks lift out as wisps; fewer stay), film 0..1 (a pale-blue
+ *  saliva layer on top), filmGone 0..1 (the layer thins away with fast wisps), dry 0..1 (rough surface, flakes lifting),
+ *  red 0..1 (flat red irritation patches), fast 1..3 (wisp speed), t. Returns { surf } */
+export function clLipSection(surf = 700, { evap = 0, film = 0, filmGone = 0, dry = 0, red = 0, fast = 1, t = 0 } = {}) {
+  fillAll(CL_AIR);
+  const rough = (px) => surf + dry * (Math.sin(px * 0.045) * 7 + Math.sin(px * 0.13 + 1) * 4);
+  ctx.beginPath(); ctx.moveTo(-300, rough(-300)); for (let px = -300; px <= W + 300; px += 12) ctx.lineTo(px, rough(px)); ctx.lineTo(W + 300, H + 300); ctx.lineTo(-300, H + 300); ctx.closePath();
+  ctx.fillStyle = CL_LIPDERM; ctx.fill();
+  const epi = 200;
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = clMix(CL_LIPEPI, CL_LIP_DRY, 0.5 * dry); ctx.fillRect(-300, surf - 30, W + 600, epi + 30);
+  ctx.strokeStyle = CL_LIP_D; ctx.lineWidth = 4;
+  for (let yy = surf + 50; yy < surf + epi; yy += 50) { ctx.beginPath(); ctx.moveTo(-300, yy); ctx.lineTo(W + 300, yy); ctx.stroke(); }
+  // irritation
+  if (red > 0) { ctx.save(); ctx.globalAlpha = 0.32 * clamp(red); for (const [rx, rw] of [[230, 170], [560, 150], [860, 180]]) ell(rx, surf + 40, rw * (0.6 + 0.4 * red), 70, C.red); ctx.restore(); }
+  // moisture specks: 14 slots, the first n_gone drift out
+  for (let i = 0; i < 14; i++) {
+    const px = 60 + i * 72 + (i % 2) * 20, py = surf + 50 + (i % 3) * 44, gone = rnd(i + 2) < evap;
+    if (!gone) { circle(px, py, 23, CL_LIP_D); circle(px, py, 20, CL_WATER); circle(px - 6, py - 6, 6, C.white); }
+  }
+  line([[-300, surf + epi], [W + 300, surf + epi]], CL_LIP_D, 6);
+  ctx.restore();
+  // escaping specks (above the surface) for the gone ones
+  if (evap > 0) for (let i = 0; i < 14; i++) {
+    if (rnd(i + 2) >= evap) continue;
+    const u = ((t * 0.55 * fast + rnd(i + 9)) % 1), px = 60 + i * 72 + (i % 2) * 20 + Math.sin(u * 6 + i) * 14, py = surf - 10 - u * 250;
+    ctx.save(); ctx.globalAlpha = Math.min(1, u * 5, (1 - u) * 2.5); circle(px, py, 19 * (1 - u * 0.4), CL_WATER); circle(px - 5, py - 5, 5, C.white); ctx.restore();
+    clEvap(px, py - 20, 0.7, t * fast + i, 0.6 * Math.min(1, (1 - u) * 2), 1.2, 1);
+  }
+  line([[-300, surf], [W + 300, surf]], CL_LIP_D, 7);
+  // flakes lifting off a dry surface
+  if (dry > 0) for (let i = 0; i < 9; i++) {
+    const px = 70 + i * 120 + (i % 2) * 30, py = rough(px) - 2, lift = dry * (10 + (i % 3) * 8);
+    ctx.save(); ctx.globalAlpha = clamp(dry * 1.5); ctx.beginPath(); ctx.moveTo(px - 22, py + 2); ctx.lineTo(px + 6, py - lift); ctx.lineTo(px + 26, py + 2); ctx.closePath(); ctx.fillStyle = CL_FLAKE; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = CL_LIP_D; ctx.stroke(); ctx.restore();
+  }
+  // saliva film
+  const f = clamp(film) * (1 - clamp(filmGone));
+  if (f > 0) {
+    const th = 46 * f;
+    ctx.save(); ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(-300, surf); for (let px = -300; px <= W + 300; px += 20) ctx.lineTo(px, surf - th - Math.sin(px * 0.03 + t * 3) * 4 * f); ctx.lineTo(W + 300, surf); ctx.closePath(); ctx.fillStyle = CL_WATER_L; ctx.fill(); ctx.restore();
+    for (let i = 0; i < 8; i++) { const px = 80 + i * 130; circle(px, surf - th * 0.5, 6 * f, C.white); }
+  }
+  if (filmGone > 0 && filmGone < 1) for (let i = 0; i < 6; i++) clEvap(120 + i * 170, surf - 40, 1.1, t * 1.6 + i * 0.3, Math.sin(Math.PI * filmGone), 2, 2);
+  return { surf };
+}
+
+/** OFFICE in winter: cream wall, floor from floorY, a window (snow falling outside, snowy sill), a white radiator (K.heater)
+ *  with warm wavy lines, and a small wall thermostat reading "HEAT ON" (the rewatch detail). heat 0..1, t, ring 0..1 = yellow
+ *  ring round the window. win = [x, y, w, h], th = [x, y] thermostat */
+export function clOffice(t = 0, { floorY = 1130, win = [620, 260, 360, 400], th = [440, 470], heat = 1, rad = [800, 960], ring = 0 } = {}) {
+  fillAll(CL_WALL);
+  ctx.fillStyle = C.floor; ctx.fillRect(-300, floorY, W + 600, H); ctx.fillStyle = CL_WALL_D; ctx.fillRect(-300, floorY - 18, W + 600, 18);
+  const [wx, wy, ww, wh] = win;
+  rr(wx - 18, wy - 18, ww + 36, wh + 36, 14); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(wx, wy, ww, wh, 6); ctx.clip(); ctx.fillStyle = C.sky; ctx.fillRect(wx, wy, ww, wh);
+  ctx.fillStyle = C.white; ctx.fillRect(wx, wy + wh * 0.78, ww, wh);
+  for (let i = 0; i < 14; i++) { const u = (t * 0.22 + rnd(i + 31)) % 1; circle(wx + rnd(i + 3) * ww + Math.sin(t * 1.4 + i) * 10, wy + u * wh, 6 + rnd(i) * 4, C.white); }
+  ctx.restore();
+  line([[wx + ww / 2, wy], [wx + ww / 2, wy + wh]], C.white, 14); line([[wx, wy + wh / 2], [wx + ww, wy + wh / 2]], C.white, 14);
+  rr(wx - 30, wy + wh + 8, ww + 60, 26, 8); ctx.fillStyle = CL_WALL_D; ctx.fill();
+  if (ring > 0) hiRing(wx + ww / 2, wy + wh / 2, ww * 0.62, wh * 0.6, ring);
+  heater(rad[0], rad[1], 1, { heat, t });
+  // wall thermostat
+  const [tx, ty] = th;
+  rr(tx - 70, ty - 58, 140, 116, 22); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(tx - 64, ty - 56, 128, 106, 18); ctx.fillStyle = C.white; ctx.fill();
+  rr(tx - 50, ty - 40, 100, 52, 10); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.font = '900 26px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.yellow; ctx.fillText('HEAT', tx, ty - 26 + 6); ctx.fillStyle = '#FF9A5A'; ctx.fillText('ON', tx, ty + 0);
+  circle(tx, ty + 34, 9, C.red);
+}
+
+/** DUSK WINDOW wall: cream wall + a big window; dark 0..1 runs the sky from late-afternoon blue → orange dusk → night navy,
+ *  the sun sinks behind a flat city skyline and a crescent moon + stars fade in. win = [x, y, w, h]. Returns the moon point */
+export function clDuskWindow(t = 0, { dark = 0, win = [140, 220, 800, 640] } = {}) {
+  fillAll(CL_WALL);
+  const [wx, wy, ww, wh] = win, d = clamp(dark);
+  rr(wx - 22, wy - 22, ww + 44, wh + 44, 16); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(wx, wy, ww, wh, 8); ctx.clip();
+  ctx.fillStyle = d < 0.5 ? clMix(C.sky, CL_DUSK, d * 2) : clMix(CL_DUSK, CL_NIGHT, (d - 0.5) * 2); ctx.fillRect(wx, wy, ww, wh);
+  const sunY = lerp(wy + wh * 0.35, wy + wh * 1.0, clamp(d * 1.3));
+  circle(wx + ww * 0.3, sunY, 70, '#FFB347'); circle(wx + ww * 0.3, sunY, 56, C.yellow);
+  const mp = [wx + ww * 0.74, wy + wh * 0.26];
+  if (d > 0.55) { ctx.save(); ctx.globalAlpha = clamp((d - 0.55) * 3); circle(mp[0], mp[1], 52, '#FFE9A0'); circle(mp[0] + 24, mp[1] - 14, 46, CL_NIGHT); for (const [sx, sy] of [[0.15, 0.15], [0.5, 0.1], [0.9, 0.4], [0.4, 0.32]]) circle(wx + ww * sx, wy + wh * sy, 5, C.white); ctx.restore(); }
+  // skyline
+  ctx.fillStyle = clMix('#5A6B8C', '#1A2438', d);
+  for (const [bx, bw, bh] of [[0, 140, 0.32], [130, 120, 0.46], [240, 170, 0.28], [400, 110, 0.52], [500, 150, 0.36], [640, 170, 0.44]]) ctx.fillRect(wx + bx, wy + wh * (1 - bh), bw, wh * bh);
+  if (d > 0.5) { ctx.save(); ctx.globalAlpha = clamp((d - 0.5) * 2.5); for (let i = 0; i < 18; i++) { const bx = wx + 20 + (i * 47) % (ww - 40), by = wy + wh * (0.75 + (i % 4) * 0.05); rr(bx, by, 16, 20, 3); ctx.fillStyle = '#FFE680'; ctx.fill(); } ctx.restore(); }
+  ctx.restore();
+  line([[wx + ww / 2, wy], [wx + ww / 2, wy + wh]], C.white, 16);
+  rr(wx - 36, wy + wh + 10, ww + 72, 28, 8); ctx.fillStyle = CL_WALL_D; ctx.fill();
+  return mp;
+}
+
+/** NEXT-TOPIC BADGE (sleepy when it gets dark early): white rim, navy night disc, yellow crescent moon, stars, a tiny "z".
+ *  ~190 px at s = 1. sc = pop */
+export function clMoonBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, CL_NIGHT);
+  circle(-8, 4, 50, C.yellow); circle(16, -12, 44, CL_NIGHT);
+  for (const [sx, sy, r] of [[40, 34, 6], [52, -40, 5], [-46, -46, 4]]) circle(sx, sy, r, C.white);
+  ctx.restore();
+}
+// ═════════════════════════ END CHAPPED LIPS SET ═════════════════════════
