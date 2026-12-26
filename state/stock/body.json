@@ -2644,10 +2644,21 @@
    "research_file": "research/2026-W49.md",
    "length": 34.5,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-11-body-01",
-   "history": [],
-   "description": "Send this to the friend who always finds the table leg in the dark.\nA stubbed toe hurts twice: a sharp zap carried by fast nerve fibers, then a few seconds later a dull ache sent by slower fibers on a different pathway, made worse by inflammation (Stanford Medicine). Toes have lots of nerve endings and not much fat to cushion them (Cleveland Clinic, BBC Science Focus). Pain that fades within an hour or two usually means it isn't broken, but a bent or crooked toe, trouble putting weight on it, or pain lasting a day or more is worth getting checked (Cleveland Clinic).\nNext Body File: what happens when you can't stop bouncing your leg under the desk.\nFollow Body Files for a new one every day.\n#bodyfiles #stubbedtoe #pain #humanbody #shorts\n\nSources:\nStanford Medicine, Ouch! Understanding pain, part 1: https://med.stanford.edu/news/insights/2019/12/ouch-understanding-pain-part-1.html\nCleveland Clinic, Stubbed Toe: https://my.clevelandclinic.org/health/diseases/24064-stubbed-toe\nCleveland Clinic, Suspect a Broken Toe?: https://health.clevelandclinic.org/suspect-a-broken-toe-how-to-tell-and-what-not-to-do\nBBC Science Focus, Why does stubbing your toe hurt so much?: https://www.sciencefocus.com/the-human-body/why-does-stubbing-your-toe-hurt-so-much\nUniversity of Missouri fidgeting study via ScienceDaily (next video): https://sciencedaily.com/releases/2016/08/160804141254.htm"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "Send this to the friend who always finds the table leg in the dark.\nA stubbed toe hurts twice: a sharp zap carried by fast nerve fibers, then a few seconds later a dull ache sent by slower fibers on a different pathway, made worse by inflammation (Stanford Medicine). Toes have lots of nerve endings and not much fat to cushion them (Cleveland Clinic, BBC Science Focus). Pain that fades within an hour or two usually means it isn't broken, but a bent or crooked toe, trouble putting weight on it, or pain lasting a day or more is worth getting checked (Cleveland Clinic).\nNext Body File: what happens when you can't stop bouncing your leg under the desk.\nFollow Body Files for a new one every day.\n#bodyfiles #stubbedtoe #pain #humanbody #shorts\n\nSources:\nStanford Medicine, Ouch! Understanding pain, part 1: https://med.stanford.edu/news/insights/2019/12/ouch-understanding-pain-part-1.html\nCleveland Clinic, Stubbed Toe: https://my.clevelandclinic.org/health/diseases/24064-stubbed-toe\nCleveland Clinic, Suspect a Broken Toe?: https://health.clevelandclinic.org/suspect-a-broken-toe-how-to-tell-and-what-not-to-do\nBBC Science Focus, Why does stubbing your toe hurt so much?: https://www.sciencefocus.com/the-human-body/why-does-stubbing-your-toe-hurt-so-much\nUniversity of Missouri fidgeting study via ScienceDaily (next video): https://sciencedaily.com/releases/2016/08/160804141254.htm",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-12",
+   "episode": 46,
+   "youtube": "lFrzH3KQZT8"
   },
   "2026-12-12-body-01": {
    "title": "What Happens When You Can't Stop Bouncing Your Leg?",
@@ -2688,7 +2699,7 @@
    "research_file": "research/2026-W49.md",
    "length": 34.2,
    "confidence": 0.75,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-12-body-01",
    "history": [
     {
@@ -2696,9 +2707,19 @@
      "from": 0.7,
      "to": 0.75,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): leg bouncing 1,316 views and 65.2% stayed, the best stayed of the Dec 12-20 batch on this read. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "Send this to the friend whose knee never stops under the table.\nIn a University of Missouri study, 11 people sat for three hours while tapping one foot on and off: blood flow in the tapping leg's artery behind the knee went up, while the still leg's went down. A UK study of over 12,000 women found long sitting was linked to higher risk only in those who barely fidgeted. It's a small lab study and an observational one, and fidgeting is no substitute for walking or exercise. A strong urge to move your legs at night that stops you sleeping can be restless legs syndrome: the NHS says see a GP.\nNext Body File: what happens if you swallow a spider in your sleep? The famous eight-a-year claim.\nFollow Body Files for a new one every day.\n#bodyfiles #fidgeting #legbouncing #humanbody #shorts\n\nSources:\nUniversity of Missouri fidgeting study (Morishima et al. 2016, Am J Physiol Heart Circ Physiol) via ScienceDaily: https://www.sciencedaily.com/releases/2016/08/160804141254.htm\nUniversity of Leeds, If you're sitting down, don't sit still (Hagger-Johnson et al., Am J Prev Med 2016): https://www.leeds.ac.uk/news-health/news/article/3758/if-you-re-sitting-down-don-t-sit-still-new-research-suggests\nCleveland Clinic, Popliteal Artery: https://my.clevelandclinic.org/health/body/22708-popliteal-artery\nNHS, Restless legs syndrome: https://www.nhs.uk/conditions/restless-legs-syndrome/\nScientific American, Do People Really Swallow 8 Spiders a Year While They Sleep? (next video): https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-sleeping/"
+   "description": "Send this to the friend whose knee never stops under the table.\nIn a University of Missouri study, 11 people sat for three hours while tapping one foot on and off: blood flow in the tapping leg's artery behind the knee went up, while the still leg's went down. A UK study of over 12,000 women found long sitting was linked to higher risk only in those who barely fidgeted. It's a small lab study and an observational one, and fidgeting is no substitute for walking or exercise. A strong urge to move your legs at night that stops you sleeping can be restless legs syndrome: the NHS says see a GP.\nNext Body File: what happens if you swallow a spider in your sleep? The famous eight-a-year claim.\nFollow Body Files for a new one every day.\n#bodyfiles #fidgeting #legbouncing #humanbody #shorts\n\nSources:\nUniversity of Missouri fidgeting study (Morishima et al. 2016, Am J Physiol Heart Circ Physiol) via ScienceDaily: https://www.sciencedaily.com/releases/2016/08/160804141254.htm\nUniversity of Leeds, If you're sitting down, don't sit still (Hagger-Johnson et al., Am J Prev Med 2016): https://www.leeds.ac.uk/news-health/news/article/3758/if-you-re-sitting-down-don-t-sit-still-new-research-suggests\nCleveland Clinic, Popliteal Artery: https://my.clevelandclinic.org/health/body/22708-popliteal-artery\nNHS, Restless legs syndrome: https://www.nhs.uk/conditions/restless-legs-syndrome/\nScientific American, Do People Really Swallow 8 Spiders a Year While They Sleep? (next video): https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-sleeping/",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-12",
+   "episode": 47,
+   "youtube": "MOzAryzXwrA"
   },
   "2026-12-12-body-02": {
    "title": "What Happens If You Swallow a Spider in Your Sleep?",
@@ -2739,10 +2760,21 @@
    "research_file": "research/2026-W49.md",
    "length": 35.3,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-12-body-02",
-   "history": [],
-   "description": "Send this to the friend who still believes the eight-spiders-a-year thing.\nThe Burke Museum's spider curator calls it an urban legend: no case of a sleeping person swallowing a spider is on formal record in scientific or medical literature. A sleeper's heartbeat, breathing and snoring send out vibrations that warn spiders off, and beds usually have no bugs for them to hunt.\nNext Body File: why a bruise turns purple, then green, then yellow.\nFollow Body Files for a new one every day.\n#bodyfiles #spiders #sleep #mythbusting #shorts\n\nSources:\nScientific American, Fact or Fiction?: People Swallow 8 Spiders a Year While They Sleep: https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-sleeping/\nBurke Museum, Spider Myths: You swallow spiders in your sleep (Rod Crawford): https://www.burkemuseum.org/static/spidermyth/myths/whileyousleep.html\nCleveland Clinic, Bruises (next video): https://my.clevelandclinic.org/health/diseases/15235-bruises"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "Send this to the friend who still believes the eight-spiders-a-year thing.\nThe Burke Museum's spider curator calls it an urban legend: no case of a sleeping person swallowing a spider is on formal record in scientific or medical literature. A sleeper's heartbeat, breathing and snoring send out vibrations that warn spiders off, and beds usually have no bugs for them to hunt.\nNext Body File: why a bruise turns purple, then green, then yellow.\nFollow Body Files for a new one every day.\n#bodyfiles #spiders #sleep #mythbusting #shorts\n\nSources:\nScientific American, Fact or Fiction?: People Swallow 8 Spiders a Year While They Sleep: https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-sleeping/\nBurke Museum, Spider Myths: You swallow spiders in your sleep (Rod Crawford): https://www.burkemuseum.org/static/spidermyth/myths/whileyousleep.html\nCleveland Clinic, Bruises (next video): https://my.clevelandclinic.org/health/diseases/15235-bruises",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-12",
+   "episode": 48,
+   "youtube": "u5JzHv6FvEc"
   },
   "2026-12-12-body-03": {
    "title": "Why Do Bruises Change Color? (Purple, Green, Yellow)",
@@ -2783,10 +2815,21 @@
    "research_file": "research/2026-W49.md",
    "length": 33.4,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-12-body-03",
-   "history": [],
-   "description": "Send this to your clumsiest friend.\nA bruise is blood trapped under your skin from broken blood vessels. It turns purple as that blood loses oxygen, then cleanup cells break the hemoglobin down into green biliverdin and then yellow bilirubin. Most bruises fade within two weeks (Cleveland Clinic). See a doctor for bruising that lasts more than two weeks, frequent large bruises or bruises you can't explain.\nNext Body File: does going out with wet hair in winter give you a cold? Scientists chilled people's feet to find out.\nFollow Body Files for a new one every day.\n#bodyfiles #bruise #humanbody #science #shorts\n\nSources:\nCleveland Clinic, Bruises: https://my.clevelandclinic.org/health/diseases/15235-bruises\nThe Scientist, What Makes Bruises Change Color Over Time?: https://www.the-scientist.com/what-makes-bruises-change-color-over-time-73383\nThe Blood Project / ASH Curiosity Collection, Curiosity Card #6: https://www.thebloodproject.com/curiosity-card-6/\nLanglois et al. 2015, Heme oxygenase-1 and -2 expression in bruises, Forensic Sci Med Pathol: https://pubmed.ncbi.nlm.nih.gov/25772118/\nCleveland Clinic, Macrophages: https://my.clevelandclinic.org/health/body/macrophages\nIndiana Public Media, A Moment of Science, Green Bruises: https://www.ipm.org/show/amomentofscience/2019-09-13/green-bruises\nJohnson & Eccles 2005, Family Practice (next video): https://pubmed.ncbi.nlm.nih.gov/16286463/"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "Send this to your clumsiest friend.\nA bruise is blood trapped under your skin from broken blood vessels. It turns purple as that blood loses oxygen, then cleanup cells break the hemoglobin down into green biliverdin and then yellow bilirubin. Most bruises fade within two weeks (Cleveland Clinic). See a doctor for bruising that lasts more than two weeks, frequent large bruises or bruises you can't explain.\nNext Body File: does going out with wet hair in winter give you a cold? Scientists chilled people's feet to find out.\nFollow Body Files for a new one every day.\n#bodyfiles #bruise #humanbody #science #shorts\n\nSources:\nCleveland Clinic, Bruises: https://my.clevelandclinic.org/health/diseases/15235-bruises\nThe Scientist, What Makes Bruises Change Color Over Time?: https://www.the-scientist.com/what-makes-bruises-change-color-over-time-73383\nThe Blood Project / ASH Curiosity Collection, Curiosity Card #6: https://www.thebloodproject.com/curiosity-card-6/\nLanglois et al. 2015, Heme oxygenase-1 and -2 expression in bruises, Forensic Sci Med Pathol: https://pubmed.ncbi.nlm.nih.gov/25772118/\nCleveland Clinic, Macrophages: https://my.clevelandclinic.org/health/body/macrophages\nIndiana Public Media, A Moment of Science, Green Bruises: https://www.ipm.org/show/amomentofscience/2019-09-13/green-bruises\nJohnson & Eccles 2005, Family Practice (next video): https://pubmed.ncbi.nlm.nih.gov/16286463/",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-13",
+   "episode": 49,
+   "youtube": "2TEa6_NRBTU"
   },
   "2026-12-12-body-04": {
    "title": "What Happens If You Go Out With Wet Hair in the Cold?",
@@ -2827,7 +2870,7 @@
    "research_file": "research/2026-W49.md",
    "length": 33.3,
    "confidence": 0.65,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-12-body-04",
    "history": [
     {
@@ -2835,9 +2878,19 @@
      "from": 0.7,
      "to": 0.65,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): SHARE-CLOSE-A arm video: TEST 13 closed, the share line produced 0 shares on 5/5 (minor CTA choice contradicted); 1,034 views. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "Send this to whoever nags you about wet hair.\nColds are caused by viruses (NHS), not by weather. But in a Cardiff Common Cold Centre trial, 13 of 90 people whose bare feet were chilled in cold water reported a cold within 4-5 days, versus 5 of 90 who sat with an empty bowl. The researchers think chilling narrows blood vessels in your nose, which may let a virus you already carry take hold. It was a small trial of self-reported symptoms, and earlier virus-inoculation studies found no effect of cold exposure on infection.\nNext Body File: what happens if you hold in a fart? Some of it may leave on your breath.\nFollow Body Files for a new one every day.\n#bodyfiles #wethair #commoncold #humanbody #shorts\n\nSources:\nJohnson & Eccles 2005, Acute cooling of the feet and the onset of common cold symptoms, Family Practice: https://pubmed.ncbi.nlm.nih.gov/16286463/\nCardiff University press release (EurekAlert): https://www.eurekalert.org/news-releases/715863\nNHS, Common cold: https://www.nhs.uk/conditions/common-cold/\nEccles 2002, Acute cooling of the body surface and the common cold, Rhinology: https://pubmed.ncbi.nlm.nih.gov/12357708/\nThe Conversation, Health Check: what happens when you hold in a fart (next video): https://theconversation.com/health-check-what-happens-when-you-hold-in-a-fart-98310"
+   "description": "Send this to whoever nags you about wet hair.\nColds are caused by viruses (NHS), not by weather. But in a Cardiff Common Cold Centre trial, 13 of 90 people whose bare feet were chilled in cold water reported a cold within 4-5 days, versus 5 of 90 who sat with an empty bowl. The researchers think chilling narrows blood vessels in your nose, which may let a virus you already carry take hold. It was a small trial of self-reported symptoms, and earlier virus-inoculation studies found no effect of cold exposure on infection.\nNext Body File: what happens if you hold in a fart? Some of it may leave on your breath.\nFollow Body Files for a new one every day.\n#bodyfiles #wethair #commoncold #humanbody #shorts\n\nSources:\nJohnson & Eccles 2005, Acute cooling of the feet and the onset of common cold symptoms, Family Practice: https://pubmed.ncbi.nlm.nih.gov/16286463/\nCardiff University press release (EurekAlert): https://www.eurekalert.org/news-releases/715863\nNHS, Common cold: https://www.nhs.uk/conditions/common-cold/\nEccles 2002, Acute cooling of the body surface and the common cold, Rhinology: https://pubmed.ncbi.nlm.nih.gov/12357708/\nThe Conversation, Health Check: what happens when you hold in a fart (next video): https://theconversation.com/health-check-what-happens-when-you-hold-in-a-fart-98310",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-13",
+   "episode": 50,
+   "youtube": "mQpmj_pUjAQ"
   },
   "2026-12-13-body-01": {
    "title": "What Happens If You Hold In a Fart?",
@@ -2878,7 +2931,7 @@
    "research_file": "research/2026-W49.md",
    "length": 33.1,
    "confidence": 0.65,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-13-body-01",
    "history": [
     {
@@ -2886,9 +2939,19 @@
      "from": 0.7,
      "to": 0.65,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): SHARE-CLOSE-A arm video: TEST 13 closed, the share line produced 0 shares on 5/5 (minor CTA choice contradicted); 1,113 views. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "Send this to whoever always blames the dog.\nHeld-in gas doesn't just vanish: some of it is absorbed into your bloodstream and breathed out by your lungs (Hackensack Meridian Health, The Conversation). Most fart gas is usually made by bacteria in your large intestine fermenting food; swallowed air is usually a minor cause (Cleveland Clinic, Better Health Channel). Passing gas up to 25 times a day is considered normal (NIDDK). Holding it in can bloat you, but a gastroenterologist says it isn't harmful. See a GP if a stomach ache or bloating won't go away or keeps coming back (NHS).\nNext Body File: what happens when your teeth chatter in the cold? Your jaw shakes to warm you.\nFollow Body Files for a new one every day.\n#bodyfiles #guthealth #digestion #humanbody #shorts\n\nSources:\nHackensack Meridian Health, What Happens if You Hold in Farts?: https://hackensackmeridianhealth.org/en/healthu/2023/11/15/what-happens-if-you-hold-in-farts\nThe Conversation (Clare Collins), Health Check: what happens when you hold in a fart: https://theconversation.com/health-check-what-happens-when-you-hold-in-a-fart-98310\nCleveland Clinic, Flatulence: https://my.clevelandclinic.org/health/symptoms/flatulence\nBetter Health Channel, Flatulence: https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/flatulence\nNIDDK, Symptoms & Causes of Gas in the Digestive Tract: https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes\nNHS, Farting (flatulence): https://www.nhs.uk/symptoms/flatulence/\nCleveland Clinic, Chills (next video): https://my.clevelandclinic.org/health/symptoms/21476-chills"
+   "description": "Send this to whoever always blames the dog.\nHeld-in gas doesn't just vanish: some of it is absorbed into your bloodstream and breathed out by your lungs (Hackensack Meridian Health, The Conversation). Most fart gas is usually made by bacteria in your large intestine fermenting food; swallowed air is usually a minor cause (Cleveland Clinic, Better Health Channel). Passing gas up to 25 times a day is considered normal (NIDDK). Holding it in can bloat you, but a gastroenterologist says it isn't harmful. See a GP if a stomach ache or bloating won't go away or keeps coming back (NHS).\nNext Body File: what happens when your teeth chatter in the cold? Your jaw shakes to warm you.\nFollow Body Files for a new one every day.\n#bodyfiles #guthealth #digestion #humanbody #shorts\n\nSources:\nHackensack Meridian Health, What Happens if You Hold in Farts?: https://hackensackmeridianhealth.org/en/healthu/2023/11/15/what-happens-if-you-hold-in-farts\nThe Conversation (Clare Collins), Health Check: what happens when you hold in a fart: https://theconversation.com/health-check-what-happens-when-you-hold-in-a-fart-98310\nCleveland Clinic, Flatulence: https://my.clevelandclinic.org/health/symptoms/flatulence\nBetter Health Channel, Flatulence: https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/flatulence\nNIDDK, Symptoms & Causes of Gas in the Digestive Tract: https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes\nNHS, Farting (flatulence): https://www.nhs.uk/symptoms/flatulence/\nCleveland Clinic, Chills (next video): https://my.clevelandclinic.org/health/symptoms/21476-chills",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-13",
+   "episode": 51,
+   "youtube": "HIOInnIVTkw"
   },
   "2026-12-13-body-02": {
    "title": "What Happens When Your Teeth Chatter in the Cold?",
@@ -2929,7 +2992,7 @@
    "research_file": "research/2026-W49.md",
    "length": 34.6,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-13-body-02",
    "history": [
     {
@@ -2943,9 +3006,19 @@
      "from": 0.75,
      "to": 0.7,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): SHARE-CLOSE-A arm video: TEST 13 closed, the share line produced 0 shares on 5/5 (minor CTA choice contradicted); 1,003 views. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "Send this to whoever's always freezing.\nChattering teeth are shivering that reaches your jaw: a heat-sensing spot in your brain's hypothalamus orders fast, repeated muscle contractions, and the wasted effort becomes heat. In one study of 15 people in cold water, peak shivering hit about 4.9 times their resting metabolism (Eyolfson 2001). Your body tries cheaper tricks first, like narrowing skin blood vessels and goosebumps; shivering is the last cold defense to switch on (Morrison 2016, OHSU). Chattering when you're not cold may need a doctor's attention, and Cleveland Clinic says to contact a provider for chills with a temperature over 104 F or under 95 F.\nNext Body File: what does your blood type actually mean? One type can go to almost anyone.\nFollow Body Files for a new one every day.\n#bodyfiles #shivering #coldweather #humanbody #shorts\n\nSources:\nMorrison 2016, Central neural control of thermoregulation (Autonomic Neuroscience): https://pmc.ncbi.nlm.nih.gov/articles/PMC4846468\nStatPearls, Physiology, Temperature Regulation: https://www.ncbi.nlm.nih.gov/books/NBK507838/\nEyolfson et al. 2001, Measurement and prediction of peak shivering intensity in humans: https://pubmed.ncbi.nlm.nih.gov/11394237/\nCleveland Clinic, Chills: https://my.clevelandclinic.org/health/symptoms/21476-chills\nHealthline, Teeth Chattering: https://www.healthline.com/health/teeth-chattering\nLiveScience via NBC News, Scientists discover how brain triggers shivering: https://www.nbcnews.com/news/amp/wbna22314146\nNHS Blood and Transplant, What makes O negative universal? (next video): https://www.blood.co.uk/news-and-campaigns/the-donor/latest-stories/what-makes-o-negative-universal/"
+   "description": "Send this to whoever's always freezing.\nChattering teeth are shivering that reaches your jaw: a heat-sensing spot in your brain's hypothalamus orders fast, repeated muscle contractions, and the wasted effort becomes heat. In one study of 15 people in cold water, peak shivering hit about 4.9 times their resting metabolism (Eyolfson 2001). Your body tries cheaper tricks first, like narrowing skin blood vessels and goosebumps; shivering is the last cold defense to switch on (Morrison 2016, OHSU). Chattering when you're not cold may need a doctor's attention, and Cleveland Clinic says to contact a provider for chills with a temperature over 104 F or under 95 F.\nNext Body File: what does your blood type actually mean? One type can go to almost anyone.\nFollow Body Files for a new one every day.\n#bodyfiles #shivering #coldweather #humanbody #shorts\n\nSources:\nMorrison 2016, Central neural control of thermoregulation (Autonomic Neuroscience): https://pmc.ncbi.nlm.nih.gov/articles/PMC4846468\nStatPearls, Physiology, Temperature Regulation: https://www.ncbi.nlm.nih.gov/books/NBK507838/\nEyolfson et al. 2001, Measurement and prediction of peak shivering intensity in humans: https://pubmed.ncbi.nlm.nih.gov/11394237/\nCleveland Clinic, Chills: https://my.clevelandclinic.org/health/symptoms/21476-chills\nHealthline, Teeth Chattering: https://www.healthline.com/health/teeth-chattering\nLiveScience via NBC News, Scientists discover how brain triggers shivering: https://www.nbcnews.com/news/amp/wbna22314146\nNHS Blood and Transplant, What makes O negative universal? (next video): https://www.blood.co.uk/news-and-campaigns/the-donor/latest-stories/what-makes-o-negative-universal/",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-14",
+   "episode": 52,
+   "youtube": "12yu6mRo2I4"
   },
   "2026-12-13-body-03": {
    "title": "What Does Your Blood Type Actually Mean?",
@@ -2986,7 +3059,7 @@
    "research_file": "research/2026-W49.md",
    "length": 33.4,
    "confidence": 0.65,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-13-body-03",
    "history": [
     {
@@ -2994,9 +3067,19 @@
      "from": 0.7,
      "to": 0.65,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): SHARE-CLOSE-A arm video: TEST 13 closed, the share line produced 0 shares on 5/5 (minor CTA choice contradicted); 1,088 views. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "Send this to whoever doesn't know their blood type.\nYour blood type is the set of markers (antigens) on your red cells: A, B, both (AB) or neither (O), plus the RhD protein that makes you positive or negative. Your plasma carries antibodies against the A or B markers you lack, which is why transfusions are matched. O negative red cells have none of those markers, so in an emergency they can go to almost anyone (air ambulances carry it), yet O negative people can only receive O negative. AB positive is the opposite: it can receive red cells from any type. Only about 7% of people are O negative (American Red Cross; about 8% in the UK, NHS Blood and Transplant).\nNext Body File: what happens when you get a splinter? Your skin can push small ones out by itself.\nFollow Body Files for a new one every day.\n#bodyfiles #bloodtype #onegative #humanbody #shorts\n\nSources:\nNHS Blood and Transplant, What makes O negative universal?: https://www.blood.co.uk/news-and-campaigns/the-donor/latest-stories/what-makes-o-negative-universal/\nNHS, Blood groups: https://www.nhs.uk/tests-and-treatments/blood-groups/\nCleveland Clinic, Blood Types: https://my.clevelandclinic.org/health/articles/21213-blood-types\nAmerican Red Cross, O Blood Type: https://www.redcrossblood.org/donate-blood/blood-types/o-blood-type.html\nCleveland Clinic, How to remove a splinter and when to call the doctor (next video): https://health.clevelandclinic.org/how-to-remove-a-splinter-and-when-to-call-the-doctor\nASSH, Splinters, Slivers, and Foreign Bodies (next video): https://assh.org/handcare/blog/ask-a-doctor-splinters-slivers-and-foreign-bodies"
+   "description": "Send this to whoever doesn't know their blood type.\nYour blood type is the set of markers (antigens) on your red cells: A, B, both (AB) or neither (O), plus the RhD protein that makes you positive or negative. Your plasma carries antibodies against the A or B markers you lack, which is why transfusions are matched. O negative red cells have none of those markers, so in an emergency they can go to almost anyone (air ambulances carry it), yet O negative people can only receive O negative. AB positive is the opposite: it can receive red cells from any type. Only about 7% of people are O negative (American Red Cross; about 8% in the UK, NHS Blood and Transplant).\nNext Body File: what happens when you get a splinter? Your skin can push small ones out by itself.\nFollow Body Files for a new one every day.\n#bodyfiles #bloodtype #onegative #humanbody #shorts\n\nSources:\nNHS Blood and Transplant, What makes O negative universal?: https://www.blood.co.uk/news-and-campaigns/the-donor/latest-stories/what-makes-o-negative-universal/\nNHS, Blood groups: https://www.nhs.uk/tests-and-treatments/blood-groups/\nCleveland Clinic, Blood Types: https://my.clevelandclinic.org/health/articles/21213-blood-types\nAmerican Red Cross, O Blood Type: https://www.redcrossblood.org/donate-blood/blood-types/o-blood-type.html\nCleveland Clinic, How to remove a splinter and when to call the doctor (next video): https://health.clevelandclinic.org/how-to-remove-a-splinter-and-when-to-call-the-doctor\nASSH, Splinters, Slivers, and Foreign Bodies (next video): https://assh.org/handcare/blog/ask-a-doctor-splinters-slivers-and-foreign-bodies",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-14",
+   "episode": 53,
+   "youtube": "YQVBkqRxULQ"
   },
   "2026-12-13-body-04": {
    "title": "What Happens When You Get a Splinter?",
@@ -3037,7 +3120,7 @@
    "research_file": "research/2026-W49.md",
    "length": 33.5,
    "confidence": 0.8,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-13-body-04",
    "history": [
     {
@@ -3051,9 +3134,19 @@
      "from": 0.75,
      "to": 0.8,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): splinter 1,280 views, #1 of the 16 W51 uploads and 72.9% viewed; skin minor-ouch matches the winners and scout W51 (splinter 11.2x, cut tongue 11.1x, pimple 28.8x). Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "Wood or glass: which splinter is worse to leave in? Wood. Doctors class it as highly inflammatory (its oils and resins), and organic splinters get infected more easily, while glass and metal are fairly inert. Tiny, shallow splinters may work their way out as your skin sheds (about 40,000 cells a day), and sometimes your body forms a little pimple to push one out. Deeper ones can get walled off by tissue.\nSee a doctor if a splinter is deep or hard to reach, under a fingernail or near your eye, breaks apart, or shows signs of infection (redness, swelling or pus), or if you're not up to date on tetanus shots (Cleveland Clinic).\nNext Body File: what happens if you stop blinking? Dry eyes can actually get more watery (NHS).\nFollow Body Files for a new one every day.\n#bodyfiles #splinter #skin #humanbody #shorts\n\nSources:\nCleveland Clinic, How to remove a splinter and when to call the doctor: https://health.clevelandclinic.org/how-to-remove-a-splinter-and-when-to-call-the-doctor\nCleveland Clinic, Skin: https://my.clevelandclinic.org/health/body/10978-skin\nSeattle Children's Hospital, Skin Foreign Object (Sliver): https://www.seattlechildrens.org/conditions/a-z/skin-foreign-object\nASSH, Splinters, Slivers, and Foreign Bodies: https://assh.org/handcare/blog/ask-a-doctor-splinters-slivers-and-foreign-bodies\nAmerican Family Physician, Splinter Removal (2003): https://www.aafp.org/pubs/afp/issues/2003/0615/p2557.html\nNHS, Dry eyes (next video): https://www.nhs.uk/conditions/dry-eyes/\nUCLA Health, What causes dry eye (next video): https://www.uclahealth.org/news/article/what-causes-dry-eye-and-what-can-be-done-prevent-it"
+   "description": "Wood or glass: which splinter is worse to leave in? Wood. Doctors class it as highly inflammatory (its oils and resins), and organic splinters get infected more easily, while glass and metal are fairly inert. Tiny, shallow splinters may work their way out as your skin sheds (about 40,000 cells a day), and sometimes your body forms a little pimple to push one out. Deeper ones can get walled off by tissue.\nSee a doctor if a splinter is deep or hard to reach, under a fingernail or near your eye, breaks apart, or shows signs of infection (redness, swelling or pus), or if you're not up to date on tetanus shots (Cleveland Clinic).\nNext Body File: what happens if you stop blinking? Dry eyes can actually get more watery (NHS).\nFollow Body Files for a new one every day.\n#bodyfiles #splinter #skin #humanbody #shorts\n\nSources:\nCleveland Clinic, How to remove a splinter and when to call the doctor: https://health.clevelandclinic.org/how-to-remove-a-splinter-and-when-to-call-the-doctor\nCleveland Clinic, Skin: https://my.clevelandclinic.org/health/body/10978-skin\nSeattle Children's Hospital, Skin Foreign Object (Sliver): https://www.seattlechildrens.org/conditions/a-z/skin-foreign-object\nASSH, Splinters, Slivers, and Foreign Bodies: https://assh.org/handcare/blog/ask-a-doctor-splinters-slivers-and-foreign-bodies\nAmerican Family Physician, Splinter Removal (2003): https://www.aafp.org/pubs/afp/issues/2003/0615/p2557.html\nNHS, Dry eyes (next video): https://www.nhs.uk/conditions/dry-eyes/\nUCLA Health, What causes dry eye (next video): https://www.uclahealth.org/news/article/what-causes-dry-eye-and-what-can-be-done-prevent-it",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-14",
+   "episode": 54,
+   "youtube": "ruHuHpi575Q"
   },
   "2026-12-14-body-01": {
    "title": "What Happens If You Stop Blinking?",
@@ -3094,7 +3187,7 @@
    "research_file": "research/2026-W50.md",
    "length": 35.2,
    "confidence": 0.75,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-14-body-01",
    "history": [
     {
@@ -3102,9 +3195,19 @@
      "from": 0.7,
      "to": 0.75,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): stop blinking 1,232 views, top 3 of W51, 2 subs gained (best subs of the week). Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "Watery eyes: too wet, or secretly too dry? Often too dry. The NHS lists eyes that are 'more watery than normal' as a dry-eye symptom: when the tear film dries, the irritation sets off a wave of reflex tears that can't fix the problem (MedlinePlus, AAO EyeWiki). Most adults blink about 14 to 17 times a minute, and that can drop to about 5 in front of a screen (Cleveland Clinic).\nGet an urgent GP appointment or call 111 if your eye is painful and red; call 999 for any changes to your sight (NHS). Dry eyes that last a few weeks after home treatments: see a GP or optician.\nNext Body File: what happens if you don't pop a pimple? Squeezing can push it deeper (AAD).\nFollow Body Files for a new one every day.\n#bodyfiles #blinking #dryeyes #humanbody #shorts\n\nSources:\nNHS, Dry eyes: https://www.nhs.uk/conditions/dry-eyes/\nMedlinePlus, Eyes - excessive tearing: https://medlineplus.gov/ency/article/003036.htm\nAAO EyeWiki, Dry Eye Syndrome: https://eyewiki.aao.org/Dry_Eye_Syndrome\nNational Eye Institute, How Tears Work: https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work/how-tears-work\nCleveland Clinic, Blinking: https://my.clevelandclinic.org/health/body/blinking\nUCLA Health, What causes dry eye: https://www.uclahealth.org/news/article/what-causes-dry-eye-and-what-can-be-done-prevent-it\nAAD, Pimple popping (next video): https://www.aad.org/public/diseases/acne-and-rosacea/pimple-popping-why-only-a-dermatologist-should-do-it\nCleveland Clinic Newsroom, Why is it bad to pop a pimple (next video): https://newsroom.clevelandclinic.org/2024/11/12/why-is-it-bad-to-pop-a-pimple"
+   "description": "Watery eyes: too wet, or secretly too dry? Often too dry. The NHS lists eyes that are 'more watery than normal' as a dry-eye symptom: when the tear film dries, the irritation sets off a wave of reflex tears that can't fix the problem (MedlinePlus, AAO EyeWiki). Most adults blink about 14 to 17 times a minute, and that can drop to about 5 in front of a screen (Cleveland Clinic).\nGet an urgent GP appointment or call 111 if your eye is painful and red; call 999 for any changes to your sight (NHS). Dry eyes that last a few weeks after home treatments: see a GP or optician.\nNext Body File: what happens if you don't pop a pimple? Squeezing can push it deeper (AAD).\nFollow Body Files for a new one every day.\n#bodyfiles #blinking #dryeyes #humanbody #shorts\n\nSources:\nNHS, Dry eyes: https://www.nhs.uk/conditions/dry-eyes/\nMedlinePlus, Eyes - excessive tearing: https://medlineplus.gov/ency/article/003036.htm\nAAO EyeWiki, Dry Eye Syndrome: https://eyewiki.aao.org/Dry_Eye_Syndrome\nNational Eye Institute, How Tears Work: https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work/how-tears-work\nCleveland Clinic, Blinking: https://my.clevelandclinic.org/health/body/blinking\nUCLA Health, What causes dry eye: https://www.uclahealth.org/news/article/what-causes-dry-eye-and-what-can-be-done-prevent-it\nAAD, Pimple popping (next video): https://www.aad.org/public/diseases/acne-and-rosacea/pimple-popping-why-only-a-dermatologist-should-do-it\nCleveland Clinic Newsroom, Why is it bad to pop a pimple (next video): https://newsroom.clevelandclinic.org/2024/11/12/why-is-it-bad-to-pop-a-pimple",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-15",
+   "episode": 55,
+   "youtube": "X-x_QIxCJsc"
   },
   "2026-12-14-body-02": {
    "title": "What Happens If You Don't Pop a Pimple?",
@@ -3145,7 +3248,7 @@
    "research_file": "research/2026-W50.md",
    "length": 33.8,
    "confidence": 0.75,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-14-body-02",
    "history": [
     {
@@ -3153,9 +3256,19 @@
      "from": 0.7,
      "to": 0.75,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): pimple 1,162 views, top 3 of W51; skin leave-it-alone frame confirmed again by scout W51 (pimple 28.8x). Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "That white tip on a pimple is pus: dead or dying immune cells (white blood cells) that collect on top (Cleveland Clinic). Squeezing often pushes some of it deeper into the skin and raises inflammation, and bacteria from your hands can get in (AAD, Cleveland Clinic). Left alone, pimples usually last three to seven days, and most go away on their own (Cleveland Clinic).\nSee a healthcare provider for pimples that are large, discolored or painful. Fever, warm skin, spreading redness or red streaks around a spot with pus can mean a worsening infection: get it checked (Cleveland Clinic).\nNext Body File: what happens if you swallow a watermelon seed? Will it sprout?\nFollow Body Files for a new one every day.\n#bodyfiles #pimple #acne #humanbody #shorts\n\nSources:\nCleveland Clinic, Pimples: https://my.clevelandclinic.org/health/diseases/22468-pimples\nCleveland Clinic, Pus: https://my.clevelandclinic.org/health/body/pus\nAAD, Pimple popping: https://www.aad.org/public/diseases/acne-and-rosacea/pimple-popping-why-only-a-dermatologist-should-do-it\nCleveland Clinic Newsroom, Why is it bad to pop a pimple (2024): https://newsroom.clevelandclinic.org/2024/11/12/why-is-it-bad-to-pop-a-pimple\nIndiana Public Media, A Moment of Science, swallowing watermelon seeds (next video): https://www.ipm.org/show/amomentofscience/2024-01-12/is-it-ok-to-swallow-watermelon-seeds"
+   "description": "That white tip on a pimple is pus: dead or dying immune cells (white blood cells) that collect on top (Cleveland Clinic). Squeezing often pushes some of it deeper into the skin and raises inflammation, and bacteria from your hands can get in (AAD, Cleveland Clinic). Left alone, pimples usually last three to seven days, and most go away on their own (Cleveland Clinic).\nSee a healthcare provider for pimples that are large, discolored or painful. Fever, warm skin, spreading redness or red streaks around a spot with pus can mean a worsening infection: get it checked (Cleveland Clinic).\nNext Body File: what happens if you swallow a watermelon seed? Will it sprout?\nFollow Body Files for a new one every day.\n#bodyfiles #pimple #acne #humanbody #shorts\n\nSources:\nCleveland Clinic, Pimples: https://my.clevelandclinic.org/health/diseases/22468-pimples\nCleveland Clinic, Pus: https://my.clevelandclinic.org/health/body/pus\nAAD, Pimple popping: https://www.aad.org/public/diseases/acne-and-rosacea/pimple-popping-why-only-a-dermatologist-should-do-it\nCleveland Clinic Newsroom, Why is it bad to pop a pimple (2024): https://newsroom.clevelandclinic.org/2024/11/12/why-is-it-bad-to-pop-a-pimple\nIndiana Public Media, A Moment of Science, swallowing watermelon seeds (next video): https://www.ipm.org/show/amomentofscience/2024-01-12/is-it-ok-to-swallow-watermelon-seeds",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-15",
+   "episode": 56,
+   "youtube": "qBPBnCbc0nA"
   },
   "2026-12-14-body-03": {
    "title": "What Happens If You Swallow a Watermelon Seed?",
@@ -3196,7 +3309,7 @@
    "research_file": "research/2026-W50.md",
    "length": 35.1,
    "confidence": 0.75,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-14-body-03",
    "history": [
     {
@@ -3204,9 +3317,19 @@
      "from": 0.7,
      "to": 0.75,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): watermelon seed 85.8% avg viewed, the best of W51, 1,134 views, 1 sub. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "A swallowed watermelon seed makes it through your digestive system in twenty to thirty hours, tops (Indiana University, A Moment of Science), while even in ideal warm soil a watermelon seedling takes about three days to appear (Oregon State University Extension). A few seeds won't hurt you; a blockage is really rare.\nNext Body File: what happens when you get a sore throat? Your tonsils, the germ traps at the back of your throat, can swell, and it hurts to swallow.\nFollow Body Files for a new one every day.\n#bodyfiles #watermelon #digestion #humanbody #shorts\n\nSources:\nIndiana Public Media, A Moment of Science, Is it OK to swallow watermelon seeds? (2024): https://www.ipm.org/show/amomentofscience/2024-01-12/is-it-ok-to-swallow-watermelon-seeds\nOregon State University Extension, Soil temperature conditions for vegetable seed germination: https://extension.oregonstate.edu/gardening/soil-compost/soil-temperature-conditions-vegetable-seed-germination\nCleveland Clinic, Why can you see corn in your poop? (2021): https://health.clevelandclinic.org/why-can-you-see-corn-in-poop/\nCleveland Clinic, Stomach: https://my.clevelandclinic.org/health/body/21758-stomach\nNHS, Sore throat (next video): https://www.nhs.uk/conditions/sore-throat/\nNHS, Tonsillitis (next video): https://www.nhs.uk/conditions/tonsillitis/\nCleveland Clinic, Tonsils (next video): https://my.clevelandclinic.org/health/body/23459-tonsils"
+   "description": "A swallowed watermelon seed makes it through your digestive system in twenty to thirty hours, tops (Indiana University, A Moment of Science), while even in ideal warm soil a watermelon seedling takes about three days to appear (Oregon State University Extension). A few seeds won't hurt you; a blockage is really rare.\nNext Body File: what happens when you get a sore throat? Your tonsils, the germ traps at the back of your throat, can swell, and it hurts to swallow.\nFollow Body Files for a new one every day.\n#bodyfiles #watermelon #digestion #humanbody #shorts\n\nSources:\nIndiana Public Media, A Moment of Science, Is it OK to swallow watermelon seeds? (2024): https://www.ipm.org/show/amomentofscience/2024-01-12/is-it-ok-to-swallow-watermelon-seeds\nOregon State University Extension, Soil temperature conditions for vegetable seed germination: https://extension.oregonstate.edu/gardening/soil-compost/soil-temperature-conditions-vegetable-seed-germination\nCleveland Clinic, Why can you see corn in your poop? (2021): https://health.clevelandclinic.org/why-can-you-see-corn-in-poop/\nCleveland Clinic, Stomach: https://my.clevelandclinic.org/health/body/21758-stomach\nNHS, Sore throat (next video): https://www.nhs.uk/conditions/sore-throat/\nNHS, Tonsillitis (next video): https://www.nhs.uk/conditions/tonsillitis/\nCleveland Clinic, Tonsils (next video): https://my.clevelandclinic.org/health/body/23459-tonsils",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-15",
+   "episode": 57,
+   "youtube": "X7QZeQfNRxo"
   },
   "2026-12-15-body-01": {
    "title": "What Happens When You Get a Sore Throat?",
@@ -3247,7 +3370,7 @@
    "research_file": "research/2026-W50.md",
    "length": 34.2,
    "confidence": 0.6,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-15-body-01",
    "history": [
     {
@@ -3255,9 +3378,19 @@
      "from": 0.7,
      "to": 0.6,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): sore throat seed-failed: 20 views in the first 4h, 295 total (bottom 3 of W51) despite 79.6% stayed; frame 1 led with a text label (GERM TRAPS). Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "Your tonsils are germ traps packed with white blood cells; when they fight a virus they swell, and that swelling is your body at work (Cleveland Clinic). Most sore throats get better by themselves within a week (NHS). NHS: call 999 if you can't swallow or have difficulty breathing. Flu season came early this winter: CDC's week-47 flu hospitalization rate was the highest for that week since 2010-11, though CDC rates severity low.\nNext Body File: what happens when something makes you jump? You can jump before you even think about it.\nFollow Body Files for a new one every day.\n#bodyfiles #sorethroat #tonsils #humanbody #shorts\n\nSources:\nNHS, Sore throat: https://www.nhs.uk/conditions/sore-throat/\nNHS, Tonsillitis: https://www.nhs.uk/conditions/tonsillitis/\nCleveland Clinic, Tonsils: https://my.clevelandclinic.org/health/body/23459-tonsils\nCleveland Clinic, Inflammation: https://my.clevelandclinic.org/health/symptoms/21660-inflammation\nAJMC on CDC FluView week 47 (2026-12-11): https://www.ajmc.com/view/flu-hospitalizations-hit-highest-week-47-rate-since-2010-2011\nHarvard Health, Understanding the stress response (next video): https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response"
+   "description": "Your tonsils are germ traps packed with white blood cells; when they fight a virus they swell, and that swelling is your body at work (Cleveland Clinic). Most sore throats get better by themselves within a week (NHS). NHS: call 999 if you can't swallow or have difficulty breathing. Flu season came early this winter: CDC's week-47 flu hospitalization rate was the highest for that week since 2010-11, though CDC rates severity low.\nNext Body File: what happens when something makes you jump? You can jump before you even think about it.\nFollow Body Files for a new one every day.\n#bodyfiles #sorethroat #tonsils #humanbody #shorts\n\nSources:\nNHS, Sore throat: https://www.nhs.uk/conditions/sore-throat/\nNHS, Tonsillitis: https://www.nhs.uk/conditions/tonsillitis/\nCleveland Clinic, Tonsils: https://my.clevelandclinic.org/health/body/23459-tonsils\nCleveland Clinic, Inflammation: https://my.clevelandclinic.org/health/symptoms/21660-inflammation\nAJMC on CDC FluView week 47 (2026-12-11): https://www.ajmc.com/view/flu-hospitalizations-hit-highest-week-47-rate-since-2010-2011\nHarvard Health, Understanding the stress response (next video): https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-16",
+   "episode": 58,
+   "youtube": "2yVLKHjjo-k"
   },
   "2026-12-16-body-01": {
    "title": "What Happens When Something Makes You Jump?",
@@ -3298,10 +3431,21 @@
    "research_file": "research/2026-W50.md",
    "length": 34.1,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-16-body-01",
-   "history": [],
-   "description": "Your brain's alarm (the amygdala) starts the stress response before your visual centers have fully processed what's happening, which is why people can jump out of the path of a car before they think about it, and the changes are so quick you aren't aware of them (Harvard Health). Adrenaline from the glands on top of your kidneys makes your heart pump harder and your pupils dilate to let more light in (Cleveland Clinic).\nNext Body File: what happens when your ears ring after a loud concert? The tiny hair cells in your inner ear can't be replaced.\nFollow Body Files for a new one every day.\n#bodyfiles #adrenaline #fightorflight #humanbody #shorts\n\nSources:\nHarvard Health, Understanding the stress response: https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response\nCleveland Clinic, Epinephrine (Adrenaline): https://my.clevelandclinic.org/health/articles/22611-epinephrine-adrenaline\nNIDCD, How does loud noise cause hearing loss? (next video): https://www.nidcd.nih.gov/health/how-does-noise-damage-your-hearing"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "Your brain's alarm (the amygdala) starts the stress response before your visual centers have fully processed what's happening, which is why people can jump out of the path of a car before they think about it, and the changes are so quick you aren't aware of them (Harvard Health). Adrenaline from the glands on top of your kidneys makes your heart pump harder and your pupils dilate to let more light in (Cleveland Clinic).\nNext Body File: what happens when your ears ring after a loud concert? The tiny hair cells in your inner ear can't be replaced.\nFollow Body Files for a new one every day.\n#bodyfiles #adrenaline #fightorflight #humanbody #shorts\n\nSources:\nHarvard Health, Understanding the stress response: https://www.health.harvard.edu/staying-healthy/understanding-the-stress-response\nCleveland Clinic, Epinephrine (Adrenaline): https://my.clevelandclinic.org/health/articles/22611-epinephrine-adrenaline\nNIDCD, How does loud noise cause hearing loss? (next video): https://www.nidcd.nih.gov/health/how-does-noise-damage-your-hearing",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-16",
+   "episode": 59,
+   "youtube": "wmjGQQkMAGY"
   },
   "2026-12-16-body-02": {
    "title": "What Happens When Concerts Make Your Ears Ring?",
@@ -3342,7 +3486,7 @@
    "research_file": "research/2026-W50.md",
    "length": 34.7,
    "confidence": 0.75,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-16-body-02",
    "history": [
     {
@@ -3350,9 +3494,19 @@
      "from": 0.7,
      "to": 0.75,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): ears ringing opened best of the latest 10 at equal age (895 views in the first 4h10m), 1,131 views. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "That ringing is tinnitus: a sound with no outside source, so other people can't hear it; the phantom sound is generated by your brain, in the auditory cortex (NIDCD). Concerts can reach 94-110 decibels, and unlike a bird's, your inner-ear hair cells don't grow back (NIDCD). Hearing may return to normal in a day or two, but it can be permanently damaged even without noticeable loss right away. If you can't turn the noise down, move away from it; if the ringing sticks around, NIDCD says to start with your primary care doctor.\nNext Body File: what happens when you shave? Does stubble really grow back thicker?\nFollow Body Files for a new one every day.\n#bodyfiles #tinnitus #hearing #humanbody #shorts\n\nSources:\nNIDCD (NIH), How does loud noise cause hearing loss?: https://www.nidcd.nih.gov/health/how-does-noise-damage-your-hearing\nNIDCD (NIH), Noise-Induced Hearing Loss: https://www.nidcd.nih.gov/health/noise-induced-hearing-loss\nNIDCD (NIH), Tinnitus: https://www.nidcd.nih.gov/health/tinnitus\nMayo Clinic, Does shaving make hair grow back thicker? (next video): https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427"
+   "description": "That ringing is tinnitus: a sound with no outside source, so other people can't hear it; the phantom sound is generated by your brain, in the auditory cortex (NIDCD). Concerts can reach 94-110 decibels, and unlike a bird's, your inner-ear hair cells don't grow back (NIDCD). Hearing may return to normal in a day or two, but it can be permanently damaged even without noticeable loss right away. If you can't turn the noise down, move away from it; if the ringing sticks around, NIDCD says to start with your primary care doctor.\nNext Body File: what happens when you shave? Does stubble really grow back thicker?\nFollow Body Files for a new one every day.\n#bodyfiles #tinnitus #hearing #humanbody #shorts\n\nSources:\nNIDCD (NIH), How does loud noise cause hearing loss?: https://www.nidcd.nih.gov/health/how-does-noise-damage-your-hearing\nNIDCD (NIH), Noise-Induced Hearing Loss: https://www.nidcd.nih.gov/health/noise-induced-hearing-loss\nNIDCD (NIH), Tinnitus: https://www.nidcd.nih.gov/health/tinnitus\nMayo Clinic, Does shaving make hair grow back thicker? (next video): https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-16",
+   "episode": 60,
+   "youtube": "7cm6g5nbPYk"
   },
   "2026-12-16-body-03": {
    "title": "What Happens When You Shave? Does Hair Grow Back Thicker?",
@@ -3393,10 +3547,21 @@
    "research_file": "research/2026-W50.md",
    "length": 34.6,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-16-body-03",
-   "history": [],
-   "description": "Shaving doesn't change hair's thickness, color or growth speed (Mayo Clinic). The razor never reaches the follicle, and each hair tapers like a pencil, so the cut leaves a blunt tip that feels coarse and shows the thicker, darker base of the shaft (Mayo Clinic, Cleveland Clinic). Scientists have tested it since 1928; in a 1970 study, five men shaved one leg weekly for months and found no difference in width, coarseness or growth rate (Scientific American). A sudden increase in facial or body hair is different: Mayo Clinic says to talk to your doctor.\nNext Body File: what happens when you sleep five hours instead of eight? Your brain can nod off without you noticing.\nFollow Body Files for a new one every day.\n#bodyfiles #shaving #hair #humanbody #shorts\n\nSources:\nMayo Clinic, Shaving hair: Does shaved hair grow back thicker?: https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427\nCleveland Clinic, Does Shaving Make Hair Thicker?: https://health.clevelandclinic.org/does-shaving-make-hair-thicker\nScientific American, Fact or Fiction?: If You Shave (or Wax), Your Hair Will Come Back Thicker: https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/\nCleveland Clinic, What You Should Know About Microsleep (next video): https://health.clevelandclinic.org/what-you-should-know-about-microsleep"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "Shaving doesn't change hair's thickness, color or growth speed (Mayo Clinic). The razor never reaches the follicle, and each hair tapers like a pencil, so the cut leaves a blunt tip that feels coarse and shows the thicker, darker base of the shaft (Mayo Clinic, Cleveland Clinic). Scientists have tested it since 1928; in a 1970 study, five men shaved one leg weekly for months and found no difference in width, coarseness or growth rate (Scientific American). A sudden increase in facial or body hair is different: Mayo Clinic says to talk to your doctor.\nNext Body File: what happens when you sleep five hours instead of eight? Your brain can nod off without you noticing.\nFollow Body Files for a new one every day.\n#bodyfiles #shaving #hair #humanbody #shorts\n\nSources:\nMayo Clinic, Shaving hair: Does shaved hair grow back thicker?: https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/hair-removal/faq-20058427\nCleveland Clinic, Does Shaving Make Hair Thicker?: https://health.clevelandclinic.org/does-shaving-make-hair-thicker\nScientific American, Fact or Fiction?: If You Shave (or Wax), Your Hair Will Come Back Thicker: https://www.scientificamerican.com/article/fact-or-fiction-if-you-shave-or-wax-your-hair-will-come-back-thicker/\nCleveland Clinic, What You Should Know About Microsleep (next video): https://health.clevelandclinic.org/what-you-should-know-about-microsleep",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-17",
+   "episode": 61,
+   "youtube": "9HC0kQ5ZIDc"
   },
   "2026-12-16-body-04": {
    "title": "What Happens When You Sleep 5 Hours Instead of 8?",
@@ -3437,7 +3602,7 @@
    "research_file": "research/2026-W50.md",
    "length": 33.2,
    "confidence": 0.65,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-16-body-04",
    "history": [
     {
@@ -3445,9 +3610,19 @@
      "from": 0.7,
      "to": 0.65,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): sleep 5 hours opened weak (183 in the first 4h), 577 views, bottom 4 of W51. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "The CDC says adults need at least 7 hours of sleep. In a two-week University of Pennsylvania lab study (Sleep, 2003), people limited to 6 hours or less kept getting worse on attention tests while their sleepiness ratings suggested they were largely unaware of it. Cleveland Clinic calls a microsleep a very brief episode of involuntary sleep, typically 30 seconds or fewer, and says you may not even realize you've nodded off; lack of sleep is the most common cause, and Cleveland Clinic's advice is not to drive if you're sleep-deprived. The longest night of the year is Monday, Dec 21 (winter solstice).\nNext Body File: what happens when you catch the flu? CDC says it usually comes on suddenly.\nFollow Body Files for a new one every day.\n#bodyfiles #sleep #microsleep #humanbody #shorts\n\nSources:\nCDC, FastStats: Sleep in Adults: https://www.cdc.gov/sleep/data-and-statistics/adults.html\nVan Dongen et al. 2003, Sleep 26(2): The cumulative cost of additional wakefulness: https://pubmed.ncbi.nlm.nih.gov/12683469/\nCleveland Clinic, What You Should Know About Microsleep: https://health.clevelandclinic.org/what-you-should-know-about-microsleep\nCDC, Signs and Symptoms of Flu (next video): https://www.cdc.gov/flu/signs-symptoms/index.html"
+   "description": "The CDC says adults need at least 7 hours of sleep. In a two-week University of Pennsylvania lab study (Sleep, 2003), people limited to 6 hours or less kept getting worse on attention tests while their sleepiness ratings suggested they were largely unaware of it. Cleveland Clinic calls a microsleep a very brief episode of involuntary sleep, typically 30 seconds or fewer, and says you may not even realize you've nodded off; lack of sleep is the most common cause, and Cleveland Clinic's advice is not to drive if you're sleep-deprived. The longest night of the year is Monday, Dec 21 (winter solstice).\nNext Body File: what happens when you catch the flu? CDC says it usually comes on suddenly.\nFollow Body Files for a new one every day.\n#bodyfiles #sleep #microsleep #humanbody #shorts\n\nSources:\nCDC, FastStats: Sleep in Adults: https://www.cdc.gov/sleep/data-and-statistics/adults.html\nVan Dongen et al. 2003, Sleep 26(2): The cumulative cost of additional wakefulness: https://pubmed.ncbi.nlm.nih.gov/12683469/\nCleveland Clinic, What You Should Know About Microsleep: https://health.clevelandclinic.org/what-you-should-know-about-microsleep\nCDC, Signs and Symptoms of Flu (next video): https://www.cdc.gov/flu/signs-symptoms/index.html",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-17",
+   "episode": 62,
+   "youtube": "NFe3KHS4qS4"
   },
   "2026-12-18-body-01": {
    "title": "What Happens When You Catch the Flu?",
@@ -3488,10 +3663,21 @@
    "research_file": "research/2026-W50.md",
    "length": 33.6,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-18-body-01",
-   "history": [],
-   "description": "The CDC says flu symptoms usually come on suddenly (a cold starts gradually), and they typically begin about two days after the virus gets in, sometimes one to four. Much of the misery, like aches, tiredness and fever, comes from your own immune response fighting the virus (Hackensack Meridian Health, Cleveland Clinic). Flu season started heavy this year: CDC FluView week 47 showed 16.9% of tests positive and the highest week-47 hospitalization rate since 2010-11, though CDC rates severity as low (AJMC). CDC says to get medical care right away for warning signs like difficulty breathing or shortness of breath, or persistent pain or pressure in the chest.\nNext Body File: why do you get sleepy after a big meal? Is it really the turkey?\nFollow Body Files for a new one every day.\n#bodyfiles #flu #immunesystem #humanbody #shorts\n\nSources:\nCDC, Signs and Symptoms of Flu: https://www.cdc.gov/flu/signs-symptoms/index.html\nCDC, How Flu Spreads: https://www.cdc.gov/flu/spread/index.html\nStatPearls (NIH Bookshelf), Influenza: https://www.ncbi.nlm.nih.gov/books/NBK459363/\nHackensack Meridian Health, Why Does the Flu Cause Body Aches?: https://www.hackensackmeridianhealth.org/en/HealthU/2022/12/06/Why-Does-the-Flu-Cause-Body-Aches\nCleveland Clinic, Fever: https://my.clevelandclinic.org/health/symptoms/10880-fever\nAJMC, Flu hospitalizations hit highest week 47 rate since 2010-2011: https://www.ajmc.com/view/flu-hospitalizations-hit-highest-week-47-rate-since-2010-2011\nCleveland Clinic, Why Does Thanksgiving Dinner Make You Sleepy? (next video): https://health.clevelandclinic.org/does-thanksgiving-dinner-make-you-tired"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "The CDC says flu symptoms usually come on suddenly (a cold starts gradually), and they typically begin about two days after the virus gets in, sometimes one to four. Much of the misery, like aches, tiredness and fever, comes from your own immune response fighting the virus (Hackensack Meridian Health, Cleveland Clinic). Flu season started heavy this year: CDC FluView week 47 showed 16.9% of tests positive and the highest week-47 hospitalization rate since 2010-11, though CDC rates severity as low (AJMC). CDC says to get medical care right away for warning signs like difficulty breathing or shortness of breath, or persistent pain or pressure in the chest.\nNext Body File: why do you get sleepy after a big meal? Is it really the turkey?\nFollow Body Files for a new one every day.\n#bodyfiles #flu #immunesystem #humanbody #shorts\n\nSources:\nCDC, Signs and Symptoms of Flu: https://www.cdc.gov/flu/signs-symptoms/index.html\nCDC, How Flu Spreads: https://www.cdc.gov/flu/spread/index.html\nStatPearls (NIH Bookshelf), Influenza: https://www.ncbi.nlm.nih.gov/books/NBK459363/\nHackensack Meridian Health, Why Does the Flu Cause Body Aches?: https://www.hackensackmeridianhealth.org/en/HealthU/2022/12/06/Why-Does-the-Flu-Cause-Body-Aches\nCleveland Clinic, Fever: https://my.clevelandclinic.org/health/symptoms/10880-fever\nAJMC, Flu hospitalizations hit highest week 47 rate since 2010-2011: https://www.ajmc.com/view/flu-hospitalizations-hit-highest-week-47-rate-since-2010-2011\nCleveland Clinic, Why Does Thanksgiving Dinner Make You Sleepy? (next video): https://health.clevelandclinic.org/does-thanksgiving-dinner-make-you-tired",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-18",
+   "episode": 63,
+   "youtube": "bJmUHZ4A1wU"
   },
   "2026-12-18-body-02": {
    "title": "What Happens in a Food Coma? (Blame the Turkey?)",
@@ -3532,10 +3718,21 @@
    "research_file": "research/2026-W50.md",
    "length": 33.7,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-18-body-02",
-   "history": [],
-   "description": "Turkey does contain tryptophan, but a serving has about the same amount as chicken or beef, not enough to have much effect (Harvard Health). Cleveland Clinic says you'd have to eat a lot of it to feel drowsy; the sleepiness is more about the big meal itself: your gut needs more blood to digest, which may leave less for your brain, and a carb-heavy plate can make your blood sugar dip afterward.\nNext Body File: is there really a worm in your tooth? Ancient Babylon thought so.\nFollow Body Files for a new one every day.\n#bodyfiles #foodcoma #turkey #humanbody #shorts\n\nSources:\nCleveland Clinic, Why Does Thanksgiving Dinner Make You Sleepy?: https://health.clevelandclinic.org/does-thanksgiving-dinner-make-you-tired\nHarvard Health Publishing, The turkey coma: fact or fiction?: https://www.harvardhealth.org/diet-and-nutrition/the-turkey-coma-fact-or-fiction\nUniversity of Hamburg CSMC, the tooth worm incantation (next video): https://www.csmc.uni-hamburg.de/publications/mesopotamia/2026-05-09.html"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "Turkey does contain tryptophan, but a serving has about the same amount as chicken or beef, not enough to have much effect (Harvard Health). Cleveland Clinic says you'd have to eat a lot of it to feel drowsy; the sleepiness is more about the big meal itself: your gut needs more blood to digest, which may leave less for your brain, and a carb-heavy plate can make your blood sugar dip afterward.\nNext Body File: is there really a worm in your tooth? Ancient Babylon thought so.\nFollow Body Files for a new one every day.\n#bodyfiles #foodcoma #turkey #humanbody #shorts\n\nSources:\nCleveland Clinic, Why Does Thanksgiving Dinner Make You Sleepy?: https://health.clevelandclinic.org/does-thanksgiving-dinner-make-you-tired\nHarvard Health Publishing, The turkey coma: fact or fiction?: https://www.harvardhealth.org/diet-and-nutrition/the-turkey-coma-fact-or-fiction\nUniversity of Hamburg CSMC, the tooth worm incantation (next video): https://www.csmc.uni-hamburg.de/publications/mesopotamia/2026-05-09.html",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-18",
+   "episode": 64,
+   "youtube": "4au7uFhUOk4"
   },
   "2026-12-19-body-01": {
    "title": "What Causes a Toothache? (Is It a Worm?)",
@@ -3576,10 +3773,21 @@
    "research_file": "research/2026-W50.md",
    "length": 34.4,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-19-body-01",
-   "history": [],
-   "description": "No worm: bacteria in plaque turn sugar into acid, the acid eats through enamel (the hardest substance in your body), and early decay usually has no symptoms. The ache tends to start once decay reaches the tooth's deeper layers, where the pulp holds nerves that sense temperature and pressure (NIDCR, Cleveland Clinic). Babylonian spells blamed a tooth worm that asked to live between the tooth and the gum. Toothache, sensitivity or swelling? See a dentist.\nNext Body File: what happens if you plank every day? Your belly hides a corset.\nFollow Body Files for a new one every day.\n#bodyfiles #toothache #teeth #humanbody #shorts\n\nSources:\nNIDCR (NIH), Tooth Decay: https://www.nidcr.nih.gov/health-info/tooth-decay\nCleveland Clinic, Cavities: https://my.clevelandclinic.org/health/diseases/10946-cavities\nCleveland Clinic, Tooth Pulp: https://my.clevelandclinic.org/health/body/24659-tooth-pulp\nCleveland Clinic, Tooth Enamel: https://my.clevelandclinic.org/health/body/24798-tooth-enamel\nUniversity of Hamburg CSMC, the incantation against the tooth worm: https://www.csmc.uni-hamburg.de/publications/mesopotamia/2026-05-09.html\nColumbiaDoctors, Inner core muscles (next video): https://www.columbiadoctors.org/health-library/multimedia/inner-core-muscles/"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "No worm: bacteria in plaque turn sugar into acid, the acid eats through enamel (the hardest substance in your body), and early decay usually has no symptoms. The ache tends to start once decay reaches the tooth's deeper layers, where the pulp holds nerves that sense temperature and pressure (NIDCR, Cleveland Clinic). Babylonian spells blamed a tooth worm that asked to live between the tooth and the gum. Toothache, sensitivity or swelling? See a dentist.\nNext Body File: what happens if you plank every day? Your belly hides a corset.\nFollow Body Files for a new one every day.\n#bodyfiles #toothache #teeth #humanbody #shorts\n\nSources:\nNIDCR (NIH), Tooth Decay: https://www.nidcr.nih.gov/health-info/tooth-decay\nCleveland Clinic, Cavities: https://my.clevelandclinic.org/health/diseases/10946-cavities\nCleveland Clinic, Tooth Pulp: https://my.clevelandclinic.org/health/body/24659-tooth-pulp\nCleveland Clinic, Tooth Enamel: https://my.clevelandclinic.org/health/body/24798-tooth-enamel\nUniversity of Hamburg CSMC, the incantation against the tooth worm: https://www.csmc.uni-hamburg.de/publications/mesopotamia/2026-05-09.html\nColumbiaDoctors, Inner core muscles (next video): https://www.columbiadoctors.org/health-library/multimedia/inner-core-muscles/",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-19",
+   "episode": 65,
+   "youtube": "L9xuSEjv8mc"
   },
   "2026-12-19-body-02": {
    "title": "What Happens If You Plank Every Day?",
@@ -3620,7 +3828,7 @@
    "research_file": "research/2026-W50.md",
    "length": 34.4,
    "confidence": 0.5,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-19-body-02",
    "history": [
     {
@@ -3628,9 +3836,19 @@
      "from": 0.7,
      "to": 0.5,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): plank every day died at seed: 6 views, 1 view in the first 4h10m, 0% stayed; frame 1 is a held pose (mid-plank), not a sudden felt instant, the suspected cause (directive 19); topic not judged. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "A plank works your core, including a deep muscle that wraps around your sides and spine like a corset: the one you squeeze when you pull in your stomach (ColumbiaDoctors, Cleveland Clinic). Early strength gains are thought to come mostly from your nervous system; muscle changes build with longer training (Eur J Appl Physiol review). The shake: tired muscles lose fine force control. Back pain or any pain while exercising? Check with a doctor.\nNext Body File: when do you stop growing taller? Rubbery plates turn to bone.\nFollow Body Files for a new one every day.\n#bodyfiles #plank #core #humanbody #shorts\n\nSources:\nColumbiaDoctors, Inner core muscles: https://www.columbiadoctors.org/health-library/multimedia/inner-core-muscles/\nCleveland Clinic, Why You Should Start Doing Planks: https://health.clevelandclinic.org/plank-exercise-benefits\nHarvard Health, Want a stronger core? Skip the sit-ups: https://www.harvardhealth.org/exercise-and-fitness/want-a-stronger-core-skip-the-sit-ups\nSkarabot et al., The knowns and unknowns of neural adaptations to resistance training (PMC7892509): https://pmc.ncbi.nlm.nih.gov/articles/PMC7892509/\nPethick & Tallent 2022, The Neuromuscular Fatigue-Induced Loss of Muscle Force Control (PMC9694672): https://pmc.ncbi.nlm.nih.gov/articles/PMC9694672\nNemours KidsHealth, Growth Plates (next video): https://www.nemours.org/kidshealth/parents/articles/growth-plates.html"
+   "description": "A plank works your core, including a deep muscle that wraps around your sides and spine like a corset: the one you squeeze when you pull in your stomach (ColumbiaDoctors, Cleveland Clinic). Early strength gains are thought to come mostly from your nervous system; muscle changes build with longer training (Eur J Appl Physiol review). The shake: tired muscles lose fine force control. Back pain or any pain while exercising? Check with a doctor.\nNext Body File: when do you stop growing taller? Rubbery plates turn to bone.\nFollow Body Files for a new one every day.\n#bodyfiles #plank #core #humanbody #shorts\n\nSources:\nColumbiaDoctors, Inner core muscles: https://www.columbiadoctors.org/health-library/multimedia/inner-core-muscles/\nCleveland Clinic, Why You Should Start Doing Planks: https://health.clevelandclinic.org/plank-exercise-benefits\nHarvard Health, Want a stronger core? Skip the sit-ups: https://www.harvardhealth.org/exercise-and-fitness/want-a-stronger-core-skip-the-sit-ups\nSkarabot et al., The knowns and unknowns of neural adaptations to resistance training (PMC7892509): https://pmc.ncbi.nlm.nih.gov/articles/PMC7892509/\nPethick & Tallent 2022, The Neuromuscular Fatigue-Induced Loss of Muscle Force Control (PMC9694672): https://pmc.ncbi.nlm.nih.gov/articles/PMC9694672\nNemours KidsHealth, Growth Plates (next video): https://www.nemours.org/kidshealth/parents/articles/growth-plates.html",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-19",
+   "episode": 66,
+   "youtube": "QG6o-cDbs2M"
   },
   "2026-12-20-body-01": {
    "title": "When Do You Stop Growing Taller?",
@@ -3671,7 +3889,7 @@
    "research_file": "research/2026-W50.md",
    "length": 34.9,
    "confidence": 0.6,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-20-body-01",
    "history": [
     {
@@ -3679,9 +3897,19 @@
      "from": 0.7,
      "to": 0.6,
      "why": "W51 review (reviews/2026-W51.md; owner Studio read 2026-12-20): growing taller opened at 47 views in the first 4h10m vs 770-1K typical, 57.9% viewed; frame 1 is a measuring scene (doorframe pencil mark), not a felt instant; immature, under 1 day. Studio shows it public (not marked posted, per brief); do not rework or re-upload"
+    },
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
     }
    ],
-   "description": "Near the ends of your long bones sit growth plates, made of rubbery cartilage like the tip of your nose. They slowly harden into solid bone, usually around 13-15 for girls and 15-17 for boys, and after that those bones stop growing longer (Nemours KidsHealth). Most guys are done by 18; growing past that is rare and usually an inch or less (Cleveland Clinic). Growing at 19 or 20? Cleveland Clinic says ask your provider about it. Growth plates are weaker than solid bone, so they get hurt more easily.\nNext Body File: what happens when you take a cold shower? The gasp you can't stop.\nFollow Body Files for a new one every day.\n#bodyfiles #growthplates #height #humanbody #shorts\n\nSources:\nNemours KidsHealth, Growth Plates: https://www.nemours.org/kidshealth/parents/articles/growth-plates.html\nCleveland Clinic, When Do Men Stop Growing?: https://health.clevelandclinic.org/when-do-men-stop-growing\nCleveland Clinic, Are Cold Showers Good for You? (next video): https://health.clevelandclinic.org/are-cold-showers-good-for-you"
+   "description": "Near the ends of your long bones sit growth plates, made of rubbery cartilage like the tip of your nose. They slowly harden into solid bone, usually around 13-15 for girls and 15-17 for boys, and after that those bones stop growing longer (Nemours KidsHealth). Most guys are done by 18; growing past that is rare and usually an inch or less (Cleveland Clinic). Growing at 19 or 20? Cleveland Clinic says ask your provider about it. Growth plates are weaker than solid bone, so they get hurt more easily.\nNext Body File: what happens when you take a cold shower? The gasp you can't stop.\nFollow Body Files for a new one every day.\n#bodyfiles #growthplates #height #humanbody #shorts\n\nSources:\nNemours KidsHealth, Growth Plates: https://www.nemours.org/kidshealth/parents/articles/growth-plates.html\nCleveland Clinic, When Do Men Stop Growing?: https://health.clevelandclinic.org/when-do-men-stop-growing\nCleveland Clinic, Are Cold Showers Good for You? (next video): https://health.clevelandclinic.org/are-cold-showers-good-for-you",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-20",
+   "episode": 67,
+   "youtube": "r0-j55nc3PE"
   },
   "2026-12-21-body-01": {
    "title": "What Happens When You Take a Cold Shower?",
@@ -3723,10 +3951,21 @@
    "research_file": "research/2026-W51.md",
    "length": 35.4,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-21-body-01",
-   "history": [],
-   "description": "The gasp under a cold shower is a reflex: a rapid fall in skin temperature sets off a gasp and fast breathing before you choose to (Eglin et al. 2015). Heart rate and blood pressure can spike too (Cleveland Clinic). In open water this cold shock lasts about 90 seconds, and showers hit softer because they don't cool the skin as much or as quickly (Prof Mike Tipton, University of Portsmouth). Heart disease, or feeling lightheaded or overwhelmed? Cleveland Clinic says cold showers may not be a good idea: end it and warm up.\nNext Body File: what happens when food or water goes down the wrong pipe? A tiny flap flips shut.\nFollow Body Files for a new one every day.\n#bodyfiles #coldshower #coldshock #humanbody #shorts\n\nSources:\nCleveland Clinic, Are Cold Showers Good for You?: https://health.clevelandclinic.org/are-cold-showers-good-for-you\nEglin et al. 2015, Rapid habituation of the cold shock response, Extreme Physiology & Medicine: https://pmc.ncbi.nlm.nih.gov/articles/PMC4580772\nUniversity of Portsmouth (Tipton), Cold water swimming: https://www.port.ac.uk/news-events-and-blogs/blogs/health-and-wellbeing/cold-water-swimming-what-you-can-do-to-acclimatise-to-the-temperature\nPublic Health Wales (NHS Wales), cold water shock: https://phw.nhs.wales/?p=70690\nRoSPA, Cold water shock: https://www.rospa.com/water-safety/cold-water-shock\nCleveland Clinic, Epiglottis (next video): https://my.clevelandclinic.org/health/body/24278-epiglottis"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "The gasp under a cold shower is a reflex: a rapid fall in skin temperature sets off a gasp and fast breathing before you choose to (Eglin et al. 2015). Heart rate and blood pressure can spike too (Cleveland Clinic). In open water this cold shock lasts about 90 seconds, and showers hit softer because they don't cool the skin as much or as quickly (Prof Mike Tipton, University of Portsmouth). Heart disease, or feeling lightheaded or overwhelmed? Cleveland Clinic says cold showers may not be a good idea: end it and warm up.\nNext Body File: what happens when food or water goes down the wrong pipe? A tiny flap flips shut.\nFollow Body Files for a new one every day.\n#bodyfiles #coldshower #coldshock #humanbody #shorts\n\nSources:\nCleveland Clinic, Are Cold Showers Good for You?: https://health.clevelandclinic.org/are-cold-showers-good-for-you\nEglin et al. 2015, Rapid habituation of the cold shock response, Extreme Physiology & Medicine: https://pmc.ncbi.nlm.nih.gov/articles/PMC4580772\nUniversity of Portsmouth (Tipton), Cold water swimming: https://www.port.ac.uk/news-events-and-blogs/blogs/health-and-wellbeing/cold-water-swimming-what-you-can-do-to-acclimatise-to-the-temperature\nPublic Health Wales (NHS Wales), cold water shock: https://phw.nhs.wales/?p=70690\nRoSPA, Cold water shock: https://www.rospa.com/water-safety/cold-water-shock\nCleveland Clinic, Epiglottis (next video): https://my.clevelandclinic.org/health/body/24278-epiglottis",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-21",
+   "episode": 68,
+   "youtube": "3CFICi0TMms"
   },
   "2026-12-22-body-01": {
    "title": "What Happens When Food Goes Down the Wrong Pipe?",
@@ -3768,10 +4007,21 @@
    "research_file": "research/2026-W51.md",
    "length": 34.4,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-22-body-01",
-   "history": [],
-   "description": "Your windpipe sits in front of your food pipe, so every swallow slides past its door, and a tiny flap (the epiglottis) flips shut over your voice box to keep it out (Cleveland Clinic). Most of the time your body forces out or absorbs small bits or liquid; still coughing two to four hours later, call a doctor (Cleveland Clinic). If someone can't breathe, it's an emergency: call emergency services.\nNext Body File: what happens when you bite your tongue? It's packed with nerves.\nFollow Body Files for a new one every day.\n#bodyfiles #wrongpipe #epiglottis #humanbody #shorts\n\nSources:\nCleveland Clinic, What's Going On When Something Goes Down the Wrong Pipe? (Elser): https://health.clevelandclinic.org/whats-going-on-when-something-goes-down-the-wrong-pipe\nCleveland Clinic, Epiglottis: https://my.clevelandclinic.org/health/body/24278-epiglottis\nCleveland Clinic, Trachea: https://my.clevelandclinic.org/health/body/21828-trachea\nCleveland Clinic, Pharynx: https://my.clevelandclinic.org/health/body/21869-pharynx\nCleveland Clinic, Aspiration: https://my.clevelandclinic.org/health/diseases/aspiration\nMartin-Harris 2008, Clinical implications of respiratory-swallowing interactions: https://pmc.ncbi.nlm.nih.gov/articles/PMC3408079\nHouston Methodist, Why Does Biting Your Tongue Hurt So Much? (next video): https://houstonmethodist.org/blog/articles/2021/nov/why-does-biting-your-tongue-hurt-so-much"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "Your windpipe sits in front of your food pipe, so every swallow slides past its door, and a tiny flap (the epiglottis) flips shut over your voice box to keep it out (Cleveland Clinic). Most of the time your body forces out or absorbs small bits or liquid; still coughing two to four hours later, call a doctor (Cleveland Clinic). If someone can't breathe, it's an emergency: call emergency services.\nNext Body File: what happens when you bite your tongue? It's packed with nerves.\nFollow Body Files for a new one every day.\n#bodyfiles #wrongpipe #epiglottis #humanbody #shorts\n\nSources:\nCleveland Clinic, What's Going On When Something Goes Down the Wrong Pipe? (Elser): https://health.clevelandclinic.org/whats-going-on-when-something-goes-down-the-wrong-pipe\nCleveland Clinic, Epiglottis: https://my.clevelandclinic.org/health/body/24278-epiglottis\nCleveland Clinic, Trachea: https://my.clevelandclinic.org/health/body/21828-trachea\nCleveland Clinic, Pharynx: https://my.clevelandclinic.org/health/body/21869-pharynx\nCleveland Clinic, Aspiration: https://my.clevelandclinic.org/health/diseases/aspiration\nMartin-Harris 2008, Clinical implications of respiratory-swallowing interactions: https://pmc.ncbi.nlm.nih.gov/articles/PMC3408079\nHouston Methodist, Why Does Biting Your Tongue Hurt So Much? (next video): https://houstonmethodist.org/blog/articles/2021/nov/why-does-biting-your-tongue-hurt-so-much",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-22",
+   "episode": 69,
+   "youtube": "fS1jyRBwJBc"
   },
   "2026-12-23-body-01": {
    "title": "Your Tongue Dodges Every Chew. Forward or Back?",
@@ -3813,10 +4063,21 @@
    "research_file": "research/2026-W51.md",
    "length": 33.4,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-23-body-01",
-   "history": [],
-   "description": "When your jaw closes, the muscles that pull your tongue back fire at the same time (Stanek et al. 2014, eLife; shared brain cells mapped in baby mice at Duke). Your tongue has many nerve endings, which is why a bite stings so much, and a bitten tongue usually heals quickly; deeper injuries usually last no more than about 3 weeks (MSD Manual). A cut tongue can bleed a lot: call a doctor for bleeding that won't stop or signs of infection like more pain, swelling or fever (Kaiser Permanente, Houston Methodist). Pain that's severe or doesn't go away within a few weeks? See a provider (Cleveland Clinic).\nNext Body File: what happens when you break a bone? The first bridge is a blood clot.\nFollow Body Files for a new one every day.\n#bodyfiles #bityourtongue #tongue #humanbody #shorts\n\nSources:\nMSD Manual, Tongue Injury: https://www.msdmanuals.com/home/mouth-and-dental-disorders/lip-and-tongue-disorders/tongue-injury\nStanek et al. 2014, eLife, Monosynaptic premotor circuit tracing reveals neural substrates for oro-motor coordination: https://pmc.ncbi.nlm.nih.gov/articles/PMC4041139\nDuke Today, Complex Neural Circuitry Keeps You From Biting Your Tongue: https://today.duke.edu/2014/06/chewnerves\nScienceDaily, Complex neural circuitry keeps you from biting your tongue: https://www.sciencedaily.com/releases/2014/06/140603162138.htm\nHouston Methodist, Why Does Biting Your Tongue Hurt So Much?: https://houstonmethodist.org/blog/articles/2021/nov/why-does-biting-your-tongue-hurt-so-much\nKaiser Permanente, Tongue Injury: Care Instructions: https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.tongue-injury-care-instructions.aby3895\nCleveland Clinic, Why Does My Tongue Hurt?: https://health.clevelandclinic.org/why-does-my-tongue-hurt\nNemours KidsHealth, How Broken Bones Heal (next video): https://www.nemours.org/kidshealth/parents/articles/fractures-heal.html"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "When your jaw closes, the muscles that pull your tongue back fire at the same time (Stanek et al. 2014, eLife; shared brain cells mapped in baby mice at Duke). Your tongue has many nerve endings, which is why a bite stings so much, and a bitten tongue usually heals quickly; deeper injuries usually last no more than about 3 weeks (MSD Manual). A cut tongue can bleed a lot: call a doctor for bleeding that won't stop or signs of infection like more pain, swelling or fever (Kaiser Permanente, Houston Methodist). Pain that's severe or doesn't go away within a few weeks? See a provider (Cleveland Clinic).\nNext Body File: what happens when you break a bone? The first bridge is a blood clot.\nFollow Body Files for a new one every day.\n#bodyfiles #bityourtongue #tongue #humanbody #shorts\n\nSources:\nMSD Manual, Tongue Injury: https://www.msdmanuals.com/home/mouth-and-dental-disorders/lip-and-tongue-disorders/tongue-injury\nStanek et al. 2014, eLife, Monosynaptic premotor circuit tracing reveals neural substrates for oro-motor coordination: https://pmc.ncbi.nlm.nih.gov/articles/PMC4041139\nDuke Today, Complex Neural Circuitry Keeps You From Biting Your Tongue: https://today.duke.edu/2014/06/chewnerves\nScienceDaily, Complex neural circuitry keeps you from biting your tongue: https://www.sciencedaily.com/releases/2014/06/140603162138.htm\nHouston Methodist, Why Does Biting Your Tongue Hurt So Much?: https://houstonmethodist.org/blog/articles/2021/nov/why-does-biting-your-tongue-hurt-so-much\nKaiser Permanente, Tongue Injury: Care Instructions: https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.tongue-injury-care-instructions.aby3895\nCleveland Clinic, Why Does My Tongue Hurt?: https://health.clevelandclinic.org/why-does-my-tongue-hurt\nNemours KidsHealth, How Broken Bones Heal (next video): https://www.nemours.org/kidshealth/parents/articles/fractures-heal.html",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-23",
+   "episode": 70,
+   "youtube": "MnicQHK9rvI"
   },
   "2026-12-24-body-01": {
    "title": "Break a Bone: Stronger After, or Just the Same?",
@@ -3858,10 +4119,21 @@
    "research_file": "research/2026-W51.md",
    "length": 34.0,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-24-body-01",
-   "history": [],
-   "description": "A healed bone ends up about as strong as before, not stronger: while it heals the patch at the break can briefly be stronger, but the bone around it weakens in the cast, and months to years of remodeling bring it back to its old strength (SDU orthopaedic traumatology; Hackensack Meridian Health; McGill OSS). An old break won't protect you from breaking the same bone again (Hackensack Meridian Health). Think you have a broken bone? Cleveland Clinic says go to the emergency room.\nNext Body File: why one side of your nose is always blocked. It swaps sides every four to six hours.\nFollow Body Files for a new one every day.\n#bodyfiles #brokenbone #bones #humanbody #shorts\n\nSources:\nSDU (University of Southern Denmark), Bone fractures: Why do bones break, and how do they heal?: https://www.sdu.dk/en/om-sdu/institutter-centre/klinisk-institut/nyheder-2026/knoglebrud-hvorfor-braekker-knogler-og-hvordan-vokser-de-sammen-igen\nHackensack Meridian Health, Do Broken Bones Heal Stronger?: https://www.hackensackmeridianhealth.org/HealthU/2021/08/02/do-broken-bones-heal-stronger\nMcGill Office for Science and Society, Broken Bones Grow Back Stronger... Sort Of: https://www.mcgill.ca/oss/node/7026\nNemours KidsHealth, How Broken Bones Heal: https://www.nemours.org/kidshealth/parents/articles/fractures-heal.html\nAAOS OrthoInfo, Fracture Healing: https://www.orthoinfo.org/en/recovery/fracture-healing-video\nCleveland Clinic, Bone Fractures: https://my.clevelandclinic.org/health/diseases/15241-bone-fractures\nCleveland Clinic, Why Do I Sometimes Get Congested in One Nostril? (next video): https://health.clevelandclinic.org/why-do-i-sometimes-get-stuffy-in-one-nostril"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "A healed bone ends up about as strong as before, not stronger: while it heals the patch at the break can briefly be stronger, but the bone around it weakens in the cast, and months to years of remodeling bring it back to its old strength (SDU orthopaedic traumatology; Hackensack Meridian Health; McGill OSS). An old break won't protect you from breaking the same bone again (Hackensack Meridian Health). Think you have a broken bone? Cleveland Clinic says go to the emergency room.\nNext Body File: why one side of your nose is always blocked. It swaps sides every four to six hours.\nFollow Body Files for a new one every day.\n#bodyfiles #brokenbone #bones #humanbody #shorts\n\nSources:\nSDU (University of Southern Denmark), Bone fractures: Why do bones break, and how do they heal?: https://www.sdu.dk/en/om-sdu/institutter-centre/klinisk-institut/nyheder-2026/knoglebrud-hvorfor-braekker-knogler-og-hvordan-vokser-de-sammen-igen\nHackensack Meridian Health, Do Broken Bones Heal Stronger?: https://www.hackensackmeridianhealth.org/HealthU/2021/08/02/do-broken-bones-heal-stronger\nMcGill Office for Science and Society, Broken Bones Grow Back Stronger... Sort Of: https://www.mcgill.ca/oss/node/7026\nNemours KidsHealth, How Broken Bones Heal: https://www.nemours.org/kidshealth/parents/articles/fractures-heal.html\nAAOS OrthoInfo, Fracture Healing: https://www.orthoinfo.org/en/recovery/fracture-healing-video\nCleveland Clinic, Bone Fractures: https://my.clevelandclinic.org/health/diseases/15241-bone-fractures\nCleveland Clinic, Why Do I Sometimes Get Congested in One Nostril? (next video): https://health.clevelandclinic.org/why-do-i-sometimes-get-stuffy-in-one-nostril",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-24",
+   "episode": 71,
+   "youtube": "zha10ZUGYj0"
   },
   "2026-12-25-body-01": {
    "title": "Is One Side of Your Nose Blocked Right Now?",
@@ -3903,10 +4175,21 @@
    "research_file": "research/2026-W51.md",
    "length": 33.8,
    "confidence": 0.7,
-   "status": "ready",
+   "status": "posted",
    "branch": "stock/body/2026-12-25-body-01",
-   "history": [],
-   "description": "One side of your nose is usually more blocked than the other, and that's normal: blood-vessel-lined ridges called turbinates swell on one side and shrink on the other, swapping every four to six hours (Cleveland Clinic), steered by your nervous system, while total airflow stays about the same (Pendolino 2019, Am J Rhinol Allergy). Most adults have this nasal cycle. Stuffy nose not going away or getting worse? Cleveland Clinic says see a provider.\nNext Body File: static shock. Thousands of volts at your fingertip.\nFollow Body Files for a new one every day.\n#bodyfiles #nasalcycle #stuffynose #humanbody #shorts\n\nSources:\nCleveland Clinic, Why Do I Sometimes Get Congested in One Nostril?: https://health.clevelandclinic.org/why-do-i-sometimes-get-stuffy-in-one-nostril\nPendolino, Scarpa & Ottaviano 2019, Relationship Between Nasal Cycle, Nasal Symptoms and Nasal Cytology (Am J Rhinol Allergy): https://pmc.ncbi.nlm.nih.gov/articles/PMC7207008\nUniversity of Kentucky Physics & Astronomy, static electricity in winter (next video): https://www.pa.uky.edu/sciworks/courses/heat/static.htm"
+   "history": [
+    {
+     "at": "2026-12-26T03:38-06:00",
+     "status": "ready->posted",
+     "why": "publisher"
+    }
+   ],
+   "description": "One side of your nose is usually more blocked than the other, and that's normal: blood-vessel-lined ridges called turbinates swell on one side and shrink on the other, swapping every four to six hours (Cleveland Clinic), steered by your nervous system, while total airflow stays about the same (Pendolino 2019, Am J Rhinol Allergy). Most adults have this nasal cycle. Stuffy nose not going away or getting worse? Cleveland Clinic says see a provider.\nNext Body File: static shock. Thousands of volts at your fingertip.\nFollow Body Files for a new one every day.\n#bodyfiles #nasalcycle #stuffynose #humanbody #shorts\n\nSources:\nCleveland Clinic, Why Do I Sometimes Get Congested in One Nostril?: https://health.clevelandclinic.org/why-do-i-sometimes-get-stuffy-in-one-nostril\nPendolino, Scarpa & Ottaviano 2019, Relationship Between Nasal Cycle, Nasal Symptoms and Nasal Cytology (Am J Rhinol Allergy): https://pmc.ncbi.nlm.nih.gov/articles/PMC7207008\nUniversity of Kentucky Physics & Astronomy, static electricity in winter (next video): https://www.pa.uky.edu/sciworks/courses/heat/static.htm",
+   "posted_note": "public on YouTube; recorded from owner's 2026-12-25 OWNER_TODO list",
+   "posted_marked": "2026-12-26T03:38-06:00",
+   "posted": "2026-12-25",
+   "episode": 72,
+   "youtube": "GcxDTkwSnvA"
   }
  }
 }
