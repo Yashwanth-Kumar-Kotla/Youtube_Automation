@@ -4190,6 +4190,54 @@
    "posted": "2026-12-25",
    "episode": 72,
    "youtube": "GcxDTkwSnvA"
+  },
+  "2026-12-26-body-01": {
+   "title": "What Happens When You Get a Static Shock?",
+   "hashtags": [
+    "#bodyfiles",
+    "#staticshock",
+    "#winter",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many static zaps have you felt this week? Give a number. And your guess before the reveal: who's carrying the charge, A) you or B) the doorknob?",
+   "series": "Body Files",
+   "onscreen_hook": "WHO ZAPPED YOU?",
+   "onscreen_hook_note": "Owner directive 2026-12-25 (overrides the W51 'no text in the first 1.5 s' rule): the on-screen question 'WHO ZAPPED YOU?' is on screen from frame 1 through the first 2 s, big and TV-readable, layered over the felt moment (fingertip, spark, flinch), never the subject itself and never the A/B quiz. It must read on the 0.9 s thumbnail grab.",
+   "topic": "What happens when you get a static shock? (thousands of volts but barely any energy; fingertips are filled with nerve endings so it stings; dry winter air can't leak charge away through the water film humid air leaves, so the charge builds up and sits on YOU, not the doorknob; metal just lets it jump; knuckles have fewer nerve endings, so a knuckle-first touch stings less)",
+   "experiment_arm": "TEST14-B (control: no silent end question) + no share line + no MYTH stamp + non-verdict (verdict was broken bones 12-24; nose 12-25 was self-check yes/no) + culprit A/B guess (not yes/no, not a two-direction guess) + search-phrased title + on-screen hook question in the first 2 s (owner 2026-12-25) + len-33-35 + loop-close",
+   "exp_arm": "TEST14-B",
+   "experiment_note": "TEST 14 arm B (cold shower A, wrong pipe B, tongue A, broken bones B, nose A, this B). NO silent on-screen question in the last 3 s. The loop-close image carries no end text. One 'COMMENT A OR B' pill may flash for about 1 s during the reveal (line 8), never voiced, never in the first 3 s.",
+   "comment_ab_note": "Owner 2026-12-25: make the A/B choice unmissable. Line 2: two BIG pills 'A  YOU' (left, pointing at the hero) and 'B  DOORKNOB' (right, pointing at the knob), each popping on its spoken word and held on screen for the whole of line 2. After line 2 they shrink into a small persistent A/B tracker in a top corner (TV-safe) and stay there until the reveal. Line 8: the tracker grows back to full size, pill A gets a big check on 'YOU', pill B a grey X; the optional 'COMMENT A OR B' pill flashes for about 1 s. Never voiced, never 'comment below'.",
+   "teases": "What happens when you get chapped lips in winter?",
+   "topic_cluster": "nerves",
+   "topic_source": "backlog #26 (promised): mandatory (next_topic_must_be), promised by the nasal-cycle video (work/2026-12-25-body-1) with 'Next Body File: static shock. Thousands of volts, one fingertip.'; paid off in line 3 (UKy 'thousands of volts') and line 4 (fingertips filled with nerve endings). bin/episode.sh room could not be run by the writer (no shell tool); topic given as mandatory by the caller; caller says no clusters are full.",
+   "hook_pattern": "question+culprit-ab-guess",
+   "format": "zap autopsy (slow-motion replay of one doorknob zap: the volts vs energy twist, why the fingertip stings, the winter flinch, the real culprit (dry air vs the water film), then who was carrying the charge, plus the knuckle trick)",
+   "first_frame": "object-closeup",
+   "structure_note": "Frame 1 (the felt instant, big): extreme close-up of the hero's index fingertip about an inch from a brass doorknob, a bright cyan spark bridging the gap, the hand jerking back mid-flinch, a cyan x-ray window on the fingertip showing nerve endings lighting up. On-screen question 'WHO ZAPPED YOU?' big from frame 1 through 2 s (owner directive). Background: carpet hallway, the hero in socks. Line 2: A/B pills big (see comment_ab_note); the hero eyes the knob suspiciously. Line 3: freeze-frame on the spark, a huge 'VOLTS' dial pins high while a tiny 'ENERGY' gauge barely moves. Line 4: zoom into the fingertip x-ray: a dense web of nerve endings flashing. Line 5 (relatable): the hero, winter coat on, hand hovering over the knob, flinching before he even touches it. Line 6 (re-hook, clear visual change): hard cut out to the house in snow, then a wall humidity dial with the needle in the 'DRY' zone. Line 7: split view: left, humid air, a shimmering thin water film on surfaces carrying little charge sparks away; right, dry air, no film, sparks stuck. Line 8 (answer, past 70%): the hero shuffles across the rug, cyan charge dots pile up on his skin; he reaches, the spark jumps to the knob; pill A check, pill B grey X; follow pill animates in. Line 9: same knob, the hero touches it with a knuckle first, a tiny spark, a smaller flinch, a knuckle x-ray with sparse nerve endings. Line 10 (tease + loop): bathroom mirror, the hero licks his cracked winter lips, then reaches for the door handle: zap, cut to the exact frame-1 fingertip-spark close-up.",
+   "safety": "No electrical-safety or medical claims beyond Northeastern 'generally harmless' (description only). No outlets, wires or mains electricity shown or mentioned (not a static topic and a real hazard). No claim about current, pain levels, or danger. 'Twenty to twenty-five thousand volts' and any specific voltage NOT voiced (LiveScience quote unopenable; UAF's '30,000 volts per centimetre' is about spark gaps, not voiced). The direction electrons jump is NOT voiced (it depends on the sign of your charge: UAF says from your fingers, McGill describes the reverse); line 8 says only 'Metal lets it jump'. 'Fingertips are filled with nerve endings' quotes Ohio State; we do not claim nerve density is the proven sole cause of the pain. Knuckle tip is a physics professor's tip (Northeastern), not health advice. Chapped-lips tease: Cleveland Clinic dermatologist quote only, no product named.",
+   "engagement": {
+    "guess": "A) you vs B) the doorknob: who's carrying the charge (answer: A, you: McGill 'the charges simply sit on your skin, waiting for you to approach another conductor'; UAF Geophysical Institute 'our shoes pick up electrons from the rug ... our bodies accumulate a negative charge'; the metal knob is only the conductor the charge jumps to)",
+    "relatable": "Ever flinched before touching a doorknob in winter?",
+    "rehook_line": 6,
+    "answer_line": 8,
+    "answer_word_position": "91 words, 10 lines. Answer line 8 starts at word 67 = 72.5% (66/91 before it); after it: line 9 extra fact (knuckle), line 10 tease. Re-hook line 6 starts at word 43 (46%). Relatable line 5 at word 35 (38%).",
+    "rewatch_detail": "A wall humidity dial sits in the hallway background of every hallway shot from frame 1: needle in the 'DRY' zone before line 6 says dry air is the culprit (no number on the dial, qualitative only). Also: cyan charge dots already cling to the hero's socks and sleeve in frame 1, so the answer (you) is hiding in plain sight before line 8. Keep them subtle in line 2 so the guess stays open.",
+    "loop": "The tease ends on 'dries them faster.' as the hero licks his chapped lips at the mirror and reaches for the door handle; the spark jumps and the cut lands on the exact frame-1 fingertip-spark close-up with 'WHO ZAPPED YOU?', so the replay's 'What happens when static zaps your finger?' fires on the same zap."
+   },
+   "id": "2026-12-26-body-01",
+   "channel": "body",
+   "made_at": "2026-12-26T04:07-06:00",
+   "made_week": "2026-W52",
+   "playbook_version": "pb-61283661",
+   "research_file": "research/2026-W51.md",
+   "length": 33.7,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-26-body-01",
+   "history": [],
+   "description": "A static zap can hit thousands of volts but carries only a tiny bit of energy (University of Kentucky Physics). The charge builds up on YOU: dry winter air can't leak it away through the thin water film humid air leaves on everything, so it sits on your skin until you reach for metal (McGill OSS, University of Alaska Geophysical Institute). Fingertips are filled with nerve endings (Ohio State Wexner), and knuckles have fewer, so a knuckle-first touch stings less (Northeastern physics). Static is generally harmless.\nNext Body File: chapped lips. Licking them makes them dry out faster.\nFollow Body Files for a new one every day.\n#bodyfiles #staticshock #winter #humanbody #shorts\n\nSources:\nUniversity of Kentucky Physics & Astronomy, static electricity in winter: https://www.pa.uky.edu/sciworks/courses/heat/static.htm\nMcGill OSS, How can I stop getting static shocks? (McVean 2020): https://www.mcgill.ca/oss/article/environment-general-science/how-can-i-stop-getting-static-shocks\nUniversity of Alaska Fairbanks Geophysical Institute, The Wintertime Static Jump-Start: https://www.gi.alaska.edu/alaska-science-forum/wintertime-static-jump-start\nNortheastern Global News, How to get rid of static (Dimitrova 2025): https://news.northeastern.edu/2025/01/24/get-rid-of-static-tips/\nOhio State Wexner, Why do paper cuts hurt so much?: https://health.osu.edu/health/general-health/why-do-papercuts-hurt\nCleveland Clinic, How To Get Rid of Chapped Lips (next video): https://health.clevelandclinic.org/how-to-get-rid-of-chapped-lips/"
   }
  }
 }

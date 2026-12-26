@@ -18714,3 +18714,316 @@ export function ncCarpet(floorY = 1060) {
   for (let i = 0; i < 40; i++) { const px = rnd(i + 5) * 1200 - 60, py = floorY + 14 + rnd(i + 11) * 80; if (py > 1150) continue; line([[px, py], [px + 6, py - 10]], NC_CARPET_D, 5); }
 }
 // ═════════════════════════ END NASAL CYCLE SET ═════════════════════════
+
+// ═════════════════════════ STATIC SHOCK SET (2026-12-26-body-1 "what happens when you get a static shock?", prefix ss) ═════════════════════════
+// A warm hallway (cream wall, wooden door with a brass doorknob, optional snowy window, a small humidity dial on the wall:
+// needle in the blue HUMID zone or the sand DRY zone), the spark bolt, cyan charge dots (on the hero's body / socks / a surface),
+// an IK helper so the hero's right hand can reach any point, a knuckle-first fist overlay, the big frame-1 question pill,
+// A/B choice pills with a pointer tail + grey X badge, chapped lips (+ tongue lick) on the hero's face, the bathroom mirror,
+// a house in the snow, and the humid-vs-dry water-film surface scene.
+const SS_WALL = '#EADFCB', SS_WALL_D = '#DDCFB6', SS_TRIM = '#F8F3EA', SS_TRIM_D = '#DCD2C1', SS_DOOR = '#B87A4B', SS_DOOR_D = '#9C6339',
+  SS_DOOR_L = '#C98C5D', SS_BRASS = '#E9B949', SS_BRASS_D = '#B98A2E', SS_BRASS_L = '#FFE7A3', SS_GREY = '#9AA0A8', SS_WATER = '#7EC3E0',
+  SS_SAND = '#EBC27A', SS_LIP = '#D9707E', SS_LIP_D = '#B85364', SS_LIP_DRY = '#E9A7AD', SS_TILE = '#D6ECEE', SS_GLASS = '#CFE6EF',
+  SS_HOUSE = '#C96F4A', SS_HOUSE_D = '#A95A3A', SS_ROOF = '#5A4030', SS_WIN_ON = '#FFE680';
+
+/** brass DOORKNOB (front view): round rosette plate + knob with an ink rim and a highlight. hi 0..1 = yellow ring round it */
+export function ssKnob(x, y, r, { hi = 0 } = {}) {
+  circle(x, y, r * 1.42, SS_BRASS_D); circle(x - r * 0.04, y - r * 0.04, r * 1.32, SS_BRASS);
+  circle(x + r * 0.12, y + r * 0.14, r + 4, SS_DOOR_D);
+  circle(x, y, r + 5, C.ink); circle(x, y, r, SS_BRASS_D); circle(x - r * 0.1, y - r * 0.1, r * 0.86, SS_BRASS);
+  ell(x - r * 0.36, y - r * 0.4, r * 0.3, r * 0.16, SS_BRASS_L, -0.6);
+  if (hi > 0) hiRing(x, y, r * 1.75, r * 1.75, hi);
+}
+
+/** HUMIDITY DIAL (wall gauge): white face, ink rim, an arc from blue (HUMID, water-drop icon, left) to sand (DRY, sun icon,
+ *  right), ink needle. level 0..1 (0 = far humid, 1 = far dry). labels = 'HUMID' / 'DRY' words under the arc (big dial only).
+ *  sc = pop-in, hi 0..1 = yellow ring. Origin = centre, radius r */
+export function ssHumidDial(x, y, r, { level = 0.85, labels = false, sc = 1, hi = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.lineCap = 'butt';
+  if (hi > 0) { ctx.save(); ctx.globalAlpha = clamp(hi); circle(0, 0, r * 1.3, C.yellow); ctx.restore(); }
+  circle(0, 0, r * 1.12, C.ink); circle(0, 0, r, C.white);
+  const a0 = Math.PI * 0.8, a1 = Math.PI * 2.2, am = Math.PI * 1.5, R = r * 0.74, bw = r * 0.2;
+  ctx.lineWidth = bw;
+  ctx.beginPath(); ctx.arc(0, 0, R, a0, am); ctx.strokeStyle = SS_WATER; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, R, am, a1); ctx.strokeStyle = SS_SAND; ctx.stroke();
+  // icons: water drop (humid side), small sun (dry side)
+  const k = r / 100;
+  drop(-r * 0.4, -r * 0.08, 0.42 * k, 0, 1, [SS_WATER, C.sky]);
+  circle(r * 0.4, -r * 0.12, 13 * k, C.yellow);
+  for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; line([[r * 0.4 + Math.cos(an) * 20 * k, -r * 0.12 + Math.sin(an) * 20 * k], [r * 0.4 + Math.cos(an) * 29 * k, -r * 0.12 + Math.sin(an) * 29 * k]], SS_SAND, 5 * k); }
+  if (labels) {
+    ctx.font = `900 ${Math.round(r * 0.17)}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.letterSpacing = '2px';
+    ctx.fillText('HUMID', -r * 0.31, r * 0.64); ctx.fillText('DRY', r * 0.34, r * 0.64); ctx.letterSpacing = '0px';
+  }
+  const an = lerp(a0 + 0.22, a1 - 0.22, clamp(level));
+  ctx.lineCap = 'round';
+  line([[-Math.cos(an) * r * 0.12, -Math.sin(an) * r * 0.12], [Math.cos(an) * r * 0.8, Math.sin(an) * r * 0.8]], C.ink, Math.max(4, r * 0.075));
+  circle(0, 0, r * 0.11, C.ink); circle(0, 0, r * 0.05, C.red);
+  ctx.restore();
+}
+
+/** a wall WINDOW onto falling snow (white frame + cross bar, pale winter sky, snow drifting inside, snow on the sill) */
+export function ssWindow(x0, y0, w, h, t = 0, { snow = 1 } = {}) {
+  rr(x0 - 20, y0 - 20, w + 40, h + 40, 12); ctx.fillStyle = SS_TRIM_D; ctx.fill();
+  rr(x0 - 16, y0 - 16, w + 32, h + 32, 10); ctx.fillStyle = SS_TRIM; ctx.fill();
+  ctx.save(); rr(x0, y0, w, h, 6); ctx.clip();
+  ctx.fillStyle = '#CFE6F2'; ctx.fillRect(x0, y0, w, h);
+  ell(x0 + w * 0.5, y0 + h + 30, w * 0.9, 90, C.white);
+  ctx.translate(x0, y0); rnSnow(t, { n: Math.round(snow * 60), y1: h + 40, s: 0.8 });
+  ctx.restore();
+  ctx.fillStyle = SS_TRIM; ctx.fillRect(x0 + w / 2 - 7, y0, 14, h); ctx.fillRect(x0, y0 + h / 2 - 7, w, 14);
+  rr(x0 - 30, y0 + h + 10, w + 60, 26, 8); ctx.fillStyle = SS_TRIM_D; ctx.fill(); rr(x0 - 26, y0 + h + 4, w + 52, 14, 7); ctx.fillStyle = C.white; ctx.fill();
+}
+
+/** HALLWAY: cream wall (+ optional dado band), skirting at floor, carpet below, a wooden door (x0, top, width: leaf with two
+ *  panels, white frame trim) with a brass knob, optional humidity dial and snowy window. floor > 1920 = close-up (no floor).
+ *  knob = [x, y, r], dial = [x, y, r] or null, win = [x0, y0, w, h] or null, knobHi 0..1, panels = draw the two door panels
+ *  (false for a close-up of the latch edge). Returns { knob: [x, y, r] } */
+export function ssHallway(t = 0, { floor = 1110, door = [640, 300, 380], knob = [700, 770, 30], dial = null, dialLevel = 0.86, win = null, dado = true, knobHi = 0, panels = true } = {}) {
+  fillAll(SS_WALL);
+  if (dado && floor < H) { ctx.fillStyle = SS_WALL_D; ctx.fillRect(-300, floor - 300, W + 600, 300); ctx.fillStyle = SS_TRIM; ctx.fillRect(-300, floor - 312, W + 600, 14); }
+  if (floor < H) { ctx.fillStyle = SS_TRIM; ctx.fillRect(-300, floor - 36, W + 600, 36); ctx.fillStyle = SS_TRIM_D; ctx.fillRect(-300, floor - 8, W + 600, 8); }
+  if (win) ssWindow(win[0], win[1], win[2], win[3], t);
+  const [dx, dt, dw] = door, db = Math.min(floor, H + 400), k = dw / 380;
+  rr(dx - 28 * k, dt - 28 * k, dw + 56 * k, db - dt + 28 * k, 8); ctx.fillStyle = SS_TRIM_D; ctx.fill();
+  rr(dx - 22 * k, dt - 22 * k, dw + 44 * k, db - dt + 22 * k, 6); ctx.fillStyle = SS_TRIM; ctx.fill();
+  ctx.fillStyle = SS_DOOR; ctx.fillRect(dx, dt, dw, db - dt);
+  ctx.fillStyle = SS_DOOR_D; ctx.fillRect(dx + dw - 40 * k, dt, 40 * k, db - dt);
+  const ph = (db - dt - 150 * k) / 2;
+  if (panels) for (const py of [dt + 50 * k, dt + 100 * k + ph]) {
+    rr(dx + 70 * k, py, dw - 140 * k, ph - 0, 10 * k); ctx.fillStyle = SS_DOOR_D; ctx.fill();
+    rr(dx + 70 * k, py, dw - 152 * k, ph - 12 * k, 10 * k); ctx.fillStyle = SS_DOOR_L; ctx.fill();
+  }
+  if (floor < H) ncCarpet(floor);
+  if (dial) ssHumidDial(dial[0], dial[1], dial[2], { level: dialLevel });
+  ssKnob(knob[0], knob[1], knob[2], { hi: knobHi });
+  return { knob };
+}
+
+/** cyan SPARK BOLT from a to b (ink edge, white core), zigzag jittering on t (pass a constant t for a frozen bolt) */
+export function ssBolt(a, b, t = 0, w = 12, n = 6, amp = 20, seed = 0) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, pts = [a];
+  for (let i = 1; i < n; i++) { const u = i / n, o = (i % 2 ? 1 : -1) * amp * (0.6 + 0.4 * Math.sin(t * 40 + i * 1.7 + seed)); pts.push([a[0] + dx * u + nx * o, a[1] + dy * u + ny * o]); }
+  pts.push(b);
+  line(pts, C.ink, w + 8); line(pts, C.cyan, w); line(pts, C.white, Math.max(2, w * 0.35));
+}
+
+/** one CHARGE DOT (static charge on a surface): ink-edged cyan dot with a white glint. a = alpha */
+export function ssCharge(x, y, r = 12, a = 1) {
+  if (a <= 0 || r <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); circle(x, y, r + 3.5, C.ink); circle(x, y, r, C.cyan); circle(x - r * 0.3, y - r * 0.3, r * 0.32, C.white); ctx.restore();
+}
+
+/** right-arm pose (man() local coords, origin = chest) that puts the HAND at (hx, hy): 2-bone IK from the shoulder, elbow below */
+export function ssReachPose(hx, hy, { l1 = 172, l2 = 140 } = {}) {
+  const sx = 140, sy = -170, dx = hx - sx, dy = hy - sy, d = clamp(Math.hypot(dx, dy), 30, (l1 + l2) * 0.985), a = Math.atan2(dy, dx);
+  const b = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+  const e = [sx + Math.cos(a + b) * l1, sy + Math.sin(a + b) * l1];
+  return { e, h: [sx + Math.cos(a) * d, sy + Math.sin(a) * d] };
+}
+/** canvas point of the hero's right fingertip for man(o) with o.arm + o.finger (finger angle rad; finger ~86 px long) */
+export function ssTip(o) {
+  const s = o.s || 1, h = o.arm.h, f = o.finger ?? 0;
+  return [o.x + (h[0] + Math.sin(f) * 84) * s, o.y + (h[1] - Math.cos(f) * 84) * s];
+}
+/** canvas point of the hero's right hand centre */
+export const ssHand = (o) => [o.x + o.arm.h[0] * (o.s || 1), o.y + o.arm.h[1] * (o.s || 1)];
+
+/** KNUCKLE-FIRST FIST over the hero's right hand (call after man(o)): a closed fist with four knuckle bumps leading along the
+ *  arm direction. Returns the canvas point of the knuckles' front */
+export function ssManFist(o) {
+  const s = o.s || 1, e = o.arm.e, h = o.arm.h, ang = Math.atan2(h[1] - e[1], h[0] - e[0]);
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.translate(h[0], h[1]); ctx.rotate(ang);
+  rr(-30, -36, 80, 72, 26); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-30, -38, 76, 68, 24); ctx.fillStyle = C.skin; ctx.fill();
+  for (const k of [-24, -8, 8, 24]) { circle(46, k, 12, C.skinShade); circle(44, k - 1, 10.5, C.skin); }
+  for (const k of [-16, 0, 16]) line([[22, k], [40, k]], C.skinShade, 4);
+  ell(4, -34, 24, 12, C.skinShade, 0.15); ell(4, -36, 22, 10, C.skin, 0.15);
+  ctx.restore();
+  return [o.x + (h[0] + Math.cos(ang) * 58) * s, o.y + (h[1] + Math.sin(ang) * 58) * s];
+}
+
+/** CHARGE DOTS piled on the hero (call after man(o)): n dots (0..24) on torso, arms (from o.arm / o.armL) and legs, in local
+ *  coords so they move with him; sock = also two small dots at each sock; a = alpha, t = film time (tiny jitter), flash 0..1
+ *  makes them swell */
+export function ssBodyCharge(o, n = 12, { a = 1, t = 0, flash = 0, sock = false, arm = true } = {}) {
+  if (a <= 0) return;
+  const s = o.s || 1, P = [];
+  for (let i = 0; i < 14; i++) P.push([(rnd(i + 401) - 0.5) * 210, -170 + rnd(i + 431) * 340]);
+  const limb = (side, pose) => { const sh = [140 * side, -170], e = [pose.e[0] * side, pose.e[1]], h = [pose.h[0] * side, pose.h[1]]; return [[lerp(sh[0], e[0], 0.45), lerp(sh[1], e[1], 0.45)], [lerp(sh[0], e[0], 0.85), lerp(sh[1], e[1], 0.85)], [lerp(e[0], h[0], 0.5), lerp(e[1], h[1], 0.5)]]; };
+  const R = arm ? limb(1, o.arm || ARM.down) : [], Lm = arm ? limb(-1, o.armL || ARM.down) : [];
+  const order = [R[0], P[0], R[2], P[1], Lm[1], P[2], Lm[0], P[3], R[1], P[4], [-67, 300], [67, 420], P[5], Lm[2], P[6], [-67, 470], [67, 260], P[7], P[8], P[9], P[10], P[11], P[12], P[13]].filter(Boolean);
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s);
+  const m = Math.min(order.length, Math.round(n));
+  for (let i = 0; i < m; i++) { const [px, py] = order[i]; ssCharge(px + Math.sin(t * 9 + i) * 2, py + Math.cos(t * 7 + i) * 2, 13 * (1 + 0.35 * clamp(flash)), a); }
+  if (sock) for (const sd of [-1, 1]) for (const dx of [-22, 18]) ssCharge(sd * 70 + dx, 596 + (dx > 0 ? -12 : 0), 11, a);
+  ctx.restore();
+}
+
+/** the big FRAME-1 QUESTION pill: ink pill, white text with one yellow word. words = [['WHO', 0], ['ZAPPED', 1], ['YOU?', 0]]
+ *  (1 = yellow). sc = scale (pop/bounce). Origin = centre */
+export function ssQPill(words, x, y, size, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px';
+  const sp = size * 0.3, ws = words.map(([w]) => ctx.measureText(w).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  const w = tw + size * 1.2, h = size * 1.62;
+  rr(-w / 2 - 8, -h / 2 - 8, w + 16, h + 16, h / 2 + 8); ctx.fillStyle = C.white; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; let px = -tw / 2;
+  words.forEach(([wd, hi], i) => { ctx.fillStyle = hi ? C.yellow : C.white; ctx.fillText(wd, px, size * 0.05); px += ws[i] + sp; });
+  ctx.letterSpacing = '0px'; ctx.restore();
+}
+
+/** full width of abPill(letter, text, …, size) incl. its ink rim (px at sc 1) */
+export function ssAbWidth(text, size) {
+  ctx.save(); ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px'; const tw = ctx.measureText(text).width; ctx.letterSpacing = '0px'; ctx.restore();
+  return size * 1.7 + tw + size * 0.9 + 14;
+}
+
+/** grey "wrong" X badge (ink ring, grey disc, white X): sits beside a pill like checkMark. ~120 px at s = 1 */
+export function ssXBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 60, C.ink); circle(0, 0, 50, SS_GREY);
+  line([[-20, -20], [20, 20]], C.white, 14); line([[20, -20], [-20, 20]], C.white, 14);
+  ctx.restore();
+}
+
+/** A/B CHOICE: abPill (left edge at x, centre y) + optional pointer tail (ink wedge from the pill's underside to tip [tx, ty])
+ *  + check (right answer) or grey X badge (wrong one) to the right. o = { sc, check, wrong, dim, hi, tail }. Returns its width */
+export function ssChoice(letter, text, x, y, size, { sc = 1, check = 0, wrong = 0, dim = 0, hi = 0, tail = null } = {}) {
+  if (sc <= 0) return 0;
+  const w = ssAbWidth(text, size), cx = x + w * sc / 2;
+  if (tail) {
+    ctx.save(); ctx.globalAlpha = clamp(sc) * (1 - 0.55 * clamp(dim));
+    const bx = lerp(cx, tail[0], 0.0), by = y + size * 0.6 * sc, hw = size * 0.32 * sc;
+    const dx = tail[0] - bx, dy = tail[1] - by, L = Math.hypot(dx, dy) || 1, k = clamp(sc);
+    ctx.beginPath(); ctx.moveTo(bx - hw, by); ctx.lineTo(bx + dx * k, by + dy * k); ctx.lineTo(bx + hw, by); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+    ctx.restore();
+  }
+  abPill(letter, text, cx, y, size, { sc, check, dim, hi });
+  if (wrong > 0) ssXBadge(cx + (w / 2 - 7 + size * 0.55) * sc * (1 + 0.08 * clamp(hi)), y, size / 70 * sc, clamp(wrong));
+  return w * sc;
+}
+
+/** CHAPPED LIPS on the hero's face (call after man({ ..., mouth: 'none' })): pink upper + lower lip, mouth seam, little white
+ *  darker crack ticks (dry 0..1, also pales them), lick 0..1 = tongue tip peeking out sliding along the lower lip (on t), flash 0..1
+ *  = the lips blanch (drying out fast). Returns the canvas mouth point */
+function ssLipShape(col, crack) {
+  const up = () => { ctx.beginPath(); ctx.moveTo(-34, 0); ctx.bezierCurveTo(-20, -8, -14, -15, -7, -13); ctx.quadraticCurveTo(0, -8, 7, -13); ctx.bezierCurveTo(14, -15, 20, -8, 34, 0); ctx.quadraticCurveTo(0, 4, -34, 0); ctx.closePath(); };
+  const lo = () => { ctx.beginPath(); ctx.moveTo(-34, 0); ctx.quadraticCurveTo(0, 4, 34, 0); ctx.bezierCurveTo(20, 20, -20, 20, -34, 0); ctx.closePath(); };
+  for (const f of [lo, up]) { f(); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = SS_LIP_D; ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-34, 0); ctx.quadraticCurveTo(0, 4, 34, 0); ctx.lineWidth = 3; ctx.strokeStyle = C.mouth; ctx.stroke();
+  if (crack > 0) { ctx.save(); ctx.globalAlpha = clamp(crack); for (const [cx, cy] of [[-10, 10], [9, 9], [-15, -6]]) line([[cx, cy - 3], [cx + 2, cy], [cx, cy + 3]], SS_LIP_D, 2); ctx.restore(); }
+}
+
+export function ssManLips(o, { dry = 1, lick = 0, flash = 0, t = 0 } = {}) {
+  const s = o.s || 1;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.translate(0, -274);
+  const col = mixHex(SS_LIP, SS_LIP_DRY, clamp(0.35 * dry + 0.6 * clamp(flash)));
+  ssLipShape(col, dry);
+  if (lick > 0) { const lx = Math.sin(t * 8) * 12, k = clamp(lick * 2); ctx.save(); ctx.globalAlpha = clamp(lick * 3); ctx.beginPath(); ctx.moveTo(lx - 11, 2); ctx.bezierCurveTo(lx - 12, 2 + 26 * k, lx + 12, 2 + 26 * k, lx + 11, 2); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.pinkDark; ctx.stroke(); line([[lx, 5], [lx, 2 + 13 * k]], C.pinkDark, 2.4); ctx.restore(); }
+  ctx.restore();
+  return [o.x, o.y - 274 * s];
+}
+
+/** tiny EVAPORATION wisps rising from a point (pale blue squiggles drifting up and fading on t). a = alpha, s = size */
+export function ssEvap(x, y, s = 1, t = 0, a = 1, speed = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < 3; i++) {
+    const u = (t * 0.9 * speed + i / 3) % 1, px = x + (i - 1) * 26 * s, py = y - u * 90 * s;
+    ctx.globalAlpha = clamp(a) * Math.min(1, u * 4, (1 - u) * 3);
+    ctx.beginPath(); for (let k = 0; k <= 8; k++) { const yy = py - k * 4 * s, xx = px + Math.sin(k * 0.9 + t * 6 + i) * 6 * s; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+    ctx.strokeStyle = SS_WATER; ctx.lineWidth = 5 * s; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** NEXT-TOPIC BADGE (chapped lips): white disc, ink ring, big pink lips with white crack ticks. ~190 px at s = 1. sc = pop */
+export function ssLipsBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.white);
+  ctx.scale(1.9, 1.9);
+  ssLipShape(SS_LIP, 1);
+  ctx.restore();
+}
+
+/** BATHROOM MIRROR backdrop: pale tiled wall, a big steel-framed mirror x0..x1, y0..y1 (pale glass), a white sink counter
+ *  under it (top at y1 + 10, bottom ≤ y1 + 100). inner() draws the reflection clipped to the glass */
+export function ssBathroom(x0 = 150, y0 = 280, x1 = 930, y1 = 1050, inner = null) {
+  fillAll(SS_TILE);
+  ctx.strokeStyle = C.white; ctx.lineWidth = 6;
+  for (let y = -300; y < H + 300; y += 120) { ctx.beginPath(); ctx.moveTo(-300, y); ctx.lineTo(W + 300, y); ctx.stroke(); }
+  for (let x = -300; x < W + 300; x += 120) { ctx.beginPath(); ctx.moveTo(x, -300); ctx.lineTo(x, H + 300); ctx.stroke(); }
+  rr(x0 - 22, y0 - 22, x1 - x0 + 44, y1 - y0 + 44, 18); ctx.fillStyle = NC_STEEL_D; ctx.fill();
+  rr(x0 - 16, y0 - 16, x1 - x0 + 32, y1 - y0 + 32, 14); ctx.fillStyle = NC_STEEL; ctx.fill();
+  ctx.save(); rr(x0, y0, x1 - x0, y1 - y0, 8); ctx.clip();
+  ctx.fillStyle = SS_GLASS; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  ctx.globalAlpha = 0.5; ctx.strokeStyle = C.white; ctx.lineWidth = 4;
+  for (let y = y0 + 60; y < y1; y += 120) { ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  if (inner) inner();
+  ctx.save(); ctx.globalAlpha = 0.45; ctx.fillStyle = C.white;
+  ctx.beginPath(); ctx.moveTo(x1 - 90, y0); ctx.lineTo(x1 - 40, y0); ctx.lineTo(x1, y0 + 40); ctx.lineTo(x1, y0 + 110); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.restore();
+  // sink counter
+  rr(60, y1 + 20, W - 120, 70, 16); ctx.fillStyle = SS_TRIM_D; ctx.fill(); rr(60, y1 + 14, W - 120, 60, 16); ctx.fillStyle = C.white; ctx.fill();
+  rr(W / 2 - 22, y1 - 6, 44, 34, 8); ctx.fillStyle = NC_STEEL_D; ctx.fill(); rr(W / 2 - 16, y1 - 4, 32, 28, 6); ctx.fillStyle = NC_STEEL; ctx.fill();
+}
+
+/** HOUSE IN THE SNOW (front): warm brick-red walls, dark roof with a thick snow cap, chimney with snow, glowing yellow windows,
+ *  a door. Origin = bottom centre on the ground; ~620 px wide at s = 1. glow 0..1 window light */
+export function ssHouse(x, ground, s = 1, { glow = 1 } = {}) {
+  ctx.save(); ctx.translate(x, ground); ctx.scale(s, s); ctx.lineJoin = 'round';
+  rr(150, -560, 70, 200, 6); ctx.fillStyle = SS_HOUSE_D; ctx.fill(); rr(140, -580, 90, 34, 16); ctx.fillStyle = C.white; ctx.fill();
+  ctx.fillStyle = SS_HOUSE; ctx.fillRect(-260, -360, 520, 360); ctx.fillStyle = SS_HOUSE_D; ctx.fillRect(170, -360, 90, 360);
+  ctx.beginPath(); ctx.moveTo(-320, -340); ctx.lineTo(0, -600); ctx.lineTo(320, -340); ctx.closePath(); ctx.fillStyle = SS_ROOF; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-336, -330); ctx.lineTo(0, -622); ctx.lineTo(336, -330); ctx.quadraticCurveTo(300, -300, 270, -330); ctx.quadraticCurveTo(230, -310, 200, -380);
+  ctx.lineTo(0, -540); ctx.lineTo(-200, -380); ctx.quadraticCurveTo(-240, -300, -280, -330); ctx.quadraticCurveTo(-310, -300, -336, -330); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill();
+  const wc = mixHex('#5A6A86', SS_WIN_ON, clamp(glow));
+  for (const wx of [-170, 80]) { rr(wx - 6, -276, 112, 112, 10); ctx.fillStyle = SS_TRIM; ctx.fill(); rr(wx, -270, 100, 100, 6); ctx.fillStyle = wc; ctx.fill(); ctx.fillStyle = SS_TRIM; ctx.fillRect(wx + 45, -270, 10, 100); ctx.fillRect(wx, -225, 100, 10); rr(wx - 14, -168, 128, 18, 8); ctx.fillStyle = C.white; ctx.fill(); }
+  rr(-50, -200, 100, 200, [14, 14, 0, 0]); ctx.fillStyle = SS_ROOF; ctx.fill(); circle(28, -96, 8, SS_BRASS);
+  ctx.restore();
+}
+
+/** WATER-FILM SURFACE scene (full frame): air on top (humid 1 = pale blue air with floating water drops; 0 = pale sand, dry),
+ *  a giant fingertip lying across the lower half (tip right), cyan charge dots sitting on its top skin. film 0..1 = thin
+ *  water film along the skin; leak 0..1 = the dots slide right along the film and fade away (charge leaking off); stuck 0..1 =
+ *  extra dots pile up and jitter (dry: nowhere to go); gap = [x0, x1] kept clear of dots (for a tag leader). t = film time.
+ *  Returns { top: y of the skin top, tip: [x, y] } */
+export function ssFilmSkin(t = 0, { humid = 1, film = 0, leak = 0, stuck = 0, gap = null, cx = 860, cy = 900, s = 1.5 } = {}) {
+  fillAll(mixHex('#F3E4C6', '#CFE8F2', clamp(humid)));
+  const top = cy - 105 * s;
+  if (humid > 0) for (let i = 0; i < 14; i++) {
+    const px = 90 + rnd(i + 71) * 900, py = 420 + rnd(i + 91) * (top - 520) + Math.sin(t * 1.4 + i) * 12;
+    if (py < 400 || (gap && px > gap[0] - 90 && px < gap[1] + 90)) continue;
+    drop(px, py, 0.32 + rnd(i + 3) * 0.12, 0, clamp(humid), [SS_WATER, C.white]);
+  }
+  ctx.save(); ctx.translate(cx, 0); ctx.scale(-1, 1); ctx.translate(-cx, 0); pcFinger(cx, cy, s, 0, { t, len: 1400 }); ctx.restore();   // mirrored: tip right, nail up
+  if (film > 0) {
+    ctx.save(); ctx.globalAlpha = 0.75 * clamp(film);
+    ctx.beginPath(); ctx.moveTo(-300, top - 4); ctx.lineTo(cx, top - 4); ctx.arc(cx, cy, 105 * s + 4, -Math.PI / 2, -0.2);
+    ctx.strokeStyle = SS_WATER; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.globalAlpha = clamp(film); ctx.beginPath(); ctx.moveTo(-300, top - 10); ctx.lineTo(cx, top - 10); ctx.strokeStyle = C.white; ctx.lineWidth = 4; ctx.stroke();
+    for (let i = 0; i < 6; i++) { const u = (t * 0.25 + i / 6) % 1, sx = lerp(60, cx, u); sparkle4(sx, top - 12, 10, clamp(film) * Math.sin(Math.PI * u)); }
+    ctx.restore();
+  }
+  const N = 9, base = [];
+  for (let i = 0; i < N; i++) base.push(110 + i * 85);
+  base.forEach((bx, i) => {
+    if (gap && bx > gap[0] && bx < gap[1]) return;
+    const l = clamp(leak * 1.6 - i * 0.07), x = bx + l * (cx + 120 - bx), a = 1 - clamp((x - (cx - 60)) / 140);
+    ssCharge(x + Math.sin(t * 9 + i) * 2 * stuck, top - 30 + Math.cos(t * 8 + i) * 2 * stuck, 14, a);
+  });
+  const extra = Math.round(clamp(stuck) * 8);
+  for (let j = 0; j < extra; j++) {
+    const bx = 150 + j * 85 + 40; if (gap && bx > gap[0] && bx < gap[1]) continue;
+    ssCharge(bx + Math.sin(t * 11 + j) * 3, top - 62 + Math.cos(t * 9 + j) * 3, 13, clamp(stuck * 8 - j));
+  }
+  return { top, tip: [cx + 105 * s, cy] };
+}
+// ═════════════════════════ END STATIC SHOCK SET ═════════════════════════

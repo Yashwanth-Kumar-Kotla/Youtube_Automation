@@ -1,0 +1,59 @@
+{
+ "title": "What Happens When You Get a Static Shock?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "University of Kentucky Dept. of Physics & Astronomy SciWorks, 'In the winter you sometimes get a shock from static electricity. Why does this only happen in the winter?' (opened in full 2026-12-26): static voltages 'can be surprisingly high -- thousands of volts!' while 'the amount of charge and energy that are involved is small' (line 3, pays off the previous tease 'Thousands of volts, one fingertip.'); in humid air surfaces carry a thin, invisible water film that conducts static charge away, and when indoor humidity is low that film doesn't form and 'we start getting static shocks'; cold outside air holds little water and heating it indoors adds none (lines 6-7): https://www.pa.uky.edu/sciworks/courses/heat/static.htm",
+  "McGill Office for Science and Society, 'How can I stop getting static shocks?' (Ada McVean B.Sc., 2020-02-20; opened in full 2026-12-26): 'in the winter, when the air is drier, the charges simply sit on your skin, waiting for you to approach another conductor' (line 8 answer 'The charge sits on you'); metal conducts, so near a knob the electrons 'jump' to neutralize the charge (line 8 'Metal lets it jump'; direction of the electrons NOT voiced, it depends on the sign of your charge): https://www.mcgill.ca/oss/article/environment-general-science/how-can-i-stop-getting-static-shocks",
+  "University of Alaska Fairbanks Geophysical Institute, Alaska Science Forum, 'The Wintertime Static Jump-Start' (Larry Gedney, 1985-05-28; opened in full 2026-12-26): 'When we shuffle across the floor on cool, dry days, our shoes pick up electrons from the rug'; 'our bodies accumulate a negative charge'; 'a spark made up of these excess electrons will jump from our fingers to the object'; 'Dry air is such a poor conductor that a charge will build to very high levels' (lines 7-8: the body, not the metal, carries the charge; option B 'the doorknob' is only the conductor): https://www.gi.alaska.edu/alaska-science-forum/wintertime-static-jump-start",
+  "Northeastern Global News, 'How to get rid of static' (Alena Kuzub, 2025-01-24, quoting Ivana Dimitrova, assistant professor of physics; opened in full 2026-12-26): 'Knuckles have fewer nerve endings than fingertips, therefore, a static discharge won't feel as painful' (line 9); 'In winter or dry climates, however, the air contains less moisture ... There aren't as many water molecules to redistribute the charges, so they build up' (lines 6-7); 'Static electricity is generally harmless' (description only): https://news.northeastern.edu/2025/01/24/get-rid-of-static-tips/",
+  "The Ohio State University Wexner Medical Center, 'Why do paper cuts hurt so much?' (Jayesh Vallabh, MD, 2025-05-09; opened 2026-12-26): 'Our face, hands and fingertips are richly innervated, meaning they're filled with tiny nerves and nerve endings' (line 4 'fingertips are filled with nerve endings', the nerve side of the sting). Texas A&M notes nerve density is not firmly proven as THE reason paper cuts hurt, so line 4 states only that fingertips are filled with nerve endings: https://health.osu.edu/health/general-health/why-do-papercuts-hurt",
+  "Tease (next video, BACKLOG #9 chapped lips): Cleveland Clinic Health Essentials, 'How To Get Rid of Chapped Lips' (2025-09-30, quoting dermatologist Melissa Piliang, MD; opened 2026-12-26): licking 'has the opposite effect'; 'Once you put saliva on your lips, it actually makes them dry out faster and makes them drier overall' (line 10 'Licking them dries them faster'); 'Dry air causes moisture in your lips ... to evaporate more quickly': https://health.clevelandclinic.org/how-to-get-rid-of-chapped-lips/"
+ ],
+ "lines": [
+  {
+   "text": "What happens when static zaps your finger?",
+   "caps": "WHAT *HAPPENS | WHEN *STATIC | *ZAPS | YOUR *FINGER?"
+  },
+  {
+   "text": "Who's carrying the charge: you, or the doorknob?",
+   "caps": "WHO'S *CARRYING | THE *CHARGE: | *YOU, OR | THE *DOORKNOB?"
+  },
+  {
+   "text": "The zap packs thousands of volts, but barely any energy.",
+   "caps": "THE *ZAP | PACKS *THOUSANDS | OF *VOLTS, | BUT *BARELY | ANY *ENERGY."
+  },
+  {
+   "text": "It still stings: fingertips are filled with nerve endings.",
+   "caps": "IT STILL *STINGS: | *FINGERTIPS | ARE *FILLED | WITH NERVE *ENDINGS."
+  },
+  {
+   "text": "Ever flinched before touching a doorknob in winter?",
+   "caps": "EVER *FLINCHED | BEFORE *TOUCHING | A *DOORKNOB | IN *WINTER?"
+  },
+  {
+   "text": "But here's the weird part: the real culprit is dry air.",
+   "caps": "*BUT HERE'S | THE *WEIRD | *PART: | THE REAL *CULPRIT | IS DRY *AIR."
+  },
+  {
+   "text": "Humid air leaves a water film that leaks charge away. Dry air can't.",
+   "caps": "*HUMID AIR | *LEAVES A | WATER *FILM | THAT *LEAKS | CHARGE *AWAY. | DRY AIR *CAN'T."
+  },
+  {
+   "text": "The charge sits on you. Metal lets it jump.",
+   "caps": "THE *CHARGE | *SITS ON | *YOU. | *METAL LETS | IT *JUMP."
+  },
+  {
+   "text": "Knuckle first: fewer nerve endings, smaller sting.",
+   "caps": "*KNUCKLE FIRST: | FEWER *NERVE ENDINGS, | SMALLER *STING."
+  },
+  {
+   "text": "Next Body File: chapped lips. Licking them dries them faster.",
+   "caps": "NEXT BODY *FILE: | *CHAPPED | *LIPS. | *LICKING THEM | *DRIES | THEM *FASTER."
+  }
+ ]
+}
