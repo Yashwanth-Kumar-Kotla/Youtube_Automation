@@ -1,0 +1,52 @@
+{
+ "title": "What Happens When You Get a Blister?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "NHS, 'Blisters' (page last reviewed 2023-11-22; opened in full 2026-12-27): 'Blisters are small pockets of clear fluid under a layer of skin' (lines 5-6); 'Blisters develop to protect damaged skin and help it heal' (line 7 answer 'bandage', 'healing skin'); 'They're mostly caused by friction, burns and skin reactions' (line 3); 'Blisters often heal on their own within a week' (description); 'do not burst a blister yourself' (description only, quoted as NHS says it; not voiced); NHS 111 if 'the skin looks infected' (line 8): https://www.nhs.uk/conditions/blisters/",
+  "Cleveland Clinic, 'Blisters' (medically reviewed, last updated 2021-04-30; opened in full 2026-12-27): 'A blister is a painful skin condition where fluid fills a space between layers of skin' and 'A blister forms under the epidermis as a fluid-filled sac' (line 5 'a gap opens inside your skin, under the top layer'); 'They form when something, like too-tight shoes, repeatedly rubs against your skin' (line 3); 'friction blisters form when clear fluid builds up in the upper layers of skin' (line 6); 'The skin on the blister protects deeper layers of skin from infection' (line 7 'Its roof shields the healing skin from germs'); 'You should also see a provider if the blister appears infected' (line 8 'Looks infected? Get it checked.'): https://my.clevelandclinic.org/health/diseases/16787-blisters",
+  "Tease (next video, BACKLOG #13 don't poop for days): NHS, 'Constipation' (page last reviewed 2023-10-26; opened 2026-12-27): 'It's likely to be constipation if: you have not had a poo at least 3 times during the last week or you're pooing less often than usual' (line 9 'Under three a week is a sign'): https://www.nhs.uk/conditions/constipation/"
+ ],
+ "lines": [
+  {
+   "text": "What really happens when you get a blister?",
+   "caps": "WHAT *REALLY | *HAPPENS WHEN | YOU *GET A | *BLISTER?"
+  },
+  {
+   "text": "That squishy bubble on your heel: is it damage, or a bandage?",
+   "caps": "THAT *SQUISHY | *BUBBLE ON | YOUR *HEEL: | IS IT *DAMAGE, | OR A *BANDAGE?"
+  },
+  {
+   "text": "Tight new shoes rub the same spot of skin, again and again and again.",
+   "caps": "TIGHT NEW *SHOES | *RUB THE | SAME *SPOT | OF *SKIN, | AGAIN AND *AGAIN | AND *AGAIN."
+  },
+  {
+   "text": "Ever limped home after a long day, wincing at every single step?",
+   "caps": "*EVER LIMPED | *HOME AFTER | A LONG *DAY, | *WINCING AT | EVERY SINGLE *STEP?"
+  },
+  {
+   "text": "But here's the weird part: a gap opens inside your skin, under the top layer,",
+   "caps": "*BUT HERE'S | THE WEIRD *PART: | A *GAP OPENS | INSIDE YOUR *SKIN, | *UNDER THE | TOP *LAYER,"
+  },
+  {
+   "text": "and clear fluid fills it, like a tiny water balloon.",
+   "caps": "AND CLEAR *FLUID | *FILLS IT, | LIKE A *TINY | WATER *BALLOON."
+  },
+  {
+   "text": "Answer: bandage. Its roof shields the healing skin from germs.",
+   "caps": "*ANSWER: | *BANDAGE. | ITS *ROOF | *SHIELDS THE | HEALING *SKIN | FROM *GERMS."
+  },
+  {
+   "text": "Looks infected? Then get it checked.",
+   "caps": "LOOKS *INFECTED? | *THEN GET | IT *CHECKED."
+  },
+  {
+   "text": "Next Body File: can't poop? Under three a week is a sign.",
+   "caps": "NEXT BODY *FILE: | CAN'T *POOP? | UNDER *THREE | A *WEEK | IS A *SIGN."
+  }
+ ]
+}

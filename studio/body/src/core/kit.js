@@ -19690,3 +19690,249 @@ export function dkHeelLens(x, y, r, { blister = 1, rub = 0.6, ring = 0, t = 0, s
   return dome;
 }
 // ═════════════════════════ END DARK EARLY SET ═════════════════════════
+
+// ═════════════════════════ BLISTER SET (2026-12-27-body-2 "what happens when you get a blister?", prefix bls) ═════════════════════════
+const BLS_SHOE = '#8B4A2B', BLS_SHOE_D = '#6B3520', BLS_SHOE_L = '#B5693F', BLS_SOLE = '#3A2A22', BLS_FLUID = '#C9EEF4', BLS_FLUID_D = '#8FD3E0',
+  BLS_DOME = '#F8E2D4', BLS_DERM = '#EFA593', BLS_DERM_D = '#D9826F', BLS_AIR = '#F7F2EA', BLS_GREY = '#9AA0A8', BLS_DUSK = '#F2A65A',
+  BLS_DUSK_HI = '#F7C98A', BLS_HOUSE = '#7A5C7E', BLS_HOUSE_D = '#5E4563', BLS_WALK = '#CFC6B6', BLS_WALK_D = '#B5AB99', BLS_ROAD = '#5B5560';
+
+/** 4-point sparkle glint (white star, ink-free): the shine on glossy things. r = arm length */
+export function blsSparkle(x, y, r, a = 1, col = C.white) {
+  if (a <= 0 || r <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.beginPath();
+  for (let i = 0; i < 4; i++) { const an = i * Math.PI / 2; ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r); ctx.lineTo(Math.cos(an + Math.PI / 4) * r * 0.24, Math.sin(an + Math.PI / 4) * r * 0.24); }
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore();
+}
+
+/** small yellow sting bolt (ink outline): the "ouch" flash. ang = direction it points away from the sore spot */
+export function blsSting(x, y, s = 1, ang = 0, a = 1) {
+  if (a <= 0 || s <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(34, -16); ctx.lineTo(28, -4); ctx.lineTo(62, -8); ctx.lineTo(30, 10); ctx.lineTo(36, 0); ctx.lineTo(0, 8); ctx.closePath();
+  ctx.lineJoin = 'round'; ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.yellow; ctx.fill();
+  ctx.restore();
+}
+
+/** HEEL MACRO: side view of the hero's bare lower leg + heel (heel LEFT, toes RIGHT) in a stiff, shiny, brand-new brown
+ *  leather shoe, mid-step (tilt rad, toe down). Origin = the sore spot on the back of the heel, just above the shoe collar.
+ *  ~1000 px tall (navy pants cuff at the top) x 800 px wide at s = 1. o: rub 0..1 (pink rubbed patch + the shoe sliding up and
+ *  down on the heel, phase from t), blister 0..1 (clear fluid dome bulging out of the heel back), sting 0..1 (yellow sting bolts
+ *  flash on the rub peaks), arrows 0..1 (ink up/down rub arrow beside the heel), glint 0..1 (4-point sparkle on the dome roof),
+ *  shine 0..1 (sparkles on the new shoe), ring 0..1 (yellow ring on the spot), wob 0..1 (dome jiggle), rate (rub speed).
+ *  Returns { dome: [x, y] screen, r: dome radius px, rubY: shoe offset } */
+export function blsHeel(x, y, s = 1, { rub = 0, blister = 0, sting = 0, arrows = 0, glint = 0, shine = 0, ring = 0, wob = 0, tilt = -0.08, t = 0, rate = 1, cuff = true } = {}) {
+  const ph = t * 7.2 * rate, slide = clamp(rub) * 22 * (0.5 + 0.5 * Math.sin(ph));
+  const b = clamp(blister), j = 1 + 0.06 * wob * Math.sin(t * 16), DR = [80 * b * j, 90 * b / j], DC = [-26, -6];
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // leg + heel (skin)
+  ctx.beginPath(); ctx.moveTo(40, -760); ctx.lineTo(34, -320); ctx.bezierCurveTo(30, -170, -6, -120, -22, -40); ctx.quadraticCurveTo(-34, 20, -26, 90);
+  ctx.lineTo(380, 110); ctx.lineTo(400, 0); ctx.bezierCurveTo(352, -90, 330, -200, 332, -330); ctx.lineTo(330, -760); ctx.closePath();
+  ctx.fillStyle = C.skin; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.beginPath(); ctx.moveTo(40, -760); ctx.lineTo(34, -320); ctx.bezierCurveTo(30, -170, -6, -120, -22, -40); ctx.lineTo(30, -40);
+  ctx.bezierCurveTo(46, -140, 80, -200, 84, -330); ctx.lineTo(90, -760); ctx.closePath(); ctx.fillStyle = C.skinShade; ctx.fill(); ctx.restore();
+  if (rub > 0) { ctx.save(); ctx.beginPath(); ctx.moveTo(34, -320); ctx.bezierCurveTo(30, -170, -6, -120, -22, -40); ctx.quadraticCurveTo(-34, 20, -26, 90); ctx.lineTo(300, 110); ctx.lineTo(300, -320); ctx.closePath(); ctx.clip();
+    ctx.globalAlpha = 0.75 * clamp(rub); ell(-14, 10, 46, 86, C.pink); ctx.restore(); }
+  if (cuff) { rr(16, -1700, 340, 980, 24); ctx.fillStyle = C.pants; ctx.fill(); rr(16, -760, 340, 44, 16); ctx.fillStyle = C.pantsShade; ctx.fill(); rr(250, -1700, 106, 940, [0, 24, 0, 0]); ctx.fillStyle = C.pantsShade; ctx.fill(); }
+  // the shoe (slides down by `slide` as the heel lifts out of it)
+  ctx.save(); ctx.translate(0, slide);
+  const shoe = () => { ctx.beginPath(); ctx.moveTo(-40, 44); ctx.bezierCurveTo(-58, 110, -56, 190, -44, 236); ctx.lineTo(700, 236); ctx.bezierCurveTo(780, 232, 800, 170, 770, 140);
+    ctx.bezierCurveTo(740, 100, 640, 74, 560, 50); ctx.bezierCurveTo(500, 30, 450, -4, 420, -24); ctx.bezierCurveTo(330, 40, 130, 70, -40, 44); ctx.closePath(); };
+  shoe(); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = BLS_SHOE; ctx.fill();
+  ctx.save(); shoe(); ctx.clip();
+  ctx.fillStyle = BLS_SHOE_D; ctx.fillRect(-80, 150, 900, 60);
+  ctx.fillStyle = BLS_SOLE; ctx.fillRect(-80, 206, 900, 60);
+  rr(-80, 196, 220, 70, 8); ctx.fillStyle = '#2A1E18'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-40, 44); ctx.bezierCurveTo(130, 70, 330, 40, 420, -24); ctx.lineTo(430, 4); ctx.bezierCurveTo(330, 74, 130, 100, -44, 78); ctx.closePath(); ctx.fillStyle = BLS_SHOE_D; ctx.fill();   // stiff collar band
+  ctx.restore();
+  line([[-40, 44], [60, 58], [200, 60], [330, 34], [420, -24]], C.ink, 12);
+  for (const [lx, ly] of [[452, 18], [492, 36], [532, 52]]) { line([[lx - 22, ly - 16], [lx + 22, ly + 10]], '#F1E6D2', 9); line([[lx - 22, ly + 10], [lx + 22, ly - 16]], '#F1E6D2', 9); }
+  ell(660, 120, 70, 16, BLS_SHOE_L, -0.25); ell(40, 150, 14, 46, BLS_SHOE_L, 0.1);
+  if (shine > 0) { blsSparkle(700, 96, 30 * clamp(shine), 0.95); blsSparkle(70, 120, 22 * clamp(shine), 0.9); blsSparkle(300, 110, 18 * clamp(shine), 0.8); }
+  ctx.restore();
+  // the blister dome on the heel back, just above the collar (clear fluid: pink shows through, white glint)
+  if (b > 0) {
+    ctx.save(); ctx.translate(DC[0], DC[1]);
+    const RX = DR[0] + 8;
+    ctx.beginPath(); ctx.ellipse(8, 0, RX, DR[1], 0, 0, TAU); ctx.globalAlpha = 0.9; ctx.fillStyle = BLS_DOME; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.ellipse(10, 10, RX * 0.72, DR[1] * 0.72, 0, 0, TAU); ctx.globalAlpha = 0.55; ctx.fillStyle = '#FBF1EA'; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.ellipse(8, 0, RX, DR[1], 0, Math.PI * 0.38, Math.PI * 1.62); ctx.lineWidth = 7; ctx.strokeStyle = C.skinShade; ctx.stroke();
+    ell(-DR[0] * 0.5, -DR[1] * 0.42, 9 * b, 15 * b, C.white, 0.4);
+    if (glint > 0) blsSparkle(-DR[0] * 0.72, -DR[1] * 0.72, 22 * b, clamp(glint) * (0.65 + 0.35 * Math.sin(t * 5)));
+    ctx.restore();
+  }
+  if (arrows > 0) {   // up/down rub arrow left of the heel
+    ctx.save(); ctx.globalAlpha = clamp(arrows); const ax = -190 - DR[0] * 0.6, ay = 30;
+    line([[ax, ay - 70], [ax, ay + 70]], C.ink, 26); for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(ax - 34, ay + sd * 52); ctx.lineTo(ax, ay + sd * 100); ctx.lineTo(ax + 34, ay + sd * 52); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill(); }
+    line([[ax, ay - 60], [ax, ay + 60]], C.white, 10);
+    ctx.restore();
+  }
+  ctx.restore();
+  const cs = Math.cos(tilt), sn = Math.sin(tilt), dx = (DC[0] + 8) * s, dy = DC[1] * s;
+  const dome = [x + dx * cs - dy * sn, y + dx * sn + dy * cs];
+  if (sting > 0) {
+    const pk = Math.max(0, Math.sin(ph)) ** 2 * clamp(sting);
+    for (const an of [-2.3, 3.0, 2.3]) blsSting(dome[0] + Math.cos(an) * (24 + 92 * b) * s, dome[1] + Math.sin(an) * (24 + 92 * b) * s, 0.75 * s * (0.75 + 0.45 * pk), an, clamp(sting) * (0.6 + 0.4 * pk));
+  }
+  if (ring > 0) hiRing(dome[0], dome[1], (40 + 90 * b) * s, (46 + 96 * b) * s, ring);
+  return { dome, r: Math.max(DR[1], 20) * s, rubY: slide * s };
+}
+
+/** WINCE LENS: the hero's head + shoulders (blue tee) in a round lens, wincing: eyes squeezed shut on the rub peaks (phase
+ *  from t, same rate as blsHeel), down-turned mouth, small ink shock strokes. Origin = lens centre, r = radius */
+export function blsWinceLens(x, y, r, { t = 0, sc = 1, rate = 1, bg = C.sky } = {}) {
+  if (sc <= 0) return;
+  const pk = Math.max(0, Math.sin(t * 7.2 * rate)), sq = pk > 0.35;
+  lens(x, y, r, sc, () => {
+    const s = r / 250, oy = 300 * s;
+    man({ x: 0, y: oy + (sq ? 6 * s : 0), s, arm: ARM.down, armL: ARM.down, eyes: sq ? 'squeeze' : 'n', mouth: 'sad', brow: sq ? 0.2 : 0.6, sad: 1 });
+  }, bg);
+}
+
+/** SKIN CROSS-SECTION (graphic panel, ink rim): air on top, the TOP LAYER (skin tone, rows of flat cells) over the lower layer
+ *  (pink, little rounded bumps along the join). o: gap 0..1 (a pocket opens UNDER the top layer at the centre: the top layer
+ *  peels up off the layer below), dome 0..1 (the roof bulges up into a dome), fluid 0..1 (clear pale-blue fluid fills the
+ *  pocket from the bottom up, with glints), seep 0..1 (fluid drops rising out of the lower layer into the pocket, phase t),
+ *  heal 0..1 (the floor of the pocket glows soft yellow with small sparkles), shield 0..1 (yellow outline along the roof),
+ *  wob 0..1 (dome jiggle), rub 0..1 (a brown shoe-edge block slides back and forth on the surface, left part), cx (pocket
+ *  centre x). Returns { surf, join, roof: [x, y] (top of the dome), floor: [x, y] (pocket floor), pocket: [x, y] (middle) } */
+export function blsSkin(x0, y0, w, h, { gap = 0, dome = 0, fluid = 0, seep = 0, heal = 0, shield = 0, wob = 0, rub = 0, t = 0, sc = 1, cx = null } = {}) {
+  const pcx = cx ?? x0 + w / 2;
+  const surf = y0 + h * 0.34, epi = h * 0.15, join = surf + epi;
+  const g = clamp(gap), dm = clamp(dome), jj = 1 + 0.05 * wob * Math.sin(t * 15);
+  const hw = w * (0.12 + 0.16 * g + 0.04 * dm), lift = (g * 18 + dm * h * 0.17) * jj;
+  const bump = (px) => { const u = (px - pcx) / hw; return Math.abs(u) >= 1 ? 0 : Math.pow(Math.cos(u * Math.PI / 2), 2); };
+  const up = (px) => lift * bump(px);
+  if (sc <= 0) return null;
+  const mx = x0 + w / 2, my = y0 + h / 2;
+  ctx.save(); ctx.translate(mx, my); ctx.scale(sc, sc); ctx.translate(-mx, -my);
+  rr(x0 - 12, y0 - 12, w + 24, h + 24, 44); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(x0, y0, w, h, 34); ctx.clip();
+  ctx.fillStyle = BLS_AIR; ctx.fillRect(x0, y0, w, h);
+  // lower layer
+  ctx.fillStyle = BLS_DERM; ctx.fillRect(x0, join - 4, w, h);
+  for (let i = 0; i < 7; i++) { const vx = x0 + w * (0.07 + i * 0.145), vy = join + h * 0.2 + (i % 2) * h * 0.08; ctx.beginPath(); ctx.ellipse(vx, vy, 34, 16, 0, 0, TAU); ctx.lineWidth = 6; ctx.strokeStyle = BLS_DERM_D; ctx.stroke(); }
+  // heal glow on the pocket floor
+  if (heal > 0) {
+    ctx.save(); ctx.globalAlpha = 0.55 * clamp(heal); ell(pcx, join + 10, hw * 0.85, 40, C.yellow); ctx.restore();
+    for (let i = 0; i < 4; i++) blsSparkle(pcx + (i - 1.5) * hw * 0.42, join + 30 + (i % 2) * 22, 16 + 6 * Math.sin(t * 5 + i), clamp(heal), '#FFF6C8');
+  }
+  // pocket (between the flat join and the lifted top layer)
+  const pts = []; for (let px = pcx - hw; px <= pcx + hw + 0.1; px += hw / 24) pts.push([px, join - up(px)]);
+  if (g > 0) {
+    ctx.beginPath(); ctx.moveTo(pcx - hw, join); pts.forEach(([px, py]) => ctx.lineTo(px, py)); ctx.lineTo(pcx + hw, join); ctx.closePath();
+    ctx.fillStyle = '#FBF6F0'; ctx.fill();
+    if (fluid > 0) {
+      ctx.save(); ctx.clip(); const lvl = join - lift * clamp(fluid) - 4;
+      ctx.fillStyle = BLS_FLUID; ctx.fillRect(pcx - hw, lvl + Math.sin(t * 4) * 3 * (1 - clamp(fluid)), 2 * hw, join - lvl + 10);
+      for (let i = 0; i < 5; i++) { const gx = pcx + (rnd(i + 4) - 0.5) * hw * 1.2, gy = join - lift * clamp(fluid) * (0.2 + rnd(i + 8) * 0.6); circle(gx, gy, 6 + rnd(i) * 6, C.white); }
+      ctx.restore();
+    }
+    line([[pcx - hw, join], [pcx + hw, join]], BLS_DERM_D, 6);
+  }
+  // seeping drops: from the lower layer up into the pocket
+  if (seep > 0) for (let i = 0; i < 6; i++) {
+    const u = (t * 0.8 + i / 6) % 1, sx = pcx + (rnd(i + 21) - 0.5) * hw * 1.3, sy = lerp(join + h * 0.22, join - lift * 0.35, u);
+    ctx.save(); ctx.globalAlpha = clamp(seep) * Math.min(1, u * 5, (1 - u) * 4); circle(sx, sy, 13, BLS_FLUID_D); circle(sx, sy, 10, BLS_FLUID); circle(sx - 3, sy - 3, 3, C.white); ctx.restore();
+  }
+  // top layer (lifted over the pocket)
+  const topPath = () => { ctx.beginPath(); ctx.moveTo(x0 - 10, surf); for (let px = x0 - 10; px <= x0 + w + 10; px += 8) ctx.lineTo(px, surf - up(px)); ctx.lineTo(x0 + w + 10, join);
+    for (let px = x0 + w + 10; px >= x0 - 10; px -= 8) ctx.lineTo(px, join - up(px)); ctx.closePath(); };
+  topPath(); ctx.fillStyle = C.skin; ctx.fill();
+  ctx.save(); topPath(); ctx.clip(); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 4;
+  for (const f of [0.36, 0.7]) { ctx.beginPath(); for (let px = x0 - 10; px <= x0 + w + 10; px += 8) { const py = lerp(surf, join, f) - up(px); px === x0 - 10 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); } ctx.stroke(); }
+  for (let k = 0; k < 16; k++) { const px = x0 + 20 + k * (w / 15), f = k % 2 ? 0.18 : 0.53; line([[px, lerp(surf, join, f) - up(px) - 12], [px, lerp(surf, join, f) - up(px) + 12]], C.skinShade, 4); }
+  ctx.restore();
+  ctx.beginPath(); for (let px = x0 - 10; px <= x0 + w + 10; px += 8) { const py = join - up(px); px === x0 - 10 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); } ctx.strokeStyle = C.skinShade; ctx.lineWidth = 7; ctx.stroke();
+  ctx.beginPath(); for (let px = x0 - 10; px <= x0 + w + 10; px += 8) { const py = surf - up(px); px === x0 - 10 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); } ctx.strokeStyle = C.skinShade; ctx.lineWidth = 8; ctx.stroke();
+  if (shield > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(shield); ctx.beginPath(); pts.forEach(([px], i) => { const py = surf - up(px) - 12; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    ctx.lineWidth = 26; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.lineWidth = 14; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore();
+  }
+  // rubbing shoe edge (brown block sliding on the surface)
+  if (rub > 0) {
+    const bx = x0 + w * 0.3 + Math.sin(t * 7.2) * w * 0.1;
+    ctx.save(); ctx.globalAlpha = clamp(rub); rr(bx - 130, surf - 120, 260, 116, 26); ctx.fillStyle = C.ink; ctx.fill(); rr(bx - 122, surf - 112, 244, 100, 20); ctx.fillStyle = BLS_SHOE; ctx.fill();
+    rr(bx - 122, surf - 40, 244, 28, [0, 0, 20, 20]); ctx.fillStyle = BLS_SHOE_D; ctx.fill(); ell(bx - 50, surf - 84, 40, 10, BLS_SHOE_L); ctx.restore();
+  }
+  ctx.restore(); ctx.restore();
+  const k = sc, P = (px, py) => [mx + (px - mx) * k, my + (py - my) * k];
+  return { surf, join, roof: P(pcx, surf - lift), floor: P(pcx, join), pocket: P(pcx, join - lift * 0.5), hw: hw * k, lift: lift * k };
+}
+
+/** tiny WATER BALLOON icon: pale-blue balloon (ink outline, glint, knot). wob 0..1 = squash-and-stretch jiggle (t) */
+export function blsBalloon(x, y, s = 1, { wob = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const q = 1 + 0.08 * wob * Math.sin(t * 14);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc * q, s * sc / q);
+  ctx.beginPath(); ctx.moveTo(0, -96); ctx.bezierCurveTo(70, -96, 92, -20, 70, 30); ctx.bezierCurveTo(50, 72, 16, 86, 0, 88); ctx.bezierCurveTo(-16, 86, -50, 72, -70, 30); ctx.bezierCurveTo(-92, -20, -70, -96, 0, -96); ctx.closePath();
+  ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = BLS_FLUID; ctx.fill();
+  ell(-30, -44, 14, 24, C.white, 0.5);
+  ctx.beginPath(); ctx.moveTo(-14, 102); ctx.lineTo(0, 86); ctx.lineTo(14, 102); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.restore();
+}
+
+/** DUSK SIDEWALK: orange dusk sky, a row of flat purple house silhouettes with lit windows, a street lamp (lit), the pale
+ *  sidewalk from y = ground with slab joints to the kerb at ground + 110, the road below. shift = scroll x (walking) */
+export function blsStreet(t = 0, { ground = 1010, shift = 0 } = {}) {
+  fillAll(BLS_DUSK);
+  ctx.fillStyle = BLS_DUSK_HI; ctx.fillRect(-300, ground - 360, W + 600, 360);
+  circle(820, ground - 330, 90, '#FFD98A');
+  const HS = [[-80, 300, 330], [210, 260, 410], [460, 300, 300], [760, 260, 380], [1010, 300, 340]];
+  for (const [hx0, hw, hh] of HS) {
+    const hx = ((hx0 - shift * 0.4) % 1500 + 1500) % 1500 - 200;
+    ctx.fillStyle = BLS_HOUSE; ctx.fillRect(hx, ground - hh, hw, hh);
+    ctx.beginPath(); ctx.moveTo(hx - 20, ground - hh); ctx.lineTo(hx + hw / 2, ground - hh - 110); ctx.lineTo(hx + hw + 20, ground - hh); ctx.closePath(); ctx.fillStyle = BLS_HOUSE_D; ctx.fill();
+    for (const [wx, wy] of [[0.22, 0.3], [0.62, 0.3]]) { rr(hx + hw * wx, ground - hh + hh * wy, 64, 70, 6); ctx.fillStyle = '#FFE08A'; ctx.fill(); }
+  }
+  // lamp
+  const lx = ((620 - shift) % 1400 + 1400) % 1400 - 150;
+  rr(lx - 10, ground - 520, 20, 520, 8); ctx.fillStyle = C.ink; ctx.fill(); rr(lx - 40, ground - 560, 80, 44, 14); ctx.fill(); ell(lx, ground - 512, 30, 14, '#FFE08A');
+  // sidewalk + kerb + road
+  ctx.fillStyle = BLS_WALK; ctx.fillRect(-300, ground, W + 600, 110); ctx.fillStyle = BLS_WALK_D; ctx.fillRect(-300, ground, W + 600, 10);
+  for (let i = -1; i < 8; i++) { const jx = ((i * 220 - shift) % 1760 + 1760) % 1760 - 300; line([[jx, ground + 12], [jx - 40, ground + 108]], BLS_WALK_D, 6); }
+  ctx.fillStyle = BLS_GREY; ctx.fillRect(-300, ground + 110, W + 600, 22); ctx.fillStyle = BLS_ROAD; ctx.fillRect(-300, ground + 132, W + 600, H);
+}
+
+/** WORK BAG (dark messenger bag with a flap + buckle), hanging from the hand point (x, y) by its strap. ~200 px wide at s = 1 */
+export function blsBag(x, y, s = 1, swing = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(swing); ctx.scale(s, s);
+  line([[-14, 0], [-70, 90]], '#3E3038', 14); line([[14, 0], [70, 90]], '#3E3038', 14);
+  rr(-110, 80, 220, 160, 24); ctx.fillStyle = '#5A4552'; ctx.fill(); rr(-110, 80, 220, 80, [24, 24, 12, 12]); ctx.fillStyle = '#6E5664'; ctx.fill();
+  rr(-18, 136, 36, 30, 6); ctx.fillStyle = C.yellow; ctx.fill();
+  ctx.restore();
+}
+
+/** TOILET ROLL icon (white roll, grey core, a sheet hanging down the front, ink outline). ~150 px at s = 1 */
+export function blsRoll(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  rr(-70, -56, 140, 112, 50); ctx.lineWidth = 12; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.white; ctx.fill();
+  ell(-30, 0, 28, 54, C.gumEdge); ctx.beginPath(); ctx.ellipse(-30, 0, 28, 54, 0, 0, TAU); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke(); ell(-30, 0, 11, 22, BLS_GREY);
+  ctx.beginPath(); ctx.moveTo(10, 50); ctx.lineTo(10, 100); ctx.lineTo(60, 100); ctx.lineTo(60, 50); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+  line([[16, 74], [54, 74]], C.gumEdge, 5);
+  ctx.restore();
+}
+
+/** next-topic badge (can't poop?): ink ring, pale-blue disc, toilet roll icon. ~190 px at s = 1. sc = pop */
+export function blsLooBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.sky);
+  blsRoll(0, -14, 1.2);
+  ctx.restore();
+}
+
+/** BATHROOM DOOR on a hallway wall: white door (panels, knob) closed, a round sign plate with the toilet roll icon.
+ *  (x = door centre, floor = floor y), ring 0..1 = yellow ring round the sign. Returns the sign point */
+export function blsLooDoor(x, floor, s = 1, { ring = 0 } = {}) {
+  const w = 300 * s, h = 640 * s, x0 = x - w / 2, y0 = floor - h;
+  rr(x0 - 22 * s, y0 - 22 * s, w + 44 * s, h + 22 * s, 10); ctx.fillStyle = '#D9CFBE'; ctx.fill();
+  rr(x0, y0, w, h, 6); ctx.fillStyle = C.white; ctx.fill();
+  for (const [py, ph] of [[0.1, 0.36], [0.54, 0.38]]) { rr(x0 + w * 0.14, y0 + h * py, w * 0.72, h * ph, 10); ctx.lineWidth = 6 * s; ctx.strokeStyle = C.gumEdge; ctx.stroke(); }
+  circle(x0 + w * 0.84, y0 + h * 0.52, 16 * s, C.yellow);
+  const sp = [x, y0 + h * 0.3];
+  circle(sp[0], sp[1], 74 * s, C.ink); circle(sp[0], sp[1], 64 * s, C.sky); blsRoll(sp[0], sp[1] - 8 * s, 0.55 * s);
+  if (ring > 0) hiRing(sp[0], sp[1], 100 * s, 100 * s, ring);
+  return sp;
+}
+// ═════════════════════════ END BLISTER SET ═════════════════════════
