@@ -1,5 +1,5 @@
 # PLAYBOOK: rules every video follows (the analyst edits this weekly; humans may too)
-_Last updated: 2026-12-20 (W51 review, reviews/2026-W51.md: owner Studio read 2026-12-20 of 67 Shorts; 16 uploaded 12-14..12-20; TEST 11/12/13 closed, TEST 14 opened)_
+_Last updated: 2026-12-27 (W52 review, reviews/2026-W52.md: owner Studio read 2026-12-27 of 74 public Shorts; 7 public + 2 scheduled 12-21..12-27; owner 12-25 directives folded in; TEST 14 still running)_
 
 ## Hook (0-1.5 s): decides 70% of the outcome
 - Frame 1 is already mid-action and shows the premise. No intro, no logo, no "hey guys".
@@ -11,8 +11,14 @@ _Last updated: 2026-12-20 (W51 review, reviews/2026-W51.md: owner Studio read 20
   outside the 11-29 failure. Guess pills and number tags are secondary and never the main subject.
 - **Never a held pose, a measuring/setup scene or a text label as the subject of frame 1 (W51, n=3, the seed failures).** Plank (hero
   holding a plank) got 1 view in its first 4 h; growing taller (pencil mark on a doorframe) 47; sore throat ("GERM TRAPS" label over the
-  tonsils) 20, against 770-1,100 for the felt-instant openers (ears ringing: hand cupped over the ear outside a concert, 895). Labels may
-  appear after 1.5 s. For a habit or slow-process topic, frame 1 is the felt instant inside it (the shake at second 40), not the routine.
+  tonsils) 20, against 770-1,100 for the felt-instant openers (ears ringing: hand cupped over the ear outside a concert, 895).
+  For a habit or slow-process topic, frame 1 is the felt instant inside it (the shake at second 40), not the routine.
+  W52: with this rule, 7 of 7 public videos (12-21..12-26) landed 881-1,292 views, 0 seed failures (W51: 3).
+- **Frame 1 = the sensation big + one short on-screen question (owner 2026-12-25, replaces W51's "labels only after 1.5 s").** The felt
+  spot or reaction fills the frame (about a third of it or more) and a 2-4 word question pill sits beside it from frame 1 ("WHO ZAPPED
+  YOU?", "WHY DO LIPS CRACK?"). The question is never the subject and never covers the face or the felt spot; an explanatory label
+  (an anatomy name like "GERM TRAPS") is still not allowed as the subject. No slow or text-free open. Results so far: static shock 881 /
+  55.1% stayed, chapped lips 1,105 / 67.1% (n=2, ~1 day old, no verdict yet).
 - QA asks: "muted, frozen on frame 1, would a stranger feel 'ouch, I know that'?" Not only "is the hook on screen". QA writes one line in
   qa.md comparing frame 1 with bruise (shin smacking a table) and leg bouncing (knee bouncing under a desk); a "no" is a FAIL.
 - Frame 1 doubles as the thumbnail (the stock jpg is grabbed at 0.9 s): the felt moment fills the frame, any text reads on a TV.
@@ -26,6 +32,10 @@ _Last updated: 2026-12-20 (W51 review, reviews/2026-W51.md: owner Studio read 20
 - **Small felt moment you can check on yourself (W51, moderate-weak):** the week's top 3 were splinter 1,280, stop blinking 1,232 and
   pimple 1,162 (oldest uploads, so age helps); scout W51 confirms the skin minor-ouch cluster (splinter 11.2x / 606,898 views, cut tongue
   11.1x / 782,642, pimple 28.8x).
+- **Ask what the viewer's body does or feels, not where a part is (W52, n=2 vs 2, tie-breaker only).** Top 2 of W52 asked about the
+  viewer's own reaction (broken bones: stronger or the same, 1,292; cold shower: who pulls the gasp trigger, 1,268); bottom 2 asked a
+  layout or physics quiz (wrong pipe: which pipe is in front, 1,007; static: you or the doorknob, 881). Self-check yes/no ("Check: is one
+  side blocked?") held the best stayed of the Dec 21-25 five (60.4%) and the only tail.
 - **Verdict hooks: allowed, no edge (W51, n=9).** At most 1 in 3 videos, never twice in a row, never forced. Dec 12-20 verdicts averaged
   ~1,006 views (owner, n=6 mature), at the channel average; W51 mature verdicts 863 mean (n=3) vs 1,021 for the rest (n=5), and 2 of the 3
   seed failures were verdicts (sore throat, growing taller).
@@ -53,9 +63,21 @@ _Last updated: 2026-12-20 (W51 review, reviews/2026-W51.md: owner Studio read 20
 - **33-35 s target** (TEST 9 stopped W48: 25-30 s gave no gain, 63.4% viewed / 55.0% stayed vs 72.1% / 53.0% at 31-36 s, n=3 vs 12).
 - **Loop close on every video** (TEST 10 adopted W48): the final image cuts back to frame 1 and the last spoken words flow into the
   opening question. It lifted the ceiling (stitch 108.1% viewed, sit all day 85.6%, snooze 85.4%), not the average (70.4% vs 70.0%).
+- **The middle narrows the guess (W52, n=1, weak).** Every line between the A/B and the answer moves toward one option or rules one
+  out. Chapped lips listed other causes in lines 3-4 (dry air, thin skin) that said nothing about oil glands; 67.1% stayed but 45.2% avg
+  viewed, the lowest captured in December.
 - Captions: 1-3 words, one highlighted keyword.
 
-## Baseline to beat (W51, owner Studio read 2026-12-20, PERFORMANCE_REVIEW.md)
+## Baseline to beat (W52, owner Studio read 2026-12-27, PERFORMANCE_REVIEW.md)
+- Channel (74 public Shorts): 66.5% avg viewed, 54.7% stayed lifetime; 28 days 65.2% / 53.8%, 14 subs gained, 9 lost on 34,283 views
+  (0.41 gross per 1k). 10 shares and 30 comments lifetime. Search 11.4% of Shorts traffic (five reads rising). Subscribers 48.
+- W52 uploads (n=7 public, 1-6 days): 1,111 mean, median 1,109; Dec 21-25 at 1/day (n=5) 1,159 mean, 0 seed failures; 58.3% stayed,
+  61.5% avg viewed, 0.39 subs per 1k, 3 shares on 4 tracked videos (0.64 per 1k: cold shower 2, broken bones 1).
+- By playbook version: pb-419d8afe (n=9) 1,190 mean / 1,252 median, best; pb-61283661 (n=7, younger) 1,111 / 1,109, no dead seed, first
+  shares; pb-0e2e6c1d (n=13) 833 / 906 with 4 videos under 600.
+- Per-video shares now come from data/stats (API) for every recorded upload; Studio comment counts after 12-26 may include our own pin.
+
+## Previous baseline (W51, owner Studio read 2026-12-20, PERFORMANCE_REVIEW.md)
 - Channel (67 Shorts): 67.4% avg viewed, 54.3% stayed lifetime; 28 days 67.9% / 52.6%, 28 subs gained gross on 40,289 views (0.69 per 1k,
   net +15). 7 shares and 20 comments lifetime. Search 8.4% of Shorts traffic (rising four reads in a row). Subscribers 46.
 - Full-cadence batch Dec 12-16 (3/day, n=15): 1,115 mean views, median 1,134. W51 uploads (n=16, <1-6 days): 850 mean, median 1,032,
@@ -100,11 +122,15 @@ Every video has all five beats. They cost no extra length (target stays 30-40 s;
    object that matters later). Only sourced facts in text.
 5. **Loop ending:** the final image cuts back toward frame 1 (same framing/object), so the replay feels seamless. The tease line stays last.
 - **Comments:** meta.json keeps a `pinned_comment` with a **personal number** first, then the guess ("Be honest: how many times did you
-  hit snooze this morning? Give a number. And your guess before the reveal: A or B?"). **No pin has ever been live** (owner verified in
-  Studio 12-20), so TEST 12 is closed; a pin counts only once the owner confirms the uploader posts it (OWNER_TODO 2026-12-20).
+  hit snooze this morning? Give a number. And your guess before the reveal: A or B?"). **Pins are live since 2026-12-26** (owner pinned
+  the latest 7 and every new upload; PERFORMANCE_REVIEW W52). Because our own pin may count in Studio's comment total, judge comments on
+  the API analytics figure or subtract the pin.
+- **Comment A/B made unmissable (owner 2026-12-25):** big A/B pills pop on their spoken words in line 2, a small tracker stays on screen
+  until the reveal, then check/X on the answer word. Never reveal the answer early (pill, tracker, caption or shape).
 - **Final on-screen question (TEST 14, from W51):** arm A videos show a silent 1-3 word question in the last 3 s ("YOUR NUMBER?",
   "A OR B?"), never voiced, never "comment below"; it sits on top of the loop-close image and does not replace the voiced tease. Odd videos
-  from cold shower on = A, even = B (control); log `exp_arm` in meta.json. One on-screen "COMMENT A OR B" pill may appear for ~1 s during the reveal, never voiced, never in the
+  from cold shower on = A, even = B (control); log `exp_arm` in meta.json. W52: 5 A / 4 B made (blister A, sleepy B);
+  "don't poop for days" is B; keep alternating to 8 per arm (owner directive 39). Interim at 5 per arm in the W53 review. One on-screen "COMMENT A OR B" pill may appear for ~1 s during the reveal, never voiced, never in the
   first 3 s. Never "like and subscribe", never "comment below for part 2", never fake urgency (YouTube treats that as engagement bait).
 - **Shares: no share line, voiced or in the description (TEST 13 closed W51):** "Send this to [specific person]" got 0 shares on 5 of 5
   videos (5,585 views); controls got 1 share in 17 videos. Shares have to come from a fact worth sending, not an instruction.
@@ -122,8 +148,10 @@ Every video has all five beats. They cost no extra length (target stays 30-40 s;
 
 ## Titles and descriptions
 - Title = the hook question + an optional bracket ("(it's not what you think)"). Under 60 characters.
-- Once a week, one title uses the exact phrasing people search ("Why do bruises change color?") — search is ~5% of traffic and
-  carried Heartburn (31 search views in 48 h) despite a weak first frame.
+- **Every title is the exact question people type (owner directive 40, W52; was once a week).** "What Happens When You Take a Cold
+  Shower?" drew 17% of its views from search and the week's best subs (2) and shares (2); teaser titles ("Your Tongue Dodges Every
+  Chew. Forward or Back?", "Break a Bone: Stronger After, or Just the Same?") drew 1-4%. Channel search is 11.4% and rising. Plain
+  "What happens when/if..." or "Why do/does...", the words a person would search, no clever wording.
 - Description: 1 line of extra fact, 1 line next-episode tease, 3-5 hashtags, then sources.
 - **Max 5 hashtags anywhere** (description, TikTok caption, Reels cross-post; owner directive 28: Instagram caps at 5).
 
@@ -149,7 +177,8 @@ Every video has all five beats. They cost no extra length (target stays 30-40 s;
   W49: all 30 are public, and the stale count has stopped production since 11-30; W50: 6 of 9 "ready" are public or scheduled by
   Muse, none recorded; W51: all 22 "ready" are public, 0 scheduled, and the stale count blocks skin/gut/sleep/blood/immune at the
   cluster cap). Every upload must be recorded with `python -m pipeline.stock posted body <id> ... youtube=<id>`, or stock
-  and cluster caps fill with live videos and production stops again.
+  and cluster caps fill with live videos and production stops again. W52: the 27 were recorded 12-26, but static shock and lips
+  (public 12-26) and sleepy and blister (scheduled 12-27) still read "ready", so skin reads full at `finish`.
 
 ## Scheduling notes for the uploader (owner's scheduler; the repo publisher does not choose slots)
 - Upload in the order made (config `stock.order: fifo`): every video teases the next one. STOCK.md rows are sorted by confidence,
@@ -160,6 +189,17 @@ Every video has all five beats. They cost no extra length (target stays 30-40 s;
 - Never a zero day (11 zero days, 12-01..12-11, cost the most views of anything so far); bursts only for catch-up (directives 24/25).
 - Check views at 4 hours on publish day: under ~200 = dead seed. Log it; never re-upload; don't judge the topic (directive 35).
 - If supply can't fill 3 slots, publish 12 PM + 6 PM, never leave 6 PM empty (owner directives 37/38): 6 PM was empty 12-17..12-19.
+
+## Director pre-QA self-check (W52: QA round 1 failed on 8 of 9 videos)
+Each extra QA round costs a slot in a 2-videos-per-run week. Before calling QA, the director checks fresh frames at 0.0, 0.9 s, every
+reveal and the last frame for the four defects QA kept finding:
+1. **Frame 1 reads muted and frozen:** the felt spot or reaction is big (blocked nostril read as "man wincing/licking lip"; static
+   shock's spark was ~75 px and the face dominated; blister's hook was timed off the rub peak). Time 0.0 and 0.9 s on the peak.
+2. **Nothing reveals the answer before it is spoken:** no view, caption, check, number or stray shape that reads as the answer (wrong
+   pipe showed the side view 0.8 s early; tongue's answer caption came early; a yellow oval on lips read as an early "0").
+3. **Bodies are whole and read as what they are:** one mouth, bones inside the skin, shoulders under heads, limbs attached or running
+   off frame, no teeth in yawns or close-ups, no rings or ovals that read as other objects (pacifier, snout, eclipse).
+4. **Layout:** pills, labels and the tracker inside the margins and off faces; every leader ends on its target and crosses no text.
 
 ## Production under usage limits (W51)
 - The 5-hour and weekly usage limits cut runs to 1-2 videos (12-14..12-17). Finish one video through QA and `finish` before starting the

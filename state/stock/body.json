@@ -4233,10 +4233,17 @@
    "playbook_version": "pb-61283661",
    "research_file": "research/2026-W51.md",
    "length": 33.7,
-   "confidence": 0.7,
+   "confidence": 0.65,
    "status": "ready",
    "branch": "stock/body/2026-12-26-body-01",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-27T13:31-06:00",
+     "from": 0.7,
+     "to": 0.65,
+     "why": "W52 review (reviews/2026-W52.md; owner Studio read 2026-12-27): last of W52 at 881 views (~1 day old, the only video under 1,000); its culprit A/B layout quiz (you or the doorknob) is the hook type shared by the bottom 20% (wrong pipe 1,007) (-0.1); search-phrased title matches directive 40 (cold shower 17% search) (+0.05). Already public per Studio; do not rework or re-upload"
+    }
+   ],
    "description": "A static zap can hit thousands of volts but carries only a tiny bit of energy (University of Kentucky Physics). The charge builds up on YOU: dry winter air can't leak it away through the thin water film humid air leaves on everything, so it sits on your skin until you reach for metal (McGill OSS, University of Alaska Geophysical Institute). Fingertips are filled with nerve endings (Ohio State Wexner), and knuckles have fewer, so a knuckle-first touch stings less (Northeastern physics). Static is generally harmless.\nNext Body File: chapped lips. Licking them makes them dry out faster.\nFollow Body Files for a new one every day.\n#bodyfiles #staticshock #winter #humanbody #shorts\n\nSources:\nUniversity of Kentucky Physics & Astronomy, static electricity in winter: https://www.pa.uky.edu/sciworks/courses/heat/static.htm\nMcGill OSS, How can I stop getting static shocks? (McVean 2020): https://www.mcgill.ca/oss/article/environment-general-science/how-can-i-stop-getting-static-shocks\nUniversity of Alaska Fairbanks Geophysical Institute, The Wintertime Static Jump-Start: https://www.gi.alaska.edu/alaska-science-forum/wintertime-static-jump-start\nNortheastern Global News, How to get rid of static (Dimitrova 2025): https://news.northeastern.edu/2025/01/24/get-rid-of-static-tips/\nOhio State Wexner, Why do paper cuts hurt so much?: https://health.osu.edu/health/general-health/why-do-papercuts-hurt\nCleveland Clinic, How To Get Rid of Chapped Lips (next video): https://health.clevelandclinic.org/how-to-get-rid-of-chapped-lips/"
   },
   "2026-12-26-body-02": {
@@ -4379,10 +4386,17 @@
    "playbook_version": "pb-61283661",
    "research_file": "research/2026-W51.md",
    "length": 33.0,
-   "confidence": 0.7,
+   "confidence": 0.8,
    "status": "ready",
    "branch": "stock/body/2026-12-27-body-02",
-   "history": [],
+   "history": [
+    {
+     "at": "2026-12-27T13:31-06:00",
+     "from": 0.7,
+     "to": 0.8,
+     "why": "W52 review (reviews/2026-W52.md): small felt skin injury the viewer can check on themselves (W51 top cluster: splinter 1,280, pimple 1,162) and scout W52 hook pattern #1, the body's repair job after a small injury (bleeding after a cut 1,114.7x, splinter 84.5x); search-phrased title matches directive 40 (+0.1). Scheduled 12-27 per Studio"
+    }
+   ],
    "description": "A blister is a small pocket of clear fluid under the top layer of skin (NHS), and it forms to protect damaged skin and help it heal. The skin on top shields the deeper layers from infection (Cleveland Clinic). Most heal on their own within a week (NHS), and NHS says: do not burst a blister yourself. If it looks infected, it isn't getting better after a few days, or it's very painful, get it checked (NHS 111 / Cleveland Clinic).\nNext Body File: what happens if you don't poop for days.\nFollow Body Files for a new one every day.\n#bodyfiles #blister #skin #feet #shorts\n\nSources:\nNHS, Blisters: https://www.nhs.uk/conditions/blisters/\nCleveland Clinic, Blisters: https://my.clevelandclinic.org/health/diseases/16787-blisters\nNHS, Constipation (next video): https://www.nhs.uk/conditions/constipation/"
   }
  }
