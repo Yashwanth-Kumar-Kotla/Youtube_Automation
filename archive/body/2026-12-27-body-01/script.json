@@ -1,0 +1,56 @@
+{
+ "title": "Why Do You Get Sleepy When It Gets Dark Early?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic, 'Melatonin' (medically reviewed, last updated 2025-04-28; opened in full 2026-12-27): 'Melatonin is a natural hormone that's mainly produced by your pineal gland in your brain' (line 4 'a gland in your brain'); 'Your pineal gland releases the most melatonin when there's darkness' and 'decreases melatonin production when you're exposed to light' (lines 4 and 9); 'This usually happens when the sun goes down'; melatonin 'makes you feel tired at the end of the day'; 'The longer the night, the longer your pineal gland secretes melatonin' (line 6); 'It tells your hypothalamus it's time to slow activity down for the day' (line 7); 'Melatonin helps your retinas become less responsive to light, which helps you wind down and feel less alert' (line 8 answer 'eyes too'); 'you have high melatonin levels at night ... and less in your blood during the daylight hours' (line 9); 'some people feel sleepy earlier or more often in winter months. In winter, there's less sunlight in the day and it stays dark longer, so your body naturally releases more melatonin in response' (lines 1, 5, 6): https://my.clevelandclinic.org/health/articles/23411-melatonin",
+  "NIH National Institute of General Medical Sciences, 'Circadian Rhythms' fact sheet (page updated 2025-05-20, content reviewed 2023-09; opened in full 2026-12-27): 'Light and dark have the biggest influence on circadian rhythms'; 'the master clock exists in the brain'; 'the SCN controls production of the hormone melatonin based on the amount of light the eyes receive' (line 3 'Your eyes report the light to your brain's master clock'); 'In the evening, a person's master clock tells their brain to make more melatonin, causing sleepiness': https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms",
+  "Tease (next video, BACKLOG #5 blister): NHS, 'Blisters' (last reviewed 2023-11-22; opened in full 2026-12-27): 'Blisters are small pockets of clear fluid under a layer of skin'; 'Blisters develop to protect damaged skin and help it heal' (line 10 'your skin's own bandage'); 'Blisters often heal on their own within a week': https://www.nhs.uk/conditions/blisters/"
+ ],
+ "lines": [
+  {
+   "text": "What happens to you when it gets dark so early?",
+   "caps": "WHAT *HAPPENS | TO *YOU | WHEN IT GETS | *DARK SO | *EARLY?"
+  },
+  {
+   "text": "Does the sleepy hormone hit just your brain, or your eyes too?",
+   "caps": "DOES THE *SLEEPY | *HORMONE HIT | *JUST YOUR | *BRAIN, OR | YOUR *EYES TOO?"
+  },
+  {
+   "text": "First, your eyes report the light to your brain's master clock.",
+   "caps": "*FIRST, YOUR | *EYES REPORT | THE *LIGHT | TO YOUR *BRAIN'S | MASTER *CLOCK."
+  },
+  {
+   "text": "Less light, and a gland in your brain releases melatonin.",
+   "caps": "LESS *LIGHT, | AND A *GLAND | IN YOUR *BRAIN | *RELEASES | *MELATONIN."
+  },
+  {
+   "text": "Ever felt totally ready for bed before dinner?",
+   "caps": "EVER FELT *TOTALLY | READY FOR *BED | BEFORE *DINNER?"
+  },
+  {
+   "text": "But here's the twist: the longer the night, the longer it flows.",
+   "caps": "*BUT HERE'S | THE *TWIST: | THE *LONGER | THE *NIGHT, | THE *LONGER | IT *FLOWS."
+  },
+  {
+   "text": "It tells your brain to wind down for the day.",
+   "caps": "IT *TELLS | YOUR *BRAIN | TO WIND *DOWN | FOR THE *DAY."
+  },
+  {
+   "text": "Answer: eyes too. Your retinas get less responsive to light.",
+   "caps": "*ANSWER: | *EYES TOO. | YOUR *RETINAS | GET LESS *RESPONSIVE | TO *LIGHT."
+  },
+  {
+   "text": "Morning daylight dials melatonin back down.",
+   "caps": "*MORNING DAYLIGHT | *DIALS | *MELATONIN | BACK *DOWN."
+  },
+  {
+   "text": "Next Body File: blisters, your skin's own bandage.",
+   "caps": "NEXT BODY *FILE: | *BLISTERS, | YOUR *SKIN'S | OWN *BANDAGE."
+  }
+ ]
+}

@@ -4288,6 +4288,54 @@
    "branch": "stock/body/2026-12-26-body-02",
    "history": [],
    "description": "Your lips have no oil glands, while your face has more oil glands than almost anywhere else, so lips can't coat themselves to hold in moisture (Cleveland Clinic, Ohio State Wexner). Lip skin is thinner and more sensitive, dry winter air pulls moisture out faster indoors and out, and licking backfires: saliva makes lips dry out faster and its digestive enzymes can irritate them (Cleveland Clinic dermatologist Melissa Piliang, MD). If chapped lips get worse or don't heal, talk with a healthcare provider.\nNext Body File: why you get sleepy when it gets dark so early.\nFollow Body Files for a new one every day.\n#bodyfiles #chappedlips #winter #humanbody #shorts\n\nSources:\nCleveland Clinic, Chapped Lips (Cheilitis): https://my.clevelandclinic.org/health/diseases/22005-chapped-lips\nOhio State Wexner, Kiss chapped lips goodbye (Massick 2026): https://health.osu.edu/health/skin-and-body/kiss-chapped-lips-goodbye\nCleveland Clinic, How To Get Rid of Chapped Lips (Piliang 2025): https://health.clevelandclinic.org/how-to-get-rid-of-chapped-lips/\nCleveland Clinic, Sebaceous Glands: https://my.clevelandclinic.org/health/body/24538-sebaceous-glands\nCleveland Clinic, Melatonin (next video): https://my.clevelandclinic.org/health/articles/23411-melatonin"
+  },
+  "2026-12-27-body-01": {
+   "title": "Why Do You Get Sleepy When It Gets Dark Early?",
+   "hashtags": [
+    "#bodyfiles",
+    "#melatonin",
+    "#winter",
+    "#sleep",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: what time did you first yawn today? Give a number. And your guess before the reveal: does the sleepy hormone hit A) just your brain or B) your eyes too?",
+   "series": "Body Files",
+   "onscreen_hook": "WHY SO SLEEPY?",
+   "onscreen_hook_note": "Owner directive 2026-12-25: 'WHY SO SLEEPY?' is on screen from frame 1 through the first 2 s, big and TV-readable, layered over the felt moment (the hero mid-yawn at an office window already dark at 4:30 PM). It is never the subject and never the A/B quiz, and it must read on the 0.9 s thumbnail grab. No clock as the subject; a small wall clock in the background is fine.",
+   "exp_arm": "TEST14-B",
+   "experiment_arm": "TEST14-B (control: no silent end question) + no share line + no MYTH stamp + non-verdict + scope guess 'just your brain, or your eyes too' (not quantity like lips, not culprit like static) + search-phrased title + on-screen hook question in the first 2 s (owner 2026-12-25) + len-33-35 + loop-close",
+   "experiment_note": "TEST 14 order: cold shower A, wrong pipe B, tongue A, broken bones B, nose A, static B, lips A, this B (control). No silent end question. One 'COMMENT A OR B' pill may flash for about 1 s during the reveal (line 8), never voiced, never in the first 3 s.",
+   "comment_ab_note": "Owner 2026-12-25: make the A/B choice unmissable. Line 2: two BIG pills 'A  JUST BRAIN' (left) and 'B  EYES TOO' (right), each popping on its spoken word ('brain', 'eyes') and held for the whole of line 2, over a split x-ray of the hero's head: a cyan brain on one side, his eyes on the other, a cartoon melatonin 'sleepy' droplet hovering between them with a '?'. After line 2 the pills shrink into a small persistent A/B tracker in a top corner (TV-safe) and stay until the reveal. Line 8 ('Answer: eyes too.'): the tracker grows back to full size, pill B gets a big check on 'eyes', pill A a grey X; the optional 'COMMENT A OR B' pill flashes for about 1 s. Never voiced, never 'comment below'.",
+   "teases": "What happens when you get a blister?",
+   "topic": "Why do you feel sleepy when it gets dark so early? (your eyes report light to the brain's master clock, which sets melatonin production by it; in darkness the pineal gland releases melatonin; the longer the night, the longer it is secreted, so in winter some people feel sleepy earlier; melatonin tells the brain to slow down for the day; it also makes the retinas less responsive to light; daylight lowers it)",
+   "topic_cluster": "sleep",
+   "topic_source": "backlog #23 (promised): mandatory (next_topic_must_be), promised by the chapped-lips video (work/2026-12-26-body-2) with 'Next Body File: sleepy when it gets dark early. Blame your sunset hormone.'; the 'sunset hormone' is paid off in lines 2-4 (melatonin, released in darkness). bin/episode.sh room could not be run by the writer (no shell tool); topic given as mandatory by the caller.",
+   "hook_pattern": "question+scope-guess (just your brain or your eyes too)",
+   "format": "signal relay (eyes report the light, the master clock and a brain gland answer with melatonin, long winter nights stretch it, then the hormone travels back to the eyes)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Frame 1 (the felt instant, big): the hero mid-yawn at an office window already pitch dark at 4:30 PM (the exact closing image of the chapped-lips video), eyelids heavy, hand half over the mouth; a cyan x-ray window on his head shows the brain dimming. On-screen 'WHY SO SLEEPY?' big from frame 1 through 2 s. Line 2: split x-ray brain vs eyes with the big A/B pills (see comment_ab_note). Line 3: zoom into his eye; a cyan signal pulse runs from the eye back along the optic path to a small glowing 'master clock' in the brain (label 'MASTER CLOCK' after 1.5 s). Line 4: the window light drops out, a small gland in the brain begins releasing drifting melatonin droplets. Line 5 (relatable): the hero at home, still in his coat, slumps on the couch next to an uncooked dinner, yawning. Line 6 (re-hook, clear visual change): hard cut to a time-lapse outside his window, the night bar stretching longer across a winter calendar while the melatonin stream keeps flowing. Line 7: the droplets reach the brain, which dims like a dimmer switch. Line 8 (answer, past 70%): the droplets flow back to the eyes; the retinas dim; pill B check; follow pill animates in. Line 9: morning sun hits the window, the melatonin stream shrinks to a trickle. Line 10 (tease + loop): the hero limps home in the dark at 4:30 PM in stiff new shoes, a cyan blister bubble on his heel; he stops at the dark office window and yawns: cut to the exact frame-1 yawn.",
+   "safety": "No melatonin supplement, pill or dose mention (voiced, on screen or in the description). No sleep advice, no light-box or screen-time advice (NIGMS's 'light from electronic devices at night can confuse biological clocks' is NOT voiced). No seasonal affective disorder / winter depression claims or diagnosis. 'Ever felt ready for bed before dinner?' is a relatable beat backed by Cleveland Clinic 'some people feel sleepy earlier or more often in winter months', not a medical claim. Line 1 says 'dark early' rather than a clock time (NYC's December sunset runs about 4:28-4:38 PM, so a voiced '4:30' would be loose); the 4:30 PM window is visual only. NOT voiced: SCN by name, optic-nerve anatomy, pineal size or location details, melatonin onset hours.",
+   "engagement": {
+    "guess": "A) just your brain vs B) your eyes too (answer: B, eyes too: Cleveland Clinic 'Melatonin helps your retinas become less responsive to light, which helps you wind down'; the brain part is also sourced: Cleveland Clinic 'It tells your hypothalamus it's time to slow activity down for the day')",
+    "relatable": "Ever felt ready for bed before dinner?",
+    "rehook_line": 6,
+    "answer_line": 8,
+    "answer_word_position": "90 words, 10 lines. Answer line 8 starts at word 69 = 75.6% (68/90 before it); after it: line 9 extra fact, line 10 tease. Re-hook line 6 starts at word 47 (51%). Relatable line 5 at word 40 (43%).",
+    "rewatch_detail": "In frame 1 the hero's reflection in the dark window already shows a faint cyan tint over his eyes, the answer hiding in plain sight (keep it subtle so the guess stays open). Also: the cyan signal path in line 3 runs both ways, a hint the eyes are on the receiving end too.",
+    "loop": "The tease ends on 'your skin's own bandage' as the blistered hero reaches the same dark 4:30 PM window and yawns; the cut lands on the exact frame-1 yawn, so the replay's 'What happens when it gets dark early?' fires on the same yawn."
+   },
+   "id": "2026-12-27-body-01",
+   "channel": "body",
+   "made_at": "2026-12-27T04:01-06:00",
+   "made_week": "2026-W52",
+   "playbook_version": "pb-61283661",
+   "research_file": "research/2026-W51.md",
+   "length": 33.1,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-27-body-01",
+   "history": [],
+   "description": "In winter it stays dark longer, so your brain's pineal gland releases melatonin for longer, and some people feel sleepy earlier (Cleveland Clinic). Your eyes tell your brain's master clock how much light there is, and the clock sets melatonin production by it (NIH NIGMS). The surprise: melatonin also makes your retinas less responsive to light, so your eyes wind down too.\nNext Body File: what happens when you get a blister.\nFollow Body Files for a new one every day.\n#bodyfiles #melatonin #winter #sleep #shorts\n\nSources:\nCleveland Clinic, Melatonin: https://my.clevelandclinic.org/health/articles/23411-melatonin\nNIH NIGMS, Circadian Rhythms: https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms\nNHS, Blisters (next video): https://www.nhs.uk/conditions/blisters/"
   }
  }
 }

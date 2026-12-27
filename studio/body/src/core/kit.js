@@ -19378,7 +19378,7 @@ export function clDuskWindow(t = 0, { dark = 0, win = [140, 220, 800, 640] } = {
   const sunY = lerp(wy + wh * 0.35, wy + wh * 1.0, clamp(d * 1.3));
   circle(wx + ww * 0.3, sunY, 70, '#FFB347'); circle(wx + ww * 0.3, sunY, 56, C.yellow);
   const mp = [wx + ww * 0.74, wy + wh * 0.26];
-  if (d > 0.55) { ctx.save(); ctx.globalAlpha = clamp((d - 0.55) * 3); circle(mp[0], mp[1], 52, '#FFE9A0'); circle(mp[0] + 24, mp[1] - 14, 46, CL_NIGHT); for (const [sx, sy] of [[0.15, 0.15], [0.5, 0.1], [0.9, 0.4], [0.4, 0.32]]) circle(wx + ww * sx, wy + wh * sy, 5, C.white); ctx.restore(); }
+  if (d > 0.55) { ctx.save(); ctx.globalAlpha = clamp((d - 0.55) * 3); circle(mp[0], mp[1], 52, '#FFE9A0'); circle(mp[0] + 24, mp[1] - 14, 46, d < 0.5 ? clMix(C.sky, CL_DUSK, d * 2) : clMix(CL_DUSK, CL_NIGHT, (d - 0.5) * 2)); for (const [sx, sy] of [[0.15, 0.15], [0.5, 0.1], [0.9, 0.4], [0.4, 0.32]]) circle(wx + ww * sx, wy + wh * sy, 5, C.white); ctx.restore(); }
   // skyline
   ctx.fillStyle = clMix('#5A6B8C', '#1A2438', d);
   for (const [bx, bw, bh] of [[0, 140, 0.32], [130, 120, 0.46], [240, 170, 0.28], [400, 110, 0.52], [500, 150, 0.36], [640, 170, 0.44]]) ctx.fillRect(wx + bx, wy + wh * (1 - bh), bw, wh * bh);
@@ -19400,3 +19400,293 @@ export function clMoonBadge(x, y, s = 1, sc = 1) {
   ctx.restore();
 }
 // ═════════════════════════ END CHAPPED LIPS SET ═════════════════════════
+
+// ═════════════════════════ DARK EARLY SET (2026-12-27-body-1 "why do you get sleepy when it gets dark early?", prefix dk) ═════════════════════════
+// Melatonin droplet (navy drop, pale rim, yellow crescent), a side-view x-ray head on an x-ray film panel (head facing RIGHT
+// with shoulders; brain, pineal gland, master-clock dot, the eye with its retina, the eye→clock signal path, light rays into the
+// eye), a big eye cross-section lens (retina lights up / goes dull), the hero's simple yawn mouth (one open shape, no teeth),
+// a day/night strip + melatonin flow tube, a "dimmer" dial (sun ↔ moon ends, no numbers) and a heel-in-shoe blister lens.
+const DK_MEL = '#2C3A6B', DK_MEL_D = '#1E2850', DK_MEL_RIM = '#DCD8F5', DK_FILM = '#0B2238', DK_FILM_L = '#12304C', DK_RET = '#F0A35E',
+  DK_RET_D = '#C77B3C', DK_DULL = '#6E7A86', DK_SKY = '#BFE3F2', DK_NIGHT = '#22304A', DK_SHOE = '#5A3A2A', DK_SHOE_D = '#432A1E', DK_BLIS = '#FBF3EC';
+
+/** MELATONIN DROPLET: navy teardrop (point up) with a pale lilac rim, a yellow crescent moon on it and a white glint.
+ *  ~70 px tall at s = 1, origin = the drop's round centre. a = alpha, sc = pop */
+export function dkMelDrop(x, y, s = 1, { a = 1, sc = 1, rot = 0 } = {}) {
+  if (a <= 0 || sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc); ctx.globalAlpha *= clamp(a);
+  const shape = (k) => { ctx.beginPath(); ctx.moveTo(0, -44 * k); ctx.bezierCurveTo(12 * k, -26 * k, 26 * k, -12 * k, 26 * k, 4 * k); ctx.arc(0, 4 * k, 26 * k, 0, Math.PI); ctx.bezierCurveTo(-26 * k, -12 * k, -12 * k, -26 * k, 0, -44 * k); ctx.closePath(); };
+  shape(1.2); ctx.fillStyle = DK_MEL_RIM; ctx.fill();
+  shape(1); ctx.fillStyle = DK_MEL; ctx.fill();
+  circle(-2, 8, 13, C.yellow); circle(5, 3, 11.5, DK_MEL);
+  ell(-11, -8, 5, 8, C.white, 0.4);
+  ctx.restore();
+}
+
+/** drops streaming from p0 to p1 (screen px) along a gentle arc: n drops, flow = film time (they loop), a = alpha,
+ *  span 0..1 = how far along the path drops have got (grows the stream in), bend = arc height px */
+export function dkDropStream(p0, p1, { n = 5, t = 0, a = 1, span = 1, s = 0.7, bend = -60, speed = 0.6 } = {}) {
+  if (a <= 0 || span <= 0) return;
+  for (let i = 0; i < n; i++) {
+    const u = (t * speed + i / n) % 1; if (u > span) continue;
+    const x = lerp(p0[0], p1[0], u), y = lerp(p0[1], p1[1], u) + bend * Math.sin(Math.PI * u);
+    dkMelDrop(x, y, s, { a: a * Math.min(1, u * 8, (1 - u) * 8) });
+  }
+}
+
+/** X-RAY FILM PANEL: ink rim, navy film, faint lighter grid; inner() draws clipped inside. (x0, y0, w, h) = inner rect */
+export function dkFilm(x0, y0, w, h, inner = null, sc = 1) {
+  if (sc <= 0) return;
+  const cx = x0 + w / 2, cy = y0 + h / 2;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+  rr(x0 - 12, y0 - 12, w + 24, h + 24, 42); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(x0, y0, w, h, 32); ctx.clip(); ctx.fillStyle = DK_FILM; ctx.fillRect(x0, y0, w, h);
+  ctx.strokeStyle = DK_FILM_L; ctx.lineWidth = 3;
+  for (let gx = x0 + 60; gx < x0 + w; gx += 90) { ctx.beginPath(); ctx.moveTo(gx, y0); ctx.lineTo(gx, y0 + h); ctx.stroke(); }
+  for (let gy = y0 + 60; gy < y0 + h; gy += 90) { ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x0 + w, gy); ctx.stroke(); }
+  if (inner) inner();
+  ctx.restore(); ctx.restore();
+}
+
+// head geometry (local px at s = 1, facing right): cranium centre, eye, retina, gland, master clock, brain origin
+const DK_EYE = [210, -28], DK_EYE_R = 52, DK_GLAND = [-40, -40], DK_CLOCK = [96, 40], DK_BRAIN = [-24, -96], DK_BRAIN_S = 0.68;
+function dkHeadShapes() {
+  const shapes = [];
+  shapes.push(() => { ctx.beginPath(); ctx.ellipse(-30, -80, 272, 248, 0, 0, TAU); });
+  shapes.push(() => {
+    ctx.beginPath(); ctx.moveTo(120, -296); ctx.quadraticCurveTo(232, -250, 252, -120); ctx.lineTo(266, -76); ctx.quadraticCurveTo(262, -46, 250, -36);
+    ctx.quadraticCurveTo(268, 10, 314, 64); ctx.quadraticCurveTo(320, 84, 296, 90); ctx.lineTo(272, 98); ctx.quadraticCurveTo(290, 112, 280, 126);
+    ctx.quadraticCurveTo(268, 138, 278, 152); ctx.quadraticCurveTo(282, 170, 262, 178); ctx.quadraticCurveTo(276, 214, 252, 236);
+    ctx.quadraticCurveTo(190, 262, 120, 262); ctx.lineTo(60, 150); ctx.lineTo(60, -200); ctx.closePath();
+  });
+  shapes.push(() => {   // neck + shoulders
+    ctx.beginPath(); ctx.moveTo(96, 220); ctx.lineTo(110, 470); ctx.quadraticCurveTo(330, 520, 380, 640); ctx.lineTo(400, 1100); ctx.lineTo(-480, 1100); ctx.lineTo(-460, 640);
+    ctx.quadraticCurveTo(-420, 520, -180, 470); ctx.lineTo(-160, 120); ctx.closePath();
+  });
+  return shapes;
+}
+
+/** SIDE X-RAY HEAD (facing right) with shoulders: navy body, cyan outline, faint cyan skull + spine, pink brain (front = right),
+ *  the small pine-cone PINEAL GLAND in the middle of the brain, the MASTER CLOCK dot (white clock face, no numbers) at the
+ *  brain's base just behind the eye, the EYE (white ball, blue iris facing right, retina = orange back wall).
+ *  o: brainDim 0..1 (brain goes dark navy like a dimmer), brainRing, gland 0..1 (gold glow), glandRing, clock 0..1 (pop),
+ *  clockLit 0..1 (yellow halo), path 0..1 (eye→clock signal path drawn), pulse -1 | 0..1 (cyan signal dot along it),
+ *  back 0..1 (faint dots running clock→eye: the path runs both ways), eyeRing, retLit 0..1 (retina glows yellow),
+ *  retDim 0..1 (retina goes dull grey), rays 0..1 (yellow light rays into the eye from the right), t.
+ *  Returns screen points { eye, retina, gland, clock, brain, nose } */
+export function dkXrayHead(x, y, s = 1, o = {}) {
+  const t = o.t || 0, P = (p) => [x + p[0] * s, y + p[1] * s];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const sh = dkHeadShapes();
+  for (const f of sh) { f(); ctx.lineWidth = 16; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  for (const f of sh) { f(); ctx.fillStyle = C.xnavy; ctx.fill(); }
+  // faint skull line + spine
+  ctx.save(); ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.ellipse(-30, -80, 240, 218, 0, Math.PI * 0.62, Math.PI * 2.22); ctx.strokeStyle = C.cyan; ctx.lineWidth = 10; ctx.stroke();
+  for (let vy = 250; vy < 520; vy += 46) { rr(-70, vy, 60, 34, 10); ctx.fillStyle = C.cyan; ctx.fill(); }
+  ctx.restore();
+  // brain (kit brain() has front LEFT: flip)
+  ctx.save(); ctx.translate(DK_BRAIN[0], DK_BRAIN[1]); ctx.scale(-1, 1); brain(0, 0, DK_BRAIN_S, { t }); ctx.restore();
+  const bd = clamp(o.brainDim || 0);
+  if (bd > 0) { ctx.save(); ctx.globalAlpha = 0.68 * bd; ctx.translate(DK_BRAIN[0], DK_BRAIN[1]); ctx.scale(-DK_BRAIN_S, DK_BRAIN_S);
+    ctx.beginPath(); for (const [bx, by, r] of [[-170, -10, 110], [-90, -110, 120], [40, -130, 125], [160, -50, 115], [120, 50, 105], [0, 40, 120], [-130, 60, 100]]) { ctx.moveTo(bx + r + 12, by); ctx.arc(bx, by, r + 12, 0, TAU); }
+    ctx.moveTo(240, 120); ctx.ellipse(150, 120, 90, 58, 0, 0, TAU); ctx.fillStyle = C.navy; ctx.fill('nonzero'); ctx.restore(); }
+  if ((o.brainRing || 0) > 0) hiRing(DK_BRAIN[0], DK_BRAIN[1] - 10, 230, 190, o.brainRing);
+  // signal path eye → master clock
+  const pa = [DK_EYE[0] - DK_EYE_R + 4, DK_EYE[1] + 6], pm = [150, 30], pb = [DK_CLOCK[0] + 26, DK_CLOCK[1] - 4];
+  const pathPt = (u) => { const a = 1 - u; return [a * a * pa[0] + 2 * a * u * pm[0] + u * u * pb[0], a * a * pa[1] + 2 * a * u * pm[1] + u * u * pb[1]]; };
+  const pd = clamp(o.path || 0);
+  if (pd > 0) {
+    ctx.beginPath(); for (let k = 0; k <= 20 * pd; k++) { const q = pathPt(k / 20); k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 16; ctx.stroke(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 9; ctx.stroke();
+  }
+  if ((o.back || 0) > 0) for (let i = 0; i < 3; i++) { const u = 1 - ((t * 0.7 + i / 3) % 1), q = pathPt(u); ctx.save(); ctx.globalAlpha = 0.55 * clamp(o.back); circle(q[0], q[1] + 16, 5, C.cyan); ctx.restore(); }
+  // pineal gland: small pine-cone shape
+  const gl = clamp(o.gland || 0);
+  ctx.save(); ctx.translate(DK_GLAND[0], DK_GLAND[1]); ctx.rotate(-0.5);
+  if (gl > 0) { ctx.save(); ctx.globalAlpha = 0.5 * gl; circle(0, 0, 44, C.yellow); ctx.restore(); }
+  ell(0, 0, 24, 32, '#B98A2E'); ell(0, -1, 20, 28, gl > 0 ? mixHex('#E0B04A', '#FFE58A', gl) : '#E0B04A');
+  for (const [px, py] of [[-7, -12], [7, -12], [0, -2], [-8, 8], [8, 8], [0, 18]]) ell(px, py, 6, 4, '#B98A2E');
+  ctx.restore();
+  if ((o.glandRing || 0) > 0) hiRing(DK_GLAND[0], DK_GLAND[1], 56, 56, o.glandRing);
+  // master clock
+  const ck = clamp(o.clock || 0);
+  if (ck > 0) {
+    ctx.save(); ctx.translate(DK_CLOCK[0], DK_CLOCK[1]); ctx.scale(ck, ck);
+    if ((o.clockLit || 0) > 0) { ctx.save(); ctx.globalAlpha = 0.55 * clamp(o.clockLit); circle(0, 0, 50, C.yellow); ctx.restore(); }
+    circle(0, 0, 30, C.ink); circle(0, 0, 24, C.white);
+    for (let k = 0; k < 4; k++) { const an = k * Math.PI / 2; line([[Math.cos(an) * 17, Math.sin(an) * 17], [Math.cos(an) * 21, Math.sin(an) * 21]], C.ink, 3); }
+    const ha = t * 1.4; line([[0, 0], [Math.cos(ha - 1.6) * 15, Math.sin(ha - 1.6) * 15]], C.ink, 4); line([[0, 0], [Math.cos(-0.6) * 10, Math.sin(-0.6) * 10]], C.ink, 5);
+    ctx.restore();
+  }
+  // signal pulse
+  if (o.pulse != null && o.pulse >= 0 && o.pulse <= 1) { const q = pathPt(clamp(o.pulse)); circle(q[0], q[1], 16, C.ink); circle(q[0], q[1], 11, C.white); circle(q[0], q[1], 6, C.cyan); }
+  // eye (side view): white ball, retina back wall, iris + pupil at the front (right)
+  const [ex, ey] = DK_EYE, R = DK_EYE_R;
+  circle(ex, ey, R + 6, C.ink); circle(ex, ey, R, C.white);
+  const rl = clamp(o.retLit || 0), rd = clamp(o.retDim || 0);
+  const rc = rd > 0 ? mixHex(rl > 0 ? mixHex(DK_RET, C.yellow, rl) : DK_RET, DK_DULL, rd) : (rl > 0 ? mixHex(DK_RET, C.yellow, rl) : DK_RET);
+  ctx.beginPath(); ctx.arc(ex, ey, R - 6, Math.PI * 0.62, Math.PI * 1.38); ctx.strokeStyle = rc; ctx.lineWidth = 10; ctx.stroke();
+  ell(ex + R - 8, ey, 10, 24, '#3A7BD5'); ell(ex + R - 5, ey, 5, 12, C.ink);
+  ctx.beginPath(); ctx.arc(ex, ey, R + 3, -0.5, 0.5); ctx.strokeStyle = '#BFE3F2'; ctx.lineWidth = 5; ctx.stroke();
+  if ((o.eyeRing || 0) > 0) hiRing(ex, ey, R + 30, R + 30, o.eyeRing);
+  ctx.restore();
+  // light rays in from the right (screen space so they reach past the face)
+  const ry = clamp(o.rays || 0);
+  if (ry > 0) {
+    const E = P([ex + R, ey]);
+    ctx.save(); ctx.globalAlpha = ry; ctx.lineCap = 'round';
+    for (let i = -1; i <= 1; i++) {
+      const L = 260 * s, ang = i * 0.16, x1 = E[0] + Math.cos(ang) * L, y1 = E[1] - 30 * s + Math.sin(ang) * L;
+      const ph = (t * 2 + i * 0.3) % 1;
+      line([[x1, y1], [E[0] + 10 * s, E[1] + i * 6 * s]], C.ink, 16 * s); line([[x1, y1], [E[0] + 10 * s, E[1] + i * 6 * s]], C.yellow, 9 * s);
+      circle(lerp(x1, E[0], ph), lerp(y1, E[1], ph), 7 * s, C.white);
+    }
+    ctx.restore();
+  }
+  return { eye: P(DK_EYE), retina: P([ex - R + 6, ey]), gland: P(DK_GLAND), clock: P(DK_CLOCK), brain: P([DK_BRAIN[0], DK_BRAIN[1] - 10]), nose: P([314, 64]) };
+}
+
+/** BIG EYE CROSS-SECTION in a lens (side view, front = right): white ball with a darker rim, clear cornea bulge, blue iris
+ *  with the lens behind it, the RETINA as a thick orange layer lining the back wall, the optic nerve leaving to the left.
+ *  o: rays 0..1 (three yellow light rays enter through the pupil and land on the retina), lit 0..1 (retina glows yellow +
+ *  white sparks where the rays land), dim 0..1 (retina goes dull grey, sparks die), ring 0..1 (yellow ring on the retina),
+ *  t, sc. r = lens radius. Returns screen points { retina, pupil, nerve } */
+export function dkEyeSection(x, y, r, { rays = 0, lit = 0, dim = 0, ring = 0, t = 0, sc = 1 } = {}) {
+  const k = r / 300, R = 200 * k, out = { retina: [x - R * 0.86, y], pupil: [x + R, y], nerve: [x - R - 60 * k, y + 30 * k] };
+  if (sc <= 0) return out;
+  lens(x, y, r, sc, () => {
+    ctx.fillStyle = C.xnavy; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+    // optic nerve
+    rr(-R - 160 * k, 10 * k, 200 * k, 56 * k, 26 * k); ctx.fillStyle = '#F2D07A'; ctx.fill();
+    // ball
+    circle(0, 0, R + 10 * k, '#D9D2C6'); circle(0, 0, R, C.white);
+    // retina: thick layer lining the back wall
+    const rc = mixHex(mixHex(DK_RET, C.yellow, clamp(lit)), DK_DULL, clamp(dim));
+    ctx.beginPath(); ctx.arc(0, 0, R - 16 * k, Math.PI * 0.56, Math.PI * 1.44); ctx.strokeStyle = mixHex(DK_RET_D, '#555F6B', clamp(dim)); ctx.lineWidth = 34 * k; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, R - 16 * k, Math.PI * 0.58, Math.PI * 1.42); ctx.strokeStyle = rc; ctx.lineWidth = 24 * k; ctx.stroke();
+    // cornea + iris + lens
+    ctx.beginPath(); ctx.arc(R * 0.55, 0, R * 0.62, -0.95, 0.95); ctx.strokeStyle = '#9DCBE0'; ctx.lineWidth = 10 * k; ctx.stroke();
+    rr(R * 0.8, -78 * k, 22 * k, 50 * k, 10 * k); ctx.fillStyle = '#3A7BD5'; ctx.fill(); rr(R * 0.8, 28 * k, 22 * k, 50 * k, 10 * k); ctx.fill();
+    ell(R * 0.66, 0, 26 * k, 62 * k, '#CFEAF5'); ctx.lineWidth = 5 * k; ctx.strokeStyle = '#9DCBE0'; ctx.stroke();
+    // rays
+    const ry = clamp(rays);
+    if (ry > 0) {
+      ctx.save(); ctx.globalAlpha = ry; ctx.lineCap = 'round';
+      for (const i of [-1, 0, 1]) {
+        const x0 = r + 20, y0 = i * 90 * k, xp = R * 0.66, yp = i * 18 * k, an = Math.PI + i * 0.32, xr = Math.cos(an) * (R - 16 * k), yr = Math.sin(an) * (R - 16 * k);
+        line([[x0, y0], [xp, yp], [xr, yr]], C.yellow, 10 * k);
+        const ph = (t * 1.6 + (i + 1) * 0.33) % 1; circle(lerp(xp, xr, ph), lerp(yp, yr, ph), 7 * k, C.white);
+      }
+      ctx.restore();
+    }
+    // response sparks on the retina
+    const sp = clamp(lit) * (1 - clamp(dim));
+    if (sp > 0.02) for (const i of [-1, 0, 1]) { const an = Math.PI + i * 0.32, ph = (t * 2.2 + i * 0.4) % 1; sparkle4(Math.cos(an) * (R - 40 * k), Math.sin(an) * (R - 40 * k), (18 + 10 * Math.sin(ph * Math.PI)) * k, sp); }
+    if (ring > 0) hiRing(-R * 0.86, 0, 70 * k, R * 0.85, ring);
+  }, C.xnavy);
+  return out;
+}
+
+/** the hero's YAWN mouth on a man() drawn with mouth: 'none': one simple dark open oval (no teeth) with the tongue hint at the
+ *  bottom. k 0..1 = how open (0 = closed line). Call right after man(o) */
+export function dkYawn(o, k = 1) {
+  const s = o.s || 1, q = clamp(k);
+  ctx.save(); ctx.translate(o.x, o.y - 350 * s); ctx.scale(s, s);
+  if (q < 0.08) { line([[-18, 76], [18, 76]], C.mouth, 8); ctx.restore(); return; }
+  const cy = 74 + 5 * q, rx = 16 + 14 * q, ry = 6 + 25 * q;
+  ell(0, cy, rx, ry, C.mouth);
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, cy, rx, ry, 0, 0, TAU); ctx.clip(); ell(0, cy + ry * 0.85, rx * 0.75, ry * 0.42, C.pink); ctx.restore();
+  ctx.restore();
+}
+
+/** DAY / NIGHT STRIP (graphic): ink-rimmed bar, sky-blue day part with a sun on the left, navy night part (moon + stars) from
+ *  the right, night 0..1 = night share of the bar. w = width, origin = centre. Returns the x where night starts (screen) */
+export function dkNightBar(x, y, w, { night = 0.4, sc = 1, h = 150 } = {}) {
+  const nx = x + w / 2 - w * clamp(night);
+  if (sc <= 0) return nx;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-x, -y);
+  rr(x - w / 2 - 12, y - h / 2 - 12, w + 24, h + 24, h / 2 + 12); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.clip();
+  ctx.fillStyle = DK_SKY; ctx.fillRect(x - w / 2, y - h / 2, w, h);
+  ctx.fillStyle = DK_NIGHT; ctx.fillRect(nx, y - h / 2, x + w / 2 - nx, h);
+  ctx.restore();
+  line([[nx, y - h / 2], [nx, y + h / 2]], C.ink, 8);
+  // sun in the day part, moon in the night part (kept inside their parts)
+  const sx = x - w / 2 + Math.min(110, (nx - (x - w / 2)) / 2);
+  if (nx - (x - w / 2) > 120) { for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; line([[sx + Math.cos(an) * 44, y + Math.sin(an) * 44], [sx + Math.cos(an) * 58, y + Math.sin(an) * 58]], '#F2B807', 9); } circle(sx, y, 36, C.yellow); }
+  const mx = Math.max(nx + 70, x + w / 2 - 110);
+  if (x + w / 2 - nx > 120) { circle(mx, y, 38, C.yellow); circle(mx + 18, y - 12, 34, DK_NIGHT); for (let i = 0; i < 5; i++) { const px = nx + 30 + rnd(i + 4) * (x + w / 2 - nx - 60); if (Math.abs(px - mx) > 60) circle(px, y - 40 + rnd(i + 9) * 80, 5, C.white); } }
+  ctx.restore();
+  return nx;
+}
+
+/** MELATONIN FLOW TUBE (graphic): ink-rimmed rounded tube from x0 to x0 + w (centre y), pale inside; melatonin drops stream
+ *  along it only over its filled length len 0..1 (navy fill behind them). t = film time */
+export function dkFlowTube(x0, y, w, { len = 0.4, t = 0, sc = 1, h = 110 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x0 + w / 2, y); ctx.scale(sc, sc); ctx.translate(-(x0 + w / 2), -y);
+  rr(x0 - 12, y - h / 2 - 12, w + 24, h + 24, h / 2 + 12); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(x0, y - h / 2, w, h, h / 2); ctx.clip(); ctx.fillStyle = '#ECE6DA'; ctx.fillRect(x0, y - h / 2, w, h);
+  const L = w * clamp(len); ctx.fillStyle = DK_MEL_RIM; ctx.fillRect(x0 + w - L, y - h / 2, L, h);
+  const gap = 90, off = (t * 140) % gap;
+  for (let px = x0 + w - L + off - gap; px < x0 + w + gap; px += gap) if (px > x0 + w - L + 20 && px < x0 + w - 20) dkMelDrop(px, y + 6, 0.85, { rot: Math.PI / 2 });
+  ctx.restore(); ctx.restore();
+}
+
+/** DIMMER DIAL (graphic, no numbers): ink-rimmed white disc, an arc track from a small sun (left-bottom, low end) to a small
+ *  moon (right-bottom, high end) filled navy up to level 0..1, an ink knob with a yellow pointer. r = radius. sc = pop */
+export function dkDial(x, y, r, { level = 1, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.lineCap = 'round';
+  circle(0, 0, r + 14, C.ink); circle(0, 0, r, C.white);
+  const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, al = lerp(a0, a1, clamp(level));
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.78, a0, a1); ctx.strokeStyle = '#ECE6DA'; ctx.lineWidth = r * 0.16; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.78, a0, al); ctx.strokeStyle = DK_MEL; ctx.lineWidth = r * 0.16; ctx.stroke();
+  // end icons
+  const ip = (a) => [Math.cos(a) * r * 0.78, Math.sin(a) * r * 0.78 + r * 0.26];
+  const [sx, sy] = ip(a0); circle(sx - r * 0.05, sy, r * 0.11, C.yellow);
+  const [mx, my] = ip(a1); circle(mx + r * 0.05, my, r * 0.11, C.yellow); circle(mx + r * 0.1, my - r * 0.05, r * 0.1, C.white);
+  circle(0, 0, r * 0.46, C.ink); circle(0, 0, r * 0.38, '#3A3A40');
+  line([[Math.cos(al) * r * 0.08, Math.sin(al) * r * 0.08], [Math.cos(al) * r * 0.34, Math.sin(al) * r * 0.34]], C.yellow, r * 0.09);
+  ctx.restore();
+}
+
+/** HEEL BLISTER LENS: side view of a foot (heel LEFT, toes off to the right) in a low stiff shoe whose back edge rubs the heel:
+ *  the skin there is rubbed pink and a clear fluid blister dome rises on the back of the heel just above the shoe edge (pale
+ *  fill, ink edge, white glint). blister 0..1 grows the dome, rub 0..1 = pink patch + the shoe edge jiggling, ring 0..1, t.
+ *  r = lens radius. Returns the dome point (screen px) */
+export function dkHeelLens(x, y, r, { blister = 1, rub = 0.6, ring = 0, t = 0, sc = 1 } = {}) {
+  const k = r / 300, D = [-184, 4], OX = 60, dome = [x + (D[0] + OX) * k, y + D[1] * k];
+  if (sc <= 0) return dome;
+  lens(x, y, r, sc, () => {
+    ctx.fillStyle = '#F4F1EA'; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+    ctx.save(); ctx.scale(k, k); ctx.translate(OX, 0); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.fillStyle = '#E4DCCB'; ctx.fillRect(-440, 170, 880, 200);
+    // pants leg + ankle + heel (skin)
+    ctx.beginPath(); ctx.moveTo(-150, -340); ctx.lineTo(-140, -90); ctx.quadraticCurveTo(-196, -40, -178, 60); ctx.lineTo(60, 60); ctx.lineTo(10, -90); ctx.lineTo(20, -340); ctx.closePath();
+    ctx.fillStyle = C.skin; ctx.fill();
+    ell(-40, -70, 16, 20, C.skinShade);
+    rr(-176, -360, 220, 200, 30); ctx.fillStyle = C.pants; ctx.fill(); rr(-176, -190, 220, 30, 12); ctx.fillStyle = C.pantsShade; ctx.fill();
+    if (rub > 0) { ctx.save(); ctx.globalAlpha = 0.6 * clamp(rub); ell(-180, 10, 30, 56, C.pink); ctx.restore(); }
+    // low shoe (white sneaker, grey sole): back edge rubs the heel just under the dome
+    const jig = Math.sin(t * 9) * 5 * clamp(rub);
+    ctx.save(); ctx.translate(jig, 0);
+    const shoe = () => { ctx.beginPath(); ctx.moveTo(-196, 56); ctx.quadraticCurveTo(-214, 150, -170, 168); ctx.lineTo(250, 168); ctx.quadraticCurveTo(310, 160, 300, 110);
+      ctx.quadraticCurveTo(290, 60, 180, 40); ctx.quadraticCurveTo(80, 10, 40, -30); ctx.lineTo(-30, -20); ctx.quadraticCurveTo(-110, 50, -196, 56); ctx.closePath(); };
+    shoe(); ctx.lineWidth = 14; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.white; ctx.fill();
+    ctx.save(); shoe(); ctx.clip(); ctx.fillStyle = '#9AA0A8'; ctx.fillRect(-240, 130, 560, 60); ctx.fillStyle = '#E2DCD0'; ctx.fillRect(-240, 108, 560, 22); ctx.restore();
+    for (const [lx, ly] of [[10, 0], [50, 18], [90, 34]]) line([[lx - 18, ly - 14], [lx + 18, ly + 8]], '#9AA0A8', 8);
+    ctx.restore();
+    // blister dome on the back of the heel (bulges left), just above the shoe edge
+    const b = clamp(blister);
+    if (b > 0) {
+      ctx.save(); ctx.translate(D[0], D[1]);
+      ctx.beginPath(); ctx.ellipse(6, 0, 46 * b, 46 * b + 4, 0, Math.PI / 2, Math.PI * 1.5); ctx.closePath(); ctx.fillStyle = '#FFF4EA'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+      ell(-18 * b, -16 * b, 8 * b, 13 * b, C.white, 0.3);
+      ctx.restore();
+    }
+    ctx.restore();
+    if (ring > 0) hiRing(dome[0] - x - 10 * k, dome[1] - y, 74 * k, 84 * k, ring);
+  }, '#F4F1EA');
+  return dome;
+}
+// ═════════════════════════ END DARK EARLY SET ═════════════════════════
