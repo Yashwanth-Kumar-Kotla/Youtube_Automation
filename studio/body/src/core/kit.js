@@ -19936,3 +19936,367 @@ export function blsLooDoor(x, floor, s = 1, { ring = 0 } = {}) {
   return sp;
 }
 // ═════════════════════════ END BLISTER SET ═════════════════════════
+
+// ═════════════════════════ CONSTIPATION SET (2026-12-28-body-1 "what happens if you don't poop for days?", prefix cn) ═════════════════════════
+// Family-safe and schematic: the colon is a cartoon pink tube (x-ray window / panel), stool = simple grey lumps only,
+// water = the kit's blue drop(). No toilets, no realistic stool. Uses man(), drop(), wallClock(), blsLooDoor() from above.
+const CN_COL = '#E57A8A', CN_COL_D = '#C9566E', CN_CREASE = '#B84A62', CN_LUMEN = '#B83A55',
+  CN_LUMP = '#A3A8AF', CN_LUMP_D = '#848A92', CN_LUMP_L = '#C3C7CC', CN_WET = '#9DB3C2', CN_WET_L = '#D6EAF3',
+  CN_DRY = '#6F757D', CN_DRY_D = '#555A61', CN_DRY_L = '#8D939A', CN_SHIRT_L = '#5A93E0', CN_BOOT = '#5A4030',
+  CN_WALL = '#EADFCB', CN_WALL_D = '#DCCDB3', CN_CASE = '#D9663E', CN_CASE_D = '#B5502E', CN_SEA = '#4FA3D1';
+
+/** centripetal-ish Catmull-Rom sampling of a control polyline → dense points + cumulative lengths */
+function cnSample(P, per = 12) {
+  const out = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    for (let k = 0; k < per; k++) {
+      const u = k / per, u2 = u * u, u3 = u2 * u;
+      out.push([0, 1].map((d) => 0.5 * (2 * p1[d] + (-p0[d] + p2[d]) * u + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * u2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * u3)));
+    }
+  }
+  out.push(P[P.length - 1].slice());
+  const L = [0]; for (let i = 1; i < out.length; i++) L.push(L[i - 1] + Math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]));
+  return { pts: out, L, len: L[L.length - 1] };
+}
+/** front-view colon frame (local units, ~760 x 680 at s = 1, origin = centre): cecum bottom-left, up, across, down, sigmoid */
+const CN_COLON_P = [[-300, 250], [-322, 60], [-318, -150], [-262, -262], [-110, -232], [60, -250], [250, -282], [322, -150], [318, 60], [300, 200], [200, 270], [90, 230], [40, 300], [36, 350]];
+const CN_COLON_S = cnSample(CN_COLON_P);
+/** point + tangent angle at u 0..1 along the colon (local units) */
+export function cnColonAt(u) {
+  const S = CN_COLON_S, d = clamp(u) * S.len; let i = 1; while (i < S.L.length - 1 && S.L[i] < d) i++;
+  const a = S.pts[i - 1], b = S.pts[i], f = (d - S.L[i - 1]) / ((S.L[i] - S.L[i - 1]) || 1);
+  return [lerp(a[0], b[0], f), lerp(a[1], b[1], f), Math.atan2(b[1] - a[1], b[0] - a[0])];
+}
+
+/** a STOOL LUMP (graphic, schematic): soft rounded grey blob, flat shade + highlight. Neutral = mid grey, mid size.
+ *  wet 0..1 = bluish-grey, glossy white sheen + a blue drop hanging off it (wet mush); dry 0..1 = darker grey, smaller,
+ *  pebble-like, ink-grey crack lines (the answer: only after "harder" is spoken); wob 0..1 = jelly wobble (t). ~90x66 px at s = 1 */
+export function cnLump(x, y, s = 1, { rot = 0, wet = 0, dry = 0, wob = 0, t = 0, a = 1 } = {}) {
+  if (s <= 0 || a <= 0) return;
+  const w = clamp(wet), d = clamp(dry), j = 1 + 0.08 * wob * Math.sin(t * 15);
+  const mix = (c1, c2, k) => { const p = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const A = p(c1), B = p(c2); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); };
+  const base = d > 0 ? mix(CN_LUMP, CN_DRY, d) : mix(CN_LUMP, CN_WET, w), dark = d > 0 ? mix(CN_LUMP_D, CN_DRY_D, d) : CN_LUMP_D, lite = d > 0 ? mix(CN_LUMP_L, CN_DRY_L, d) : mix(CN_LUMP_L, CN_WET_L, w);
+  const k = s * (1 - 0.22 * d);
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k * j, k / j); ctx.lineJoin = 'round';
+  const blob = (o) => {   // lumpy outline: 3 overlapping lobes, more angular when dry
+    ctx.beginPath();
+    const N = 48;
+    for (let i = 0; i <= N; i++) {
+      const an = i / N * TAU, m = clamp((w - 0.15) / 0.85), r = (1 + 0.1 * Math.sin(an * 3 + 0.6) + 0.06 * d * Math.sin(an * 7) + m * (0.2 * Math.sin(an * 5 + t * 5) + 0.08 * Math.sin(an * 2 - t * 3)));
+      const px = Math.cos(an) * (46 + o) * r, py = Math.sin(an) * (32 + o) * r;
+      i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+    }
+    ctx.closePath();
+  };
+  blob(6); ctx.fillStyle = dark; ctx.fill();
+  ctx.save(); ctx.translate(-3, -3); blob(0); ctx.fillStyle = base; ctx.fill(); ctx.restore();
+  ell(-16, -14, 16, 7, lite, -0.3);
+  if (w > 0) { ctx.save(); ctx.globalAlpha *= w; const m = clamp((w - 0.15) / 0.85); if (m > 0) for (const [px, py, pr] of [[-52, 18, 11], [54, 8, 9], [-36, -34, 7], [40, 30, 13]]) circle(px, py, pr * m, base); ell(-20, -16, 20, 8, C.white, -0.3); ell(18, -8, 7, 4, C.white); ctx.restore(); drop(26, 40 + 4 * Math.sin(t * 4), 0.32 * w, 0, w); }
+  if (d > 0) { ctx.save(); ctx.globalAlpha *= d; ctx.strokeStyle = CN_DRY_D; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-10, -26); ctx.lineTo(-2, -8); ctx.lineTo(-14, 6); ctx.moveTo(-2, -8); ctx.lineTo(14, -2); ctx.moveTo(22, 8); ctx.lineTo(30, 20); ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+}
+
+/** CARTOON COLON (front view): puffy pink tube with pouch creases (no outline ink), drawn in local units round (x, y).
+ *  o: lumps = [[u, size, {wet, dry, wob}]...] grey lumps sitting along the tube (u 0..1 from the cecum), drops 0..1 = small
+ *  blue water drops drifting out of the tube wall (loop on t: the rewatch detail), ring 0..1 = yellow outline on the tube,
+ *  w = tube radius (local). Returns at(u) → canvas [x, y] */
+export function cnColon(x, y, s = 1, { lumps = [], drops = 0, ring = 0, t = 0, w = 54 } = {}) {
+  const S = CN_COLON_S, P = S.pts;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const step = 52, marks = []; for (let d = 20; d < S.len - 10; d += step) { const [px, py, an] = cnColonAt(d / S.len); marks.push([px, py, an]); }
+  if (ring > 0) { ctx.save(); ctx.globalAlpha = clamp(ring); line(P, C.yellow, w * 2 + 60); ctx.restore(); }
+  for (const [px, py, an] of marks) for (const sd of [-1, 1]) circle(px - Math.sin(an) * sd * w * 0.5, py + Math.cos(an) * sd * w * 0.5, w * 0.68, CN_COL_D);
+  line(P, CN_COL_D, w * 2 + 10);
+  for (const [px, py, an] of marks) for (const sd of [-1, 1]) circle(px - Math.sin(an) * sd * w * 0.5, py + Math.cos(an) * sd * w * 0.5, w * 0.6, CN_COL);
+  line(P, CN_COL, w * 1.86);
+  for (const [px, py, an] of marks) { const nx = -Math.sin(an), ny = Math.cos(an); ctx.save(); ctx.globalAlpha = 0.9; line([[px + nx * w * 0.9 + Math.cos(an) * 26, py + ny * w * 0.9 + Math.sin(an) * 26], [px - nx * w * 0.9 + Math.cos(an) * 26, py - ny * w * 0.9 + Math.sin(an) * 26]], CN_CREASE, 7); ctx.restore(); }
+  line(P.map(([px, py]) => [px - 10, py - 12]), C.pinkLight, 8);
+  for (const [u, sz, o] of lumps) { const [px, py, an] = cnColonAt(u); cnLump(px, py, sz, { rot: an, t, ...(o || {}) }); }
+  if (drops > 0) for (let i = 0; i < 9; i++) {
+    const u0 = 0.06 + i * 0.105, [px, py, an] = cnColonAt(u0), sd = i % 2 ? 1 : -1, nx = -Math.sin(an) * sd, ny = Math.cos(an) * sd;
+    const f = ((t * 0.55 + rnd(i + 3)) % 1 + 1) % 1, dd = w + 8 + f * 80;
+    drop(px + nx * dd, py + ny * dd, 0.42, 0, clamp(drops) * Math.min(1, f * 5, (1 - f) * 4));
+  }
+  ctx.restore();
+  return (u) => { const [px, py] = cnColonAt(u); return [x + px * s, y + py * s]; };
+}
+
+/** X-RAY PANEL (graphic): ink rim, cyan inner rim, x-ray navy inside, rounded. inner() is drawn clipped inside. sc = pop */
+export function cnXPanel(x0, y0, w, h, inner = null, { sc = 1, r = 46 } = {}) {
+  if (sc <= 0) return;
+  const cx = x0 + w / 2, cy = y0 + h / 2;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+  rr(x0 - 12, y0 - 12, w + 24, h + 24, r + 12); ctx.fillStyle = C.ink; ctx.fill();
+  rr(x0 - 4, y0 - 4, w + 8, h + 8, r + 4); ctx.fillStyle = C.cyan; ctx.fill();
+  rr(x0 + 4, y0 + 4, w - 8, h - 8, r - 4); ctx.fillStyle = C.xnavy; ctx.fill();
+  if (inner) { ctx.save(); rr(x0 + 4, y0 + 4, w - 8, h - 8, r - 4); ctx.clip(); inner(); ctx.restore(); }
+  ctx.restore();
+}
+
+/** round X-RAY WINDOW (lens look): ink ring, cyan ring, navy disc, inner() clipped inside (canvas coords). sc = pop */
+export function cnXWin(x, y, r, inner = null, sc = 1) {
+  if (sc <= 0 || r <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.translate(-x, -y);
+  circle(x, y, r + 14, C.ink); circle(x, y, r + 6, C.cyan); circle(x, y, r, C.xnavy);
+  if (inner) { ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.clip(); inner(); ctx.restore(); }
+  ell(x - r * 0.45, y - r * 0.6, r * 0.22, r * 0.08, C.white + '55', -0.6);
+  ctx.restore();
+}
+
+/** COLON CLOSE-UP (side cut, horizontal tube across a panel interior): pink walls with pouch bumps top + bottom, dark lumen,
+ *  ONE lump at lx (canvas x). o: ls (lump scale), wet/dry/wob (lump look), drops 0..1 = blue water drops leaving the lump up
+ *  and down through the walls (loop on t), arrows 0..1 = small cyan out-arrows on the walls, squeeze 0..1 = the wall pinches
+ *  in behind the lump (push), strain 0..1 = ink strain marks at the lump front, shift = lump x offset. cy = tube centre y,
+ *  th = outer half height. Returns { lump: [x, y], top, bot } */
+export function cnColonCut(x0, x1, cy, th, { lx = 540, ls = 1.6, wet = 0, dry = 0, wob = 0, drops = 0, arrows = 0, squeeze = 0, strain = 0, t = 0 } = {}) {
+  const wall = th * 0.36, inR = th - wall;
+  const pinch = (x) => clamp(squeeze) * Math.exp(-Math.pow((x - (lx - 150 * ls / 1.6)) / 70, 2)) * inR * 0.55;
+  const band = (hh, col) => { ctx.beginPath(); for (let x = x0 - 40; x <= x1 + 40; x += 8) { const py = cy - hh(x); x === x0 - 40 ? ctx.moveTo(x, py) : ctx.lineTo(x, py); }
+    for (let x = x1 + 40; x >= x0 - 40; x -= 8) ctx.lineTo(x, cy + hh(x)); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+  const bump = (x) => 12 * Math.abs(Math.sin((x - x0) / 120 * Math.PI));
+  band((x) => th + bump(x) + 10 - pinch(x) * 0.5, CN_COL_D); band((x) => th + bump(x) - pinch(x) * 0.5, CN_COL);
+  band((x) => inR - pinch(x) + 8, CN_COL_D); band((x) => inR - pinch(x), CN_LUMEN);
+  for (let x = x0 + 120; x < x1; x += 240) for (const sd of [-1, 1]) line([[x, cy + sd * (inR + 6)], [x, cy + sd * (th - 4)]], CN_CREASE, 7);
+  ctx.save(); ctx.globalAlpha = 0.7; ctx.beginPath(); for (let x = x0; x <= x1; x += 8) { const py = cy - th - bump(x) + 18 + pinch(x) * 0.5; x === x0 ? ctx.moveTo(x, py) : ctx.lineTo(x, py); } ctx.strokeStyle = C.pinkLight; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+  if (squeeze > 0.02) for (const sd of [-1, 1]) { const px = lx - 150 * ls / 1.6; flowArrow(px, cy + sd * (th + 70), 110, sd < 0 ? Math.PI / 2 : -Math.PI / 2, clamp(squeeze), C.red, 22); }
+  const ly = cy;
+  cnLump(lx, ly, ls, { wet, dry, wob, t });
+  if (strain > 0) { ctx.save(); ctx.globalAlpha = clamp(strain); for (const k of [-1, 0, 1]) line([[lx + 95 * ls / 1.6 + 10, ly + k * 34], [lx + 95 * ls / 1.6 + 46, ly + k * 44]], C.white, 8); ctx.restore(); }
+  if (drops > 0) for (let i = 0; i < 6; i++) {
+    const sd = i % 2 ? 1 : -1, f = ((t * 0.7 + i / 6) % 1 + 1) % 1, px = lx + (i - 2.5) * 34 * ls / 1.6;
+    const py = ly + sd * lerp(30 * ls / 1.6, th + 120, f);
+    drop(px, py, 0.6, sd > 0 ? Math.PI : 0, clamp(drops) * Math.min(1, f * 6, (1 - f) * 3));
+  }
+  if (arrows > 0) for (const sd of [-1, 1]) for (const dx of [-170, 170]) flowArrow(lx + dx, cy + sd * (th + 70), 90, sd < 0 ? -Math.PI / 2 : Math.PI / 2, clamp(arrows), C.sky, 18);
+  return { lump: [lx, ly], top: cy - th - 12, bot: cy + th + 12 };
+}
+
+/** small cartoon ROCK icon (grey pebble with facets + highlight). ~110 px wide at s = 1 */
+export function cnRock(x, y, s = 1, sc = 1) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  const P = [[-54, 20], [-44, -18], [-12, -38], [30, -32], [56, -4], [48, 28], [6, 38], [-34, 36]];
+  ctx.beginPath(); P.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py))); ctx.closePath(); ctx.fillStyle = CN_DRY_D; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-44, -18); ctx.lineTo(-12, -38); ctx.lineTo(30, -32); ctx.lineTo(4, -6); ctx.lineTo(-30, 2); ctx.closePath(); ctx.fillStyle = CN_DRY_L; ctx.fill();
+  ell(-14, -22, 10, 5, C.white + 'AA', -0.3);
+  ctx.restore();
+}
+
+/** small cartoon PILLOW icon (white puffy cushion, light grey shade, a soft dent line). ~130 px wide at s = 1 */
+export function cnPillow(x, y, s = 1, sc = 1) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  const p = () => { ctx.beginPath(); ctx.moveTo(-64, -30); ctx.quadraticCurveTo(0, -46, 64, -30); ctx.quadraticCurveTo(76, 0, 64, 30); ctx.quadraticCurveTo(0, 46, -64, 30); ctx.quadraticCurveTo(-76, 0, -64, -30); ctx.closePath(); };
+  p(); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-50, 22); ctx.quadraticCurveTo(0, 34, 50, 22); ctx.strokeStyle = C.gumEdge; ctx.lineWidth = 6; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-14, -6); ctx.quadraticCurveTo(0, 2, 14, -6); ctx.stroke();
+  ctx.restore();
+}
+
+/** profile head of the hero (facing right), head-local, centre (0, 0) ~200 px. wince 0..1 = eye squeezed shut (>), brows knit */
+function cnProfileHead(wince = 1, mouth = 'sad', look = 0) {
+  ell(0, 0, 98, 104, C.skin);
+  ctx.beginPath(); ctx.ellipse(-8, -24, 104, 86, 0, Math.PI * 0.82, Math.PI * 2.04); ctx.quadraticCurveTo(40, -60, -30, -40); ctx.quadraticCurveTo(-70, -10, -98, 30); ctx.closePath(); ctx.fillStyle = C.hair; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-50, -98); ctx.quadraticCurveTo(10, -116, 60, -90); ctx.strokeStyle = C.hairHi; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.stroke();
+  ell(-26, 12, 20, 27, C.skin); ell(-24, 12, 9, 14, C.skinShade);
+  ctx.beginPath(); ctx.moveTo(92, -6); ctx.quadraticCurveTo(128, 30, 120, 40); ctx.quadraticCurveTo(110, 50, 94, 44); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill();
+  ell(104, 44, 8, 4, C.skinShade);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (wince > 0.5) { ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(44, -26); ctx.lineTo(70, -12); ctx.lineTo(44, 2); ctx.stroke(); }
+  else { ell(60 + look * 4, -12, 10, 13, C.ink); circle(63 + look * 4, -16, 3.5, C.white); }
+  const kb = clamp(wince);
+  ctx.beginPath(); ctx.moveTo(34, -46 + 2 * kb); ctx.quadraticCurveTo(58, -54 + 4 * kb, 82, -40 + 10 * kb); ctx.strokeStyle = C.hair; ctx.lineWidth = 11; ctx.stroke();
+  ctx.save(); ctx.globalAlpha = 0.3; ell(46, 30, 22, 13, C.pink); ctx.restore();
+  ctx.strokeStyle = C.mouth; ctx.lineWidth = 8; ctx.beginPath();
+  if (mouth === 'sad') { ctx.moveTo(62, 80); ctx.quadraticCurveTo(80, 64, 98, 76); ctx.stroke(); }
+  else if (mouth === 'o') { ell(84, 76, 11, 14, C.mouth); }
+  else { ctx.moveTo(66, 76); ctx.lineTo(96, 74); ctx.stroke(); }
+}
+
+/** THE HOOK HERO, side view (facing right), DOUBLED OVER with a round BLOATED BELLY and both hands on it; a round x-ray
+ *  window sits on the belly (inner(cx, cy, r) draws inside it, canvas coords). Origin = hip; at s = 1 ~ 900 px tall
+ *  (head top ≈ -390, shoes ≈ +510), ~520 px wide. o: t (film time), wince 0..1 (squeezed eye + knit brow), throb 0..1
+ *  (belly pulses + body dips on a ~1.3 s beat), stings 0..1 (yellow sting bolts round the belly on the throb), sweat 0..1,
+ *  bloat 0..1. Returns { win: [x, y, r], head: [x, y, r], belly: [x, y, r] } in canvas px */
+export function cnBentHero(x, y, s = 1, { t = 0, wince = 1, throb = 1, stings = 1, sweat = 1, bloat = 1, mouth = 'sad', inner = null, winSc = 1 } = {}) {
+  const ph = (((t + 0.2025) / 0.9) % 1 + 1) % 1, beat = Math.pow(Math.max(0, Math.sin(Math.PI * Math.min(1, ph / 0.45))), 2) * clamp(throb);
+  const dip = 7 * beat, sq = wince > 0.5 ? 1 : 0;
+  const P = (px, py) => [x + px * s, y + (py + dip) * s];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ell(30, 512, 230, 22, C.ink + '22');
+  // legs (far then near), knees bent forward
+  const legF = [[-14, 10], [60, 236], [-14, 458]], legN = [[20, 14], [100, 236], [30, 458]];
+  ell(26, 480, 72, 30, CN_BOOT); line(legF, C.pantsShade, 112);
+  ctx.save(); ctx.translate(0, dip);
+  const S = [280, -168];
+  line([[S[0] - 30, S[1] + 20], [170, 40], [110, 132]], C.skinShade, 44);   // far arm (behind the body)
+  ctx.restore();
+  ell(72, 482, 74, 30, CN_BOOT); line(legN, C.pantsShade, 116); line(legN, C.pants, 102);
+  ctx.save(); ctx.translate(0, dip);
+  // neck + head position
+  const Hd = [424, -168];
+  line([[S[0] - 10, S[1] + 4], [Hd[0] - 50, Hd[1] + 44]], C.skin, 74);
+  // torso capsule (back shade + front)
+  line([[0, 0], S], C.shirtShade, 180); line([[12, 12], [S[0] + 10, S[1] + 14]], C.shirt, 150);
+  // bloated belly
+  const bR = 128 + 46 * clamp(bloat), B = [190, -6], bk = 1 + 0.035 * beat;
+  circle(B[0] + 4, B[1] + 6, (bR + 8) * bk, C.shirtShade); circle(B[0], B[1], bR * bk, C.shirt);
+  ell(B[0] - bR * 0.5, B[1] - bR * 0.64, bR * 0.24, bR * 0.09, CN_SHIRT_L, -0.7);
+  const wr = bR * 0.8 * bk, Wc = [B[0] + 6, B[1] - 4];
+  ctx.restore();
+  ctx.restore();
+  // x-ray window on the belly
+  const WC = P(Wc[0], Wc[1]), WR = wr * s;
+  cnXWin(WC[0], WC[1], WR, inner ? () => inner(WC[0], WC[1], WR) : null, winSc);
+  ctx.save(); ctx.translate(x, y + dip * s); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // far hand cupping the belly bottom, near arm wrapped round the belly front
+  ctx.save(); ctx.translate(104, 150); ctx.rotate(-0.5); ell(0, 0, 42, 27, C.skinShade); ell(-2, -3, 38, 23, C.skin); ctx.restore();
+  const SN = [S[0] + 16, S[1] + 26], E = [448, 26], Hn = [300, 136];
+  line([SN, E], C.skin, 48); line([E, Hn], C.skin, 44);
+  line([SN, [lerp(SN[0], E[0], 0.5), lerp(SN[1], E[1], 0.5)]], C.shirtShade, 80);
+  line([SN, [lerp(SN[0], E[0], 0.46), lerp(SN[1], E[1], 0.46)]], C.shirt, 70);
+  ctx.save(); ctx.translate(Hn[0], Hn[1]); ctx.rotate(Math.atan2(Hn[1] - E[1], Hn[0] - E[0])); ell(4, 0, 38, 30, C.skinShade); ell(2, -2, 34, 26, C.skin); ell(-4, -24, 14, 9, C.skin, -0.4); ctx.restore();
+  // head (tilted down, wincing)
+  ctx.save(); ctx.translate(Hd[0], Hd[1] + 4 * sq * beat); ctx.rotate(0.22); cnProfileHead(wince, mouth);
+  if (sweat > 0) drop(40, -100, 0.46, 0.35, clamp(sweat));
+  ctx.restore();
+  ctx.restore();
+  // sting bolts round the belly on the throb
+  if (stings > 0 && beat > 0.05) {
+    const a = clamp(stings) * beat, bc = P(B[0], B[1]), r = (bR + 36) * s;
+    for (const an of [-2.7, 2.6, 0.95]) blsSting(bc[0] + Math.cos(an) * r, bc[1] + Math.sin(an) * r, 1.4 * s, an, a);
+  }
+  return { win: [WC[0], WC[1], WR], head: [...P(Hd[0], Hd[1]), 104 * s], belly: [...P(B[0], B[1]), bR * s] };
+}
+
+/** the front-view hero (man()) with a round BLOATED BELLY over his tee and his right hand rubbing it (o = man() options;
+ *  o.arm is forced to ARM.belly). bloat 0..1, rub 0..1 = the hand circles on the belly (t). Returns the belly point (canvas) */
+export function cnBloatMan(o, { bloat = 1, rub = 0, t = 0 } = {}) {
+  const s = o.s || 1, rx = 150 * (0.85 + 0.15 * clamp(bloat)), ry = 120 * (0.85 + 0.15 * clamp(bloat));
+  const rb = clamp(rub) * Math.sin(t * 6) * 14, rbY = clamp(rub) * Math.cos(t * 6) * 8;
+  const hand = { e: [205, 30 + rbY * 0.5], h: [80 + rb, 100 + rbY] };
+  man({ ...o, arm: hand });
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(s, s); ctx.lineCap = 'round';
+  ell(4, 112, rx + 8, ry + 8, C.shirtShade); ell(0, 106, rx, ry, C.shirt);
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, 106, rx, ry, 0, 0, TAU); ctx.clip(); ctx.beginPath(); ctx.ellipse(rx * 0.9, 106, rx * 0.5, ry * 1.2, 0, 0, TAU); ctx.fillStyle = C.shirtShade; ctx.fill(); ctx.restore();
+  ell(-rx * 0.45, 106 - ry * 0.55, rx * 0.22, ry * 0.1, CN_SHIRT_L, -0.5);
+  const e = hand.e, h = hand.h;
+  line([[lerp(e[0], h[0], 0.25), lerp(e[1], h[1], 0.25)], h], C.skin, 44);
+  ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(Math.atan2(h[1] - e[1], h[0] - e[0])); ell(6, 0, 34, 28, C.skin); ell(-2, -22, 15, 10, C.skin, -0.5); ctx.restore();
+  ctx.restore();
+  return [o.x, o.y + 106 * s];
+}
+
+/** WALL CALENDAR for one week (graphic): white card, ink outline, red header "THIS WEEK", binder rings, 7 day boxes (day
+ *  letters, no dates). ticks = box indexes that get a green check; tp = [scale per tick] (pop); ring 0..1 = yellow ring
+ *  round the ticked boxes; hi = index of a box to bounce. ~680 x 400 at s = 1, origin = centre */
+export function cnWeekCard(x, y, s = 1, { ticks = [0, 3], tp = [1, 1], ring = 0, sc = 1, rot = 0, header = 'THIS WEEK' } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round';
+  rr(-340, -200, 680, 400, 36); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-340, -200, 680, 110, [36, 36, 0, 0]); ctx.fillStyle = C.red; ctx.fill(); ctx.stroke();
+  for (const bx of [-200, 200]) { rr(bx - 16, -232, 32, 74, 16); ctx.fillStyle = C.ink; ctx.fill(); }
+  ctx.font = '900 62px Inter'; ctx.letterSpacing = '3px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText(header, 0, -143); ctx.letterSpacing = '0px';
+  const D = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], bw = 80, gap = 11, x0 = -(7 * bw + 6 * gap) / 2;
+  ctx.font = '900 34px Inter'; ctx.fillStyle = C.gumEdge;
+  D.forEach((d, i) => ctx.fillText(d, x0 + i * (bw + gap) + bw / 2, -56));
+  for (let i = 0; i < 7; i++) { rr(x0 + i * (bw + gap), -26, bw, 190, 14); ctx.lineWidth = 6; ctx.strokeStyle = C.gumEdge; ctx.stroke(); }
+  if (ring > 0) for (const i of ticks) { ctx.save(); ctx.globalAlpha = clamp(ring); rr(x0 + i * (bw + gap) - 10, -36, bw + 20, 210, 20); ctx.lineWidth = 10; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore(); }
+  ticks.forEach((i, k) => { const p = tp[k] ?? 1; if (p > 0) checkMark(x0 + i * (bw + gap) + bw / 2, 70, 0.62, p); });
+  ctx.restore();
+}
+
+/** THREE SLOTS (the "under three" count): three round slots in a row; the first `filled` hold a green check (fp[k] pop),
+ *  the rest are empty dashed rings. ~420 px wide at s = 1, origin = centre */
+export function cnSlots(x, y, s = 1, { filled = 2, fp = [1, 1], sc = 1, hiEmpty = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  for (let i = 0; i < 3; i++) {
+    const cx = (i - 1) * 140;
+    if (i < filled) { circle(cx, 0, 62, C.ink); circle(cx, 0, 54, C.white); const p = fp[i] ?? 1; if (p > 0) checkMark(cx, 0, 0.82, p); }
+    else { circle(cx, 0, 58, C.white + 'CC'); ctx.setLineDash([16, 12]); ctx.beginPath(); ctx.arc(cx, 0, 56, 0, TAU); ctx.lineWidth = 9; ctx.strokeStyle = hiEmpty > 0 ? C.red : C.gumEdge; ctx.stroke(); ctx.setLineDash([]); }
+  }
+  ctx.restore();
+}
+
+/** WATER METER (graphic): ink-outlined rounded tube, white inside, blue water up to level 0..1 (wavy top, t), a drop icon
+ *  on top. ~120 x 420 at s = 1, origin = centre. ring 0..1 = yellow ring */
+export function cnWaterMeter(x, y, s = 1, { level = 1, t = 0, sc = 1, ring = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  if (ring > 0) { ctx.save(); ctx.globalAlpha = clamp(ring); rr(-80, -200, 160, 400, 80); ctx.lineWidth = 12; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore(); }
+  rr(-60, -170, 120, 340, 60); ctx.fillStyle = C.ink; ctx.fill(); rr(-50, -160, 100, 320, 50); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(-50, -160, 100, 320, 50); ctx.clip();
+  const top = lerp(160, -150, clamp(level));
+  ctx.beginPath(); ctx.moveTo(-60, top); for (let px = -60; px <= 60; px += 10) ctx.lineTo(px, top + Math.sin(px * 0.08 + t * 5) * 5); ctx.lineTo(60, 170); ctx.lineTo(-60, 170); ctx.closePath(); ctx.fillStyle = C.sky; ctx.fill();
+  ctx.fillStyle = WATER_D; ctx.fillRect(18, top + 8, 32, 330);
+  ctx.restore();
+  drop(0, -232, 1.0, 0, 1);
+  ctx.restore();
+}
+
+/** HOTEL ROOM on vacation (background, fills past the edges): warm wall + dado, wood floor at `floor`, a window (blue sky,
+ *  sea strip, sun, palm), a bed corner at the left edge. win = [x, y, w, h]. Returns nothing */
+export function cnHotel(floor = 1110, t = 0, { win = [70, 330, 330, 360], bed = true } = {}) {
+  ctx.fillStyle = CN_WALL; ctx.fillRect(-300, -300, W + 600, floor + 300);
+  ctx.fillStyle = CN_WALL_D; ctx.fillRect(-300, floor - 190, W + 600, 12);
+  ctx.fillStyle = '#C9A27A'; ctx.fillRect(-300, floor, W + 600, H); ctx.fillStyle = '#B58B62'; ctx.fillRect(-300, floor, W + 600, 14);
+  const [wx, wy, ww, wh] = win;
+  rr(wx - 16, wy - 16, ww + 32, wh + 32, 14); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(wx, wy, ww, wh, 6); ctx.clip();
+  ctx.fillStyle = C.sky; ctx.fillRect(wx, wy, ww, wh);
+  circle(wx + ww * 0.72, wy + wh * 0.26, 44, C.yellow);
+  ctx.fillStyle = CN_SEA; ctx.fillRect(wx, wy + wh * 0.62, ww, wh * 0.4);
+  ctx.fillStyle = '#F2D59A'; ctx.fillRect(wx, wy + wh * 0.86, ww, wh * 0.2);
+  // palm: trunk + 5 leaves
+  const px = wx + ww * 0.24, pb = wy + wh * 0.95, pt = wy + wh * 0.3;
+  ctx.beginPath(); ctx.moveTo(px - 10, pb); ctx.quadraticCurveTo(px + 30, (pb + pt) / 2, px + 14, pt); ctx.lineWidth = 20; ctx.strokeStyle = '#8B5A3C'; ctx.lineCap = 'round'; ctx.stroke();
+  for (let k = 0; k < 5; k++) { const an = -Math.PI + k * Math.PI / 4 + Math.sin(t * 1.5 + k) * 0.05; ctx.save(); ctx.translate(px + 14, pt); ctx.rotate(an); ell(54, 10, 62, 18, C.leaf, 0.25); ctx.restore(); }
+  ctx.restore();
+  line([[wx + ww / 2, wy], [wx + ww / 2, wy + wh]], C.white, 12);
+  if (bed) { rr(-120, floor - 250, 230, 250, 20); ctx.fillStyle = C.white; ctx.fill(); rr(-120, floor - 270, 250, 70, 24); ctx.fillStyle = C.sky; ctx.fill(); rr(-120, floor - 40, 240, 40, 8); ctx.fillStyle = '#8B5A3C'; ctx.fill(); }
+}
+
+/** SUITCASE (side, standing): orange shell with ridges, ink handle on top, wheels, a round yellow travel sticker (sun + palm
+ *  mini). ~260 x 380 at s = 1, origin = bottom centre (on the floor) */
+export function cnSuitcase(x, floor, s = 1) {
+  ctx.save(); ctx.translate(x, floor); ctx.scale(s, s); ctx.lineCap = 'round';
+  for (const wx of [-80, 80]) circle(wx, -14, 18, C.ink);
+  rr(-40, -420, 80, 30, 14); ctx.lineWidth = 14; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-130, -394, 260, 370, 34); ctx.fillStyle = CN_CASE_D; ctx.fill(); rr(-130, -394, 236, 362, 34); ctx.fillStyle = CN_CASE; ctx.fill();
+  for (const rx of [-70, 0, 70]) line([[rx, -360], [rx, -60]], CN_CASE_D, 10);
+  circle(30, -250, 62, C.ink); circle(30, -250, 54, C.yellow); circle(52, -270, 18, C.white);
+  ctx.beginPath(); ctx.moveTo(14, -212); ctx.quadraticCurveTo(22, -240, 14, -262); ctx.lineWidth = 8; ctx.strokeStyle = '#8B5A3C'; ctx.stroke();
+  for (const an of [-2.6, -1.9, -1.2]) { ctx.save(); ctx.translate(14, -262); ctx.rotate(an); ell(16, 0, 18, 6, C.leaf); ctx.restore(); }
+  ctx.restore();
+}
+
+/** SWALLOW badge (next-topic tease, end card): ink ring, white disc, a side head + neck in skin tone with a cyan down-arrow
+ *  in the throat and a small bump sliding down it (loops on t). ~300 px at s = 1. sc = pop */
+export function cnSwallowBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 134, 0, TAU); ctx.clip();
+  rr(-46, 0, 92, 160, 30); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-40, 0, 80, 160, 28); ctx.fillStyle = C.skin; ctx.fill();
+  ctx.save(); ctx.translate(-6, -40); ctx.scale(0.62, 0.62); cnProfileHead(0, 'flat'); ctx.restore();
+  ctx.restore();
+  const f = ((t * 0.9) % 1 + 1) % 1;
+  line([[8, 6], [8, 96]], C.cyan, 14); ctx.beginPath(); ctx.moveTo(-14, 84); ctx.lineTo(8, 116); ctx.lineTo(30, 84); ctx.closePath(); ctx.fillStyle = C.cyan; ctx.fill();
+  ell(8 + 10, lerp(10, 90, f), 12, 9, C.skinShade);
+  ctx.restore();
+}
+
+/** small CALENDAR icon (graphic): white box, red top band, two rings, 3 rows of grey dots. ~120 px at s = 1 */
+export function cnCalIcon(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  rr(-60, -54, 120, 112, 16); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  rr(-60, -54, 120, 32, [16, 16, 0, 0]); ctx.fillStyle = C.red; ctx.fill(); ctx.stroke();
+  for (const bx of [-28, 28]) { rr(bx - 6, -66, 12, 26, 6); ctx.fillStyle = C.ink; ctx.fill(); }
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) circle(-36 + c * 24, -2 + r * 22, 6, C.gumEdge);
+  ctx.restore();
+}
+// ═════════════════════════ END CONSTIPATION SET ═════════════════════════

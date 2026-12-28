@@ -4398,6 +4398,54 @@
     }
    ],
    "description": "A blister is a small pocket of clear fluid under the top layer of skin (NHS), and it forms to protect damaged skin and help it heal. The skin on top shields the deeper layers from infection (Cleveland Clinic). Most heal on their own within a week (NHS), and NHS says: do not burst a blister yourself. If it looks infected, it isn't getting better after a few days, or it's very painful, get it checked (NHS 111 / Cleveland Clinic).\nNext Body File: what happens if you don't poop for days.\nFollow Body Files for a new one every day.\n#bodyfiles #blister #skin #feet #shorts\n\nSources:\nNHS, Blisters: https://www.nhs.uk/conditions/blisters/\nCleveland Clinic, Blisters: https://my.clevelandclinic.org/health/diseases/16787-blisters\nNHS, Constipation (next video): https://www.nhs.uk/conditions/constipation/"
+  },
+  "2026-12-28-body-01": {
+   "title": "What Happens If You Don't Poop for Days?",
+   "hashtags": [
+    "#bodyfiles",
+    "#constipation",
+    "#gut",
+    "#digestion",
+    "#shorts"
+   ],
+   "pinned_comment": "Be honest: how many times have you gone this week? Give a number. And your guess before the reveal: the longer it waits, does it get A) harder or B) softer?",
+   "series": "Body Files",
+   "onscreen_hook": "HOW MANY THIS WEEK?",
+   "onscreen_hook_note": "Owner directive 2026-12-25: 'HOW MANY THIS WEEK?' is on screen from frame 1 through the first 2 s, big and TV-readable, beside (never over) the felt moment: the hero doubled over mid-wince, both hands on a round bloated belly, with a cyan x-ray window on the belly showing a cartoon colon packed with small grey lumps. It is a self-check (count your own week), never the A/B quiz, never an anatomy label, and it must read on the 0.9 s thumbnail grab. No toilet in frame 1.",
+   "exp_arm": "TEST14-B",
+   "experiment_arm": "TEST14-B (control: no silent end question in the last 3 s) + no share line + no MYTH stamp + non-verdict (blister was the verdict) + body-reaction change guess (harder or softer: what your own body does to it, not a layout/physics quiz) + search-phrased title + on-screen self-check question in the first 2 s (owner 2026-12-25) + len-33-35 + loop-close",
+   "experiment_note": "TEST 14 order: cold shower A, wrong pipe B, tongue A, broken bones B, nose A, static B, lips A, sleepy-dark B, blister A, this B (per PLAYBOOK/BIBLE: 'don't poop for days' is B). Arm B = no silent end question: the loop-close image carries no 'A OR B?' / 'YOUR NUMBER?' text in the last 3 s. One 'COMMENT A OR B' pill may still flash for about 1 s during the reveal (line 7), never voiced, never in the first 3 s.",
+   "comment_ab_note": "Owner 2026-12-25: make the A/B choice unmissable. Line 2: two BIG pills 'A  HARDER' (left, a cartoon pebble/rock icon) and 'B  SOFTER' (right, a cartoon pillow icon), each popping on its spoken word ('harder', 'softer') and held for the rest of line 2, over the x-ray colon with a '?' and a small ticking clock. Both pills the same size, colour weight and style so neither reads as the answer. After line 2 they shrink into a small persistent A/B tracker in a top corner (TV-safe, off the face) and stay until the reveal. Line 7 ('Answer: harder.'): the tracker grows back, pill A gets a big check exactly on 'harder', pill B a grey X; the optional 'COMMENT A OR B' pill flashes for about 1 s. Never voiced, never 'comment below'.",
+   "teases": "Why can't you keep swallowing over and over?",
+   "topic": "What happens if you don't poop for days? (fewer than three a week is the classic sign of constipation; leftover food reaches the colon as wet waste and the colon absorbs water to make it solid; when it moves too slowly the colon gets too much time and absorbs too much water, so poop turns dry and hard and difficult to push out; bloating is common; see a doctor if it lasts more than three weeks or there is blood)",
+   "topic_cluster": "gut",
+   "topic_source": "backlog #13 (promised): mandatory (next_topic_must_be), promised by the blister video (work/2026-12-27-body-2) with 'Next Body File: can't poop? Under three a week is a sign.'; the 'under three a week' detail is paid off in line 3 as a self-check. bin/episode.sh room could not be run by the writer (no shell tool); topic given as mandatory by the caller.",
+   "hook_pattern": "question+harder-or-softer-change-guess",
+   "format": "colon water clock (self-check count, then one lump's slow trip: the colon pulls water out, the vacation stall, the longer-it-sits catch, then the texture reveal)",
+   "first_frame": "hero-mid-action",
+   "structure_note": "Frame 1 (the felt instant, big): the hero doubled over mid-wince, both hands on a round bloated belly, about a third of the frame or more; cyan x-ray window on the belly with a cartoon colon packed with small grey lumps; 'HOW MANY THIS WEEK?' pill beside him from frame 1 through 2 s. Line 2: zoom into the x-ray colon, a small clock ticking beside one lump, A/B pills (see comment_ab_note); the lump must stay neutral grey and mid-size so it does not read as hard or soft yet. Line 3 (self-check): a 7-day wall calendar, only two days ticked, the count '2' in a circle, 'UNDER 3?' small. Line 4: cartoon cross-section of the colon: blue water droplets lift out of a wet grey mush through the colon wall as the mush moves along (no realistic stool, schematic only). Line 5 (relatable): wide shot, the hero in a hotel room with a suitcase and a vacation shirt, rubbing his bloated belly, frowning at a closed bathroom door (toilet-roll icon, door closed). Line 6 (re-hook, clear visual change): hard zoom back into the colon, the lump stops, the clock spins fast, droplets keep leaving it, the lump shrinks and cracks like dry clay. Line 7 (answer, past 70%): the lump becomes a small grey pebble; a cartoon 'push' arrow strains against it; pill A check; follow pill animates in. Line 8: calm schematic checklist 'OVER 3 WEEKS? BLOOD? SEE A DOCTOR' with a calendar and a doctor icon (no blood imagery beyond a small red-drop icon). Line 9 (tease + loop): the hero gulps a sip of water, his throat bobs, a '30 s' timer and a swallow counter tick, then he doubles over holding his belly again: cut to the exact frame-1 shot. Arm B: no end question text.",
+   "safety": "Family-safe and clinical: no realistic stool, no toilet close-ups, no bathroom interior; the colon and lumps are a cartoon x-ray diagram only, the only toilet reference is a closed door with a toilet-roll icon. No laxative, fibre, water-intake, diet, exercise, medication or 'how to go' advice voiced or shown. The only advice is line 8 'Over three weeks, or blood? See a doctor.' from Cleveland Clinic ('lasted more than three weeks', 'blood in your stool') and NHS ('have blood in your poo'). NOT voiced: causes list (fibre, fluids, medicines, pregnancy, stress), impaction, bowel cancer, children's constipation, IBS, any number of days that is 'dangerous', transit-time hours (Mayo/review cross-check only). The narrator is a curious friend, never a doctor. Tease is a few dry swallows only, no challenge framing, no choking content.",
+   "engagement": {
+    "guess": "A) harder vs B) softer (answer: A, harder: Cleveland Clinic 'food may move too slowly ... This gives your colon more time — too much time — to absorb water from the waste' and 'This dries out your poop, making it hard in consistency and difficult to push out'; NHS lists 'dry, hard or lumpy' poo as a sign)",
+    "relatable": "Ever been blocked up for days on vacation, belly bloated?",
+    "rehook_line": 6,
+    "answer_line": 7,
+    "answer_word_position": "97 words, 9 lines. Answer line 7 starts at word 70 = 71.1% (69/97 before it); after it: line 8 safety, line 9 tease. Re-hook line 6 starts at word 56 (57%). Relatable line 5 at word 46 (47%). Middle narrows the guess: line 4 the colon pulls water out (points to A), line 6 more time = more water lost (points harder to A without saying it).",
+    "rewatch_detail": "In line 3 the wall calendar shows only two ticked days, and the days the hero spent on vacation in line 5 are the same blank squares (the suitcase sticker matches the calendar's dates); and in frame 1 the x-ray lumps already sit next to tiny blue droplets drifting out of the colon wall, the answer's mechanism hiding in plain sight.",
+    "loop": "The tease ends on 'Most adults hit about eight.' as the hero, mid-swallow, clutches his belly again; the cut lands on the exact frame-1 doubled-over shot, so the replay's 'What happens if you don't poop for days?' fires on the same wince."
+   },
+   "id": "2026-12-28-body-01",
+   "channel": "body",
+   "made_at": "2026-12-28T04:01-06:00",
+   "made_week": "2026-W53",
+   "playbook_version": "pb-a52e05f2",
+   "research_file": "research/2026-W52.md",
+   "length": 33.7,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2026-12-28-body-01",
+   "history": [],
+   "description": "Your colon pulls water out of leftover food to make it solid. When things move too slowly, it gets more time (too much time) to soak water out, so poop turns dry and hard (Cleveland Clinic). Fewer than three poos a week is a classic sign of constipation (NHS, Cleveland Clinic, NIDDK), and it's common at any age. See a GP or doctor if it isn't getting better, lasts more than three weeks, or comes with blood in your poo, weight loss without trying or tummy pain (NHS, Cleveland Clinic).\nNext Body File: why can't you keep swallowing over and over?\nFollow Body Files for a new one every day.\n#bodyfiles #constipation #gut #digestion #shorts\n\nSources:\nNHS, Constipation: https://www.nhs.uk/conditions/constipation/\nCleveland Clinic, Constipation: https://my.clevelandclinic.org/health/diseases/4059-constipation\nNIDDK, Symptoms & Causes of Constipation: https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/symptoms-causes\nPersson et al. 2019, Dysphagia (next video): https://pmc.ncbi.nlm.nih.gov/articles/PMC6421277/"
   }
  }
 }

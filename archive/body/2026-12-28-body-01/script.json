@@ -1,0 +1,54 @@
+{
+ "title": "What Happens If You Don't Poop for Days?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "NHS, 'Constipation' (page last reviewed 2023-10-26; opened in full 2026-12-28): 'It's likely to be constipation if: you have not had a poo at least 3 times during the last week or you're pooing less often than usual' (line 3 'Count this week: under three is the classic sign of constipation', paying off the blister tease); 'the poo is unusually large or small and is dry, hard or lumpy' and 'you are straining or in pain when you have a poo' (line 7 'Dry, hard, tough to push out'); stomach ache and bloating listed as symptoms, common causes include 'changes in your diet or routine' (line 5 'blocked up for days on vacation, belly bloated'); see a GP if you 'have blood in your poo' (line 8): https://www.nhs.uk/conditions/constipation/",
+  "Cleveland Clinic, 'Constipation' (medically reviewed, last updated 2023-07-18; opened in full 2026-12-28): 'Having fewer than three bowel movements a week is, technically, the definition of constipation' (line 3); 'The partially digested food (waste) that passes from your small intestine to your large intestine becomes your poop. Your colon absorbs water from this waste, which makes it more solid' (line 4); 'If you have constipation, food may move too slowly through your digestive tract. This gives your colon more time — too much time — to absorb water from the waste' (line 6 re-hook 'the longer it sits there, the more water it loses'); 'Constipation happens because your colon (large intestine) absorbs too much water from your poop. This dries out your poop, making it hard in consistency and difficult to push out of your body' (line 7 answer 'harder'); 'You feel bloated and nauseated' (line 5); call a provider if 'Your constipation has lasted more than three weeks' or for 'blood in your stool' (line 8 'Over three weeks, or blood? See a doctor.'): https://my.clevelandclinic.org/health/diseases/4059-constipation",
+  "NIDDK (NIH), 'Symptoms & Causes of Constipation' (last reviewed May 2018; opened 2026-12-28): symptoms 'fewer than three bowel movements a week' and stools that are 'hard, dry, or lumpy'; a cause is 'slow movement of stool through your colon' (cross-check for lines 3, 6, 7; its see-a-doctor list in the description): https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/symptoms-causes",
+  "Mayo Clinic, 'Constipation: Symptoms and causes' (search summary cross-check only, not quoted): stool that moves slowly lets the body absorb too much water, so it becomes hard and dry: https://www.mayoclinic.org/diseases-conditions/constipation/symptoms-causes/syc-20354253",
+  "Tease (next video, BACKLOG #27 swallowing over and over): Persson, Wardh & Ostberg 2018/2019, 'Repetitive Saliva Swallowing Test: Norms, Clinical Relevance and the Impact of Saliva Secretion', Dysphagia 34(2), PMC6421277 (opened 2026-12-28): healthy non-patients swallowed their own saliva a mean of 7.90 times in 30 seconds (ages 20-40) and 7.70 (ages 41-60), 6.45 (61+) (line 9 'swallow for thirty seconds straight. Most adults hit about eight'): https://pmc.ncbi.nlm.nih.gov/articles/PMC6421277/"
+ ],
+ "lines": [
+  {
+   "text": "What happens if you don't poop for days?",
+   "caps": "WHAT *HAPPENS | IF YOU *DON'T | *POOP FOR DAYS?"
+  },
+  {
+   "text": "The longer it waits, does it get harder, or softer?",
+   "caps": "THE *LONGER | IT *WAITS, | DOES IT *GET | *HARDER, | OR *SOFTER?"
+  },
+  {
+   "text": "Count this week: under three is the classic sign of constipation.",
+   "caps": "COUNT THIS *WEEK: | UNDER *THREE | IS THE *CLASSIC | *SIGN OF | *CONSTIPATION."
+  },
+  {
+   "text": "Leftover food reaches your colon as wet mush, and your colon pulls water out of it.",
+   "caps": "LEFTOVER *FOOD | *REACHES YOUR | *COLON | AS WET *MUSH, | AND YOUR *COLON | *PULLS WATER | *OUT OF IT."
+  },
+  {
+   "text": "Ever been blocked up for days on vacation, belly bloated?",
+   "caps": "*EVER BEEN | *BLOCKED UP | FOR *DAYS | ON *VACATION, | BELLY *BLOATED?"
+  },
+  {
+   "text": "But here's the catch: the longer it sits there, the more water it loses.",
+   "caps": "*BUT HERE'S | THE *CATCH: | THE *LONGER | IT *SITS THERE, | THE MORE *WATER | IT *LOSES."
+  },
+  {
+   "text": "Answer: harder. Dry, hard, tough to push out.",
+   "caps": "*ANSWER: | *HARDER. | *DRY, HARD, | *TOUGH TO | PUSH *OUT."
+  },
+  {
+   "text": "Over three weeks, or blood? See a doctor.",
+   "caps": "OVER *THREE WEEKS, | OR *BLOOD? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: swallow for thirty seconds straight. Most adults hit about eight.",
+   "caps": "NEXT BODY *FILE: | *SWALLOW FOR | *THIRTY SECONDS | *STRAIGHT. | MOST *ADULTS | HIT ABOUT *EIGHT."
+  }
+ ]
+}
