@@ -484,7 +484,7 @@ export function man(o) {
     for (let y = -246; y < -200; y += 22) { rr(-13, y, 26, 16, 6); ctx.fillStyle = C.cyan; ctx.fill(); }
   } else {
     if (o.cross) crossLegs();
-    else {
+    else if (!o.noLegs) {
       if (o.sit) for (const sd of [-1, 1]) ell(sd * 92, 360, 70, 34, BOOT);
       if (o.step) for (const sd of [-1, 1]) {   // step (rad): legs splayed mid-stride (walking pose), feet get little shoes
         ctx.save(); ctx.translate(sd * 67, 200); ctx.rotate(-sd * o.step * (sd > 0 ? 1 : 0.8));
@@ -20300,3 +20300,350 @@ export function cnCalIcon(x, y, s = 1, sc = 1) {
   ctx.restore();
 }
 // ═════════════════════════ END CONSTIPATION SET ═════════════════════════
+
+// ═════════════════════════ REPEAT SWALLOW SET (2026-12-28-body-2 "why can't you keep swallowing over and over?", prefix rsw) ═════════════════════════
+// The hero as a head-and-shoulders close-up with a longer neck (so a swallow reads): Adam's apple that bobs up on each gulp, one
+// hand resting on the side of the neck (feeling the swallow, never clutching), a pressed closed mouth; a side-view x-ray throat
+// lens (profile facing LEFT: mouth → throat → food tube behind the windpipe, a squeeze wave running down an EMPTY tube, the
+// larynx riding up with the swallow, tiny touch-sensor dots on the back wall of the throat that can stay neutral cyan, pulse,
+// go grey (numbed), dim, or light up yellow (the answer), a nerve loop up to the brainstem and back); a swallow counter with a
+// mini stopwatch dial (no digits on the dial); a "swallow rhythm" strip (gulp ticks that spread apart); a sensor icon for the
+// A/B pill; a numbing-spray bottle with a soft mist puff; an evening living-room wall; a thought bubble with a missed-step
+// glyph; and the next-topic badge (startled face popping up off a pillow, hypnic jerk).
+const RSW_HEADX = '#123552', RSW_GREY = '#9AA0A8', RSW_GREY_D = '#737A83', RSW_SKIN_HI = '#F2CDB5', RSW_CYAN_D = '#2A9DB5',
+  RSW_MIST = '#DCEFF7', RSW_MIST_D = '#B9DCEB', RSW_NOZ = '#3A7BD5', RSW_NOZ_D = '#2F67BE', RSW_COAT_D = '#DCD6CB', RSW_EVE = '#56658A',
+  RSW_EVE_D = '#47557A', RSW_EVE_F = '#3A4566', RSW_NIGHT = '#22304A';
+export const RSW_GREEN = ['#4FA36B', '#3F8A58'];
+
+/** the hero torso outline (same shape as man()'s), body-local coords */
+function rswTorsoPath() {
+  ctx.beginPath(); ctx.moveTo(-50, -214);
+  ctx.bezierCurveTo(-130, -214, -162, -196, -164, -120); ctx.lineTo(-140, 192); ctx.quadraticCurveTo(-138, 210, -120, 210);
+  ctx.lineTo(120, 210); ctx.quadraticCurveTo(138, 210, 140, 192); ctx.lineTo(164, -120); ctx.bezierCurveTo(162, -196, 130, -214, 50, -214); ctx.closePath();
+}
+
+/** a man()-style arm (skin, short sleeve) on side sd (-1 screen-left, 1 screen-right); pose { e, h } as in ARM (right-arm
+ *  numbers, mirrored for sd = -1). fingers = draw two finger creases at the hand tip (resting fingertips) */
+function rswArm(sd, pose, shirt, { fingers = false, coat = false } = {}) {
+  const sh = [140 * sd, -170], e = [pose.e[0] * sd, pose.e[1]], h = [pose.h[0] * sd, pose.h[1]];
+  const ang = Math.atan2(h[1] - e[1], h[0] - e[0]);
+  line([sh, e], C.skin, 50); line([e, h], C.skin, 44);
+  if (coat) { const wr = [lerp(e[0], h[0], 0.7), lerp(e[1], h[1], 0.7)]; line([sh, e, wr], RSW_COAT_D, 70); line([sh, e, wr], C.white, 60); }
+  else line([sh, [lerp(sh[0], e[0], 0.55), lerp(sh[1], e[1], 0.55)]], shirt[0], 72);
+  ctx.save(); ctx.translate(h[0], h[1]); ctx.rotate(ang);
+  if (fingers) {   // open hand: palm + four fingers together, fingertips resting (no fist)
+    ell(0, 0, 28, 26, C.skin); ell(30, 0, 30, 19, C.skin); ell(-2, -sd * 22, 15, 10, C.skin, -0.5 * sd);
+    for (const k of [-7, 0, 7]) line([[16, k], [52, k * 1.1]], C.skinShade, 3);
+  } else { ell(6, 0, 34, 28, C.skin); ell(-2, -sd * 22, 15, 10, C.skin, -0.5 * sd); }
+  ctx.restore();
+  return h;
+}
+
+/** HERO CLOSE-UP WITH A LONG NECK (head + shoulders; the torso runs off the frame bottom). Same look as man(): origin = chest
+ *  centre, ~same proportions, but the head sits `ext` px higher so the neck shows. o: x, y, s, ext (70), bob 0..1 (Adam's apple
+ *  rides up: the swallow), hand 0..1 (front arm from down to resting on the side of the neck), handSd (-1 = the screen-left arm),
+ *  pose = custom front-arm pose (overrides hand), holding(x, y) = prop at the front hand (local coords), marks 0..1 (two small
+ *  gulp marks beside the Adam's apple at the bob peak), mouth 'press' (closed pressed lips) or any man() mouth, coat (white lab
+ *  coat over a blue tee), shirt = [fill, shade], plus man() face options (eyes, look, lookY, brow, sad, sweat, hairCol, glasses).
+ *  Returns canvas points { apple, face, mouth, hand, neck } */
+export function rswGulper(o) {
+  const { x, y, s = 1, ext = 70, bob = 0, hand = 0, handSd = -1, marks = 0, coat = false } = o;
+  const shirt = coat ? [C.white, RSW_COAT_D] : (o.shirt || [C.shirt, C.shirtShade]);
+  const down = { e: [172, 0], h: [176, 138] };
+  const neckPose = { e: [175, -30], h: [62, -214 - ext * 0.25] };
+  const pose = o.pose || armPose(down, neckPose, clamp(hand));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rswArm(-handSd, down, shirt, { coat });
+  rr(-36, -232 - ext, 72, 60 + ext, 20); ctx.fillStyle = C.skin; ctx.fill();
+  rr(-36, -232 - ext, 16, 60 + ext, [20, 0, 0, 20]); ctx.fillStyle = C.skinShade; ctx.globalAlpha = 0.5; ctx.fill(); ctx.globalAlpha = 1;
+  rswTorsoPath(); ctx.fillStyle = shirt[0]; ctx.fill();
+  ctx.save(); rswTorsoPath(); ctx.clip(); ctx.beginPath(); ctx.moveTo(95, -220); ctx.quadraticCurveTo(70, 0, 100, 220); ctx.lineTo(200, 220); ctx.lineTo(200, -220); ctx.closePath(); ctx.fillStyle = shirt[1]; ctx.fill();
+  if (coat) { ctx.beginPath(); ctx.moveTo(-58, -220); ctx.lineTo(0, -40); ctx.lineTo(58, -220); ctx.closePath(); ctx.fillStyle = C.shirt; ctx.fill(); }
+  ctx.restore();
+  if (coat) { line([[-58, -214], [-8, -50], [-14, 210]], RSW_COAT_D, 9); line([[58, -214], [8, -50]], RSW_COAT_D, 9); }
+  ctx.beginPath(); ctx.ellipse(0, -214, 46, 26, 0, 0, Math.PI); ctx.fillStyle = C.skin; ctx.fill(); ctx.strokeStyle = coat ? RSW_COAT_D : shirt[1]; ctx.lineWidth = 12; ctx.stroke();
+  // Adam's apple: a soft bump on the front of the neck, riding up with bob
+  const neckTop = -226 - ext, ay = lerp(-214, neckTop, 0.42) - 24 * clamp(bob);
+  ell(0, ay + 4, 19, 14, C.skinShade); ell(0, ay, 16, 11, C.skin); ell(-4, ay - 3, 8, 5, RSW_SKIN_HI);
+  ctx.beginPath(); ctx.moveTo(-14, ay + 20); ctx.quadraticCurveTo(0, ay + 27, 14, ay + 20); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 4; ctx.stroke();
+  // head (man()'s head, clipped above the neck, lifted by ext)
+  ctx.save(); ctx.beginPath(); ctx.rect(-600, -3000, 1200, 3000 - 226 - ext); ctx.clip();
+  const mouth = o.mouth === 'press' ? 'none' : o.mouth;
+  man({ eyes: o.eyes, look: o.look, lookY: o.lookY, brow: o.brow, sad: o.sad, sweat: o.sweat, hairCol: o.hairCol, glasses: o.glasses, tired: o.tired, frown: o.frown,
+    mouth, x: 0, y: -ext, s: 1, arm: down, armL: down });
+  ctx.restore();
+  const mY = -274 - ext;
+  if (o.mouth === 'press') { ctx.beginPath(); ctx.moveTo(-19, mY); ctx.quadraticCurveTo(0, mY + 5, 19, mY); ctx.strokeStyle = C.mouth; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.stroke(); }
+  // gulp marks (opposite the hand)
+  const mk = clamp(marks) * clamp(bob * 1.6 - 0.4);
+  if (mk > 0) { ctx.save(); ctx.globalAlpha = mk; ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.lineCap = 'round'; const sd = -handSd;
+    for (const [r0, a0] of [[44, 0.5], [62, 0.42]]) { ctx.beginPath(); ctx.arc(sd * 10, ay, r0, sd > 0 ? -a0 : Math.PI - a0, sd > 0 ? a0 : Math.PI + a0); ctx.stroke(); }
+    ctx.restore(); }
+  const hp = rswArm(handSd, pose, shirt, { fingers: !o.pose && hand > 0.6, coat });
+  if (o.holding) o.holding(hp[0], hp[1]);
+  ctx.restore();
+  return { apple: [x, y + ay * s], face: [x, y + (-338 - ext) * s], mouth: [x, y + mY * s], hand: [x + hp[0] * s, y + hp[1] * s], neck: [x, y + lerp(-214, neckTop, 0.5) * s] };
+}
+
+/** lens rim (ink ring + cyan band) with `fill` inside, clip active: balance with two ctx.restore() */
+function rswLensOpen(x, y, r, sc, fill) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 24, C.ink); circle(0, 0, r + 13, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip(); ctx.fillStyle = fill; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+}
+
+/** lens-local points (r = 300 units) of the throat lens: the 5 touch-sensor dots on the back wall of the throat, the brainstem
+ *  bottom, the throat centre, and the nerve paths (throat → brainstem, brainstem → throat muscles) */
+export const RSW_DOTS = [[64, -98], [84, -78], [86, -48], [86, -18], [84, 14]];
+export const RSW_STEM = [100, -168];
+export const RSW_THROAT = [70, -40];
+const RSW_UP = [[90, -44], [114, -70], [116, -118], [102, -160]];
+const RSW_DN = [[92, -164], [70, -140], [58, -118], [62, -100]];
+/** canvas point of a lens-local point p for a throat lens at (x, y, r) */
+export const rswLensPt = (x, y, r, p) => [x + p[0] * r / 300, y + p[1] * r / 300];
+
+function rswAlong(P, u) { const n = P.length - 1, k = clamp(u) * n, i = Math.min(n - 1, Math.floor(k)), f = k - i; return [lerp(P[i][0], P[i + 1][0], f), lerp(P[i][1], P[i + 1][1], f)]; }
+function rswSub(P, u) { const n = P.length - 1, k = clamp(u) * n, i = Math.min(n - 1, Math.floor(k)), out = P.slice(0, i + 1); out.push(rswAlong(P, u)); return out; }
+
+/** SIDE-VIEW X-RAY THROAT LENS (profile facing LEFT, navy x-ray head + neck, cyan outline, cyan spine at the back). The pink
+ *  mouth channel runs back into the throat and down the food tube (behind); the windpipe with cyan rings sits in front, topped by
+ *  the larynx (cyan shield) under the Adam's-apple bump of the neck outline. Nothing is swallowed (dry, empty tube).
+ *  o: bob 0..1 (larynx + Adam's apple ride up), wave 0..1 (a squeeze ring runs down the empty tube; < 0 = none),
+ *  dots 0..1 (touch-sensor dots on the back wall: alpha), glow 0..1 (neutral cyan pulse rings round the dots), grey 0..1 (numbed:
+ *  dots go grey), lit 0..1 (answer: dots turn yellow with a yellow halo), few 0..1 (all dots fade but the middle one, which dims),
+ *  nerve 0..1 (white nerve loop throat → brainstem → throat muscles), up / down 0..1 (a spark travelling that leg; outside 0..1 =
+ *  hidden), stem 0..1 (brainstem flash ring), ring 0..1 (yellow ring round the throat), t = film time, sc = pop-in */
+export function rswThroatX(x, y, r, { bob = 0, wave = -1, dots = 1, glow = 0, grey = 0, lit = 0, few = 0, nerve = 0, up = -1, down = -1, stem = 0, ring = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const k = r / 300, B = clamp(bob), ay = 104 - 38 * B;
+  rswLensOpen(x, y, r, sc, C.xnavy);
+  ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const head = () => {
+    ctx.beginPath(); ctx.moveTo(-60, -380);
+    ctx.bezierCurveTo(-140, -360, -170, -300, -168, -232); ctx.lineTo(-176, -214);
+    ctx.quadraticCurveTo(-188, -186, -214, -150); ctx.quadraticCurveTo(-218, -132, -188, -126); ctx.lineTo(-184, -114);
+    ctx.quadraticCurveTo(-198, -102, -190, -90); ctx.quadraticCurveTo(-182, -84, -192, -76); ctx.quadraticCurveTo(-198, -60, -180, -50);
+    ctx.quadraticCurveTo(-190, -18, -170, -2); ctx.quadraticCurveTo(-150, 16, -120, 22);
+    ctx.lineTo(-118, ay - 36); ctx.quadraticCurveTo(-146, ay, -118, ay + 32); ctx.lineTo(-106, 400);
+    ctx.lineTo(176, 400); ctx.lineTo(172, 40); ctx.quadraticCurveTo(226, -60, 218, -200); ctx.quadraticCurveTo(206, -340, 100, -390); ctx.closePath();
+  };
+  head(); ctx.fillStyle = RSW_HEADX; ctx.fill();
+  // brain (top) + brainstem
+  ctx.save(); head(); ctx.clip();
+  ell(30, -330, 190, 110, C.pinkDark); ell(26, -336, 176, 98, C.pinkLight);
+  for (const dx of [-90, -20, 50, 110]) { ctx.beginPath(); ctx.arc(dx, -300, 28, Math.PI * 0.1, Math.PI * 0.9); ctx.strokeStyle = C.pink; ctx.lineWidth = 7; ctx.stroke(); }
+  ctx.restore();
+  rr(80, -262, 44, 110, 20); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(88, -262, 26, 100, 14); ctx.fillStyle = C.pink; ctx.fill();
+  const sf = clamp(stem);
+  if (sf > 0) { ctx.save(); ctx.globalAlpha = sf; ctx.beginPath(); ctx.arc(RSW_STEM[0], RSW_STEM[1] - 30, 46 + 10 * sf, 0, TAU); ctx.strokeStyle = C.white; ctx.lineWidth = 9; ctx.stroke(); ctx.restore(); }
+  // spine
+  for (let yy = -130; yy < 400; yy += 44) { rr(126, yy, 32, 34, 8); ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.55; ctx.fill(); }
+  ctx.globalAlpha = 1;
+  // tongue (fills the closed mouth) under the roof of the mouth
+  ctx.beginPath(); ctx.moveTo(-168, -82); ctx.quadraticCurveTo(-120, -112, -30, -108); ctx.quadraticCurveTo(40, -104, 48, -50); ctx.quadraticCurveTo(52, 10, 36, 24);
+  ctx.quadraticCurveTo(-40, 30, -110, -10); ctx.quadraticCurveTo(-160, -40, -168, -82); ctx.closePath();
+  ctx.fillStyle = C.pinkDark; ctx.fill();
+  ctx.save(); ctx.translate(-4, -2); ctx.scale(0.96, 0.96); ctx.beginPath(); ctx.moveTo(-168, -82); ctx.quadraticCurveTo(-120, -112, -30, -108); ctx.quadraticCurveTo(40, -104, 48, -50); ctx.quadraticCurveTo(52, 10, 36, 24);
+  ctx.quadraticCurveTo(-40, 30, -110, -10); ctx.quadraticCurveTo(-160, -40, -168, -82); ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill(); ctx.restore();
+  ell(-80, -86, 56, 9, C.pinkLight, 0.08);
+  line([[-176, -112], [-60, -124], [30, -124], [70, -118]], C.pinkDark, 14);
+  // windpipe + larynx (front)
+  rr(-96, ay + 26, 56, 400 - ay, 22); ctx.fillStyle = C.navy; ctx.fill(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 8; ctx.stroke();
+  for (let yy = ay + 56; yy < 400; yy += 30) line([[-86, yy], [-50, yy]], C.cyan, 7);
+  ctx.beginPath(); ctx.moveTo(-112, ay - 30); ctx.lineTo(-40, ay - 38); ctx.lineTo(-40, ay + 30); ctx.lineTo(-100, ay + 34); ctx.quadraticCurveTo(-126, ay, -112, ay - 30); ctx.closePath();
+  ctx.fillStyle = C.navy; ctx.fill(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 9; ctx.stroke();
+  line([[-102, ay - 54], [-50, ay - 58]], C.cyan, 9);
+  // throat → food tube (behind the tongue + windpipe)
+  const wall = () => { ctx.beginPath(); ctx.moveTo(40, -112); ctx.quadraticCurveTo(112, -132, 112, -60); ctx.lineTo(108, 400); ctx.lineTo(40, 400); ctx.lineTo(40, -112); ctx.closePath(); };
+  const lumen = () => { ctx.beginPath(); ctx.moveTo(54, -104); ctx.quadraticCurveTo(98, -116, 98, -60); ctx.lineTo(94, 400); ctx.lineTo(54, 400); ctx.closePath(); };
+  wall(); ctx.fillStyle = C.pinkDark; ctx.fill(); lumen(); ctx.fillStyle = C.pink; ctx.fill();
+  line([[74, -10], [74, 380]], C.pinkLight, 7);
+  // the squeeze ring running down the empty tube
+  if (wave >= 0 && wave <= 1) {
+    const yw = lerp(-96, 420, wave);
+    ctx.save(); wall(); ctx.clip(); ell(74, yw, 46, 24, C.pinkDark); ell(74, yw - 6, 30, 9, C.pink); ctx.restore();
+    for (const sd of [-1, 1]) { ell(74 + sd * 44, yw, 12, 22, C.pinkDark); }
+    ctx.save(); ctx.globalAlpha = Math.min(1, wave * 8, (1 - wave) * 8);
+    line([[62, yw + 36], [74, yw + 48], [86, yw + 36]], C.white, 6); line([[62, yw + 58], [74, yw + 70], [86, yw + 58]], C.white, 6);
+    ctx.restore();
+  }
+  head(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 10; ctx.stroke();
+  // nerve loop
+  const nv = clamp(nerve);
+  if (nv > 0) { ctx.save(); ctx.globalAlpha = 0.9 * nv; line(RSW_UP, C.white, 7); line(RSW_DN, C.white, 7); ctx.restore(); }
+  for (const [P, u] of [[RSW_UP, up], [RSW_DN, down]]) if (u > 0 && u < 1) { const [px, py] = rswAlong(P, u); circle(px, py, 15, C.cyan); circle(px, py, 10, C.white); }
+  // touch-sensor dots
+  const G = clamp(grey), L = clamp(lit), F = clamp(few), D = clamp(dots);
+  RSW_DOTS.forEach(([dx, dy], i) => {
+    const a = D * (i === 2 ? lerp(1, 0.55, F) : 1 - F); if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    if (glow > 0) { const ph = (t * 1.6 + i * 0.17) % 1; ctx.save(); ctx.globalAlpha = a * clamp(glow) * (1 - ph); ctx.beginPath(); ctx.arc(dx, dy, 12 + 26 * ph, 0, TAU); ctx.strokeStyle = C.cyan; ctx.lineWidth = 6; ctx.stroke(); ctx.restore(); }
+    if (L > 0) { ctx.save(); ctx.globalAlpha = a * L * 0.45; circle(dx, dy, 24, C.yellow); ctx.restore(); }
+    const base = L > 0.5 ? C.yellow : (G > 0.5 ? RSW_GREY : C.cyan), rim = L > 0.5 ? '#D9A800' : (G > 0.5 ? RSW_GREY_D : RSW_CYAN_D);
+    const rd = L > 0.5 ? 14 : 12;
+    circle(dx, dy, rd, rim); circle(dx, dy, rd - 3, base); circle(dx - 3, dy - 3, 3, C.white);
+    ctx.restore();
+  });
+  if (ring > 0) hiRing(RSW_THROAT[0], RSW_THROAT[1] + 10, 92, 118, ring);
+  ctx.restore();
+  ctx.restore();
+}
+
+/** SWALLOW COUNTER (graphic): white-rimmed ink pill, a mini stopwatch dial on the left (white face, 4 ticks, red hand at ang,
+ *  NO digits) and a big yellow count. dial = false hides the dial. bump 0..1 = scale kick. ~270x150 px at s = 1, origin = centre */
+export function rswCounter(x, y, s = 1, n = 1, { ang = 0, bump = 0, sc = 1, dial = true } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  const k = s * sc * (1 + 0.14 * clamp(bump));
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  ctx.font = '900 112px Inter'; const nw = Math.max(ctx.measureText('8').width, ctx.measureText(String(n)).width);
+  const w = (dial ? 150 : 50) + nw + 50, h = 150;
+  rr(-w / 2 - 8, -h / 2 - 8, w + 16, h + 16, h / 2 + 8); ctx.fillStyle = C.white; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = C.ink; ctx.fill();
+  if (dial) {
+    const cx = -w / 2 + 82, cy = 6;
+    rr(cx - 10, cy - 64, 20, 16, 5); ctx.fillStyle = C.white; ctx.fill();
+    circle(cx, cy, 48, C.white); circle(cx, cy, 40, C.ink); circle(cx, cy, 35, C.white);
+    for (let i = 0; i < 4; i++) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(i * Math.PI / 2); rr(-3, -33, 6, 10, 3); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore(); }
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang); rr(-4, -28, 8, 32, 4); ctx.fillStyle = C.red; ctx.fill(); ctx.restore(); circle(cx, cy, 6, C.ink);
+  }
+  ctx.font = '900 112px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.yellow;
+  ctx.fillText(String(n), dial ? w / 2 - 25 - nw / 2 : 0, 8);
+  ctx.restore();
+}
+
+/** SWALLOW RHYTHM STRIP (graphic): white card (ink rim), a grey track, a gulp tick (cyan disc, ink edge, white glint) wherever
+ *  pos[i] (0..1 along the track) has been passed by the playhead p (ticks pop in); an ink playhead. hiGap = index i of the gap
+ *  between tick i and i+1 to mark with a double arrow (colour col, alpha hiA); grey 0..1 turns the ticks grey. Returns tick x(i) */
+export function rswRhythm(x0, y0, w, h, { pos = [], p = 1, hiGap = -1, hiA = 0, col = C.yellow, grey = 0, sc = 1, head = true } = {}) {
+  if (sc <= 0) return () => 0;
+  const cx = x0 + w / 2, cy = y0 + h / 2;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-cx, -cy);
+  rr(x0, y0, w, h, 34); ctx.fillStyle = C.ink; ctx.fill(); rr(x0 + 12, y0 + 12, w - 24, h - 24, 26); ctx.fillStyle = C.white; ctx.fill();
+  const a = x0 + 70, b = x0 + w - 70, X = (u) => lerp(a, b, u), ty = cy + 14;
+  line([[a, ty], [b, ty]], C.gumEdge, 10);
+  if (hiGap >= 0 && hiA > 0 && hiGap + 1 < pos.length && p >= pos[hiGap + 1]) {
+    const x1 = X(pos[hiGap]) + 34, x2 = X(pos[hiGap + 1]) - 34, yy = ty - 62;
+    ctx.save(); ctx.globalAlpha = clamp(hiA);
+    for (const [c, wd] of [[C.ink, 16], [col, 8]]) { line([[x1, yy], [x2, yy]], c, wd); line([[x1 + 20, yy - 16], [x1, yy], [x1 + 20, yy + 16]], c, wd); line([[x2 - 20, yy - 16], [x2, yy], [x2 - 20, yy + 16]], c, wd); }
+    ctx.restore();
+  }
+  const G = clamp(grey);
+  pos.forEach((u, i) => {
+    if (p < u) return; const k = eobK(clamp((p - u) / 0.05));
+    ctx.save(); ctx.translate(X(u), ty); ctx.scale(k, k);
+    circle(0, 0, 26, C.ink); circle(0, 0, 19, G > 0.5 ? RSW_GREY : C.cyan); circle(-6, -6, 5, C.white);
+    ctx.restore();
+  });
+  if (head && p > 0 && p < 1.001) { const px = X(clamp(p)); line([[px, y0 + 28], [px, y0 + h - 28]], C.ink, 8); }
+  ctx.restore();
+  return (i) => X(pos[i]);
+}
+const eobK = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+/** small SENSOR icon (for the B pill): ink-rimmed cyan dot with two signal arcs each side. ~170x100 px at s = 1 */
+export function rswSensorIcon(x, y, s = 1, { sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 28, C.ink); circle(0, 0, 19, C.cyan); circle(-6, -6, 5, C.white);
+  for (const sd of [-1, 1]) for (const r0 of [46, 72]) { ctx.beginPath(); ctx.arc(0, 0, r0, sd > 0 ? -0.55 : Math.PI - 0.55, sd > 0 ? 0.55 : Math.PI + 0.55); ctx.strokeStyle = C.ink; ctx.lineWidth = 12; ctx.stroke(); }
+  ctx.restore();
+}
+
+/** NUMBING SPRAY BOTTLE (lab prop, schematic): white bottle (ink outline), blue trigger head with the nozzle on the side dir
+ *  (1 = right, -1 = left); mist 0..1 = a soft pale-blue puff cloud drifting out of the nozzle (t = film time). ~120x230 at s = 1,
+ *  origin = bottle centre */
+export function rswSpray(x, y, s = 1, { dir = 1, mist = 0, t = 0, rot = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc * dir, s * sc); ctx.lineJoin = 'round';
+  rr(-44, -50, 88, 150, 22); ctx.fillStyle = C.ink; ctx.fill(); rr(-36, -42, 72, 134, 16); ctx.fillStyle = C.white; ctx.fill();
+  rr(-36, 10, 72, 40, 6); ctx.fillStyle = RSW_MIST; ctx.fill();
+  rr(-20, -80, 40, 36, 8); ctx.fillStyle = C.ink; ctx.fill(); rr(-14, -74, 28, 26, 6); ctx.fillStyle = C.white; ctx.fill();
+  rr(-30, -118, 96, 42, 14); ctx.fillStyle = C.ink; ctx.fill(); rr(-24, -112, 84, 30, 10); ctx.fillStyle = RSW_NOZ; ctx.fill();
+  rr(60, -104, 18, 14, 5); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-6, -86, 22, 40, 8); ctx.fillStyle = C.ink; ctx.fill(); rr(-1, -82, 12, 32, 5); ctx.fillStyle = RSW_NOZ_D; ctx.fill();
+  const m = clamp(mist);
+  if (m > 0) for (let i = 0; i < 7; i++) {
+    const u = (t * 1.3 + i / 7) % 1, d = 90 + 150 * u, sp = (rnd(i + 3) - 0.5) * 70 * u;
+    ctx.save(); ctx.globalAlpha = m * Math.sin(Math.PI * u) * 0.95; circle(d, -97 + sp, 14 + 22 * u, RSW_MIST_D); circle(d - 3, -100 + sp, 10 + 20 * u, RSW_MIST); ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** EVENING LIVING-ROOM WALL: dusky blue wall, darker floor from floorY, a night window (moon + stars) at win = [x, y, w, h] */
+export function rswEvening(floorY = 1060, { win = [80, 300, 260, 300] } = {}) {
+  ctx.fillStyle = RSW_EVE; ctx.fillRect(-300, -300, W + 600, floorY + 300);
+  ctx.fillStyle = RSW_EVE_D; ctx.fillRect(-300, floorY - 24, W + 600, 24);
+  ctx.fillStyle = RSW_EVE_F; ctx.fillRect(-300, floorY, W + 600, H + 300);
+  const [wx, wy, ww, wh] = win;
+  rr(wx - 14, wy - 14, ww + 28, wh + 28, 18); ctx.fillStyle = RSW_EVE_D; ctx.fill(); rr(wx, wy, ww, wh, 10); ctx.fillStyle = RSW_NIGHT; ctx.fill();
+  circle(wx + ww * 0.68, wy + wh * 0.3, 36, C.gum); circle(wx + ww * 0.68 + 18, wy + wh * 0.3 - 10, 32, RSW_NIGHT);
+  for (const [sx, sy] of [[0.2, 0.2], [0.35, 0.6], [0.8, 0.75], [0.15, 0.85]]) circle(wx + ww * sx, wy + wh * sy, 5, C.white);
+  line([[wx + ww / 2, wy], [wx + ww / 2, wy + wh]], RSW_EVE_D, 12); line([[wx, wy + wh / 2], [wx + ww, wy + wh / 2]], RSW_EVE_D, 12);
+}
+
+/** THOUGHT BUBBLE with a MISSED-STEP glyph (the falling feeling): white cloud (ink edge), three trailing dots toward (tx, ty),
+ *  inside: two grey stair steps, a tiny shoe stepping off the top edge and a yellow down arrow. ~360x260 at s = 1. sc = pop */
+export function rswStepBubble(x, y, s = 1, tx = 0, ty = 0, { sc = 1, t = 0 } = {}) {
+  if (sc <= 0.05) return;
+  const k = s * sc;
+  ctx.save();
+  [[0.25, 12], [0.5, 18], [0.75, 26]].forEach(([u, r]) => { const px = lerp(tx, x, u * 0.8), py = lerp(ty, y, u * 0.8); circle(px, py, (r + 7) * k, C.ink); circle(px, py, r * k, C.white); });
+  ctx.translate(x, y); ctx.scale(k, k);
+  const L = [[-110, -30, 80], [-30, -70, 90], [60, -50, 90], [120, 20, 70], [40, 70, 80], [-60, 60, 80], [-130, 40, 60], [0, 0, 120]];
+  for (const [cx, cy, r] of L) circle(cx, cy, r + 10, C.ink);
+  for (const [cx, cy, r] of L) circle(cx, cy, r, C.white);
+  const f = Math.sin(t * 5);
+  ctx.save(); ctx.translate(0, 18 + 8 * f); ctx.rotate(-0.9 + 0.08 * f);
+  line([[0, -30], [0, 34]], C.shirt, 40);
+  line([[0, -22], [-52, -58]], C.ink, 16); line([[0, -22], [54, -56]], C.ink, 16);
+  line([[-6, 36], [-48, 76]], C.ink, 20); line([[6, 36], [52, 70]], C.ink, 20);
+  circle(0, -66, 30, C.ink); circle(0, -66, 23, C.skin);
+  ctx.restore();
+  for (const [px, py, l] of [[-112, -70, 56], [-70, -104, 42], [104, -82, 52]]) line([[px, py], [px, py + l]], C.ink, 11);
+  ctx.restore();
+}
+
+/** NEXT-TOPIC BADGE (jolting awake as you drift off): ink ring, navy night disc, a white pillow, a cartoon head popping up off
+ *  it with wide eyes + small open mouth, three yellow startle dashes, a small crescent moon. ~190 px at s = 1. sc = pop */
+export function rswJoltBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, RSW_NIGHT);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 84, 0, TAU); ctx.clip();
+  circle(-46, -44, 16, C.yellow); circle(-38, -50, 14, RSW_NIGHT);
+  rr(-70, 40, 140, 44, 20); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-70, 36, 140, 40, 20); ctx.fillStyle = C.white; ctx.fill();
+  const j = 4 * Math.abs(Math.sin(t * 9));
+  ell(4, -2 - j, 44, 36, C.hair); ell(4, 10 - j, 40, 42, C.skin);
+  for (const sd of [-1, 1]) { circle(4 + sd * 15, 6 - j, 9, C.white); circle(4 + sd * 15, 7 - j, 4.5, C.ink); }
+  ell(4, 32 - j, 7, 8, C.mouth);
+  ctx.restore();
+  for (const a of [-2.2, -1.57, -0.94]) line([[Math.cos(a) * 58 + 4, Math.sin(a) * 58 - 10], [Math.cos(a) * 80 + 4, Math.sin(a) * 80 - 10]], C.yellow, 9);
+  ctx.restore();
+}
+// ═════════════════════════ END REPEAT SWALLOW SET ═════════════════════════
+
+/** front-view SEATED legs for a man() drawn with noLegs (same x, y, s): lap on the seat, round knees, shins down to the floor */
+export function rswSeatedLegs(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (const sd of [-1, 1]) {
+    ell(sd * 108, 444, 72, 32, BOOT);
+    rr(sd * 108 - 50, 270, 100, 170, 34); ctx.fillStyle = C.pantsShade; ctx.fill();
+  }
+  rr(-160, 188, 320, 70, 30); ctx.fillStyle = C.pants; ctx.fill();
+  for (const sd of [-1, 1]) { rr(sd * 100 - 68, 200, 136, 112, 52); ctx.fillStyle = C.pants; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.pantsShade; ctx.stroke(); }
+  ctx.restore();
+}
+
+/** three short fingers + palm wrapping the lower half of a held bottle (man() local coords) */
+export function rswGripHand(x, y) {
+  circle(x - 26, y + 4, 30, C.skin);
+  for (const dy of [-18, 6, 30]) { line([[x - 26, y + dy], [x + 24, y + dy]], '#D29C7C', 26); line([[x - 26, y + dy], [x + 24, y + dy]], C.skin, 20); }
+}
+
+/** three short emphasis strokes to the RIGHT of the Adam's apple ("feel that?"): yellow on ink, clear of the face */
+export function rswFeelTicks(x, y, a = 1) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a * 2);
+  for (const d of [-0.45, 0, 0.45]) { const P = [[x + Math.cos(d) * 8, y + Math.sin(d) * 60], [x + Math.cos(d) * 68, y + Math.sin(d) * 108]]; line(P, C.ink, 24); line(P, C.yellow, 12); }
+  ctx.restore();
+}
