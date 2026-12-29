@@ -1,0 +1,57 @@
+{
+ "title": "Why Do You Jerk Awake as You Fall Asleep?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Sleep Foundation, 'Hypnic Jerks' (updated 2026-12-10, medically reviewed by John DeBanto, MD; full page opened 2026-12-29): a hypnic jerk is 'a sudden, involuntary muscle twitch that happens as you're transitioning from wakefulness to sleep'; 'it often feels like a jolt, a falling sensation, or a sudden kick from your own body' (lines 2-4); 'research suggests that up to 70% of people experience them at some point' (line 3 'Up to seventy percent of people experience these'); 'Hypnic jerks and other types of myoclonus start in the same part of your brain that controls your startle response' (line 5); 'Researchers don't know for certain what causes hypnic jerks, but there are some theories' (line 6); theory: 'when your muscles relax completely, even though this is a normal part of falling asleep, your brain mistakenly assumes you're really falling' (line 7, voiced as 'One idea'); 'Hypnic jerks themselves are generally harmless and are not considered life-threatening' (line 8); triggers 'Stress, sleep deprivation, caffeine, nicotine, and vigorous exercise close to bedtime may make hypnic jerks more likely' (description only); see a doctor for 'multiple, persistent contractions in your muscles that spread to other parts of your body' (description): https://www.sleepfoundation.org/hypnic-jerks",
+  "Cleveland Clinic Health Library, 'Myoclonus (Muscle Twitch)' (last updated 2026-01-02; opened 2026-12-29): 'Myoclonus is a brief, sudden muscle movement (like a twitch, jerk or spasm)'; under 'Typical forms of myoclonus': 'Some muscle twitches happen for normal reasons. Experts call this physiological myoclonus. Examples include: Sleep myoclonus (hypnic jerks) ... Hiccups ... Startle reflexes' (line 8 'Answer: normal twitch. Doctors group it with hiccups.'): https://my.clevelandclinic.org/health/symptoms/15301-myoclonus-muscle-twitch",
+  "Cleveland Clinic Health Essentials, 'Why Do I Feel Like I'm Falling or Twitching As I'm Falling Asleep?' (2020-07-28, quotes sleep specialist Reena Mehra, MD; full page opened 2026-12-29): 'most likely to happen as you first begin to fall asleep, and during the light stage of sleep immediately following'; 'it's been estimated that 70% of the population may experience it in some form or another' (cross-check for line 3); a different theory ('your brain may misinterpret it as wakefulness') confirms the cause is unsettled; 'If these movements regularly keep you awake' (line 9 'Regularly keeping you awake? See a doctor.'): https://health.clevelandclinic.org/why-do-i-feel-like-im-falling-when-im-falling-asleep-video",
+  "Tease (next video, BACKLOG #30 neck ache when you slouch): Cleveland Clinic Health Essentials, 'Text Neck: Is Smartphone Use Causing Your Neck Pain?' (2025-11-19, quotes Andrew Bang, DC; opened 2026-12-29): the head is like 'a 10- to 12-pound bowling ball'; leaning far forward to read a phone near your lap 'you may put upwards of 60 pounds of force on your neck'; looking down at a screen 'can stress muscles in your neck, shoulders and back' (line 10 'how your phone can put sixty pounds on your neck'): https://health.clevelandclinic.org/text-neck-is-smartphone-use-causing-your-neck-pain"
+ ],
+ "lines": [
+  {
+   "text": "Why do you jerk awake as you fall asleep?",
+   "caps": "*WHY DO YOU | *JERK AWAKE | AS YOU *FALL | *ASLEEP?"
+  },
+  {
+   "text": "That sudden kick: a warning sign, or a normal twitch?",
+   "caps": "THAT SUDDEN *KICK: | A *WARNING SIGN, | OR A *NORMAL | *TWITCH?"
+  },
+  {
+   "text": "Feels like falling? Up to seventy percent of people experience these.",
+   "caps": "FEELS LIKE *FALLING? | UP TO *SEVENTY | *PERCENT OF PEOPLE | *EXPERIENCE THESE."
+  },
+  {
+   "text": "Ever kicked the blanket, or your partner, while drifting off?",
+   "caps": "*EVER KICKED | THE *BLANKET, | OR YOUR *PARTNER, | WHILE *DRIFTING OFF?"
+  },
+  {
+   "text": "It starts where your brain runs your startle reflex.",
+   "caps": "IT *STARTS WHERE | YOUR *BRAIN RUNS | YOUR *STARTLE REFLEX."
+  },
+  {
+   "text": "But here's the weird part: scientists aren't sure why.",
+   "caps": "*BUT HERE'S | THE WEIRD *PART: | *SCIENTISTS AREN'T | *SURE WHY."
+  },
+  {
+   "text": "One idea: your muscles go slack, and your brain thinks you're falling.",
+   "caps": "ONE *IDEA: | YOUR *MUSCLES | GO *SLACK, | AND YOUR *BRAIN | THINKS YOU'RE *FALLING."
+  },
+  {
+   "text": "Answer: normal twitch. Doctors group it with hiccups.",
+   "caps": "*ANSWER: | *NORMAL TWITCH. | *DOCTORS GROUP | IT WITH *HICCUPS."
+  },
+  {
+   "text": "Regularly keeping you awake? See a doctor.",
+   "caps": "*REGULARLY KEEPING | YOU *AWAKE? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: how your phone can put sixty pounds on your neck.",
+   "caps": "NEXT BODY *FILE: | HOW YOUR *PHONE | CAN PUT *SIXTY | *POUNDS ON | YOUR *NECK."
+  }
+ ]
+}

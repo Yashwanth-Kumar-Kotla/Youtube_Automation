@@ -20647,3 +20647,317 @@ export function rswFeelTicks(x, y, a = 1) {
   for (const d of [-0.45, 0, 0.45]) { const P = [[x + Math.cos(d) * 8, y + Math.sin(d) * 60], [x + Math.cos(d) * 68, y + Math.sin(d) * 108]]; line(P, C.ink, 24); line(P, C.yellow, 12); }
   ctx.restore();
 }
+
+// ═════════════════════════ HYPNIC JERK SET (2026-12-29-body-1 "why do you jerk awake as you fall asleep?", prefix hj) ═════════════════════════
+// The hero seated on the evening sofa under a pale-blue lap blanket that can JOLT (whole body hops off the seat, arms fling up,
+// the screen-right leg kicks out from under the blanket and flips its corner up); a dream bubble with a MISSED STAIR (dashed
+// missing step, the foot dropping through it); tiny sleepers in beds ("up to 70%"); a double bed seen from the foot end (the
+// hero's kick flips the blanket corner, the partner wakes); a taut-to-slack muscle; a generic card (tiles, polaroid); a
+// door-slam startle tile; A/B icons (warning triangle, twitch zigzag) in matching discs; a 60 LB kettlebell; a phone seen
+// from the back; the hero hunched over his phone (head dropped forward); and the next-topic badge (neck bent over a phone).
+export const HJ = { blanket: '#BFE3F2', blanketD: '#9DCBE0', blanketL: '#DDF1FA', board: '#22304A', boardD: '#1A2539',
+  partnerHair: '#C8734A', iron: '#4A4F58', ironL: '#6B717B', step: '#C9C2B5', stepD: '#A9A194' };
+const hjEio = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/** front-view SEATED legs for a man({ sit, noLegs }) at the same x, y, s: lap on the seat, round knees, shins, shoes. kick 0..1
+ *  swings the screen-right shin up and out (shoe sole to camera). Returns the right foot point (canvas) */
+export function hjLegs(x, y, s = 1, kick = 0) {
+  const K = hjEio(clamp(kick)), kn = [lerp(100, 150, K), lerp(256, 214, K)], ft = [lerp(108, 410, K), lerp(444, 120, K)];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  ell(-108, 444, 72, 32, BOOT); rr(-158, 270, 100, 170, 34); ctx.fillStyle = C.pantsShade; ctx.fill();
+  const a = Math.atan2(ft[1] - kn[1], ft[0] - kn[0]);
+  line([kn, [ft[0] - Math.cos(a) * 40, ft[1] - Math.sin(a) * 40]], C.pantsShade, 100);
+  ctx.save(); ctx.translate(ft[0] + Math.cos(a) * 26 * K, ft[1] + Math.sin(a) * 26 * K); ctx.rotate((a - Math.PI / 2) * K);
+  ell(0, 0, 72, 32, BOOT); if (K > 0.05) ell(0, 8 * K, 60, 18, '#4A3426'); ctx.restore();
+  rr(-160, 188, 320, 70, 30); ctx.fillStyle = C.pants; ctx.fill();
+  for (const k of [[-100, 256], kn]) { rr(k[0] - 68, k[1] - 56, 136, 112, 52); ctx.fillStyle = C.pants; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.pantsShade; ctx.stroke(); }
+  ctx.restore();
+  return [x + ft[0] * s, y + ft[1] * s];
+}
+
+/** pale-blue LAP BLANKET over hjLegs (same x, y, s; draw it AFTER the man so it lies over his lap): from the waist over the
+ *  knees to mid-shin. fly 0..1 flips its screen-right half up into a billowing flap (rolled underside edge), corner up by the
+ *  chest (the kick). Returns the corner point (canvas) */
+export function hjLapBlanket(x, y, s = 1, fly = 0) {
+  const F = hjEio(clamp(fly)), BR = [lerp(250, 330, F), lerp(405, -80, F)], M = [lerp(205, 60, F), 150];
+  const c1 = [lerp(240, 160, F), lerp(280, 0, F)], c2 = [lerp(0, 390, F), lerp(432, 330, F)];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const path = () => { ctx.beginPath(); ctx.moveTo(-205, 150); ctx.lineTo(M[0], M[1]); ctx.quadraticCurveTo(c1[0], c1[1], BR[0], BR[1]);
+    ctx.quadraticCurveTo(c2[0], c2[1], -250, 405); ctx.closePath(); };
+  path(); ctx.fillStyle = HJ.blanket; ctx.fill();
+  ctx.save(); path(); ctx.clip();
+  ell(-100, 236, 62, 24, HJ.blanketL); if (F < 0.4) ell(100, 236, 62, 24, HJ.blanketL);
+  line([[-130, 300], [-150, 410]], HJ.blanketD, 9); line([[lerp(30, -20, F), 290], [lerp(40, 60, F), lerp(410, 400, F)]], HJ.blanketD, 9);
+  if (F > 0.02) { ctx.globalAlpha = clamp(F * 2); ctx.beginPath(); ctx.moveTo(M[0], M[1]); ctx.quadraticCurveTo(c1[0], c1[1], BR[0], BR[1]); ctx.strokeStyle = HJ.blanketD; ctx.lineWidth = 64; ctx.stroke();
+    line([[lerp(M[0], BR[0], 0.45) + 10, lerp(M[1], BR[1], 0.45) + 60], [lerp(M[0], BR[0], 0.6) + 60, lerp(M[1], BR[1], 0.6) + 150]], HJ.blanketD, 9); }
+  ctx.restore();
+  ctx.beginPath(); ctx.moveTo(BR[0], BR[1]); ctx.quadraticCurveTo(c2[0], c2[1], -250, 405); ctx.strokeStyle = HJ.blanketD; ctx.lineWidth = 12; ctx.stroke();
+  ctx.restore();
+  return [x + BR[0] * s, y + BR[1] * s];
+}
+
+/** THE HERO SEATED ON A SOFA UNDER A LAP BLANKET, able to jolt. Same origin/scale as man() (chest centre); draw sofa() first
+ *  with its seat top at y + 190 * s. o: x, y, s, J 0..1 (whole-body jolt: hops off the seat + leans back; default arms blend
+ *  from hands resting on the blanket to flung up), kick 0..1 (screen-right leg kicks out, default J), fly 0..1 (blanket flap
+ *  flips up, default kick), slump 0..1 (dozing lean), arm / armL (override poses), blanket (true), plus man() face options.
+ *  Returns canvas points { head, hip, foot, corner, lean } */
+export function hjCouchHero(o) {
+  const { x, y, s = 1, J = 0, slump = 0 } = o, kick = o.kick ?? J, fly = o.fly ?? kick;
+  const yy = y - 30 * clamp(J) * s;
+  const LAP = { e: [205, 30], h: [118, 112] }, UP = { e: [262, -110], h: [318, -282] };
+  const arm = o.arm || armPose(LAP, UP, hjEio(clamp(J))), armL = o.armL || arm;
+  const foot = hjLegs(x, yy, s, kick);
+  const hipY = yy + 190 * s, lean = -0.07 * clamp(slump) + 0.05 * clamp(J);
+  ctx.save(); ctx.translate(x, hipY); ctx.rotate(lean); ctx.translate(-x, -hipY);
+  man({ eyes: o.eyes, mouth: o.mouth, brow: o.brow, look: o.look, lookY: o.lookY, tired: o.tired, sad: o.sad, frown: o.frown,
+    x, y: yy, s, sit: true, noLegs: true, arm, armL });
+  ctx.restore();
+  const corner = o.blanket === false ? null : hjLapBlanket(x, yy, s, fly);
+  return { head: [x + 528 * s * Math.sin(lean), hipY - 528 * s * Math.cos(lean)], hip: [x, hipY], foot, corner, lean };
+}
+
+/** DREAM BUBBLE WITH A MISSED STAIR: white cloud (ink edge), three trailing dots toward (tx, ty); inside, side-view stairs going
+ *  down to the right: a solid top step, the NEXT STEP MISSING (dashed outline), a lower solid step; a small hero figure stands
+ *  on the top step and steps forward: miss 0 = the foot reaches for the step that should be there, 1 = it has dropped through
+ *  the missing step, the body tips forward, arms fly up (yellow down arrow + motion ticks). ~455x350 px at s = 1. sc = pop */
+export function hjStairBubble(x, y, s = 1, tx = 0, ty = 0, { sc = 1, miss = 1, t = 0 } = {}) {
+  if (sc <= 0.05) return;
+  const k = s * sc, M = hjEio(clamp(miss));
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  [[0.3, 11], [0.55, 17], [0.8, 24]].forEach(([u, r]) => { const px = lerp(tx, x, u * 0.7), py = lerp(ty, y, u * 0.7); circle(px, py, (r + 7) * k, C.ink); circle(px, py, r * k, C.white); });
+  ctx.translate(x, y); ctx.scale(k, k);
+  const L = [[-120, -40, 90], [-20, -80, 100], [90, -50, 95], [150, 30, 80], [60, 80, 90], [-60, 80, 90], [-150, 40, 75], [0, 10, 130]];
+  for (const [cx, cy, r] of L) circle(cx, cy, r + 10, C.ink);
+  for (const [cx, cy, r] of L) circle(cx, cy, r, C.white);
+  ctx.save(); ctx.beginPath(); for (const [cx, cy, r] of L) { ctx.moveTo(cx + r, cy); ctx.arc(cx, cy, r, 0, TAU); } ctx.clip();
+  ctx.translate(14, 2); ctx.scale(0.8, 0.8);
+  rr(-270, 40, 200, 300, 6); ctx.fillStyle = HJ.step; ctx.fill(); line([[-266, 44], [-74, 44]], HJ.stepD, 10);
+  rr(70, 180, 240, 200, 6); ctx.fillStyle = HJ.step; ctx.fill(); line([[74, 184], [306, 184]], HJ.stepD, 10);
+  ctx.save(); ctx.setLineDash([16, 12]); ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(-70, 112); ctx.lineTo(70, 112); ctx.lineTo(70, 180); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); ctx.restore();
+  // the figure: pivot on the standing foot, tipping forward with M
+  const P = [-140, 40], a = lerp(0.06, 0.42, M), R = (px, py) => [P[0] + px * Math.cos(a) - py * Math.sin(a), P[1] + px * Math.sin(a) + py * Math.cos(a)];
+  const hip = R(0, -78), sh = R(0, -146), hd = R(0, -184);
+  const ft = [lerp(-30, -14, M), lerp(100, 168, M)], kn = [lerp(hip[0], ft[0], 0.5) + 22, lerp(hip[1], ft[1], 0.5) - 14];
+  line([[P[0], P[1] - 4], hip], C.pants, 28); ell(P[0] + 12, P[1] - 4, 26, 11, BOOT);
+  line([hip, kn, ft], C.pants, 28); ell(ft[0] + 12, ft[1] - 2, 26, 11, BOOT);
+  const hy = lerp(-96, -210, M);
+  for (const sd of [-1, 1]) line([R(0, -138), R(sd * lerp(30, 62, M), hy)], C.skin, 16);
+  line([hip, sh], C.shirt, 46);
+  circle(hd[0], hd[1], 30, C.skin); ctx.save(); ctx.beginPath(); ctx.arc(hd[0], hd[1], 30, 0, TAU); ctx.clip(); ell(hd[0], hd[1] - 26, 34, 18, C.hair); ctx.restore();
+  if (M > 0.4) {
+    ctx.save(); ctx.globalAlpha = clamp((M - 0.4) * 3);
+    for (const dx of [-16, 6, 28]) line([[ft[0] + dx, ft[1] - 84], [ft[0] + dx, ft[1] - 50]], C.ink, 6);
+    for (const [c, w] of [[C.ink, 26], [C.yellow, 13]]) { line([[175, -100], [175, 40]], c, w); line([[145, 10], [175, 44], [205, 10]], c, w); }
+    ctx.restore();
+  }
+  ctx.restore();
+  ctx.restore();
+}
+
+/** TINY SLEEPER (graphic, top-down bed card): wooden frame, white sheet, pillow, a small cartoon head (hair colour `hair`),
+ *  blanket (cover). jolt 0..1 = the head pops up off the pillow, shoulders show, eyes go wide, mouth "o", three yellow
+ *  startle dashes. Asleep = closed-eye arcs. ~172x236 px at s = 1. sc = pop */
+export function hjMiniSleeper(x, y, s = 1, { jolt = 0, hair = C.hair, cover = HJ.blanket, coverD = HJ.blanketD, sc = 1 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  const j = clamp(jolt);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-86, -118, 172, 236, 22); ctx.fillStyle = WOOD_D; ctx.fill(); rr(-76, -108, 152, 216, 16); ctx.fillStyle = C.white; ctx.fill();
+  rr(-56, -100, 112, 48, 20); ctx.fillStyle = C.gum; ctx.fill(); ell(0, -62, 44, 7, C.gumEdge);
+  const hy = -70 - 30 * j;
+  if (j > 0.05) { rr(-48, hy + 22, 96, 70, 30); ctx.fillStyle = C.shirt; ctx.fill(); }
+  rr(-70, -34, 140, 136, 16); ctx.fillStyle = cover; ctx.fill(); rr(-70, -34, 140, 20, [16, 16, 0, 0]); ctx.fillStyle = C.white; ctx.fill();
+  line([[-30, 0], [-36, 90]], coverD, 6); line([[30, 0], [36, 90]], coverD, 6);
+  ell(0, hy - 12, 38, 30, hair); ell(0, hy + 4, 33, 34, C.skin); ell(0, hy - 22, 32, 16, hair);
+  if (j > 0.5) { for (const sd of [-1, 1]) { circle(sd * 13, hy + 2, 9, C.white); circle(sd * 13, hy + 3, 4.5, C.ink); } ell(0, hy + 22, 6, 7, C.mouth); }
+  else for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 13, hy, 7, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.stroke(); }
+  if (j > 0.3) { ctx.save(); ctx.globalAlpha = clamp((j - 0.3) * 2); for (const a of [-2.3, -1.57, -0.84]) { const P = [[Math.cos(a) * 48, hy + Math.sin(a) * 48], [Math.cos(a) * 70, hy + Math.sin(a) * 70]]; line(P, C.ink, 12); line(P, C.yellow, 6); } ctx.restore(); }
+  ctx.restore();
+}
+
+/** DOUBLE BED SEEN FROM THE FOOT END: headboard, two pillows, the hero's head (screen-left, face options `hero`) and the
+ *  partner's (screen-right, ginger shoulder-length hair, face options `partner`), one blanket tucked under both chins with two
+ *  body ridges. fly 0..1 = the hero's kick flips the blanket's bottom-left corner up (underside shows) and his bare foot
+ *  pops up out of the gap. ~820x760 px at s = 1, origin = blanket centre */
+export function hjDoubleBed(x, y, s = 1, { fly = 0, hero = {}, partner = {} } = {}) {
+  const F = hjEio(clamp(fly));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rr(-410, -390, 820, 280, 40); ctx.fillStyle = WOOD_D; ctx.fill(); rr(-394, -374, 788, 250, 32); ctx.fillStyle = WOOD; ctx.fill();
+  rr(-392, -210, 784, 480, 30); ctx.fillStyle = C.white; ctx.fill();
+  for (const sd of [-1, 1]) { rr(sd * 190 - 135, -262, 270, 96, 42); ctx.fillStyle = C.gum; ctx.fill(); ell(sd * 190, -180, 110, 12, C.gumEdge); }
+  ell(190, -186, 96, 96, partner.hairCol || HJ.partnerHair);
+  heroHead(-190, -212, 0.56, hero); heroHead(190, -212, 0.56, { hairCol: HJ.partnerHair, ...partner });
+  const A = [-400, 40], B = [-160, 270], P0 = [-400, 270];
+  const d = [B[0] - A[0], B[1] - A[1]], dl = Math.hypot(d[0], d[1]); d[0] /= dl; d[1] /= dl;
+  const v = [P0[0] - A[0], P0[1] - A[1]], pr = v[0] * d[0] + v[1] * d[1], R = [A[0] + 2 * pr * d[0] - v[0], A[1] + 2 * pr * d[1] - v[1]];
+  const P = [lerp(P0[0], R[0] + 30, F), lerp(P0[1], R[1] - 60, F)];
+  const main = (cut) => { ctx.beginPath(); ctx.moveTo(-400, -150); ctx.lineTo(400, -150); ctx.lineTo(400, 270); if (cut) { ctx.lineTo(B[0], B[1]); ctx.lineTo(A[0], A[1]); } else ctx.lineTo(-400, 270); ctx.closePath(); };
+  main(F > 0.01); ctx.fillStyle = HJ.blanket; ctx.fill();
+  ctx.save(); main(F > 0.01); ctx.clip();
+  for (const sd of [-1, 1]) { ell(sd * 190, 40, 96, 150, '#CBE9F6'); ell(sd * 190 - 48, 226, 36, 22, '#CBE9F6'); ell(sd * 190 + 48, 226, 36, 22, '#CBE9F6'); }
+  line([[0, -110], [0, 260]], HJ.blanketD, 9);
+  ctx.restore();
+  rr(-400, -168, 800, 46, 20); ctx.fillStyle = C.white; ctx.fill(); line([[-390, -124], [390, -124]], C.gum, 6);
+  if (F > 0.01) {
+    const up = 70 * F;
+    line([[-318, 272], [-338, 236 - up * 0.5]], C.pants, 48);
+    ctx.save(); ctx.translate(-345, 205 - up * 0.5); ctx.rotate(-0.2);
+    ell(0, 0, 36, 50, C.skinShade); ell(0, -2, 32, 46, C.skin);
+    for (const [tx, ty, r] of [[-20, -40, 9], [-7, -48, 10], [7, -50, 10], [20, -45, 9], [29, -34, 7]]) circle(tx, ty, r, C.skin);
+    ctx.restore();
+    ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(P[0], P[1]); ctx.lineTo(B[0], B[1]); ctx.closePath(); ctx.fillStyle = HJ.blanketD; ctx.fill();
+  }
+  rr(-414, 262, 828, 74, 24); ctx.fillStyle = WOOD; ctx.fill(); rr(-414, 306, 828, 30, [0, 0, 24, 24]); ctx.fillStyle = WOOD_D; ctx.fill();
+  for (const lx of [-400, 362]) { rr(lx, 330, 38, 50, 8); ctx.fillStyle = WOOD_D; ctx.fill(); }
+  ctx.restore();
+}
+
+/** A MUSCLE between two bone stubs (graphic): pink spindle with a darker rim, striations and a highlight, white tendons into
+ *  a bone stub (shaft + knobbly end) at each side. slack 0 = taut and straight (a fine quiver with t), 1 = sagging into a U,
+ *  thinner and greyish. ~840x130 px at s = 1 (sags ~150 px) */
+export function hjMuscle(x, y, s = 1, { slack = 0, sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  const S = hjEio(clamp(slack)), sag = 150 * S, jit = (1 - S) * Math.sin(t * 40) * 2;
+  ctx.save(); ctx.translate(x, y + jit); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const A = [-200, 0], B = [200, 0], Q = [0, 2 * sag];
+  const pt = (u) => [(1 - u) ** 2 * A[0] + 2 * u * (1 - u) * Q[0] + u * u * B[0], (1 - u) ** 2 * A[1] + 2 * u * (1 - u) * Q[1] + u * u * B[1]];
+  const nrm = (u) => { const tx = 2 * (1 - u) * (Q[0] - A[0]) + 2 * u * (B[0] - Q[0]), ty = 2 * (1 - u) * (Q[1] - A[1]) + 2 * u * (B[1] - Q[1]), l = Math.hypot(tx, ty) || 1; return [-ty / l, tx / l]; };
+  const wid = (u) => lerp(12, lerp(64, 42, S), Math.sin(Math.PI * u));
+  const shape = (g) => { ctx.beginPath(); for (let i = 0; i <= 28; i++) { const u = i / 28, p = pt(u), n = nrm(u), w = wid(u) + g; i ? ctx.lineTo(p[0] + n[0] * w, p[1] + n[1] * w) : ctx.moveTo(p[0] + n[0] * w, p[1] + n[1] * w); }
+    for (let i = 28; i >= 0; i--) { const u = i / 28, p = pt(u), n = nrm(u), w = wid(u) + g; ctx.lineTo(p[0] - n[0] * w, p[1] - n[1] * w); } ctx.closePath(); };
+  for (const [P, sd] of [[A, -1], [B, 1]]) {   // a bone stub at each end (shaft + knobbly outer end) with a white tendon
+    const bx = P[0] + sd * 40;
+    line([[bx, 0], [bx + sd * 120, 0]], C.gumEdge, 46); circle(bx + sd * 128, -22, 30, C.gumEdge); circle(bx + sd * 128, 22, 30, C.gumEdge);
+    line([[bx, 0], [bx + sd * 120, 0]], C.gum, 34); circle(bx + sd * 128, -22, 23, C.gum); circle(bx + sd * 128, 22, 23, C.gum); line([[bx + sd * 10, -6], [bx + sd * 100, -6]], C.white, 8);
+    line([P, [bx + sd * 6, 0]], C.white, 22); line([P, [bx + sd * 6, 0]], C.gum, 14);
+  }
+  shape(8); ctx.fillStyle = mixHex(C.pinkDark, '#8F7D82', S); ctx.fill();
+  shape(0); ctx.fillStyle = mixHex(C.pink, '#B9A6AB', S); ctx.fill();
+  const strip = (off, col, w, u0, u1) => { const P = []; for (let i = 0; i <= 12; i++) { const u = lerp(u0, u1, i / 12), p = pt(u), n = nrm(u), o = off * wid(u); P.push([p[0] + n[0] * o, p[1] + n[1] * o]); } line(P, col, w); };
+  for (const off of [-0.6, -0.3, 0, 0.3, 0.6]) strip(off, mixHex(C.pinkDark, '#8F7D82', S), 6, 0.12, 0.88);
+  ctx.save(); ctx.globalAlpha = 1 - 0.7 * S; strip(-0.7, C.pinkLight, 9, 0.28, 0.62); ctx.restore();
+  ctx.restore();
+}
+
+/** generic CARD (graphic): white rounded card with an ink rim (optional yellow glow rim hi 0..1), rot, sc = pop; inner() is
+ *  drawn in card-local coords (origin = card centre), clipped to the card */
+export function hjCard(x, y, w, h, { sc = 1, hi = 0, rot = 0, bg = C.white } = {}, inner = null) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
+  if (hi > 0) { ctx.save(); ctx.globalAlpha = clamp(hi); rr(-w / 2 - 18, -h / 2 - 18, w + 36, h + 36, 38); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
+  rr(-w / 2 - 8, -h / 2 - 8, w + 16, h + 16, 30); ctx.fillStyle = C.ink; ctx.fill(); rr(-w / 2, -h / 2, w, h, 24); ctx.fillStyle = bg; ctx.fill();
+  if (inner) { ctx.save(); rr(-w / 2, -h / 2, w, h, 24); ctx.clip(); inner(); ctx.restore(); }
+  ctx.restore();
+}
+
+/** DOOR-SLAM STARTLE scene for inside a ~260x260 hjCard (card-local coords): pale wall, a wooden door at the right with ink
+ *  bang strokes beside it, the hero's head + shoulders at the left that JUMPS (jump 0..1: lifts, eyes wide, mouth "o");
+ *  glow 0..1 = a yellow halo + ring behind his head (the same startle-spot glow as the x-ray lens) */
+export function hjSlamInner({ jump = 0, glow = 0 } = {}) {
+  const j = clamp(jump), up = 34 * j;
+  ctx.fillStyle = '#EDE6D8'; ctx.fillRect(-200, -200, 400, 400);
+  rr(36, -112, 104, 240, 8); ctx.fillStyle = WOOD_D; ctx.fill(); rr(46, -102, 84, 230, 6); ctx.fillStyle = WOOD; ctx.fill(); circle(60, 14, 8, C.yellow);
+  if (j > 0.05) { ctx.save(); ctx.globalAlpha = clamp(j * 2); for (const [a, r0] of [[3.5, 30], [3.9, 30], [4.3, 30]]) line([[36 + Math.cos(a) * r0, -90 + Math.sin(a) * r0], [36 + Math.cos(a) * (r0 + 24), -90 + Math.sin(a) * (r0 + 24)]], C.ink, 8); ctx.restore(); }
+  rr(-122, 66 - up, 136, 140, 46); ctx.fillStyle = C.shirt; ctx.fill(); rr(-70, 50 - up, 32, 30, 10); ctx.fillStyle = C.skin; ctx.fill();
+  const g = clamp(glow);
+  if (g > 0) { ctx.save(); ctx.globalAlpha = 0.5 * g; circle(-54, -4 - up, 58, C.yellow); ctx.globalAlpha = g; ctx.beginPath(); ctx.arc(-54, -4 - up, 64, 0, TAU); ctx.strokeStyle = C.yellow; ctx.lineWidth = 8; ctx.stroke(); ctx.restore(); }
+  heroHead(-54, 0 - up, 0.4, { eyes: j > 0.3 ? 'wide' : 'n', mouth: j > 0.3 ? 'o' : 'smile', brow: j, look: 1 });
+}
+
+/** A/B ICON in a white disc with an ink ring (same weight for both): kind 'warn' = ink warning triangle with "!", 'twitch' =
+ *  ink zigzag with two motion ticks. ~100 px at s = 1. sc = pop */
+export function hjIcon(kind, x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, 52, C.ink); circle(0, 0, 44, C.white);
+  if (kind === 'warn') {
+    ctx.beginPath(); ctx.moveTo(0, -27); ctx.lineTo(29, 22); ctx.lineTo(-29, 22); ctx.closePath(); ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.stroke();
+    line([[0, -9], [0, 5]], C.ink, 8); circle(0, 14, 4.5, C.ink);
+  } else {
+    const P = []; for (let i = 0; i <= 9; i++) P.push([-30 + i * 6.7, (i % 2 ? -1 : 1) * (i === 0 || i === 9 ? 0 : 10)]); line(P, C.ink, 7);
+    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(0, 0, 32, sd > 0 ? -0.5 : Math.PI - 0.5, sd > 0 ? 0.5 : Math.PI + 0.5); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.stroke(); }
+  }
+  ctx.restore();
+}
+
+/** KETTLEBELL WEIGHT (graphic): iron-grey bell with a handle, ink edge, white label text (e.g. "60 LB"). ~250x330 px at
+ *  s = 1, origin = bell centre. sc = pop */
+export function hjKettlebell(x, y, s = 1, { sc = 1, text = '60 LB' } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, -96, 66, Math.PI * 1.02, Math.PI * 1.98); ctx.strokeStyle = C.ink; ctx.lineWidth = 46; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -96, 66, Math.PI * 1.02, Math.PI * 1.98); ctx.strokeStyle = HJ.iron; ctx.lineWidth = 30; ctx.stroke();
+  rr(-80, 84, 160, 40, 14); ctx.fillStyle = C.ink; ctx.fill();
+  circle(0, 0, 120, C.ink); circle(0, 0, 108, HJ.iron); ell(-46, -50, 34, 15, HJ.ironL, -0.6);
+  ctx.font = '900 62px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText(text, 0, 18);
+  ctx.restore();
+}
+
+/** PHONE SEEN FROM THE BACK (dark grey, camera bump top-left). ~124x220 px at s = 1, origin = centre */
+export function hjPhoneBack(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-62, -110, 124, 220, 24); ctx.fillStyle = C.ink; ctx.fill(); rr(-54, -102, 108, 204, 18); ctx.fillStyle = '#3A3A42'; ctx.fill();
+  rr(-46, -94, 44, 52, 12); ctx.fillStyle = C.ink; ctx.fill(); circle(-24, -80, 9, '#5A5A64'); circle(-24, -56, 9, '#5A5A64');
+  ctx.restore();
+}
+
+/** THE HERO HUNCHED OVER HIS PHONE (seated, front view; no legs: add hjLegs/hjLapBlanket): man() body without its head, the
+ *  head dropped forward onto the collar (drop 0..1 sinks it further), eyes down at a phone (back to camera) held in both
+ *  hands at the chest. o: x, y, s, drop, eyes, mouth, brow, tired, sad. Returns { head, neck } canvas points */
+export function hjHunchHero(o) {
+  const { x, y, s = 1, drop = 0.4 } = o;
+  const HOLD = { e: [196, 40], h: [70, 40] };
+  ctx.save(); ctx.beginPath(); ctx.rect(x - 700 * s, y - 226 * s, 1400 * s, 3000 * s); ctx.clip();
+  man({ x, y, s, sit: true, noLegs: true, arm: HOLD, armL: HOLD });
+  ctx.restore();
+  const hy = y + (-338 + 44 + 46 * clamp(drop)) * s;
+  heroHead(x, hy, s, { eyes: o.eyes || 'n', lookY: 1, mouth: o.mouth || 'flat', brow: o.brow ?? 0.2, tired: o.tired, sad: o.sad }, o.rot || 0);
+  hjPhoneBack(x, y + 4 * s, s * 0.86);
+  for (const sd of [-1, 1]) { ell(x + sd * 56 * s, y + 46 * s, 30 * s, 26 * s, C.skinShade); ell(x + sd * 56 * s, y + 44 * s, 27 * s, 23 * s, C.skin); ell(x + sd * 40 * s, y + 20 * s, 11 * s, 16 * s, C.skin, sd * 0.4); }
+  return { head: [x, hy], neck: [x, y - 214 * s] };
+}
+
+/** NEXT-TOPIC BADGE (neck ache when you slouch over a phone): ink ring, night disc, a side-view head bent forward on a curved
+ *  neck over a small glowing phone, a red ache zigzag at the back of the neck. ~190 px at s = 1. sc = pop */
+export function hjNeckBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, HJ.board);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 84, 0, TAU); ctx.clip();
+  ell(18, 92, 84, 44, C.shirt); ell(52, 92, 40, 40, C.shirtShade);
+  line([[30, 60], [26, 22], [4, -6]], C.skin, 34);
+  ell(-18, -26, 36, 34, C.skin); ell(-8, -44, 36, 24, C.hair); circle(-2, -24, 9, C.skinShade);
+  circle(-40, -22, 4, C.ink);
+  rr(-74, 0, 26, 46, 6); ctx.fillStyle = C.ink; ctx.fill(); rr(-70, 4, 18, 36, 4); ctx.fillStyle = C.cyan; ctx.fill();
+  ctx.restore();
+  const p = 0.6 + 0.4 * Math.abs(Math.sin(t * 6));
+  ctx.save(); ctx.globalAlpha = p; line([[46, -8], [58, 4], [46, 16], [58, 28]], C.red, 8); ctx.restore();
+  ctx.restore();
+}
+/** SIDE X-RAY HEAD LENS (profile facing LEFT): ink + cyan rim, x-ray navy inside, a navy head-and-neck silhouette with a cyan
+ *  outline, a big pink brain (brain()) in the skull, cyan spine down the neck. glow 0..1 = yellow halo + ring on the startle
+ *  spot at the base of the brain (HJ_SPOT), ring 0..1 = extra ring pulse, spark 0..1 = a yellow spark running from the spot
+ *  down the spine (outside 0..1 = hidden), t, sc = pop. Lens-local units: r = 300 */
+export const HJ_SPOT = [62, -24];
+export const hjLensPt = (x, y, r, p) => [x + p[0] * r / 300, y + p[1] * r / 300];
+export function hjBrainLens(x, y, r, { glow = 0, ring = 0, spark = -1, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const k = r / 300;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 24, C.ink); circle(0, 0, r + 13, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip(); ctx.fillStyle = C.xnavy; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+  ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const head = () => { ctx.beginPath(); ctx.moveTo(-60, 320); ctx.lineTo(-70, 170); ctx.quadraticCurveTo(-92, 138, -150, 128); ctx.lineTo(-168, 100);
+    ctx.quadraticCurveTo(-186, 82, -174, 60); ctx.lineTo(-216, 18); ctx.lineTo(-190, -12); ctx.quadraticCurveTo(-232, -150, -150, -252);
+    ctx.bezierCurveTo(-60, -332, 160, -322, 232, -170); ctx.quadraticCurveTo(272, -40, 190, 80); ctx.quadraticCurveTo(150, 130, 150, 320); ctx.closePath(); };
+  head(); ctx.fillStyle = '#123552'; ctx.fill();
+  for (let yy = 70; yy < 320; yy += 40) { rr(46, yy, 34, 30, 8); ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.6; ctx.fill(); }
+  ctx.globalAlpha = 1;
+  brain(30, -95, 0.66, { t });
+  head(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 10; ctx.stroke();
+  const g = clamp(glow), rg = clamp(ring);
+  if (g > 0) { ctx.save(); ctx.globalAlpha = 0.55 * g; circle(HJ_SPOT[0], HJ_SPOT[1], 40, C.yellow); ctx.globalAlpha = g; ctx.beginPath(); ctx.arc(HJ_SPOT[0], HJ_SPOT[1], 52 + 14 * rg, 0, TAU); ctx.strokeStyle = C.yellow; ctx.lineWidth = 11; ctx.stroke(); ctx.restore(); }
+  if (spark > 0 && spark < 1) { const py = lerp(HJ_SPOT[1], 300, spark); circle(63, py, 22, C.ink); circle(63, py, 15, C.yellow); }
+  ctx.restore();
+  ctx.restore();
+}
+// ═════════════════════════ END HYPNIC JERK SET ═════════════════════════
