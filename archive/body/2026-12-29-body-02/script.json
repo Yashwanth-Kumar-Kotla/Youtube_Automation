@@ -1,0 +1,59 @@
+{
+ "title": "Why Does Your Neck Ache When You Slouch?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic Health Essentials, 'Tech Neck: A Modern-Day Pain' (URL slug text-neck-is-smartphone-use-causing-your-neck-pain; published 2025-11-19, quotes chiropractor Andrew Bang, DC; full page opened 2026-12-29): 'Think of your head like a 10- to 12-pound bowling ball' (line 3); in a neutral position the neck muscles and the spine's natural curve 'are designed to support that weight' (line 4); neck muscle demands 'increase significantly with every 15 degrees you flex your neck forward' (line 7); reading a phone near your lap 'you may put upwards of 60 pounds of force on your neck' (line 6, paying off the hypnic-jerk tease; voiced 'upwards of', never 'up to'); a slight glance down makes the head equal to a '27-pound weight' (line 8 answer; 27 lb vs the 10-12 lb head = 2.25-2.7x, voiced 'More than double'; a 30-degree tilt feels like '40 pounds', not voiced); 'Stiffness, soreness or sharp pain in your neck and shoulders are signs' of too much time hunched over a phone (line 5 relatable); the page has no see-a-doctor criteria (line 9 uses NHS): https://health.clevelandclinic.org/text-neck-is-smartphone-use-causing-your-neck-pain",
+  "Cleveland Clinic Health Essentials podcast, 'How to Avoid Tech Neck with Dr. Andrew Bang' (transcript opened 2026-12-29), cross-check: 'think of your head like a bowling ball, a 10 to 12 pounder'; 15 degrees 'now it's 27 pounds'; 30 degrees '40 pounds of stress on your neck'; 'When you're looking down in your lap' (about 60 degrees) 'now it's 60 pounds of pressure on your neck and shoulders'; the muscles that work are 'the trapezius, the splenius capitis, all those ones that anchor your head and keep it upright' (line 7 'your muscles work harder'); 15 degrees 'just like down a little bit' = 27 pounds confirms that the 'slight glance' in lines 2 and 8 is about 15 degrees: https://my.clevelandclinic.org/podcasts/health-essentials/how-to-avoid-tech-neck-with-dr-andrew-bang",
+  "Hansraj KK, 'Assessment of stresses in the cervical spine caused by posture and position of the head', Surgical Technology International 2014;25:277-9 (PMID 25393825; PubMed page blocked by a browser check, figures confirmed via the citing paper below and search summaries): a computer model put the load at about 10-12 lb in neutral and 27, 40, 49 and 60 lb at 15, 30, 45 and 60 degrees of flexion (second source for lines 3, 6, 8; these are model estimates, so the script says 'can'-level wording ('upwards of') and no damage claims): https://pubmed.ncbi.nlm.nih.gov/25393825/",
+  "Naresh-Babu J et al., Indian Journal of Orthopaedics 2019 (PMC6804392, opened 2026-12-29), citing Hansraj: 'It is around 10–12 lbs at neutral position and 27, 40, 49, and 60 lbs at 15°, 30°, 45°, and 60°, respectively'; neck flexion 'increases muscle activity of the upper trapezius and splenius capitis muscles' (citing Yoo) (support for line 7): https://pmc.ncbi.nlm.nih.gov/articles/PMC6804392/",
+  "NHS, 'Neck pain' (last reviewed 2023-04-27; opened 2026-12-29): causes include 'bad posture – for example, when sitting at a desk for a long time'; 'Most neck pain only lasts a few weeks'; see a GP if 'neck pain or stiffness does not go away after a few weeks' (line 9 'Weeks later, still stiff? See a doctor.'), or 'you have other symptoms, like pins and needles or a cold arm' (description only): https://www.nhs.uk/conditions/neck-pain/",
+  "Tease (next video, BACKLOG #31 soda stings your nose): USC Dornsife, 'Sparkling Drinks Spark Pain Circuits' (2010-09-29, Wang, Chang & Liman, The Journal of Neuroscience; opened 2026-12-29): 'The carbon dioxide in fizzy drinks triggers the same pain sensors in the nasal cavity as mustard and horseradish, though at a lower intensity'; the responding cells express TRPA1 and 'serve as general pain sensors' (line 10 'why soda sets off your nose's horseradish sensors'): https://dornsife.usc.edu/news/stories/sparkling-drinks-spark-pain-circuits/"
+ ],
+ "lines": [
+  {
+   "text": "Why does your neck ache when you slouch?",
+   "caps": "*WHY DOES | YOUR NECK *ACHE | WHEN YOU *SLOUCH?"
+  },
+  {
+   "text": "Glance down slightly. Same load on your neck, or more than double?",
+   "caps": "GLANCE DOWN *SLIGHTLY. | *SAME LOAD | ON YOUR *NECK, | OR *MORE | THAN *DOUBLE?"
+  },
+  {
+   "text": "Your head alone is like a ten to twelve pound bowling ball.",
+   "caps": "YOUR *HEAD ALONE | IS *LIKE A | *TEN TO | *TWELVE POUND | *BOWLING BALL."
+  },
+  {
+   "text": "Held upright, your neck is built to carry it all day.",
+   "caps": "*HELD UPRIGHT, | YOUR *NECK IS | *BUILT TO | *CARRY IT | ALL *DAY."
+  },
+  {
+   "text": "Ever looked up from scrolling with a stiff, sore neck?",
+   "caps": "*EVER LOOKED UP | FROM *SCROLLING | WITH A *STIFF, | *SORE NECK?"
+  },
+  {
+   "text": "But here's the catch: phone in your lap? Upwards of sixty pounds.",
+   "caps": "*BUT HERE'S | THE *CATCH: | *PHONE IN YOUR | *LAP? | *UPWARDS OF | *SIXTY POUNDS."
+  },
+  {
+   "text": "Every fifteen degrees forward, your muscles work harder.",
+   "caps": "EVERY *FIFTEEN | *DEGREES FORWARD, | YOUR *MUSCLES | WORK *HARDER."
+  },
+  {
+   "text": "Even a slight glance? Twenty-seven pounds. More than double.",
+   "caps": "*EVEN A SLIGHT | *GLANCE? | *TWENTY-SEVEN POUNDS. | *MORE THAN DOUBLE."
+  },
+  {
+   "text": "Weeks later, still stiff? See a doctor.",
+   "caps": "*WEEKS LATER, | STILL *STIFF? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: why soda sets off your nose's horseradish sensors.",
+   "caps": "NEXT BODY *FILE: | WHY *SODA SETS | OFF YOUR *NOSE'S | *HORSERADISH SENSORS."
+  }
+ ]
+}

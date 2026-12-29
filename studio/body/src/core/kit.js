@@ -20961,3 +20961,294 @@ export function hjBrainLens(x, y, r, { glow = 0, ring = 0, spark = -1, t = 0, sc
   ctx.restore();
 }
 // ═════════════════════════ END HYPNIC JERK SET ═════════════════════════
+
+// ═════════════════════════ TECH NECK SET (2026-12-29-body-2 "why does your neck ache when you slouch?", prefix nk) ═════════════════════════
+// The hero in SIDE VIEW (facing right) seated on a side-view terracotta sofa: torso lean + neck flex (head and neck tip forward round
+// the base of the neck, C7), phone held low in the lap (always with a hand on it), the far hand can rub the back of his neck; xray
+// mode (whole body navy/cyan, head normal) with the cervical spine and the strained back-of-neck muscle (pink → red by strain); a
+// round x-ray WINDOW on the neck (the same figure in x-ray, clipped); a bowling ball (head-weight comparison), a neck-angle
+// protractor (ticks every 15°, marker dot), a kettlebell with a sized label, a weight-plate A/B icon, red ache zigzags, and the
+// next-topic badge (soda can + nose with yellow sparks). The hunched front-view hero / phone back / 60 LB kettlebell of the
+// HYPNIC JERK SET (body-1) are not copied: this set draws its own side-view versions.
+export const NK = { iron: '#4A4F58', ironL: '#6B717B', ball: '#2B3A5E', ballD: '#1F2A44', ballL: '#46588A', headX: '#123552',
+  screen: '#BFE3F2', soda: '#E57A8A' };
+const nkE = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const nkRot = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
+/** two-bone IK: elbow for shoulder S, hand H, lengths a, b; sd picks the bend side (+1 = elbow below the S-H line) */
+function nkIK(S, H, a, b, sd = 1) {
+  const dx = H[0] - S[0], dy = H[1] - S[1], d = Math.min(Math.hypot(dx, dy), a + b - 1), u = [dx / (Math.hypot(dx, dy) || 1), dy / (Math.hypot(dx, dy) || 1)];
+  const k = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - k * k));
+  let n = [-u[1], u[0]]; if (n[1] * sd < 0) n = [-n[0], -n[1]];
+  return [S[0] + u[0] * k + n[0] * h, S[1] + u[1] * k + n[1] * h];
+}
+
+/** side-view SOFA (terracotta, facing right): tall backrest on the left behind the sitter, seat cushion, base. (x, y) = the seat
+ *  top where the sitter's hip sits; len = how far the seat runs forward (right); base = base height below the cushion */
+export function nkSofaSide(x, y, s = 1, { len = 560, base = 250, xr = false } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const [D, M, L] = xr ? [C.cyan, NK.headX, NK.headX] : [SOFA_D, SOFA, SOFA_L];
+  rr(-250, -600, 170, 660, 70); ctx.fillStyle = D; ctx.fill(); rr(-236, -586, 140, 640, 60); ctx.fillStyle = M; ctx.fill();
+  if (!xr) ell(-170, -560, 50, 14, SOFA_L);
+  rr(-250, 70, 250 + len, base, 30); ctx.fillStyle = D; ctx.fill(); if (xr) { rr(-236, 84, 222 + len, base - 28, 22); ctx.fillStyle = M; ctx.fill(); }
+  rr(-240, -14, 240 + len, 110, 40); ctx.fillStyle = xr ? D : M; ctx.fill();
+  if (xr) { rr(-226, 0, 212 + len, 82, 32); ctx.fillStyle = M; ctx.fill(); }
+  else { rr(-240, -14, 240 + len, 28, [40, 40, 0, 0]); ctx.fillStyle = L; ctx.fill(); }
+  ctx.restore();
+}
+
+/** WALL CALENDAR with no numbers (weeks passing): ink-rimmed white card, red header with two rings, a 4 x 7 grid of day squares;
+ *  the first `crossed` days (0..28, fractional = the next slash drawing in) get an ink slash. ~420x400 px at s = 1. sc = pop */
+export function nkCalendar(x, y, s = 1, { crossed = 0, sc = 1, rot = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-218, -208, 436, 416, 34); ctx.fillStyle = C.ink; ctx.fill(); rr(-210, -200, 420, 400, 28); ctx.fillStyle = C.white; ctx.fill();
+  rr(-210, -200, 420, 92, [28, 28, 0, 0]); ctx.fillStyle = C.red; ctx.fill();
+  for (const bx of [-110, 110]) { rr(bx - 14, -232, 28, 64, 14); ctx.fillStyle = C.ink; ctx.fill(); }
+  for (let k = 0; k < 28; k++) {
+    const cx = -165 + (k % 7) * 55, cy = -70 + Math.floor(k / 7) * 64;
+    rr(cx - 21, cy - 22, 42, 44, 8); ctx.fillStyle = '#EDE6D8'; ctx.fill();
+    const f = clamp(crossed - k); if (f > 0) line([[cx - 15, cy - 16], [cx - 15 + 30 * f, cy - 16 + 32 * f]], C.ink, 8);
+  }
+  ctx.restore();
+}
+
+/** PHONE SEEN EDGE-ON in the hero's hands (side view): ink slab with a pale screen strip on its upper face. ~34x170 px at s = 1 */
+export function nkPhoneSide(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  rr(-17, -85, 34, 170, 12); ctx.fillStyle = C.ink; ctx.fill(); rr(-17, -78, 12, 156, 6); ctx.fillStyle = NK.screen; ctx.fill();
+  ctx.restore();
+}
+
+/** side-view hero head (facing right), head-local: centre (0, 0), ~196x208. o: eyes 'n'|'wide'|'closed'|'wince', mouth
+ *  'flat'|'smile'|'o'|'sad', brow 0..1 (raise), pinch 0..1 (wince brow, lowered at the front) */
+function nkHead(o, xr = false) {
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ell(0, 0, 98, 104, C.skin);
+  ctx.beginPath(); ctx.ellipse(-8, -24, 104, 86, 0, Math.PI * 0.82, Math.PI * 2.04); ctx.quadraticCurveTo(40, -60, -30, -40); ctx.quadraticCurveTo(-70, -10, -98, 30); ctx.closePath(); ctx.fillStyle = C.hair; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-50, -98); ctx.quadraticCurveTo(10, -116, 60, -90); ctx.strokeStyle = C.hairHi; ctx.lineWidth = 9; ctx.stroke();
+  ell(-26, 12, 20, 27, C.skin); ell(-24, 12, 9, 14, C.skinShade);
+  ctx.beginPath(); ctx.moveTo(92, -6); ctx.quadraticCurveTo(128, 30, 120, 40); ctx.quadraticCurveTo(110, 50, 94, 44); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill();
+  ell(104, 44, 8, 4, C.skinShade);
+  const e = o.eyes || 'n', br = (o.brow || 0) * 12, pc = clamp(o.pinch || 0);
+  if (e === 'wide') { ell(58, -14, 15, 19, C.white); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke(); circle(63, -12, 9, C.ink); circle(66, -16, 3.5, C.white); }
+  else if (e === 'closed') { ctx.beginPath(); ctx.arc(58, -14, 12, 0.15 * Math.PI, 0.85 * Math.PI); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.stroke(); }
+  else if (e === 'wince') line([[72, -26], [52, -14], [72, -3]], C.ink, 7);
+  else { ell(60, -12, 10, 13, C.ink); circle(63, -16, 3.5, C.white); }
+  ctx.beginPath(); ctx.moveTo(36, -42 - br - 4 * pc); ctx.quadraticCurveTo(58, -54 - br + 4 * pc, 82, -40 - br + 12 * pc); ctx.strokeStyle = C.hair; ctx.lineWidth = 11; ctx.stroke();
+  ctx.save(); ctx.globalAlpha = 0.3; ell(46, 28, 22, 13, C.pink); ctx.restore();
+  ctx.strokeStyle = C.mouth; ctx.lineWidth = 8; const m = o.mouth || 'flat';
+  if (m === 'smile') { ctx.beginPath(); ctx.moveTo(44, 60); ctx.quadraticCurveTo(58, 70, 72, 58); ctx.stroke(); }
+  else if (m === 'o') ell(62, 64, 11, 14, C.mouth);
+  else if (m === 'sad') { ctx.beginPath(); ctx.moveTo(46, 68); ctx.quadraticCurveTo(58, 58, 72, 64); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.moveTo(48, 64); ctx.lineTo(72, 62); ctx.stroke(); }
+}
+
+/** the core side-view figure (normal or x-ray body), all but the rubbing hand. Returns its key points (canvas) */
+function nkCore(o, XR, WM = false) {
+  const { x, y, s = 1, lean = 0.05, flex = 0, t = 0, strain = 0 } = o, rub = clamp(o.rub || 0), hold = o.phone !== false;
+  const G = (p) => [x + p[0] * s, y + p[1] * s];
+  const TO = [0, -40], C7 = [-6, -330];
+  const nr = nkE(rub);
+  const tp = (p) => { const r = nkRot(p, lean); return [TO[0] + r[0], TO[1] + r[1]]; };
+  const np = (p) => { const r = nkRot(p, flex); return tp([C7[0] + r[0], C7[1] + r[1]]); };
+  const body = XR ? C.xnavy : null, edge = C.cyan;
+  const tube = (P, w, col, dark) => { if (XR) { line(P, edge, w + 12); line(P, C.xnavy, w); line(P, edge, 8); } else { if (dark) line(P, dark, w + 8); line(P, col, w); } };
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // phone + hand targets (hip-local)
+  const PH = o.phoneAt || [205, -150], PR = o.phoneRot ?? 0.75;
+  const osc = Math.sin(t * 9) * 12 * rub;
+  // far arm (behind everything)
+  const fS = tp([-2, -286]);
+  const fHlap = [PH[0] - 22, PH[1] + 34], fElap = tp([34, -118]);
+  const fHrub = np(o.rubAt || [-58, -52 + osc]), fErub = np([34, -132]);
+  const fH = fHlap, fE = fElap;
+  if (!WM) { tube([fS, fE], 46, C.skinShade); tube([fE, fH], 40, C.skinShade); }
+  if (!XR) { line([fS, [lerp(fS[0], fE[0], 0.45), lerp(fS[1], fE[1], 0.45)]], C.shirtShade, 70); }
+  if (hold && !WM) { if (XR) { circle(fH[0], fH[1], 30, edge); circle(fH[0], fH[1], 24, C.xnavy); } else { ell(fH[0], fH[1], 30, 25, C.skinShade); } }
+  // legs: thigh forward on the seat, shin down, shoe
+  const knee = [300, -44], foot = [318, 300];
+  if (WM) { /* window: no legs */ }
+  else if (XR) { tube([[0, -44], knee], 112); tube([knee, foot], 96); line([[20, -44], [knee[0] - 18, knee[1]]], edge, 18); line([[knee[0] + 4, knee[1] + 24], [foot[0] - 2, foot[1] - 30]], edge, 16); circle(knee[0], knee[1], 22, edge); ell(foot[0] + 40, foot[1] + 14, 70, 28, C.xnavy); ctx.lineWidth = 6; ctx.strokeStyle = edge; ctx.stroke(); }
+  else { line([[0, -44], knee], C.pantsShade, 124); line([[0, -50], knee], C.pants, 110); line([knee, foot], C.pantsShade, 108); line([[knee[0] - 6, knee[1]], [foot[0] - 6, foot[1]]], C.pants, 96); ell(foot[0] + 40, foot[1] + 14, 72, 30, BOOT); }
+  // torso
+  ctx.save(); ctx.translate(TO[0], TO[1]); ctx.rotate(lean);
+  if (XR) {
+    rr(-84, -345, 168, 355, [64, 64, 30, 30]); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = edge; ctx.stroke();
+    if (o.bones !== false) for (let k = 0; k < 9; k++) { rr(-46, -322 + k * 34, 30, 24, 7); ctx.fillStyle = edge; ctx.fill(); }
+  } else {
+    rr(-84, -345, 168, 355, [64, 64, 30, 30]); ctx.fillStyle = C.shirt; ctx.fill();
+    rr(-84, -345, 54, 355, [64, 0, 0, 30]); ctx.fillStyle = C.shirtShade; ctx.fill();
+  }
+  ctx.restore();
+  // neck + head
+  const nb = tp(C7);
+  ctx.save(); ctx.translate(nb[0], nb[1]); ctx.rotate(lean + flex);
+  if (XR) {
+    rr(-54, -104, 88, 124, 24); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = edge; ctx.stroke();
+    const SP = []; for (let k = 0; k <= 7; k++) SP.push([4 + 7 * Math.sin((k / 7) * Math.PI), 14 - k * 22]);
+    if (o.bones !== false) line(SP, edge, 28);
+    if (o.bones !== false) for (let k = 1; k < 7; k++) { const [px, py] = SP[k]; line([[px - 16, py + 11], [px + 16, py + 11]], C.xnavy, 5); }
+  } else { rr(-50, -104, 82, 124, 22); ctx.fillStyle = C.skin; ctx.fill(); rr(-50, -104, 24, 124, [22, 0, 0, 22]); ctx.fillStyle = C.skinShade; ctx.fill(); }
+  ctx.restore();
+  if (XR) {   // the back-of-neck muscle: skull base → over the neck back → upper back (pink → red with strain)
+    const st = clamp(strain), col = mixHex(C.pinkLight, C.red, st), dk = mixHex(C.pinkDark, '#A81E2D', st);
+    const P = [np([-24, -128]), np([-36, -84]), np([-38, -36]), tp([-48, -318]), tp([-50, -284])];
+    line(P, dk, 34); line(P, col, 24);
+    line(P.slice(1, 4), dk, 44); line(P.slice(1, 4), col, 34);
+    ctx.save(); ctx.globalAlpha = 0.85; for (const off of [-7, 7]) line(P.slice(0, 4).map((p) => [p[0] + off * Math.cos(lean + flex), p[1] + off * Math.sin(lean + flex)]), dk, 4); ctx.restore();
+  }
+  ctx.save(); const hc = np([22, -142]); ctx.translate(hc[0], hc[1]); ctx.rotate(lean + flex * 0.62);
+  if (WM) { ctx.beginPath(); ctx.ellipse(0, 0, 98, 104, 0, 0, TAU); ctx.lineWidth = 8; ctx.strokeStyle = C.cyan; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(-6, -10, 80, 82, 0, Math.PI * 0.55, Math.PI * 1.9); ctx.strokeStyle = C.cyan; ctx.lineWidth = 6; ctx.globalAlpha = 0.7; ctx.stroke(); ctx.globalAlpha = 1; }
+  else nkHead(o, XR);
+  ctx.restore();
+  if (WM) { ctx.restore(); return null; }
+  // phone + near arm + hands (on top)
+  const nS = tp([14, -288]), nH0 = [PH[0] + 8, PH[1] + 40], nE0 = nkIK(nS, nH0, 170, 165, 1);
+  const nape = np(o.rubAt || [-50, -52 + osc]), nEr = tp([158, -236]);
+  const nH = [lerp(nH0[0], nape[0], nr), lerp(nH0[1], nape[1], nr)], nE = [lerp(nE0[0], nEr[0], nr), lerp(nE0[1], nEr[1], nr)];
+  if (hold) nkPhoneSide(PH[0], PH[1], 1, PR);
+  const nearArm = () => {
+    tube([nS, nE], 46, C.skin); tube([nE, nH], 42, C.skin, nr > 0.3 ? C.skinShade : null);
+    if (!XR) { line([nS, [lerp(nS[0], nE[0], 0.42), lerp(nS[1], nE[1], 0.42)]], C.shirtShade, 76); line([nS, [lerp(nS[0], nE[0], 0.38), lerp(nS[1], nE[1], 0.38)]], C.shirt, 66); }
+    if (XR) { circle(nH[0], nH[1], 32, edge); circle(nH[0], nH[1], 25, C.xnavy); }
+    else if (nr <= 0.5) { ell(nH[0], nH[1], 32, 27, C.skinShade); ell(nH[0] - 1, nH[1] - 2, 29, 24, C.skin); ell(nH[0] + 14, nH[1] - 26, 11, 17, C.skin, 0.5); }
+    else { ctx.save(); ctx.translate(nH[0], nH[1]); ctx.rotate(lean + flex);
+      for (const [dy, len] of [[-30, 40], [-6, 48], [18, 42]]) { line([[0, dy], [-len, dy - 12]], C.skinShade, 27); line([[0, dy], [-len, dy - 12]], C.skin, 20); }
+      ell(4, -2, 34, 42, C.skinShade); ell(3, -4, 30, 37, C.skin); ctx.restore(); }
+  };
+  const later = !XR && !WM && rub > 0;
+  if (!later) nearArm();
+  const drawArm = later ? () => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; nearArm(); ctx.restore(); } : null;
+  ctx.restore();
+  return { drawArm, G, np, tp, head: G(np([22, -142])), c7: G(nb), back: G(np([-34, -55])), neckMid: G(np([0, -50])), face: G(np([100, -170])),
+    phone: G(PH), rubHand: G(fHrub), rubElbow: G(fErub), knee: G(knee), skullBase: G(np([-20, -140])), ang: lean + flex };
+}
+
+/** THE SIDE-VIEW HERO on a side sofa (draw nkSofaSide first, seat top = y). o: x, y (hip on the seat), s, lean (rad, torso
+ *  forward), flex (rad, neck + head tip forward/down round C7: 0.26 ≈ 15°, 1.05 ≈ 60°), phone (true), phoneAt [x, y] / phoneRot
+ *  (hip-local), rub 0..1 (far hand to the back of the neck, rubbing with t; rubAt [x, y] neck-local override), bones (false = no
+ *  cervical spine drawn), xray (whole body x-ray, head normal), strain 0..1
+ *  (muscle colour), win (canvas px radius of a round x-ray window on the neck, 0 = none), winAt [dx, dy] (window offset from the
+ *  neck middle, canvas px), face: eyes/mouth/brow/pinch. Returns canvas points { head, c7, back, neckMid, face, phone, rubHand,
+ *  knee, skullBase, ang, win: [cx, cy, r] } */
+export function nkSideHero(o) {
+  const XR = !!o.xray, rub = clamp(o.rub || 0), s = o.s || 1;
+  const R = nkCore(o, XR);
+  let win = null;
+  if (!XR && o.win > 0) {
+    const [ox, oy] = o.winAt || [0, 0], cx = R.neckMid[0] + ox, cy = R.neckMid[1] + oy, r = o.win;
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.clip();
+    ctx.fillStyle = C.xnavy; ctx.fillRect(cx - r - 4, cy - r - 4, 2 * r + 8, 2 * r + 8);
+    const z = o.winZoom || 1; ctx.translate(cx, cy); ctx.scale(z, z); ctx.translate(-cx, -cy);
+    nkCore(o, true, true);
+    ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r + 9, 0, TAU); ctx.strokeStyle = C.ink; ctx.lineWidth = 18; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.strokeStyle = C.cyan; ctx.lineWidth = 8; ctx.stroke(); ctx.restore();
+    win = [cx, cy, r];
+  }
+  if (R.drawArm) R.drawArm();
+  R.win = win;
+  return R;
+}
+
+/** red ACHE zigzags fanning out from (x, y) toward dir (rad), a = alpha, t jitters them. ~120 px long at s = 1 */
+export function nkAche(x, y, s = 1, dir = Math.PI, a = 1, t = 0) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(dir); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const k of [-1, 0, 1]) {
+    ctx.save(); ctx.rotate(k * 0.5); const j = 4 * Math.sin(t * 30 + k);
+    const P = [[30, 0], [55, -14 + j], [80, 12], [105, -12 - j], [125, 6]];
+    line(P, C.ink, 18); line(P, C.red, 9); ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** BOWLING BALL (navy, three finger holes, light highlight). r = radius px. ghost 0..1 = faded with a dashed white outline */
+export function nkBall(x, y, r, { sc = 1, ghost = 0, rot = -0.4 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(rot);
+  const g = clamp(ghost);
+  ctx.globalAlpha = 1 - 0.6 * g;
+  circle(0, 0, r + 8, C.ink); circle(0, 0, r, NK.ball);
+  ctx.beginPath(); ctx.arc(0, 0, r, 0.2 * Math.PI, 1.1 * Math.PI); ctx.lineTo(0, 0); ctx.closePath(); ctx.fillStyle = NK.ballD; ctx.globalAlpha *= 0.55; ctx.fill(); ctx.globalAlpha = 1 - 0.6 * g;
+  ell(-r * 0.36, -r * 0.44, r * 0.26, r * 0.12, NK.ballL, -0.6);
+  for (const [hx, hy, hr] of [[r * 0.16, -r * 0.3, 0.13], [r * 0.42, -r * 0.08, 0.13], [r * 0.24, r * 0.22, 0.15]]) { circle(hx, hy, r * hr + 4, NK.ballD); circle(hx, hy, r * hr, C.ink); }
+  ctx.globalAlpha = 1;
+  if (g > 0) { ctx.save(); ctx.globalAlpha = g; ctx.setLineDash([22, 16]); ctx.beginPath(); ctx.arc(0, 0, r + 8, 0, TAU); ctx.strokeStyle = C.white; ctx.lineWidth = 8; ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+}
+
+/** NECK-ANGLE PROTRACTOR around a pivot (cx, cy) (the base of the neck): a white arc (ink edge) from just behind vertical to
+ *  `to` (rad, clockwise from vertical = head forward/down), tick marks every 15° (ticks = how many after 0), the yellow marker
+ *  dot at `mark` (rad) on the arc, hi = index of a tick that flashes yellow (-1 none), sc = pop */
+export function nkProtractor(cx, cy, R, { to = 1.12, ticks = 4, mark = null, hi = -1, sc = 1, faint = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.lineCap = 'round';
+  const a0 = -Math.PI / 2 - 0.12, a1 = -Math.PI / 2 + to;
+  ctx.beginPath(); ctx.arc(0, 0, R, a0, a1); ctx.strokeStyle = C.ink; ctx.lineWidth = 22; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, R, a0, a1); ctx.strokeStyle = C.white; ctx.lineWidth = 10; ctx.stroke();
+  for (let k = 0; k <= ticks; k++) {
+    const a = -Math.PI / 2 + k * Math.PI / 12, c = [Math.cos(a), Math.sin(a)], big = k === 0;
+    const P = [[c[0] * (R + 12), c[1] * (R + 12)], [c[0] * (R + (big ? 64 : 46)), c[1] * (R + (big ? 64 : 46))]];
+    ctx.save(); if (faint && !big) ctx.globalAlpha = 0.5 + 0.5 * (1 - faint);
+    line(P, C.ink, 20); line(P, k === hi ? C.yellow : C.white, 10); ctx.restore();
+  }
+  if (mark != null) { const a = -Math.PI / 2 + mark; circle(Math.cos(a) * R, Math.sin(a) * R, 26, C.ink); circle(Math.cos(a) * R, Math.sin(a) * R, 18, C.yellow); }
+  ctx.restore();
+}
+/** point on an nkProtractor's arc at angle a (rad from vertical, clockwise), radius r */
+export const nkArcPt = (cx, cy, r, a) => [cx + Math.sin(a) * r, cy - Math.cos(a) * r];
+
+/** KETTLEBELL (graphic): iron-grey bell + handle, ink edge, white label (text at size px, shrunk to fit). ~250x330 px at s = 1,
+ *  origin = bell centre. sc = pop */
+export function nkBell(x, y, s = 1, { sc = 1, text = '27 LB', size = 60 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, -96, 66, Math.PI * 1.02, Math.PI * 1.98); ctx.strokeStyle = C.ink; ctx.lineWidth = 46; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -96, 66, Math.PI * 1.02, Math.PI * 1.98); ctx.strokeStyle = NK.iron; ctx.lineWidth = 30; ctx.stroke();
+  rr(-80, 84, 160, 40, 14); ctx.fillStyle = C.ink; ctx.fill();
+  circle(0, 0, 120, C.ink); circle(0, 0, 108, NK.iron); ell(-46, -54, 34, 15, NK.ironL, -0.6);
+  ctx.font = `900 ${size}px Inter`; const tw = ctx.measureText(text).width; if (tw > 186) ctx.font = `900 ${Math.floor(size * 186 / tw)}px Inter`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.white; ctx.fillText(text, 0, 16);
+  ctx.restore();
+}
+
+/** WEIGHT-PLATE ICON (the same for both A/B pills): ink disc, iron plate, lighter inner ring, centre hole. ~104 px at s = 1 */
+export function nkPlate(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 52, C.ink); circle(0, 0, 44, NK.iron); ctx.beginPath(); ctx.arc(0, 0, 28, 0, TAU); ctx.strokeStyle = NK.ironL; ctx.lineWidth = 7; ctx.stroke();
+  circle(0, 0, 12, C.ink); ell(-18, -24, 12, 5, NK.ironL, -0.6);
+  ctx.restore();
+}
+
+/** NEXT-TOPIC BADGE (soda stings your nose): ink ring, sky disc, a small pink soda can (fizz) and a cartoon nose with yellow
+ *  spark ticks. ~190 px at s = 1. sc = pop */
+export function nkSodaBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.sky);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 84, 0, TAU); ctx.clip();
+  nkCan(-34, 22, 0.3, { t, fizz: 1 });
+  cartoonNose(42, 34, 0.3);
+  ctx.restore();
+  const p = 0.6 + 0.4 * Math.abs(Math.sin(t * 6));
+  ctx.save(); ctx.globalAlpha = p; for (const a of [-2.2, -1.57, -0.94]) { const P = [[42 + Math.cos(a) * 38, -12 + Math.sin(a) * 38], [42 + Math.cos(a) * 58, -12 + Math.sin(a) * 58]]; line(P, C.ink, 12); line(P, C.yellow, 6); } ctx.restore();
+  ctx.restore();
+}
+/** SODA CAN (no brand): pink body with a darker side, one plain white band with three dots, tin top + tab, fizz bubbles rising
+ *  (fizz 0..1, t). ~180x300 px at s = 1, origin = centre. sc = pop */
+export function nkCan(x, y, s = 1, { t = 0, fizz: fz = 0, sc = 1, rot = 0 } = {}) {
+  if (sc <= 0 || s <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc);
+  rr(-90, -140, 180, 290, 26); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(-90, -140, 140, 290, [26, 0, 0, 26]); ctx.fillStyle = C.pink; ctx.fill();
+  rr(-90, -10, 180, 70, 0); ctx.fillStyle = C.white; ctx.fill(); rr(50, -10, 40, 70, 0); ctx.fillStyle = C.gum; ctx.fill();
+  for (const dx of [-40, 0, 40]) circle(dx, 25, 10, C.pinkLight);
+  rr(-62, -110, 16, 90, 8); ctx.fillStyle = C.pinkLight; ctx.fill();
+  ell(0, -146, 84, 22, C.gumEdge); ell(0, -152, 78, 18, C.gum); ell(18, -156, 24, 7, C.ink); rr(-30, -164, 40, 12, 6); ctx.fillStyle = C.gumEdge; ctx.fill();
+  rr(-82, 140, 164, 16, 8); ctx.fillStyle = C.gumEdge; ctx.fill();
+  ctx.restore();
+  if (fz > 0) fizz(x + 18 * s * sc, y - 170 * s * sc, 1.6 * s * sc, t, fz, { n: 9, spread: 70, rise: 110 });
+}
+// ═════════════════════════ END TECH NECK SET ═════════════════════════
