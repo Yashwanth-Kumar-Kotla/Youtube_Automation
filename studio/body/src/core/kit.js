@@ -21639,3 +21639,340 @@ export function sdLooBadge(x, y, s = 1, sc = 1) {
   ctx.restore();
 }
 // ═════════════════════════ END SODA STING SET ═════════════════════════
+
+// ═════════════════════════ NUMB LEG SET (2026-12-30-body-2 "why do your legs go numb on the toilet?", prefix tl) ═════════════════════════
+// A generic SIDE-VIEW hero (facing right) posed by joint targets (hip, ankles, hands; knees and elbows by IK) so he can sit, rise
+// from a CLOSED toilet lid with one leg buckling, stand, or jog; a front-facing phone held in his hand (feed + a no-digit timer
+// dial); an x-ray THIGH LENS (femur, red blood vessel, yellow nerve that can be pinched flat by the lid edge, white signal dots that
+// stop at the pinch, fizzy tingles); A/B icons (red drop / yellow nerve) in matching discs; a grey "partly" dash badge; a stat bar
+// chart with phone / crossed-phone icons; a classic phone handset with ring arcs; a dotted call line; a no-answer phone; the
+// next-topic badge (snowflake + breath puff). The side-view closed toilet and tiled wall are copied from the SODA STING SET
+// (2026-12-30-body-1) under tl names so both sets merge without colliding.
+export const TL = { nerve: '#FFD43B', nerveD: '#C99A12', nerveL: '#FFF1B0', vessel: '#D62839', vesselD: '#A81E2D', cell: '#F29AA7',
+  tile: '#EEF2F3', grout: '#D5DCDF', grey: '#9AA0A8', greyD: '#737A83', screen: '#BFE3F2', card: '#FFFFFF', out: '#0E1A2B',
+  green: '#5BAE6A', greenD: '#468F55', handset: '#3A3A44', handsetL: '#5A5A66' };
+const tlR = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
+/** two-bone IK with an explicit bend side: side +1 bends to the RIGHT of the A→B direction turned clockwise (a knee forward when
+ *  the leg points down), -1 the other way (an elbow back when the arm hangs down) */
+export function tlIK(A, B, a, b, side = 1) {
+  const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, d = Math.min(L, a + b - 0.5), u = [dx / L, dy / L];
+  const k = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - k * k));
+  return [A[0] + u[0] * k + u[1] * h * side, A[1] + u[1] * k - u[0] * h * side];
+}
+
+/** TILED WALL background (pale tiles, grout lines, a floor band from `floor` down) — copy of sdTileWall */
+export function tlTileWall(floor = 1150) {
+  fillAll(TL.tile);
+  ctx.strokeStyle = TL.grout; ctx.lineWidth = 6;
+  for (let x = -300; x <= W + 300; x += 135) { ctx.beginPath(); ctx.moveTo(x, -300); ctx.lineTo(x, floor); ctx.stroke(); }
+  for (let y = -270; y <= floor; y += 135) { ctx.beginPath(); ctx.moveTo(-300, y); ctx.lineTo(W + 300, y); ctx.stroke(); }
+  if (floor < H + 300) { ctx.fillStyle = C.floor; ctx.fillRect(-300, floor, W + 600, H + 600 - floor); ctx.fillStyle = '#D8CDB8'; ctx.fillRect(-300, floor, W + 600, 18); }
+}
+
+/** SIDE-VIEW TOILET facing right with the LID CLOSED — copy of sdToiletSide. (x, y) = the lid top where the sitter's hip sits;
+ *  floor = y + 330*s */
+export function tlToiletSide(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  rr(-250, -330, 120, 300, 22); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-250, -330, 100, 294, 22); ctx.fillStyle = C.white; ctx.fill();
+  rr(-262, -350, 144, 34, 14); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-262, -350, 130, 26, 12); ctx.fillStyle = C.white; ctx.fill();
+  rr(-150, -40, 30, 20, 8); ctx.fillStyle = STEEL_D; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-150, 20); ctx.lineTo(200, 20); ctx.quadraticCurveTo(200, 170, 60, 200); ctx.lineTo(40, 330); ctx.lineTo(-110, 330); ctx.lineTo(-120, 190); ctx.quadraticCurveTo(-150, 120, -150, 20); ctx.closePath();
+  ctx.fillStyle = C.gumEdge; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-150, 20); ctx.lineTo(170, 20); ctx.quadraticCurveTo(170, 150, 40, 186); ctx.lineTo(20, 330); ctx.lineTo(-110, 330); ctx.lineTo(-120, 190); ctx.quadraticCurveTo(-150, 120, -150, 20); ctx.closePath();
+  ctx.fillStyle = C.white; ctx.fill();
+  rr(-160, -6, 380, 30, 14); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-160, -12, 370, 24, 12); ctx.fillStyle = C.white; ctx.fill();
+  rr(-130, -26, 340, 18, 9); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-130, -30, 330, 16, 8); ctx.fillStyle = C.white; ctx.fill();
+  ctx.restore();
+}
+
+/** FRONT-FACING PHONE (screen to camera): ink slab, pale screen with a scrolling feed of white cards and, top right, a small
+ *  no-digit TIMER dial (red hand at angle `timer` rad; null = none). ~100x190 px at s = 1, origin = centre.
+ *  o: rot, scroll (px of feed travel), ring 0..1 (shakes + ink ring arcs), dim 0..1 (screen greys), sc (pop) */
+export function tlPhone(x, y, s = 1, { rot = 0, scroll = 0, timer = null, ring = 0, dim = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot + Math.sin(t * 40) * 0.06 * ring); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-50, -95, 100, 190, 18); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(-42, -82, 84, 166, 10); ctx.clip();
+  ctx.fillStyle = dim > 0.5 ? '#D5D9DE' : TL.screen; ctx.fillRect(-46, -86, 92, 174);
+  const off = ((scroll % 64) + 64) % 64;
+  for (let k = -1; k < 4; k++) { const yy = -54 + k * 64 - off; rr(-34, yy, 68, 52, 8); ctx.fillStyle = C.white; ctx.fill(); rr(-28, yy + 8, 22, 22, 5); ctx.fillStyle = k % 2 ? C.pinkLight : '#9DCBE0'; ctx.fill(); line([[0, yy + 14], [24, yy + 14]], C.gumEdge, 5); line([[0, yy + 28], [16, yy + 28]], C.gumEdge, 5); line([[-28, yy + 42], [24, yy + 42]], C.gumEdge, 5); }
+  if (timer != null) { rr(-42, -82, 84, 30, 0); ctx.fillStyle = C.ink; ctx.fill(); circle(26, -67, 11, C.white); ctx.save(); ctx.translate(26, -67); ctx.rotate(timer); line([[0, 0], [0, -8]], C.red, 3.5); ctx.restore(); line([[24, -80], [28, -80]], C.white, 3); }
+  ctx.restore();
+  rr(-14, -91, 28, 6, 3); ctx.fillStyle = '#3A3A42'; ctx.fill();
+  ctx.restore();
+  if (ring > 0) { ctx.save(); ctx.globalAlpha = clamp(ring); ctx.strokeStyle = C.ink; ctx.lineWidth = 9 * s; ctx.lineCap = 'round';
+    for (const sd of [-1, 1]) for (const r of [120, 150]) { ctx.beginPath(); ctx.arc(x, y - 20 * s, r * s, sd < 0 ? Math.PI * 1.08 : -Math.PI * 0.32, sd < 0 ? Math.PI * 1.32 : -Math.PI * 0.08); ctx.stroke(); }
+    ctx.restore(); }
+}
+
+/** THE SIDE-VIEW HERO posed by joints (facing right). Units: hip joint = (0, 0), s = 1 → thigh 300, shin 330, torso ~360, head
+ *  ~200. o: x, y (hip joint, canvas), s, lean (torso forward, rad), nflex (neck + head forward, rad), headTilt,
+ *  far / near = { ankle: [x, y] (hip-local), foot: rot (shoe), hand: [x, y] (hip-local), elbow: ±1 bend side, open (flat palm) },
+ *  phone: { rot, scroll, timer, ring } in the NEAR hand (null = none), throat 0..1 (near hand goes to the front of the neck),
+ *  face: eyes / mouth / brow / pinch (nkHead), numb 0..1 (near leg greys toward a pale lilac), wob (px jiggle on the near shin),
+ *  t. Returns canvas points { head, face, mouth, neckFront, hip, nearKnee, nearAnkle, nearThigh(u), farKnee, hand, farHand, phone } */
+export function tlBody(o) {
+  const { x, y, s = 1, lean = 0, nflex = 0, t = 0 } = o, F = o.far || {}, N = o.near || {};
+  const G = (p) => [x + p[0] * s, y + p[1] * s];
+  const tp = (p) => tlR(p, lean);
+  const LT = 300, LS = 330, UA = 175, FA = 170;
+  const shoe = (A, rot, col) => { ctx.save(); ctx.translate(A[0], A[1]); ctx.rotate(rot); ell(42, 16, 74, 30, col); ctx.restore(); };
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // far arm
+  const fS = tp([-4, -262]), fH = F.hand || [fS[0] + 30, fS[1] + 310], fE = tlIK(fS, fH, UA, FA, F.elbow ?? -1);
+  line([fS, fE], C.skinShade, 44); line([fE, fH], C.skinShade, 40);
+  line([fS, [lerp(fS[0], fE[0], 0.45), lerp(fS[1], fE[1], 0.45)]], C.shirtShade, 68);
+  if (o.long) line([fS, fE, [lerp(fE[0], fH[0], 0.8), lerp(fE[1], fH[1], 0.8)]], C.shirtShade, 56);
+  const fa = Math.atan2(fH[1] - fE[1], fH[0] - fE[0]);
+  ctx.save(); ctx.translate(fH[0], fH[1]); ctx.rotate(fa); ell(8, 0, F.open ? 36 : 30, F.open ? 22 : 25, C.skinShade); if (F.open) ell(4, -18, 14, 9, C.skinShade, -0.5); ctx.restore();
+  // far leg
+  const fA = F.ankle || [320, 340], fK = F.knee || tlIK([0, 0], fA, LT, LS, 1);
+  line([[0, 0], fK], C.pantsShade, 116); line([fK, fA], C.pantsShade, 100); shoe(fA, F.foot || 0, '#4A3426');
+  // near leg
+  const nA = N.ankle || [300, 340], nK = N.knee || tlIK([0, 0], nA, LT, LS, 1);
+  const wob = o.wob || 0, nKw = [nK[0] + wob, nK[1]];
+  const legCol = (o.numb || 0) > 0 ? mixHex(C.pants, '#5B5F7A', clamp(o.numb)) : C.pants;
+  line([[0, 0], nKw], C.pantsShade, 126); line([nKw, nA], C.pantsShade, 110); shoe(nA, N.foot || 0, BOOT);
+  line([[0, 0], nKw], legCol, 112); line([[nKw[0] - 2, nKw[1]], [nA[0] - 2, nA[1]]], legCol, 96);
+  // torso
+  ctx.save(); ctx.rotate(lean);
+  rr(-84, -320, 168, 362, [64, 64, 34, 34]); ctx.fillStyle = C.shirt; ctx.fill();
+  rr(-84, -320, 54, 362, [64, 0, 0, 34]); ctx.fillStyle = C.shirtShade; ctx.fill();
+  ctx.restore();
+  // neck + head
+  const nb = tp([-6, -300]);
+  ctx.save(); ctx.translate(nb[0], nb[1]); ctx.rotate(lean + nflex);
+  rr(-50, -104, 82, 124, 22); ctx.fillStyle = C.skin; ctx.fill(); rr(-50, -104, 24, 124, [22, 0, 0, 22]); ctx.fillStyle = C.skinShade; ctx.fill();
+  ctx.restore();
+  const hr = tlR([22, -142], lean + nflex), hc = [nb[0] + hr[0], nb[1] + hr[1]], ha = lean + nflex * 0.62 + (o.headTilt || 0);
+  ctx.save(); ctx.translate(hc[0], hc[1]); ctx.rotate(ha); nkHead(o); ctx.restore();
+  const HL = (p) => { const r = tlR(p, ha); return [hc[0] + r[0], hc[1] + r[1]]; };
+  // near arm (+ phone in the hand)
+  const nS = tp([14, -266]);
+  const thr = clamp(o.throat || 0), neckF = (() => { const r = tlR([30, -50], lean + nflex); return [nb[0] + r[0], nb[1] + r[1]]; })();
+  const nH0 = N.hand || [nS[0] + 60, nS[1] + 300], nH = [lerp(nH0[0], neckF[0] + 20, thr), lerp(nH0[1], neckF[1] + 10, thr)];
+  const nE = tlIK(nS, nH, UA, FA, N.elbow ?? -1), na = Math.atan2(nH[1] - nE[1], nH[0] - nE[0]);
+  line([nS, nE], C.skinShade, 50); line([nS, nE], C.skin, 44); line([nE, nH], C.skinShade, 46); line([nE, nH], C.skin, 40);
+  line([nS, [lerp(nS[0], nE[0], 0.42), lerp(nS[1], nE[1], 0.42)]], C.shirtShade, 76); line([nS, [lerp(nS[0], nE[0], 0.38), lerp(nS[1], nE[1], 0.38)]], C.shirt, 66);
+  if (o.long) { const wr = [lerp(nE[0], nH[0], 0.8), lerp(nE[1], nH[1], 0.8)]; line([nS, nE, wr], C.shirtShade, 62); line([nS, nE, wr], C.shirt, 54); }
+  let phoneAt = null;
+  const P = o.phone && thr < 0.5 ? o.phone : null;
+  if (P) {
+    const pr = P.rot ?? -0.25, pc = [nH[0] + tlR([14, -66], pr)[0], nH[1] + tlR([14, -66], pr)[1]];
+    ell(nH[0], nH[1], 32, 27, C.skinShade); ell(nH[0] - 1, nH[1] - 2, 29, 24, C.skin);
+    tlPhone(pc[0], pc[1], 1, { rot: pr, scroll: P.scroll || 0, timer: P.timer ?? null, ring: P.ring || 0, t });
+    ctx.save(); ctx.translate(nH[0], nH[1]); ctx.rotate(pr); ell(-36, -30, 13, 20, C.skinShade, 0.2); ell(-35, -31, 11, 18, C.skin, 0.2); ctx.restore();
+    phoneAt = G(pc);
+  } else {
+    ctx.save(); ctx.translate(nH[0], nH[1]); ctx.rotate(na);
+    if (N.open || thr > 0.5) { ell(10, 0, 38, 24, C.skinShade); ell(9, -1, 35, 21, C.skin); ell(2, -20, 15, 10, C.skin, -0.5); }
+    else { ell(6, 0, 32, 27, C.skinShade); ell(5, -1, 29, 24, C.skin); }
+    ctx.restore();
+  }
+  ctx.restore();
+  return { head: G(hc), face: G(HL([70, 0])), mouth: G(HL([62, 64])), neckFront: G(neckF), hip: G([0, 0]), nearKnee: G(nKw), nearAnkle: G(nA),
+    nearThigh: (u) => G([lerp(0, nKw[0], u), lerp(0, nKw[1], u)]), farKnee: G(fK), hand: G(nH), farHand: G(fH), phone: phoneAt, headR: 104 * s };
+}
+
+/** RISER POSE on a toilet lid (lid point (x, y) = where the seated hip sits; floor = y + 330*s): rise 0..1 (0 seated, 1 standing
+ *  with soft knees), buckle 0..1 (the NEAR knee gives way: it juts forward and drops, the foot rolls), t. Returns tlBody options
+ *  (merge face / phone / arms on top) */
+export function tlRiserPose(x, y, s, rise = 0, buckle = 0) {
+  const r = clamp(rise), b = clamp(buckle), e = r * r * (3 - 2 * r);
+  const hip = [lerp(0, 150, e) - 10 * b, lerp(-40, -330, e) + 30 * b];   // lid-local hip
+  const lean = lerp(0.1, 0.16, e) + 0.62 * Math.sin(Math.PI * Math.min(1, r * 1.1)) + 0.06 * b;
+  const floorA = 330 - 48;
+  const fAnk = [lerp(330, 320, e) - hip[0], floorA - hip[1]], nAnk = [lerp(300, 250, e) - 60 * b - hip[0], floorA - 44 * b - hip[1]];
+  const nK0 = tlIK([0, 0], nAnk, 300, 330, 1), nK = [nK0[0] + 60 * b, nK0[1] + 60 * b];
+  return { x: x + hip[0] * s, y: y + hip[1] * s, s, lean, nflex: 0.05 + 0.1 * b, hip,
+    far: { ankle: fAnk, foot: 0 }, near: { ankle: nAnk, knee: b > 0 ? nK : null, foot: 0.75 * b } };
+}
+
+/** X-RAY THIGH LENS (side view of the thigh, hip to the LEFT, knee to the RIGHT): round lens, navy outside, the thigh band with
+ *  cyan skin edges, a cyan femur, a red blood vessel (vessel 0..1 alpha; red cells drift with vflow = phase, slow = faint flow) and a
+ *  yellow nerve (gold edge). squash 0..1 pinches the nerve flat at the middle (and narrows the vessel a little); pad 0..1 = the lid
+ *  edge (white slab) pushing up from below at the pinch; glow 0..1 = yellow halo on the nerve; sig (phase, -1 = none) = white
+ *  signal dots travelling knee → hip; block 0..1 = they stop and pile up at the pinch; tingle 0..1 = fizzy yellow sparks round the
+ *  pinch. r = radius px; rot tilts the thigh band; sc = pop. Returns { nerve: [x, y], vessel: [x, y], pinch: [x, y] } (canvas, at r) */
+export function tlThighLens(x, y, r, { rot = 0, squash = 0, pad = 0, glow = 0, sig = -1, block = 0, tingle = 0, vessel = 1, vflow = 0, slow = 0, t = 0, sc = 1, ring = C.ink } = {}) {
+  const k = r / 300, P = (px, py) => { const q = tlR([px, py], rot); return [x + q[0] * k * sc, y + q[1] * k * sc]; };
+  const q = clamp(squash), bump = (px) => Math.exp(-((px / 110) ** 2));
+  const NY = 100, VY = 10;
+  const ny = (px) => NY - 46 * q * bump(px), nth = (px) => 40 * (1 - 0.7 * q * bump(px));
+  const out = { nerve: P(200, NY), vessel: P(200, VY), pinch: P(0, ny(0)) };
+  if (sc <= 0 || r <= 0) return out;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k * sc, k * sc);
+  circle(0, 0, 318, ring);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 300, 0, TAU); ctx.clip();
+  ctx.fillStyle = TL.out; ctx.fillRect(-320, -320, 640, 640);
+  ctx.rotate(rot); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const pd = clamp(pad), dent = (px) => 70 * pd * Math.exp(-((px / 150) ** 2));
+  const botY = (px) => 175 - dent(px);
+  ctx.beginPath(); ctx.moveTo(-340, -190); ctx.lineTo(340, -190); for (let px = 340; px >= -340; px -= 10) ctx.lineTo(px, botY(px)); ctx.closePath(); ctx.fillStyle = C.xnavy; ctx.fill();
+  line([[-340, -190], [340, -190]], C.cyan, 12);
+  ctx.beginPath(); for (let px = -340; px <= 340; px += 10) { const yy = botY(px); px === -340 ? ctx.moveTo(px, yy) : ctx.lineTo(px, yy); } ctx.strokeStyle = C.cyan; ctx.lineWidth = 12; ctx.stroke();
+  // femur
+  rr(-360, -150, 720, 56, 28); ctx.fillStyle = C.cyan; ctx.fill(); rr(-360, -134, 720, 20, 10); ctx.fillStyle = '#8FE3F2'; ctx.fill();
+  // blood vessel (red), narrows a little at the pinch
+  if (vessel > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(vessel);
+    const vth = (px) => 34 * (1 - 0.35 * q * bump(px)), vy = (px) => VY - 10 * q * bump(px);
+    const band = (w, col) => { ctx.beginPath(); for (let px = -340; px <= 340; px += 10) { const yy = vy(px) - vth(px) / 2 * w; px === -340 ? ctx.moveTo(px, yy) : ctx.lineTo(px, yy); } for (let px = 340; px >= -340; px -= 10) ctx.lineTo(px, vy(px) + vth(px) / 2 * w); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+    band(1.45, TL.vesselD); band(1, TL.vessel);
+    const sp = lerp(1, 0.25, clamp(slow));
+    for (let i = 0; i < 6; i++) { const u = ((vflow * 0.35 * sp + i / 6) % 1 + 1) % 1, px = lerp(340, -340, u); ell(px, vy(px), 11 * (1 - 0.3 * q * bump(px)), 7, TL.cell); }
+    ctx.restore();
+  }
+  // nerve (yellow)
+  const nband = (w, col) => { ctx.beginPath(); for (let px = -340; px <= 340; px += 10) { const yy = ny(px) - nth(px) / 2 * w; px === -340 ? ctx.moveTo(px, yy) : ctx.lineTo(px, yy); } for (let px = 340; px >= -340; px -= 10) ctx.lineTo(px, ny(px) + nth(px) / 2 * w); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+  if (glow > 0) nband(1.4 + 0.9 * clamp(glow), TL.nerveL);
+  nband(1.4, TL.nerveD); nband(1, TL.nerve);
+  ctx.save(); ctx.globalAlpha = 0.8; ctx.beginPath(); for (let px = -340; px <= 340; px += 10) { const yy = ny(px) - nth(px) * 0.22; px === -340 ? ctx.moveTo(px, yy) : ctx.lineTo(px, yy); } ctx.strokeStyle = TL.nerveL; ctx.lineWidth = 7 * (1 - 0.5 * q); ctx.stroke(); ctx.restore();
+  // signal dots (knee → hip), stopping at the pinch
+  if (sig >= 0) for (let i = 0; i < 4; i++) {
+    let u = ((sig * 0.8 + i / 4) % 1 + 1) % 1, px = lerp(340, -340, u), a = 1;
+    const bl = clamp(block);
+    if (bl > 0 && px < 110) { const stopX = 96 + 46 * i * 0; const piled = 90 + (i % 4) * 44; px = lerp(px, piled, bl); a = 1; }
+    ctx.save(); ctx.globalAlpha = a; circle(px, ny(px), 19, C.ink); circle(px, ny(px), 13, C.white); ctx.restore();
+  }
+  // tingles round the pinch
+  if (tingle > 0) for (let i = 0; i < 7; i++) {
+    const an = i * 0.9 + t * 1.5, d = 60 + 40 * ((i * 37) % 3) / 2 + 10 * Math.sin(t * 9 + i), px = Math.cos(an) * d * 1.4, py = ny(0) + Math.sin(an) * d * 0.8;
+    const tw = clamp(tingle) * (0.7 + 0.3 * Math.sin(t * 13 + i * 2));
+    if (i % 2) sparkle4(px, py, 26 * tw, 1, t * 2 + i); else { circle(px, py, 9 * tw + 3, C.ink); circle(px, py, 9 * tw, C.yellow); }
+  }
+  // the lid edge pushing up
+  if (pd > 0) { const top = 300 - 150 * pd; rr(-210, top, 420, 200, 30); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-210, top, 410, 190, 30); ctx.fillStyle = C.white; ctx.fill(); }
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 0, 300, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = C.cyan; ctx.stroke();
+  ctx.restore();
+  return out;
+}
+
+/** A/B ICON in a disc (ink ring, white disc): kind 'drop' = a red blood drop, 'nerve' = a yellow nerve cord with a branched end
+ *  and a white signal dot. ~150 px at s = 1. sc = pop */
+export function tlIcon(kind, x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, 75, C.ink); circle(0, 0, 66, C.white);
+  if (kind === 'drop') drop(0, -4, 1.25, 0, 1, [TL.vesselD, TL.vessel]);
+  else {
+    const Pn = [[-46, 30], [-20, 10], [8, 16], [30, -8]];
+    line(Pn, TL.nerveD, 26); line(Pn, TL.nerve, 16);
+    for (const [ex, ey] of [[48, -30], [52, 2], [36, -40]]) { line([[30, -8], [ex, ey]], TL.nerveD, 14); line([[30, -8], [ex, ey]], TL.nerve, 7); }
+    circle(-20, 10, 10, C.ink); circle(-20, 10, 6, C.white);
+  }
+  ctx.restore();
+}
+
+/** grey "PARTLY" DASH badge (ink ring, grey disc, white bar): the not-quite-wrong option. ~120 px at s = 1 */
+export function tlDashBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 60, C.ink); circle(0, 0, 50, TL.grey); rr(-26, -8, 52, 16, 8); ctx.fillStyle = C.white; ctx.fill();
+  ctx.restore();
+}
+
+/** A/B CHOICE like clChoice, but the "wrong" marker is the grey dash (dash 0..1). Returns its width */
+export function tlChoice(letter, text, x, y, size, { sc = 1, check = 0, dash = 0, dim = 0, hi = 0 } = {}) {
+  if (sc <= 0) return 0;
+  const w = clAbWidth(text, size), cx = x + w * sc / 2;
+  abPill(letter, text, cx, y, size, { sc, check, dim, hi });
+  if (dash > 0) tlDashBadge(cx + (w / 2 - 7 + size * 0.55) * sc * (1 + 0.08 * clamp(hi)), y, size / 70 * sc, clamp(dash));
+  return w * sc;
+}
+
+/** small PHONE ICON (front, ink + pale screen); crossed = a red slash over it (0..1 draws it). ~70x120 px at s = 1 */
+export function tlPhoneIcon(x, y, s = 1, { crossed = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-35, -60, 70, 120, 14); ctx.fillStyle = C.ink; ctx.fill(); rr(-27, -48, 54, 92, 7); ctx.fillStyle = TL.screen; ctx.fill();
+  for (const yy of [-34, -14, 6, 26]) line([[-16, yy], [16, yy]], C.white, 7);
+  const c = clamp(crossed);
+  if (c > 0) { const A = [-56, -66], B = [lerp(-56, 56, c), lerp(-66, 66, c)]; line([A, B], C.ink, 26); line([A, B], C.red, 14); }
+  ctx.restore();
+}
+
+/** BAR CHART card (two bars): white card (ink rim) from x0..x0+w, baseline y; bars = [{ v (0..1 of the scale), h (0..1 grow),
+ *  label: 'phone' | 'nophone', text ('37%'), ta (text alpha/pop) }]; maxH = bar height at v = 1 (px). Icons sit under the
+ *  baseline, numbers above the bars */
+export function tlBars(x0, base, w, maxH, bars, { sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const cx = x0 + w / 2;
+  ctx.save(); ctx.translate(cx, base); ctx.scale(sc, sc); ctx.translate(-cx, -base);
+  const n = bars.length, slot = w / n;
+  bars.forEach((b, i) => {
+    const bx = x0 + slot * (i + 0.5), bw = slot * 0.46, h = maxH * b.v * clamp(b.h ?? 1);
+    if (h > 1) { rr(bx - bw / 2 - 7, base - h - 7, bw + 14, h + 7, [26, 26, 0, 0]); ctx.fillStyle = C.ink; ctx.fill();
+      rr(bx - bw / 2, base - h, bw, h, [20, 20, 0, 0]); ctx.fillStyle = b.col || C.shirt; ctx.fill(); rr(bx - bw / 2, base - h, bw * 0.3, h, [20, 0, 0, 0]); ctx.fillStyle = b.colD || C.shirtShade; ctx.fill(); }
+    if ((b.ta ?? 1) > 0 && b.text) bigText(b.text, bx, base - h - 70, 112, b.tcol || C.white, 0, b.ta ?? 1);
+    tlPhoneIcon(bx, base + 100, 0.95, { crossed: b.label === 'nophone' ? (b.cross ?? 1) : 0, sc: b.ia ?? 1 });
+  });
+  rr(x0 - 20, base - 7, w + 40, 14, 7); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.restore();
+}
+
+/** CLASSIC PHONE HANDSET (dark, two round cups on a curved grip). ~260x110 px at s = 1, rot tilts it; ring 0..1 = ink ring arcs,
+ *  t shakes it */
+export function tlHandset(x, y, s = 1, { rot = 0, ring = 0, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot + Math.sin(t * 38) * 0.08 * ring); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-110, 10); ctx.quadraticCurveTo(0, -70, 110, 10); ctx.strokeStyle = C.ink; ctx.lineWidth = 64; ctx.stroke();
+  ctx.strokeStyle = TL.handset; ctx.lineWidth = 50; ctx.stroke();
+  for (const sd of [-1, 1]) { ctx.save(); ctx.translate(sd * 112, 22); ctx.rotate(sd * 0.5); rr(-50, -24, 100, 56, 22); ctx.fillStyle = C.ink; ctx.fill(); rr(-43, -17, 86, 42, 17); ctx.fillStyle = TL.handset; ctx.fill(); rr(-34, -12, 30, 10, 5); ctx.fillStyle = TL.handsetL; ctx.fill(); ctx.restore(); }
+  ctx.beginPath(); ctx.moveTo(-60, -22); ctx.quadraticCurveTo(0, -48, 60, -22); ctx.strokeStyle = TL.handsetL; ctx.lineWidth = 9; ctx.stroke();
+  ctx.restore();
+  if (ring > 0) { ctx.save(); ctx.globalAlpha = clamp(ring); ctx.strokeStyle = C.ink; ctx.lineWidth = 10 * s; ctx.lineCap = 'round';
+    for (const sd of [-1, 1]) for (const r of [190, 236]) { ctx.beginPath(); ctx.arc(x, y, r * s, sd < 0 ? Math.PI * 1.1 : -Math.PI * 0.4, sd < 0 ? Math.PI * 1.4 : -Math.PI * 0.1); ctx.stroke(); }
+    ctx.restore(); }
+}
+
+/** DOTTED CALL LINE along pts (canvas): ink-rimmed white dots every `gap` px (drawn 0..1 of the length); sig = phase of the yellow
+ *  call pulses travelling from pts[0] to the end (-1 = none); stopAt 0..1 = pulses never pass this fraction (they pile there).
+ *  Returns at(u) */
+export function tlCallLine(pts, { drawn = 1, gap = 34, sig = -1, stopAt = 1, n = 3, a = 1 } = {}) {
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const len = cum[cum.length - 1];
+  const at = (u) => { const d = clamp(u) * len; let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; const p0 = pts[i - 1], p1 = pts[i], f = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return [lerp(p0[0], p1[0], f), lerp(p0[1], p1[1], f)]; };
+  if (a <= 0) return at;
+  ctx.save(); ctx.globalAlpha = clamp(a);
+  for (let d = 0; d <= len * clamp(drawn); d += gap) { const p = at(d / len); circle(p[0], p[1], 10, C.ink); circle(p[0], p[1], 6, C.white); }
+  if (sig >= 0) for (let i = 0; i < n; i++) { let u = ((sig + i / n) % 1 + 1) % 1; if (u > stopAt) u = stopAt - 0.025 * i; const p = at(u); circle(p[0], p[1], 22, C.ink); circle(p[0], p[1], 15, C.yellow); }
+  ctx.restore();
+  return at;
+}
+
+/** CLOSE-UP HAND HOLDING THE PHONE: the arm comes in from canvas point `arm` (off frame) to the hand at the phone's lower-left
+ *  corner; palm behind the phone, thumb over the screen edge. (x, y) = phone centre, s = phone scale (tlPhone units). o: rot,
+ *  scroll, timer, ring, t */
+export function tlHandPhone(x, y, s, { arm = [-80, 1100], rot = -0.12, scroll = 0, timer = null, ring = 0, t = 0 } = {}) {
+  const hp = tlR([-40, 66], rot), H = [x + hp[0] * s, y + hp[1] * s];
+  ctx.save(); ctx.lineCap = 'round';
+  line([arm, H], C.skinShade, 50 * s); line([arm, H], C.skin, 44 * s);
+  ell(H[0], H[1], 34 * s, 30 * s, C.skinShade); ell(H[0] - s, H[1] - 2 * s, 31 * s, 27 * s, C.skin);
+  ctx.restore();
+  tlPhone(x, y, s, { rot, scroll, timer, ring, t });
+  ctx.save(); ctx.translate(H[0], H[1]); ctx.rotate(rot); ctx.scale(s, s);
+  ell(8, -40, 14, 26, C.skinShade, 0.35); ell(9, -41, 12, 24, C.skin, 0.35);
+  ctx.restore();
+}
+
+/** WOBBLE MARKS: two short ink arcs on each side of (x, y) (a buckling knee), jittering with t. ~220 px wide at s = 1 */
+export function tlWobble(x, y, s = 1, t = 0, a = 1, sides = [-1, 1]) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x + Math.sin(t * 40) * 4 * s, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 9;
+  for (const sd of sides) for (const r of [100, 130]) { ctx.beginPath(); ctx.arc(0, 0, r, sd < 0 ? Math.PI * 0.85 : -Math.PI * 0.15, sd < 0 ? Math.PI * 1.15 : Math.PI * 0.15); ctx.stroke(); }
+  ctx.restore();
+}
+
+/** NEXT-TOPIC BADGE (why winter runs burn your throat): ink ring, sky disc, a snowflake and a white breath puff. ~190 px at s = 1 */
+export function tlColdBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.sky);
+  snowflake(-30, -14, 34, '#9DCBE0', 13, t * 0.4); snowflake(-30, -14, 34, C.white, 8, t * 0.4);
+  for (const [dx, dy, r] of [[34, 22, 26], [58, 6, 20], [52, 40, 18], [16, 40, 16]]) circle(dx, dy, r + 5, '#9DCBE0');
+  for (const [dx, dy, r] of [[34, 22, 26], [58, 6, 20], [52, 40, 18], [16, 40, 16]]) circle(dx, dy, r, C.white);
+  ctx.restore();
+}
+// ═════════════════════════ END NUMB LEG SET ═════════════════════════

@@ -1,0 +1,54 @@
+{
+ "title": "Why Do Your Legs Go Numb on the Toilet?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Nemours KidsHealth, 'Why Does My Foot Fall Asleep?' (parents edition, medically reviewed by Larissa Hirsch, MD, November 2026; full page opened 2026-12-30 via the CHOC partner copy): 'Many people think a foot (or a leg, a hand, or an arm) falls asleep because the blood supply to it was cut off, but the nerves are more to blame' (line 2 both options; line 7 answer 'Nerves, mostly'); 'When you sit on one foot, the nerves in the area are temporarily compressed, or squashed'; 'These nerves can't send messages back to the brain normally ... the connection is cut off' (line 7 'squashed, they stop sending signals'); 'It's kind of like a phone call where the other person hangs up ... Your brain is saying hello, but your foot isn't able to answer' (line 6 re-hook, paraphrased as 'your brain keeps calling that leg, and the leg can't answer'); 'After standing up, your foot might feel numb or heavy' (line 5 relatable); 'it's rare for it to mean there is something wrong': https://kidshealth.org/CHOC/en/parents/foot-asleep.html",
+  "The Conversation, Zachary Gillen (Assistant Professor of Exercise Physiology, Mississippi State University), 'What happens when your foot falls asleep?' (2021-09-13; full page opened 2026-12-30): 'Some people mistakenly think a lack of blood flow causes this feeling. But that's not right'; 'the nerves that connect the brain to the foot are getting squished thanks to the position you're sitting in'; a problem with 'the communication between your brain and the muscles'; when the pressure is released the nerves 'wake up' with pins and needles; 'temporary and nothing to worry about' (cross-check for line 7; pins and needles in description only): https://theconversation.com/what-happens-when-your-foot-falls-asleep-164655",
+  "Cleveland Clinic Health Essentials, 'What That Pins-and-Needles Feeling Really Means' (2023-06-02, quotes neuromuscular specialist Kerry Levin, MD; opened 2026-12-30): numbness and tingling 'is typical when a limb rests too long in a certain position putting pressure on a nerve in your arm or leg', 'the pathways for nerve signals are blocked'; it ALSO says it 'typically happens when blood flow is blocked when a limb rests in the same position too long' (why line 7 says 'mostly', not 'only'); 'gradually goes away after a couple of minutes'; seek medical attention if paired with muscle weakness, tremors, trouble walking, or sudden tingling without an obvious cause, or if it 'isn't going away after a long time' (line 8 'Numb for long, or weak? See a doctor.'): https://health.clevelandclinic.org/worry-pins-needles",
+  "Ramprasad C, ..., Pasricha T, 'Smartphone use on the toilet and the risk of hemorrhoids', PLOS ONE 2025-09-03 (Beth Israel Deaconess Medical Center; PMC12407481; the PMC page was behind a browser check, figures confirmed on the BIDMC EurekAlert release opened 2026-12-30 and search summaries of the abstract): 125 adults undergoing screening colonoscopy; '37 percent' (abstract 37.3%) of smartphone users spent more than five minutes per toilet visit vs '7.1 percent' of non-users (line 3 'thirty-seven percent of toilet scrollers sat over five minutes'; line 4 'Only about seven percent'); news and social media the most common phone activities; Pasricha warns about 'sitting longer on the toilet than you intended'. The 46% hemorrhoid association (cross-sectional) is NOT voiced. Note: the caller's brief called this 'Gala 2025'; the first author is Ramprasad: https://www.eurekalert.org/news-releases/1096101 and https://pmc.ncbi.nlm.nih.gov/articles/PMC12407481/",
+  "Tease (next video, BACKLOG #34 cold air burns your throat): Ohio State Wexner Medical Center, 'Why exercising in cold weather hurts your chest' (2018-01-16, pulmonologist Jonathan Parsons, MD; opened 2026-12-30): 'The main reason you may experience some pain when you exercise in the cold is because lungs don't like the cold'; lungs 'humidify it and heat it'; cold air makes airways 'narrow and irritated'; 'there's virtually no moisture in the air', so it's easy to dry your throat and lungs out. The tease names only the felt burn on a winter run, not the cause: https://health.osu.edu/wellness/exercise-and-nutrition/why-exercising-in-the-cold-hurts-your-lungs"
+ ],
+ "lines": [
+  {
+   "text": "Why do your legs go numb on the toilet?",
+   "caps": "*WHY DO YOUR | LEGS GO *NUMB | ON THE *TOILET?"
+  },
+  {
+   "text": "That numb leg: is your blood cut off, or your nerves squashed?",
+   "caps": "THAT *NUMB LEG: | IS YOUR *BLOOD | CUT *OFF, | OR YOUR *NERVES | *SQUASHED?"
+  },
+  {
+   "text": "Blame the phone: in one study, thirty-seven percent of toilet scrollers sat over five minutes.",
+   "caps": "BLAME THE *PHONE: | IN ONE *STUDY, | *THIRTY-SEVEN | *PERCENT OF | TOILET *SCROLLERS | SAT *OVER | *FIVE MINUTES."
+  },
+  {
+   "text": "Without a phone? Only about seven percent did.",
+   "caps": "*WITHOUT A | *PHONE? | *ONLY ABOUT | SEVEN *PERCENT DID."
+  },
+  {
+   "text": "Ever stood up on a leg that felt numb and heavy?",
+   "caps": "*EVER STOOD UP | ON A *LEG | THAT FELT *NUMB | AND *HEAVY?"
+  },
+  {
+   "text": "But here's the weird part: your brain keeps calling that leg, and the leg can't answer.",
+   "caps": "*BUT HERE'S | THE *WEIRD PART: | YOUR *BRAIN | KEEPS *CALLING | THAT *LEG, | AND THE *LEG | *CAN'T ANSWER."
+  },
+  {
+   "text": "Blood or nerves? Nerves, mostly: squashed, they stop sending signals.",
+   "caps": "*BLOOD OR | *NERVES? | *NERVES, MOSTLY: | *SQUASHED, | THEY *STOP SENDING | *SIGNALS."
+  },
+  {
+   "text": "Numb for a long time, or weak? See a doctor.",
+   "caps": "*NUMB FOR A | LONG *TIME, | OR *WEAK? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: why winter runs burn your throat.",
+   "caps": "NEXT BODY *FILE: | WHY *WINTER | RUNS *BURN | YOUR *THROAT."
+  }
+ ]
+}
