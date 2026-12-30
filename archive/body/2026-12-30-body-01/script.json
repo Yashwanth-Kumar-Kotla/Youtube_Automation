@@ -1,0 +1,59 @@
+{
+ "title": "Why Does Soda Sting Your Nose and Make You Burp?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "USC Dornsife, 'Sparkling Drinks Spark Pain Circuits' (2010-09-29, on Wang, Chang & Liman, The Journal of Neuroscience; full page opened 2026-12-30): 'The carbon dioxide in fizzy drinks triggers the same pain sensors in the nasal cavity as mustard and horseradish, though at a lower intensity' (line 4 'In your nose, it trips the same pain sensors as horseradish, just milder'; pays off the neck video's tease 'horseradish sensors'); CO2 activated only the mustard-sensing cells, which express TRPA1 and 'serve as general pain sensors'; mice lacking TRPA1 had 'a greatly reduced response'; Liman: carbonation 'makes things sour, and it also makes them burn': https://dornsife.usc.edu/news/stories/sparkling-drinks-spark-pain-circuits/",
+  "Wang YY, Chang RB, Liman ER, 'TRPA1 Is a Component of the Nociceptive Response to CO2', J Neurosci 2010;30(39):12958-63 (PMC2993877, abstract and introduction opened 2026-12-30): CO2 in carbonated beverages evokes 'a stinging or pungent quality', thought to come from nociceptors 'which innervate the respiratory, nasal, and oral epithelia'; 'CO2 can diffuse into cells and produce intracellular acidification, which could gate TRPA1 channels'; conclusion: TRPA1, 'by sensing intracellular acidification', is an important component of the pain response to CO2 (line 6 'the gas can seep into those nerve cells, turning them acidic'; voiced with 'can' as the paper does; the paper never says 'carbonic acid', so it is not voiced): https://pmc.ncbi.nlm.nih.gov/articles/PMC2993877/",
+  "Monell Chemical Senses Center, 'Pop! Bursting the bubble on carbonation' (2013-08-21, EurekAlert; same release on ScienceDaily 2013-08-22; both opened 2026-12-30), on Wise, Wolf, Thom & Bryant, PLOS ONE 2013 'The Influence of Bubbles on the Perception of Carbonation Bite': 'Carbonated beverages are produced when carbon dioxide is dissolved in a liquid, typically under high pressure' (line 3); 'Twelve healthy adults were comfortably seated in a hyperbaric chamber'; 'bubbles cannot form when atmospheric pressure is raised above a certain level'; 'There was no difference in the bite reported in the two conditions', 'even though bubbles are physically unable to form at the higher pressure' (lines 8-9 answer: the gas, not the bubbles; 'Zero bubbles, in a pressure chamber? Same bite.'); 'Bubbles do, however, enhance carbonation's bite through the light feel of the bubbles picked up by our sense of touch' (description only); the release describes the mouth (the nose figure comes from USC/J Neurosci); funded by Anheuser-Busch InBev and Monell (noted, not voiced): https://www.eurekalert.org/news-releases/589687 and https://www.sciencedaily.com/releases/2013/08/130822085809.htm and https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0071488",
+  "Cleveland Clinic Health Essentials, 'Burping a Lot? These Could Be the Reasons Why' (2026-09-08, quotes gastroenterologist Alison Schneider, MD; opened 2026-12-30): 'The bubbles in soda, sparkling water and beer are made of gas, so it makes sense that fizzy drinks can make you burp. When you drink them, that gas builds up in your stomach. Eventually, your body releases it as a burp.' (line 7 'The leftover gas builds up in your stomach, then escapes: burp.'); 'Carbonated beverages are one of the most common reasons people burp'; burping up to four times after a meal is normal (description): https://health.clevelandclinic.org/burping-causes/",
+  "Cleveland Clinic, 'Belching: Causes, Treatment & When To See a Doctor' (reviewed 2024-10-31; opened 2026-12-30): swallowed air 'stretches your stomach until it can't hold any more. Then, a muscle at the lower end of your esophagus ... relaxes so that air can escape from your mouth' (director: the stomach-top valve opening in line 7); 'Occasional belching is nothing to worry about'; see a provider if excessive belching doesn't go away or comes with symptoms like abdominal pain or unexplained weight loss (description only): https://my.clevelandclinic.org/health/diseases/belching",
+  "Tease (next video, BACKLOG #32 legs numb on the toilet; the teased detail is the phone/scrolling scene, not the mechanism): Ramprasad et al., 'Smartphone use on the toilet and the risk of hemorrhoids', PLOS ONE 2025 (Beth Israel Deaconess; PMC12407481, abstract opened 2026-12-30): '37.3% of smartphone users spending more than five minutes per visit on the toilet' vs 7.1% of non-users (scrolling keeps you sitting longer); Cleveland Clinic Health Essentials 'What That Pins-and-Needles Feeling Really Means' (2023-06-02, Kerry Levin, MD; opened 2026-12-30): a limb that 'rests too long in a certain position' puts pressure on a nerve and blood flow is blocked: https://pmc.ncbi.nlm.nih.gov/articles/PMC12407481/ and https://health.clevelandclinic.org/worry-pins-needles"
+ ],
+ "lines": [
+  {
+   "text": "Why does soda sting your nose?",
+   "caps": "*WHY DOES | SODA *STING | YOUR *NOSE?"
+  },
+  {
+   "text": "That sting: popping bubbles, or the gas you can't see?",
+   "caps": "THAT *STING: | *POPPING BUBBLES, | OR THE *GAS | YOU CAN'T *SEE?"
+  },
+  {
+   "text": "Soda carries carbon dioxide, dissolved into the drink.",
+   "caps": "SODA *CARRIES | CARBON *DIOXIDE, | *DISSOLVED INTO | THE *DRINK."
+  },
+  {
+   "text": "In your nose, it trips the same pain sensors as horseradish, just milder.",
+   "caps": "IN YOUR *NOSE, | IT *TRIPS | THE *SAME | *PAIN SENSORS | AS *HORSERADISH, | JUST *MILDER."
+  },
+  {
+   "text": "Ever had soda fizz up your nose mid-laugh?",
+   "caps": "*EVER HAD | SODA *FIZZ | UP YOUR *NOSE | *MID-LAUGH?"
+  },
+  {
+   "text": "But here's the twist: the gas can seep into those nerve cells, turning them acidic.",
+   "caps": "*BUT HERE'S | THE *TWIST: | THE GAS *CAN | *SEEP INTO | THOSE *NERVE CELLS, | TURNING THEM *ACIDIC."
+  },
+  {
+   "text": "The leftover gas builds up in your stomach, then escapes: burp.",
+   "caps": "THE *LEFTOVER GAS | *BUILDS UP | IN YOUR *STOMACH, | THEN *ESCAPES: | *BURP."
+  },
+  {
+   "text": "Bubbles or gas? Gas wins.",
+   "caps": "*BUBBLES OR | *GAS? | *GAS WINS."
+  },
+  {
+   "text": "Zero bubbles, in a pressure chamber? Same bite.",
+   "caps": "*ZERO BUBBLES, | IN A *PRESSURE | *CHAMBER? | SAME *BITE."
+  },
+  {
+   "text": "Next Body File: why your legs go numb when you scroll on the toilet.",
+   "caps": "NEXT BODY *FILE: | WHY YOUR *LEGS | GO *NUMB WHEN | YOU *SCROLL ON | THE *TOILET."
+  }
+ ]
+}

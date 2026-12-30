@@ -21252,3 +21252,390 @@ export function nkCan(x, y, s = 1, { t = 0, fizz: fz = 0, sc = 1, rot = 0 } = {}
   if (fz > 0) fizz(x + 18 * s * sc, y - 170 * s * sc, 1.6 * s * sc, t, fz, { n: 9, spread: 70, rise: 110 });
 }
 // ═════════════════════════ END TECH NECK SET ═════════════════════════
+
+// ═════════════════════════ SODA STING SET (2026-12-30-body-1 "why does soda sting your nose?", prefix sd) ═════════════════════════
+// The hero in SIDE VIEW close-up (facing right, nkHead) drinking from the brandless pink can (held by a visible hand on an arm),
+// eyes squeezed and watering, nose scrunched and flushed red, fizz bubbles streaming from the can rim up into the nostril and
+// yellow sting ticks round the nose tip. Also: a tiled wall, a two-line question pill, mini CO2 molecules (the
+// "gas you can't see" look used everywhere), A/B icons (bubble cluster / gas molecules, same disc style), a cutaway can, a
+// magnified-liquid lens, a horseradish root, a pain-sensor nerve ending + lightning zap, a big nerve cell (neuron) that turns
+// acidic with a channel door, a balloon stomach with a valve, a burp cloud, a pressure chamber with a dial (no digits), a glass of
+// fizz-free soda, a side-view toilet with a closed lid, and the next-topic badge (toilet + phone).
+const SD = { liq: '#F6E3A0', liqD: '#E9CD78', head: '#FBF3D6', tile: '#EEF2F3', grout: '#D5DCDF', tileD: '#E2E8EA',
+  hr: '#EDE3C8', hrD: '#CDBF9C', hrL: '#F8F2E2', nerve: '#F2E6C4', nerveD: '#D9C99C', acid: '#F6B94C', acidD: '#E09A2E',
+  grey: '#9AA0A8', greyD: '#737A83', glass: '#DCEFF7', glassD: '#9DCBE0' };
+const sdRot = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
+const sdE = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/** TILED WALL background (pale tiles, grout lines, a darker skirting band at `floor`) */
+export function sdTileWall(floor = 2400) {
+  fillAll(SD.tile);
+  ctx.strokeStyle = SD.grout; ctx.lineWidth = 6;
+  for (let x = -300; x <= W + 300; x += 135) { ctx.beginPath(); ctx.moveTo(x, -300); ctx.lineTo(x, floor); ctx.stroke(); }
+  for (let y = -270; y <= floor; y += 135) { ctx.beginPath(); ctx.moveTo(-300, y); ctx.lineTo(W + 300, y); ctx.stroke(); }
+  if (floor < H + 300) { ctx.fillStyle = C.floor; ctx.fillRect(-300, floor, W + 600, H + 600 - floor); ctx.fillStyle = '#D8CDB8'; ctx.fillRect(-300, floor, W + 600, 18); }
+}
+
+/** TWO-LINE QUESTION PILL: ink rounded box (white rim), white text, yellow words. lines = [[['WHY', 0], ['DOES', 0]], [['IT', 0],
+ *  ['STING?', 1]]]. Origin = centre. Returns { w, h } */
+export function sdQ2(lines, x, y, size, sc = 1) {
+  ctx.save(); ctx.font = `900 ${size}px Inter`; ctx.letterSpacing = '2px';
+  const sp = size * 0.3, widths = lines.map((ln) => ln.map(([w]) => ctx.measureText(w).width));
+  const tws = widths.map((ws) => ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1)), tw = Math.max(...tws);
+  const w = tw + size * 1.1, lh = size * 1.12, h = lh * lines.length + size * 0.62;
+  if (sc > 0) {
+    ctx.translate(x, y); ctx.scale(sc, sc);
+    rr(-w / 2 - 9, -h / 2 - 9, w + 18, h + 18, 52); ctx.fillStyle = C.white; ctx.fill();
+    rr(-w / 2, -h / 2, w, h, 44); ctx.fillStyle = C.ink; ctx.fill();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    lines.forEach((ln, li) => { let px = -tws[li] / 2; const py = -lh * (lines.length - 1) / 2 + li * lh + size * 0.05;
+      ln.forEach(([wd, hi], i) => { ctx.fillStyle = hi ? C.yellow : C.white; ctx.fillText(wd, px, py); px += widths[li][i] + sp; }); });
+  }
+  ctx.letterSpacing = '0px'; ctx.restore();
+  return { w: w + 18, h: h + 18 };
+}
+
+/** MINI CO2 MOLECULE (the "gas you can't see" look): dark centre dot + two pale side dots, ink rims. ~52x24 px at s = 1. a = alpha */
+export function sdMol(x, y, s = 1, a = 1, rot = 0) {
+  if (a <= 0 || s <= 0) return;
+  ctx.save(); ctx.globalAlpha *= clamp(a); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  line([[-16, 0], [16, 0]], C.ink, 5);
+  for (const sd of [-1, 1]) { circle(sd * 16, 0, 9, C.ink); circle(sd * 16, 0, 6.5, CO2G); }
+  circle(0, 0, 11, C.ink); circle(0, 0, 8.5, CO2C); circle(-3, -3, 2.5, '#8A95A0');
+  ctx.restore();
+}
+
+/** one soda BUBBLE: white disc, pale-blue rim, highlight. r px. a = alpha */
+export function sdBub(x, y, r, a = 1) {
+  if (a <= 0 || r <= 0) return;
+  ctx.save(); ctx.globalAlpha *= clamp(a);
+  circle(x, y, r, WATER_D); circle(x, y, r * 0.82, C.white); ell(x - r * 0.3, y - r * 0.32, r * 0.22, r * 0.13, C.sky, -0.6);
+  ctx.restore();
+}
+
+/** A/B ICONS (same style): ink ring + sky disc. kind 'bub' = a cluster of bubbles, 'gas' = three mini CO2 molecules drifting.
+ *  ~190 px at s = 1. dim 0..1 greys it, t jiggles */
+export function sdIcon(kind, x, y, s = 1, sc = 1, { t = 0, dim = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 82, dim > 0.5 ? '#D5D9DE' : C.sky);
+  ctx.save(); ctx.globalAlpha = 1 - 0.55 * clamp(dim);
+  if (kind === 'bub') for (const [bx, by, r, ph] of [[-26, 22, 30, 0], [26, 8, 24, 1.3], [-6, -36, 20, 2.1], [34, -40, 13, 3], [-44, -18, 12, 4]])
+    sdBub(bx, by + Math.sin(t * 3 + ph) * 3, r);
+  else for (const [mx, my, ro, ph] of [[-30, 26, 0.3, 0], [28, 4, -0.4, 1.5], [-10, -38, 0.8, 2.6]])
+    sdMol(mx + Math.sin(t * 2.4 + ph) * 4, my + Math.cos(t * 2 + ph) * 3, 1.25, 1, ro + Math.sin(t * 1.5 + ph) * 0.2);
+  ctx.restore(); ctx.restore();
+}
+
+/** yellow STING ticks (ink edge) fanning out from (x, y) over the angles in `angs`, r0..r1 px; a = alpha, t pulses */
+export function sdSting(x, y, r0, r1, a = 1, t = 0, angs = [-2.5, -1.95, -1.4, -0.85, -0.3]) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= clamp(a); ctx.lineCap = 'round';
+  const p = 0.85 + 0.15 * Math.sin(t * 14);
+  for (const an of angs) { const P = [[x + Math.cos(an) * r0, y + Math.sin(an) * r0], [x + Math.cos(an) * r0 + Math.cos(an) * (r1 - r0) * p, y + Math.sin(an) * r0 + Math.sin(an) * (r1 - r0) * p]];
+    line(P, C.ink, Math.max(8, (r1 - r0) * 0.32)); line(P, C.yellow, Math.max(4, (r1 - r0) * 0.16)); }
+  ctx.restore();
+}
+
+/** THE DRINKER: side-view close-up hero facing right. (x, y) = the base of the neck at the back (canvas), s = scale (head ~200 px
+ *  at s = 1). o: tilt (rad, head back < 0), lift 0..1 (can from upright at the chest → tipped at the lips, under the nose), eyes
+ *  'n'|'wince'|'wide'|'closed', mouth (nkHead mouth; hidden by the can when lifted), brow, pinch 0..1, water 0..1 (tears at the eye,
+ *  t rolls them), scrunch 0..1 (nose-bridge creases), up 0..1 (fizz bubbles streaming from the can rim up into the nostril), spark
+ *  0..1 (the nose flushes red: stung), sting 0..1 (yellow ticks round the nose tip), fizz 0..1 (bubbles above the rim), t,
+ *  low = [x, y] the lowered can centre (neck-base local units, default [214, 150]).
+ *  Returns canvas points { nose, nostril, eye, mouth, head, can, hand, rim } */
+export function sdDrinker(o) {
+  const { x, y, s = 1, tilt = 0, t = 0 } = o, L = sdE(clamp(o.lift || 0));
+  const G = (p) => [x + p[0] * s, y + p[1] * s];
+  const hc = sdRot([22, -142], tilt * 0.6), HL = (p) => { const r = sdRot(p, tilt); return [hc[0] + r[0], hc[1] + r[1]]; };
+  const cs = 0.32, HALF = 146 * cs;
+  const mouth = HL([66, 66]);
+  const rL = -1.6 + (tilt + 0.45) * 0.5, dirL = [Math.sin(rL), -Math.cos(rL)];
+  const topL = HL([52, 66]), cL = [topL[0] - dirL[0] * HALF, topL[1] - dirL[1] * HALF];
+  const c0 = o.low || [214, 150], r0 = 0.12;
+  const cc = [lerp(c0[0], cL[0], L), lerp(c0[1], cL[1], L)], cr = lerp(r0, rL, L);
+  const HP = [-34, 26], handP = [cc[0] + sdRot(HP, cr)[0], cc[1] + sdRot(HP, cr)[1]];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // torso (runs off the frame bottom)
+  rr(-98, -30, 206, 1100, [84, 96, 0, 0]); ctx.fillStyle = C.shirt; ctx.fill();
+  rr(-98, -30, 64, 1100, [84, 0, 0, 0]); ctx.fillStyle = C.shirtShade; ctx.fill();
+  // neck + head
+  ctx.save(); ctx.rotate(tilt * 0.6);
+  rr(-50, -104, 82, 110, 22); ctx.fillStyle = C.skin; ctx.fill(); rr(-50, -104, 24, 110, [22, 0, 0, 22]); ctx.fillStyle = C.skinShade; ctx.fill();
+  ctx.restore();
+  ctx.save(); ctx.translate(hc[0], hc[1]); ctx.rotate(tilt);
+  nkHead({ eyes: o.eyes || 'n', mouth: o.mouth || 'flat', brow: o.brow || 0, pinch: o.pinch || 0 });
+  const sc2 = clamp(o.scrunch || 0);
+  if (sc2 > 0) { ctx.save(); ctx.globalAlpha = sc2; line([[86, -2], [96, 5]], C.skinShade, 5); ctx.restore(); }
+  const wt = clamp(o.water || 0);
+  if (wt > 0) { line([[51, 2], [68, 3]], WATER_D, 5 * wt); line([[51, 2], [68, 3]], C.sky, 2.5 * wt);
+    const u = (t * 0.7) % 1; drop(74, 12 + 26 * u, 0.26 * wt, 0, wt * Math.min(1, u * 5, (1 - u) * 5)); drop(70, 10, 0.22 * wt, 0, wt); }
+  const sp = clamp(o.spark || 0);
+  if (sp > 0) { ctx.save(); ctx.globalAlpha = 0.55 * sp * (0.85 + 0.15 * Math.sin(t * 16)); ctx.beginPath(); ctx.moveTo(92, -6); ctx.quadraticCurveTo(128, 30, 120, 40); ctx.quadraticCurveTo(110, 50, 94, 44); ctx.closePath(); ctx.fillStyle = C.red; ctx.fill(); ctx.restore(); }
+  ctx.restore();
+  // near arm (shoulder → hand under the can)
+  const S0 = [24, 80], E0 = nkIK(S0, handP, 168, 162, 1);
+  line([S0, E0], C.skinShade, 50); line([S0, E0], C.skin, 44); line([E0, handP], C.skinShade, 46); line([E0, handP], C.skin, 40);
+  line([S0, [lerp(S0[0], E0[0], 0.3), lerp(S0[1], E0[1], 0.3)]], C.shirt, 66);
+  // can + the hand wrapped round its lower half (palm underneath, fingers across the near side)
+  nkCan(cc[0], cc[1], cs, { rot: cr });
+  ctx.save(); ctx.translate(cc[0], cc[1]); ctx.rotate(cr);
+  rr(-50, 2, 32, 50, 15); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-48, 4, 28, 46, 13); ctx.fillStyle = C.skin; ctx.fill();
+  for (const fy of [8, 20, 32, 44]) { rr(-26, fy - 6, 50, 12, 6); ctx.fillStyle = C.skin; ctx.fill(); line([[-20, fy + 6], [20, fy + 6]], C.skinShade, 2.5); }
+  ell(-38, -4, 8, 13, C.skin, -0.3);
+  ctx.restore();
+  ctx.restore();
+  const rim = G(topL), nose = G(HL([124, 34])), nostril = G(HL([104, 46]));
+  // fizz streaming from the rim up into the nostril
+  const up = clamp(o.up || 0);
+  if (up > 0) for (let k = 0; k < 7; k++) { const u = (t * 1.3 + k / 7) % 1, a0 = G([cc[0] + sdRot([84 * cs, -146 * cs], cr)[0], cc[1] + sdRot([84 * cs, -146 * cs], cr)[1]]), b0 = nostril;
+    const px = lerp(a0[0], b0[0], u) + Math.sin(t * 9 + k * 2) * 6 * s, py = lerp(a0[1], b0[1], u);
+    sdBub(px, py, (5.5 + (k % 3) * 1.8) * s * (1 - 0.4 * u), up * Math.min(1, u * 5, (1 - u) * 3)); }
+  if ((o.fizz || 0) > 0) fizz(rim[0] + 34 * s, rim[1] - 4 * s, 0.6 * s, t, o.fizz, { n: 6, spread: 40, rise: 40, seed: 3 });
+  if ((o.sting || 0) > 0) sdSting(nose[0], nose[1], 30 * s, 56 * s, o.sting, t, [-2.3, -1.75, -1.2, -0.65, -0.1]);
+  return { nose, nostril, eye: G(HL([60, -12])), mouth: G(mouth), head: G(hc), can: G(cc), hand: G(handP), rim };
+}
+
+/** CUTAWAY CAN: the pink can (no brand) with its front cut open: liquid (pale soda) up to a surface line, mini CO2 molecules
+ *  floating dissolved in it (mol 0..1 = how many are shown, t jiggles), NO bubbles. ~360x580 px at s = 1, origin = centre.
+ *  Returns the canvas points of the molecules */
+export function sdCanCut(x, y, s = 1, { t = 0, mol = 0, sc = 1 } = {}) {
+  const pts = [];
+  if (sc <= 0) return pts;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  rr(-180, -280, 360, 580, 52); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(-180, -280, 280, 580, [52, 0, 0, 52]); ctx.fillStyle = C.pink; ctx.fill();
+  ell(0, -292, 168, 44, C.gumEdge); ell(0, -304, 156, 36, C.gum); ell(36, -312, 48, 14, C.ink); rr(-60, -328, 80, 24, 12); ctx.fillStyle = C.gumEdge; ctx.fill();
+  rr(-164, 280, 328, 32, 16); ctx.fillStyle = C.gumEdge; ctx.fill();
+  // the cut-open window
+  rr(-142, -210, 284, 460, 40); ctx.fillStyle = C.gumEdge; ctx.fill();
+  ctx.save(); rr(-128, -196, 256, 432, 32); ctx.clip();
+  ctx.fillStyle = SD.head; ctx.fillRect(-140, -200, 280, 80);
+  ctx.beginPath(); ctx.moveTo(-140, 240); for (let xx = -140; xx <= 140; xx += 14) ctx.lineTo(xx, -130 + Math.sin(xx * 0.05 + t * 3) * 5); ctx.lineTo(140, 240); ctx.closePath(); ctx.fillStyle = SD.liq; ctx.fill();
+  rr(-110, -110, 22, 320, 11); ctx.fillStyle = C.white; ctx.globalAlpha = 0.45; ctx.fill(); ctx.globalAlpha = 1;
+  const M = [[-60, -80], [40, -60], [-20, -10], [80, 10], [-80, 40], [20, 60], [-40, 110], [70, 120], [0, 170], [-90, 190], [90, 190], [50, -100]];
+  const n = Math.round(clamp(mol) * M.length);
+  M.forEach(([mx, my], i) => { const px = mx + Math.sin(t * 2.2 + i * 1.7) * 7, py = my + Math.cos(t * 1.8 + i) * 6;
+    if (i < n) sdMol(px, py, 1.15, 1, Math.sin(t * 1.3 + i) * 0.5 + i);
+    pts.push([x + px * s * sc, y + py * s * sc]); });
+  ctx.restore();
+  ctx.restore();
+  return pts;
+}
+
+/** MAGNIFIED LIQUID LENS: a round lens (ink rim) full of pale soda; tiny pale water specks jiggle and mini
+ *  CO2 molecules drift in from the top and settle between them (k 0..1). No bubbles. r = radius px, sc = pop */
+export function sdLiquidLens(x, y, r, { k = 1, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  lens(x, y, r, sc, () => {
+    const q = r / 300;
+    for (let i = 0; i < 30; i++) { const a = rnd(i) * TAU, d = Math.sqrt(rnd(i + 50)) * 280 * q, px = Math.cos(a) * d + Math.sin(t * 3 + i) * 6 * q, py = Math.sin(a) * d + Math.cos(t * 2.6 + i) * 6 * q;
+      circle(px, py, (6 + 5 * rnd(i + 9)) * q, '#FFF8DC'); }
+    const T = [[-120, -40], [60, -110], [140, 40], [-40, 90], [-160, 140], [90, 170], [10, -10]];
+    T.forEach(([tx, ty], i) => { const u = sdE(clamp(k * 1.6 - i * 0.09)); if (u <= 0) return;
+      const px = lerp(tx * 0.4, tx, u) * q + Math.sin(t * 2 + i) * 5 * q, py = lerp(-420, ty, u) * q + Math.cos(t * 2.2 + i) * 5 * q;
+      sdMol(px, py, 1.9 * q, 1, Math.sin(t * 1.4 + i) * 0.6 + i); });
+  }, SD.liq);
+}
+
+/** HORSERADISH ROOT: tapered cream root with rings and rootlets, green leaf tuft on top. ~150x380 px at s = 1, origin = centre */
+export function sdHorseradish(x, y, s = 1, rot = 0, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const [a, l] of [[-0.5, 120], [0, 150], [0.45, 115]]) { ctx.save(); ctx.translate(0, -140); ctx.rotate(a); rr(-14, -l, 28, l, 14); ctx.fillStyle = '#3F8A58'; ctx.fill(); ell(0, -l, 26, 44, C.leaf); ctx.restore(); }
+  ctx.beginPath(); ctx.moveTo(-62, -150); ctx.quadraticCurveTo(-70, 40, -8, 200); ctx.quadraticCurveTo(0, 214, 8, 200); ctx.quadraticCurveTo(70, 40, 62, -150); ctx.quadraticCurveTo(0, -176, -62, -150); ctx.closePath();
+  ctx.fillStyle = SD.hrD; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.beginPath(); ctx.moveTo(-62, -150); ctx.quadraticCurveTo(-66, 40, -8, 200); ctx.lineTo(30, 200); ctx.quadraticCurveTo(40, 0, 36, -160); ctx.closePath(); ctx.fillStyle = SD.hr; ctx.fill();
+  for (const ry of [-90, -30, 30, 90, 140]) { ctx.beginPath(); ctx.moveTo(-60, ry); ctx.quadraticCurveTo(0, ry + 12, 60, ry); ctx.strokeStyle = SD.hrD; ctx.lineWidth = 6; ctx.stroke(); }
+  rr(-40, -130, 14, 160, 7); ctx.fillStyle = SD.hrL; ctx.fill();
+  ctx.restore();
+  line([[-50, 20], [-86, 46]], SD.hrD, 6); line([[46, 70], [80, 96]], SD.hrD, 6);
+  ctx.restore();
+}
+
+/** PAIN SENSOR (nerve ending): a cream nerve fibre arriving from below-left, ending in a round sensor knob (cyan, ink rim).
+ *  lit 0..1: the knob turns yellow with a halo of that strength; ~200x240 px at s = 1, origin = knob centre */
+export function sdSensor(x, y, s = 1, { lit = 0, sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  const P = [[-120, 220], [-60, 150], [-20, 70], [0, 0]];
+  line(P, SD.nerveD, 40); line(P, SD.nerve, 28);
+  line([[-40, 110], [-90, 90]], SD.nerveD, 22); line([[-40, 110], [-90, 90]], SD.nerve, 12);
+  const l = clamp(lit);
+  if (l > 0) { ctx.save(); ctx.globalAlpha = 0.5 * l; circle(0, 0, 50 + 40 * l + 4 * Math.sin(t * 14), C.yellow); ctx.restore(); }
+  circle(0, 0, 42, C.ink); circle(0, 0, 34, l > 0.05 ? C.yellow : C.cyan); circle(-10, -10, 8, C.white);
+  ctx.restore();
+}
+
+/** LIGHTNING ZAP from (x0, y0) to (x1, y1): a zigzag bolt (ink edge, yellow core), w = core width, a = alpha, t jitters */
+export function sdZap(x0, y0, x1, y1, w = 14, a = 1, t = 0) {
+  if (a <= 0) return;
+  const n = 6, dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, P = [];
+  for (let i = 0; i <= n; i++) { const u = i / n, o = i === 0 || i === n ? 0 : (i % 2 ? 1 : -1) * (14 + w) * (1 + 0.25 * Math.sin(t * 30 + i)); P.push([x0 + dx * u + nx * o, y0 + dy * u + ny * o]); }
+  ctx.save(); ctx.globalAlpha *= clamp(a); line(P, C.ink, w + 12); line(P, C.yellow, w); ctx.restore();
+}
+
+/** BIG NERVE CELL (neuron): pink cell body with a darker membrane, nucleus, five branching dendrites and a long axon running right
+ *  (cream sheath segments). acid 0..1 tints the inside from pink to acid orange; door 0..1 opens a channel gate in the membrane
+ *  (top right) with a yellow glow; spark (0..1 = position along the axon, outside = none) = a yellow signal racing right.
+ *  r = cell body radius px. Returns { door: [x, y], at(u) -> axon point, c: [x, y], r } */
+export function sdNeuron(x, y, r, { acid = 0, door = 0, spark = -1, t = 0, sc = 1 } = {}) {
+  const k = r / 220, DA = -0.62;
+  const axon = (u) => [x + (200 + u * 900) * k, y + (40 + Math.sin(u * 5) * 30) * k];
+  const out = { door: [x + Math.cos(DA) * r, y + Math.sin(DA) * r], at: axon, c: [x, y], r };
+  if (sc <= 0) return out;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k * sc, k * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // axon (behind)
+  const AX = []; for (let i = 0; i <= 30; i++) { const u = i / 30; AX.push([200 + u * 900, 40 + Math.sin(u * 5) * 30]); }
+  line(AX, C.pinkDark, 70); line(AX, C.pink, 52);
+  for (let i = 0; i < 4; i++) { const a = AX[6 + i * 6], b = AX[9 + i * 6]; line([a, b], SD.nerveD, 82); line([a, b], SD.nerve, 66); }
+  // dendrites
+  for (const [an, len] of [[-2.5, 230], [-1.85, 250], [2.3, 230], [1.7, 210], [-3.05, 200]]) {
+    const b = [Math.cos(an) * (180 + len), Math.sin(an) * (180 + len)], m = [Math.cos(an) * 260, Math.sin(an) * 260];
+    const P = [[Math.cos(an) * 150, Math.sin(an) * 150], m, b];
+    line(P, C.pinkDark, 62); line(P, C.pink, 46);
+    for (const sd of [-1, 1]) { const q = [b[0] + Math.cos(an + sd * 0.7) * 90, b[1] + Math.sin(an + sd * 0.7) * 90]; line([m, [lerp(m[0], b[0], 0.6), lerp(m[1], b[1], 0.6)], q], C.pinkDark, 34); line([m, [lerp(m[0], b[0], 0.6), lerp(m[1], b[1], 0.6)], q], C.pink, 22); }
+  }
+  // body
+  const ac = clamp(acid), inside = mixHex(C.pinkLight, SD.acid, ac), rim = mixHex(C.pinkDark, SD.acidD, ac * 0.6);
+  circle(0, 0, 232, rim); circle(0, 0, 210, inside);
+  ell(-70, -90, 60, 26, mixHex('#F8C2CA', '#FBD98A', ac), -0.6);
+  circle(-20, 20, 74, mixHex(C.pink, SD.acidD, ac)); circle(-20, 20, 56, mixHex(C.pinkDark, '#C97C30', ac)); circle(-36, 2, 14, mixHex(C.pinkLight, '#FBD98A', ac));
+  // channel door in the membrane
+  const d = clamp(door);
+  ctx.save(); ctx.rotate(DA);
+  if (d > 0) { ctx.save(); ctx.globalAlpha = 0.6 * d; circle(221, 0, 70, C.yellow); ctx.restore(); }
+  for (const sd of [-1, 1]) { ctx.save(); ctx.translate(221, sd * 40); ctx.rotate(sd * d * 1.3); const y0 = sd < 0 ? 0 : -40;
+    rr(-13, y0 - 2, 26, 44, 10); ctx.fillStyle = C.ink; ctx.fill(); rr(-8, y0 + 2, 16, 36, 7); ctx.fillStyle = C.cyan; ctx.fill(); ctx.restore(); }
+  ctx.restore();
+  ctx.restore();
+  if (spark >= 0 && spark <= 1) { const p = axon(spark); sparkle4(p[0], p[1], 46 * k * (0.9 + 0.1 * Math.sin(t * 20)), 1, t * 3); }
+  return out;
+}
+
+/** BALLOON STOMACH (front x-ray body): the kit's J-shaped stomach (same path as stomach()) drawn fat and inflating like a balloon
+ *  (inflate 0..1: ~1.16x size, thicker), the food tube arriving at its top (tube = length in units) with a valve (a dark band
+ *  across the tube that splits open, valve 0..1). Origin like stomach(). Returns { top, at(u, off) } (canvas): at(u) = a point along the J centre
+ *  line (u 0..1 from the top), off = sideways offset (-1..1 of the half width) for placing gas inside */
+const SD_J = [[[-30, -110], [-30, -40], [-120, -20], [-100, 50]], [[-100, 50], [-80, 120], [40, 120], [90, 60]], [[90, 60], [120, 25], [110, -10], [95, -20]]];
+function sdJ(u) {
+  const k = clamp(u) * 3, i = Math.min(2, Math.floor(k)), f = k - i, [p0, p1, p2, p3] = SD_J[i], m = 1 - f;
+  const P = (j) => m * m * m * p0[j] + 3 * m * m * f * p1[j] + 3 * m * f * f * p2[j] + f * f * f * p3[j];
+  const D = (j) => 3 * m * m * (p1[j] - p0[j]) + 6 * m * f * (p2[j] - p1[j]) + 3 * f * f * (p3[j] - p2[j]);
+  const dx = D(0), dy = D(1), dl = Math.hypot(dx, dy) || 1;
+  return [P(0), P(1), -dy / dl, dx / dl];
+}
+export function sdStomachB(x, y, s = 1, { inflate = 0, valve = 0, t = 0, tube = 220 } = {}) {
+  const inf = clamp(inflate), f = 1 + 0.16 * inf + 0.012 * Math.sin(t * 5) * inf, k = s * f, sx = 1 + 0.1 * inf;
+  const top = [x - 30 * k, y - 110 * k];
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  line([[-30, -110 - tube / f], [-30, -92]], C.pinkDark, 46 / f); line([[-30, -110 - tube / f], [-30, -92]], C.pink, 32 / f);
+  // one filled J-shaped bag: dome top right, big outer curve, small outlet lower left
+  ctx.save(); ctx.scale(sx, 1);
+  ctx.beginPath(); ctx.moveTo(-46, -100);
+  ctx.bezierCurveTo(-30, -108, -16, -100, -12, -92);
+  ctx.bezierCurveTo(10, -148, 132, -132, 132, -30);
+  ctx.bezierCurveTo(134, 76, 50, 122, -30, 112);
+  ctx.bezierCurveTo(-70, 108, -86, 84, -124, 90);
+  ctx.lineTo(-126, 54);
+  ctx.bezierCurveTo(-90, 46, -76, 58, -50, 44);
+  ctx.bezierCurveTo(-18, 24, -48, -40, -46, -100);
+  ctx.closePath(); ctx.fillStyle = C.pink; ctx.fill(); ctx.strokeStyle = C.pinkDark; ctx.lineWidth = 9; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(86, -84); ctx.bezierCurveTo(118, -50, 114, 30, 70, 70); ctx.strokeStyle = C.pinkLight; ctx.lineWidth = 18; ctx.stroke();
+  ctx.restore();
+  if (clamp(valve) < 0.5) { rr(-52, -102, 44, 12, 6); ctx.fillStyle = C.pinkDark; ctx.fill(); }
+  ctx.restore();
+  const at = (u, off = 0) => { const v = clamp(u); return [x + lerp(-30, 90, v) * k * sx, y + (25 + off * 52 + 18 * Math.sin(v * 7)) * k]; };
+  return { top, at };
+}
+
+/** BURP CLOUD: a white puffy cloud (ink edge) with "BURP!" in it. ~420x260 px at s = 1. sc = pop */
+export function sdBurp(x, y, s = 1, sc = 1, rot = -0.08) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc);
+  const B = [[-140, 10, 80], [-60, -50, 90], [50, -55, 95], [140, -5, 80], [80, 55, 80], [-40, 60, 85]];
+  for (const [bx, by, br] of B) circle(bx, by, br + 10, C.ink);
+  for (const [bx, by, br] of B) circle(bx, by, br, C.white);
+  ctx.restore();
+  bigText('BURP!', x, y, 96 * s * sc, C.yellow, rot);
+}
+
+/** dial gauge with NO digits: ink rim, white face, red zone at the top end, ticks, ink needle at level 0..1. ~170 px at s = 1 */
+export function sdGauge(x, y, s = 1, level = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const A0 = Math.PI * 0.8, A1 = Math.PI * 2.2;
+  circle(0, 0, 86, C.ink); circle(0, 0, 74, C.white);
+  ctx.beginPath(); ctx.arc(0, 0, 56, A1 - 0.7, A1); ctx.strokeStyle = C.red; ctx.lineWidth = 16; ctx.stroke();
+  for (let i = 0; i <= 6; i++) { const an = lerp(A0, A1, i / 6); line([[Math.cos(an) * 50, Math.sin(an) * 50], [Math.cos(an) * 66, Math.sin(an) * 66]], C.ink, 6); }
+  ctx.save(); ctx.rotate(lerp(A0, A1, clamp(level))); rr(-6, -6, 62, 12, 6); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore();
+  circle(0, 0, 13, C.ink);
+  ctx.restore();
+}
+
+/** PRESSURE CHAMBER (a lab tank seen from outside): steel tank with riveted bands, short legs, a big porthole (inside(cx, cy, r)
+ *  draws what you see through it in CANVAS coords, clipped), a side pipe and a dial gauge (no digits) at the top right (level).
+ *  ~600x830 px at s = 1, origin = tank centre. Returns { port: [x, y, r] } */
+export function sdChamber(x, y, s = 1, { level = 0, inside = null, sc = 1 } = {}) {
+  const PR = 230, PY = -50, out = { port: [x, y + PY * s, PR * s] };
+  if (sc <= 0) return out;
+  const m = ctx.getTransform();
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  for (const lx of [-220, 180]) { rr(lx, 360, 40, 60, 10); ctx.fillStyle = STEEL_D; ctx.fill(); }
+  rr(-380, -150, 90, 50, 20); ctx.fillStyle = STEEL_D; ctx.fill(); rr(-380, -150, 90, 22, 11); ctx.fillStyle = STEEL; ctx.fill();
+  rr(-300, -400, 600, 780, 190); ctx.fillStyle = STEEL_D; ctx.fill(); rr(-300, -400, 560, 780, 190); ctx.fillStyle = STEEL; ctx.fill();
+  rr(-250, -360, 46, 700, 23); ctx.fillStyle = STEEL_L; ctx.fill();
+  for (const by of [-330, 300]) { rr(-296, by - 16, 592, 32, 12); ctx.fillStyle = STEEL_D; ctx.fill(); for (let i = -3; i <= 3; i++) circle(i * 70, by, 6, C.gumEdge); }
+  circle(0, PY, PR + 30, STEEL_D); circle(0, PY, PR + 12, HOSE);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, PY, PR, 0, TAU); ctx.clip(); ctx.fillStyle = WALL; ctx.fillRect(-PR, PY - PR, 2 * PR, 2 * PR);
+  if (inside) { ctx.setTransform(m); inside(out.port[0], out.port[1], out.port[2]); }
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(0, PY, PR - 24, Math.PI * 1.12, Math.PI * 1.4); ctx.strokeStyle = C.white; ctx.lineWidth = 18; ctx.stroke(); ctx.restore();
+  for (let i = 0; i < 10; i++) circle(Math.cos(i * TAU / 10) * (PR + 21), PY + Math.sin(i * TAU / 10) * (PR + 21), 7, C.gumEdge);
+  sdGauge(200, -300, 0.8, level);
+  ctx.restore();
+  return out;
+}
+
+/** GLASS OF SODA WITH NO BUBBLES: clear glass, pale soda, mini CO2 molecules dissolved in it (t jiggles). ~170x240 px at s = 1,
+ *  origin = centre. rot tips it (the surface stays level) */
+export function sdGlass(x, y, s = 1, { t = 0, rot = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  const body = () => { ctx.beginPath(); ctx.moveTo(-85, -120); ctx.lineTo(85, -120); ctx.lineTo(66, 110); ctx.quadraticCurveTo(64, 122, 50, 122); ctx.lineTo(-50, 122); ctx.quadraticCurveTo(-64, 122, -66, 110); ctx.closePath(); };
+  body(); ctx.fillStyle = SD.glassD; ctx.fill();
+  ctx.save(); ctx.scale(0.9, 0.93); body(); ctx.fillStyle = SD.glass; ctx.fill(); body(); ctx.clip();
+  ctx.rotate(-rot); ctx.beginPath(); ctx.moveTo(-220, 300); for (let xx = -220; xx <= 220; xx += 16) ctx.lineTo(xx, -70 + Math.sin(xx * 0.05 + t * 3) * 4); ctx.lineTo(220, 300); ctx.closePath(); ctx.fillStyle = SD.liq; ctx.fill();
+  for (const [mx, my, i] of [[-30, -30, 0], [32, 0, 1], [-10, 50, 2], [40, 70, 3], [-44, 90, 4]]) sdMol(mx + Math.sin(t * 2 + i) * 5, my + Math.cos(t * 2.4 + i) * 4, 1.1, 1, i + Math.sin(t + i) * 0.4);
+  ctx.rotate(rot);
+  rr(-62, -90, 16, 180, 8); ctx.fillStyle = C.white; ctx.globalAlpha = 0.7; ctx.fill(); ctx.globalAlpha = 1;
+  ctx.restore();
+  ctx.restore();
+}
+
+/** SIDE-VIEW TOILET facing right with the LID CLOSED (the hero sits on it, fully clothed): tank behind on the left, closed lid on
+ *  the seat, bowl + base down to the floor. (x, y) = the lid top where the sitter's hip sits; floor = y + 330*s */
+export function sdToiletSide(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round';
+  rr(-250, -330, 120, 300, 22); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-250, -330, 100, 294, 22); ctx.fillStyle = C.white; ctx.fill();
+  rr(-262, -350, 144, 34, 14); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-262, -350, 130, 26, 12); ctx.fillStyle = C.white; ctx.fill();
+  rr(-150, -40, 30, 20, 8); ctx.fillStyle = STEEL_D; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-150, 20); ctx.lineTo(200, 20); ctx.quadraticCurveTo(200, 170, 60, 200); ctx.lineTo(40, 330); ctx.lineTo(-110, 330); ctx.lineTo(-120, 190); ctx.quadraticCurveTo(-150, 120, -150, 20); ctx.closePath();
+  ctx.fillStyle = C.gumEdge; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-150, 20); ctx.lineTo(170, 20); ctx.quadraticCurveTo(170, 150, 40, 186); ctx.lineTo(20, 330); ctx.lineTo(-110, 330); ctx.lineTo(-120, 190); ctx.quadraticCurveTo(-150, 120, -150, 20); ctx.closePath();
+  ctx.fillStyle = C.white; ctx.fill();
+  rr(-160, -6, 380, 30, 14); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-160, -12, 370, 24, 12); ctx.fillStyle = C.white; ctx.fill();
+  rr(-130, -26, 340, 18, 9); ctx.fillStyle = C.gumEdge; ctx.fill(); rr(-130, -30, 330, 16, 8); ctx.fillStyle = C.white; ctx.fill();
+  ctx.restore();
+}
+
+/** NEXT-TOPIC BADGE (legs go numb on the toilet): ink ring, sky disc, a small closed toilet and a phone. ~190 px at s = 1 */
+export function sdLooBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.sky);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 84, 0, TAU); ctx.clip();
+  toilet(-16, 20, 0.2);
+  ctx.save(); ctx.translate(46, 0); ctx.rotate(0.2); rr(-20, -36, 40, 72, 8); ctx.fillStyle = C.ink; ctx.fill(); rr(-15, -29, 30, 56, 5); ctx.fillStyle = NK.screen; ctx.fill();
+  line([[-8, -14], [8, -14]], C.white, 4); line([[-8, -2], [8, -2]], C.white, 4); line([[-8, 10], [4, 10]], C.white, 4); ctx.restore();
+  ctx.restore();
+  ctx.restore();
+}
+// ═════════════════════════ END SODA STING SET ═════════════════════════
