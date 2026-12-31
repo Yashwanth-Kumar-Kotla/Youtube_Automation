@@ -374,12 +374,12 @@ function head(o) {
   }
   if (o.twitch > 0) {   // lower-eyelid twitch on the screen-right eye (2026-11-16 gum → eyelid tease): twitch 0..1, o.ct = film time
     const tw = clamp(o.twitch), j = tw * (0.35 + 0.65 * Math.abs(Math.sin((o.ct || 0) * 31) * Math.sin((o.ct || 0) * 13 + 1)));
-    const ly = 42 - 16 * j;   // lid patch centre: its top edge rises from below the eye (j = 0) over the lower third (j = 1)
-    ctx.save(); ctx.beginPath(); ctx.ellipse(40, 6, 30, 33, 0, 0, TAU); ctx.clip();
-    ell(40, ly, 36, 20, _sk); ctx.restore();
-    ctx.save(); ctx.beginPath(); ctx.ellipse(40, 6, 26, 29, 0, 0, TAU); ctx.clip();
-    ctx.beginPath(); ctx.ellipse(40, ly, 36, 20, 0, Math.PI, TAU); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
-    ctx.beginPath(); ctx.ellipse(40, ly + 8, 22, 12, 0, 1.2 * Math.PI, 1.8 * Math.PI); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke();
+    const ly = 36 - 13 * j;   // lid edge: rises over the lower third of the eye, never wider than a lid
+    ctx.save(); ctx.beginPath(); ctx.ellipse(40, 6, 17, 22, 0, 0, TAU); ctx.clip();
+    ell(40, ly, 24, 20, _sk); ctx.restore();
+    ctx.lineCap = 'round'; ctx.strokeStyle = C.skinShade;
+    ctx.beginPath(); ctx.moveTo(23, ly - 13); ctx.quadraticCurveTo(40, ly - 25, 57, ly - 13); ctx.lineWidth = 5; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(27, ly - 2); ctx.quadraticCurveTo(40, ly - 9, 53, ly - 2); ctx.lineWidth = 3.5; ctx.stroke();
     ctx.save(); ctx.globalAlpha = tw; for (const [dx, dy, a] of [[74, 18, 0.3], [70, 36, 0.9]]) line([[dx, dy], [dx + Math.cos(a) * 14, dy + Math.sin(a) * 14]], C.ink, 5); ctx.restore();
   }
   if (o.stuffy > 0) { ctx.save(); ctx.globalAlpha = 0.75 * clamp(o.stuffy); ell(8, 40, 22, 17, C.pink); ctx.restore(); ell(2, 34, 7, 5, SKIN_HI_H); }   // rosy stuffy nose
@@ -22342,3 +22342,206 @@ export function caGlitchBadge(x, y, s = 1, sc = 1, t = 0) {
   ctx.restore();
 }
 // ═════════════════════════ END COLD AIR RUN SET ═════════════════════════
+
+// ═════════════════════════ RANKING SET (2026-12-31-body-2 "how long do body glitches actually last? (ranked)", prefix rk) ═════════════════════════
+// A three-step podium, A/B icons (music note, twitching eye, sleep-paralysis bed), a looping music-note thought bubble, a calm
+// awake-in-bed close-up (normal face, no snoring mouth), an x-ray belly lens with "butterfly" flutter lines (no insects), the
+// next-topic gut badge. caTwitchEye from the COLD AIR RUN SET (2026-12-31-body-1) is re-done here as rkTwitchEye.
+const RK = { grey: '#9AA0A8', greyL: '#C9CDD2', stepD: '#2F67BE', night: '#22304A', moon: '#FFE9A0', lid: '#D49C7E' };
+
+/** TWITCHING EYE icon: a white almond eye (ink rim, brown iris), the LOWER lid flicking up with t, two short twitch ticks
+ *  under the outer corner. ~180 px at s = 1 */
+export function rkTwitchEye(x, y, s = 1, t = 0, sc = 1) {
+  if (sc <= 0) return;
+  const f = Math.abs(Math.sin(t * 19) * Math.sin(t * 7 + 1));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const almond = () => { ctx.beginPath(); ctx.moveTo(-80, 0); ctx.quadraticCurveTo(0, -70, 80, 0); ctx.quadraticCurveTo(0, 70, -80, 0); ctx.closePath(); };
+  almond(); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); almond(); ctx.clip(); circle(0, -2, 30, '#7A5A3A'); circle(0, -2, 15, C.ink); circle(8, -10, 6, C.white);
+  ctx.beginPath(); ctx.moveTo(-90, 60); ctx.lineTo(90, 60); ctx.lineTo(90, 26 - 12 * f); ctx.quadraticCurveTo(0, 50 - 34 * f, -90, 26 - 12 * f); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore();
+  almond(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
+  for (const [a, b] of [[[60, 32], [80, 46]], [[36, 48], [45, 66]]]) line([a, b], C.ink, 9);
+  ctx.restore();
+}
+
+/** small eighth-note pair (two heads joined by a beam), ink. ~120x120 px at s = 1, origin = centre */
+export function rkNotes(x, y, s = 1, rot = 0, col = C.ink) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ell(-34, 36, 22, 16, col, -0.4); ell(30, 24, 22, 16, col, -0.4);
+  line([[-15, 30], [-15, -46]], col, 9); line([[49, 18], [49, -58]], col, 9);
+  ctx.beginPath(); ctx.moveTo(-19, -50); ctx.lineTo(53, -62); ctx.lineTo(53, -40); ctx.lineTo(-19, -28); ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+  ctx.restore();
+}
+
+/** mini SLEEP-PARALYSIS bed: wooden headboard left, pillow, the hero's head on it with eyes OPEN (two dots), blue blanket to
+ *  the chin, a small yellow crescent moon above. Calm, no figures. ~170x120 px at s = 1, origin = centre */
+export function rkMiniBed(x, y, s = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-86, -44, 18, 92, 6); ctx.fillStyle = '#B5653F'; ctx.fill();
+  rr(-70, 10, 156, 30, 8); ctx.fillStyle = C.white; ctx.fill(); rr(-70, 30, 156, 12, [0, 0, 8, 8]); ctx.fillStyle = C.gumEdge; ctx.fill();
+  rr(-66, -12, 52, 26, 12); ctx.fillStyle = C.white; ctx.fill();
+  circle(-38, -16, 22, C.skin); ell(-46, -30, 20, 12, C.hair, -0.3);
+  circle(-34, -16, 3.5, C.ink); circle(-26, -12, 3.5, C.ink);
+  ctx.beginPath(); ctx.moveTo(-18, 26); ctx.lineTo(-18, -2); ctx.quadraticCurveTo(30, -22, 86, 0); ctx.lineTo(86, 26); ctx.closePath(); ctx.fillStyle = '#BFE3F2'; ctx.fill();
+  circle(52, -46, 15, '#FFD43B'); circle(60, -51, 13, C.white);
+  ctx.restore();
+}
+
+/** A/B / PODIUM ICON in a disc (ink ring, white disc): kind 'note' (two music notes, bobbing), 'eye' (twitching eye),
+ *  'bed' (awake in bed), 'q' (yellow ?). dim 0..1 greys it (the runner-up). ~170 px at s = 1. sc = pop */
+export function rkIcon(kind, x, y, s = 1, { sc = 1, t = 0, dim = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 84, C.ink); circle(0, 0, 75, dim > 0.5 ? RK.greyL : C.white);
+  if (kind === 'note') rkNotes(0, 4 + 4 * Math.sin(t * 6), 0.95, 0.08 * Math.sin(t * 3), dim > 0.5 ? '#6E747C' : C.ink);
+  else if (kind === 'eye') rkTwitchEye(0, 0, 0.66, t);
+  else if (kind === 'bed') rkMiniBed(2, 8, 0.78);
+  else if (kind === 'q') bigText('?', 0, 4, 110, C.yellow, 0, 1);
+  ctx.restore();
+}
+
+/** THREE-STEP PODIUM (front view): #2 left, #1 centre (tallest), #3 right; blue fronts, white top slabs, white rank numbers,
+ *  ink rim. Origin = bottom centre (base line), ~660 px wide at s = 1. Returns the top-centre of each step in canvas px:
+ *  { 1: [x, y], 2: [x, y], 3: [x, y] } (put icons ~95*s px above these) */
+export function rkPodium(x, base, s = 1, { sc = 1, glow1 = 0 } = {}) {
+  const H = { 1: 300, 2: 205, 3: 140 }, X = { 1: 0, 2: -222, 3: 222 }, w = 216;
+  const out = {}; for (const k of [1, 2, 3]) out[k] = [x + X[k] * s * sc, base - H[k] * s * sc];
+  if (sc <= 0) return out;
+  ctx.save(); ctx.translate(x, base); ctx.scale(s * sc, s * sc);
+  for (const k of [2, 3, 1]) {
+    const x0 = X[k] - w / 2, h = H[k];
+    rr(x0 - 8, -h - 8, w + 16, h + 8, [18, 18, 0, 0]); ctx.fillStyle = C.ink; ctx.fill();
+    rr(x0, -h, w, h, [12, 12, 0, 0]); ctx.fillStyle = k === 1 && glow1 > 0 ? C.yellow : C.shirt; ctx.fill();
+    rr(x0 + w - 44, -h + 30, 44, h - 30, 0); ctx.fillStyle = k === 1 && glow1 > 0 ? '#E8B830' : RK.stepD; ctx.fill();
+    rr(x0, -h, w, 30, [12, 12, 0, 0]); ctx.fillStyle = C.white; ctx.fill();
+    ctx.font = '900 120px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = k === 1 && glow1 > 0 ? C.ink : C.white; ctx.fillText(String(k), X[k] - 14, -h + 30 + Math.min(110, (h - 30) / 2));
+  }
+  rr(-360, -6, 720, 14, 7); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.restore();
+  return out;
+}
+
+/** small MINI-PODIUM card for a corner (white card, ink rim, the three steps, and an icon slot over each): icons = { 1, 2, 3 }
+ *  kinds or null, iconSc = { 1, 2, 3 } pops. ~300x230 px at s = 1, origin = centre */
+export function rkMiniPodium(x, y, s = 1, { icons = {}, iconSc = {}, t = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  rr(-178, -130, 356, 260, 26); ctx.fillStyle = C.ink; ctx.fill(); rr(-170, -122, 340, 244, 20); ctx.fillStyle = C.white; ctx.fill();
+  const P = rkPodium(0, 104, 0.44);
+  for (const k of [1, 2, 3]) if (icons[k]) rkIcon(icons[k], P[k][0], P[k][1] - 50, 0.52, { sc: iconSc[k] ?? 1, t, dim: k === 2 ? 1 : 0 });
+  ctx.restore();
+}
+
+/** LOOPING MUSIC-NOTE THOUGHT BUBBLE: white cloud disc (ink rim) with two trailing dots toward tail [tx, ty] (canvas px);
+ *  inside, a note pair rides a figure-eight loop leaving a dotted trail. ~2r wide. sc = pop, t = film time */
+export function rkNoteBubble(x, y, r, { t = 0, sc = 1, tail = null, speed = 1, note = 1 / 150 } = {}) {
+  if (sc <= 0) return;
+  if (tail) {
+    for (const [u, rad] of [[0.55, 0.14], [0.8, 0.09]]) {
+      const px = lerp(x, tail[0], u), py = lerp(y, tail[1], u);
+      circle(px, py, r * rad * sc + 7, C.ink); circle(px, py, r * rad * sc, C.white);
+    }
+  }
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 9, C.ink); circle(0, 0, r, C.white);
+  const P = (a) => [Math.sin(a) * r * 0.5, Math.sin(a * 2) * r * 0.22];
+  for (let i = 0; i < 14; i++) { const [px, py] = P(i / 14 * TAU); circle(px, py, r * 0.03, RK.greyL); }
+  const a = t * 2.6 * speed, [nx, ny] = P(a);
+  if (note > 0) rkNotes(nx, ny, r * note, 0.15 * Math.cos(a));
+  ctx.restore();
+}
+
+/** AWAKE-IN-BED close-up bed (spBed look: headboard left, pillow, blue blanket, no legs; nothing below local y 110): the hero
+ *  lies on his back, head on the pillow, a normal face (face = heroHead options, e.g. { eyes: 'wide', mouth: 'flat' }),
+ *  blanket to the chin, arms flat under it. Returns { head } (face centre, canvas px) */
+export function rkBed(x, y, s = 1, { face = { eyes: 'wide', mouth: 'flat' }, breathe = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  rr(-420, -300, 60, 410, 22); ctx.fillStyle = '#B5653F'; ctx.fill(); rr(-420, -300, 22, 410, [22, 0, 0, 22]); ctx.fillStyle = '#9A5333'; ctx.fill();
+  rr(370, -90, 40, 200, 16); ctx.fillStyle = '#B5653F'; ctx.fill();
+  rr(-370, -10, 760, 100, 24); ctx.fillStyle = C.white; ctx.fill(); rr(-370, 60, 760, 30, [0, 0, 24, 24]); ctx.fillStyle = C.gumEdge; ctx.fill();
+  rr(-372, 84, 764, 26, 10); ctx.fillStyle = '#B5653F'; ctx.fill(); rr(-372, 100, 764, 10, [0, 0, 10, 10]); ctx.fillStyle = '#9A5333'; ctx.fill();
+  rr(-355, -95, 200, 90, 40); ctx.fillStyle = C.white; ctx.fill(); ell(-280, -70, 60, 16, C.gum);
+  const R = -Math.PI / 2 + 0.12, HS = 0.62;
+  heroHead(-215, -95, HS, face, R);
+  const b = breathe * 10;
+  ctx.beginPath(); ctx.moveTo(-170, 40); ctx.lineTo(-170, -40); ctx.bezierCurveTo(-120, -120 - b, 120, -120 - b, 200, -60); ctx.bezierCurveTo(300, -50, 370, -40, 395, -20); ctx.lineTo(395, 60); ctx.closePath();
+  ctx.fillStyle = '#BFE3F2'; ctx.fill();
+  rr(-170, -48, 60, 108, [20, 0, 0, 20]); ctx.fillStyle = C.white; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-110, 60); ctx.lineTo(395, 60); ctx.lineTo(395, 30); ctx.lineTo(-110, 30); ctx.closePath(); ctx.fillStyle = '#9DCBE0'; ctx.fill();
+  ctx.restore();
+  return { head: [x - 215 * s, y - 95 * s] };
+}
+
+/** EYELID TWITCH TICKS: three short ink ticks fanning out from (x, y) toward dir (rad), jittering with t. s = scale, a = alpha */
+export function rkLidTicks(x, y, s = 1, t = 0, a = 1, dir = 0.4) {
+  if (a <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(dir); ctx.scale(s, s); ctx.globalAlpha = clamp(a);
+  const j = 4 * Math.sin(t * 40);
+  for (const [k, an] of [[0, -0.55], [1, 0], [2, 0.55]]) {
+    const c = Math.cos(an), d = Math.sin(an), r0 = 30 + (k === 1 ? j : -j * 0.5);
+    line([[c * r0, d * r0], [c * (r0 + 34), d * (r0 + 34)]], C.ink, 9);
+  }
+  ctx.restore();
+}
+
+/** X-RAY BELLY LENS (tease: butterflies in your stomach, NO insects): ink + cyan ring, navy inside, the pink stomach with
+ *  short wavy cyan flutter strokes around it wiggling with t; freeze 0..1 stills and greys the strokes and stops the
+ *  stomach's pulse (the gut "hits pause"). sc = pop */
+function rkStomachBag(x, y, s, pulse = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (1 + 0.06 * pulse), s * (1 + 0.06 * pulse)); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const tubes = (w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w;
+    ctx.beginPath(); ctx.moveTo(-28, -140); ctx.quadraticCurveTo(-26, -100, -12, -64); ctx.stroke();                 // esophagus
+    ctx.beginPath(); ctx.moveTo(-62, 66); ctx.quadraticCurveTo(-112, 62, -114, 108); ctx.stroke(); };                // outlet
+  const bag = () => { ctx.beginPath(); ctx.moveTo(-34, -70); ctx.bezierCurveTo(0, -52, 14, -118, 66, -108);
+    ctx.bezierCurveTo(140, -92, 138, 24, 80, 74); ctx.bezierCurveTo(28, 118, -40, 112, -76, 90);
+    ctx.bezierCurveTo(-92, 76, -84, 44, -58, 46); ctx.bezierCurveTo(-20, 50, 4, 36, -2, 4); ctx.bezierCurveTo(-8, -26, -36, -34, -34, -70); ctx.closePath(); };
+  tubes(46, C.pinkDark); bag(); ctx.strokeStyle = C.pinkDark; ctx.lineWidth = 14; ctx.stroke();
+  tubes(32, C.pink); bag(); ctx.fillStyle = C.pink; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(72, -76); ctx.quadraticCurveTo(114, -30, 82, 34); ctx.strokeStyle = C.pinkLight; ctx.lineWidth = 18; ctx.stroke();
+  ctx.restore();
+}
+export function rkBellyLens(x, y, r, { t = 0, freeze = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  const fz = clamp(freeze), tt = lerp(t, 0, fz);
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 12, C.ink); circle(0, 0, r + 4, C.cyan); circle(0, 0, r - 4, C.xnavy);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r - 4, 0, TAU); ctx.clip();
+  rkStomachBag(-4, 12, r / 230, (1 - fz) * 0.5 * (0.5 + 0.5 * Math.sin(t * 9)));
+  for (let i = 0; i < 6; i++) {
+    const an = i / 6 * TAU + 0.3, rad = r * 0.72, cx = Math.cos(an) * rad, cy = Math.sin(an) * rad * 0.9, pts = [];
+    for (let k = 0; k <= 8; k++) { const u = k / 8 - 0.5; pts.push([cx + Math.cos(an + Math.PI / 2) * u * r * 0.32 + Math.cos(an) * Math.sin(u * 9 + tt * 14 + i) * r * 0.05 * (1 - fz), cy + Math.sin(an + Math.PI / 2) * u * r * 0.32 + Math.sin(an) * Math.sin(u * 9 + tt * 14 + i) * r * 0.05 * (1 - fz)]); }
+    line(pts, fz > 0.5 ? RK.grey : C.cyan, r * 0.04);
+  }
+  ctx.restore(); ctx.restore();
+}
+
+/** NEXT-TOPIC BADGE (butterflies in your stomach): ink ring, sky disc, a small pink stomach with two wavy flutter strokes. ~190 px */
+export function rkGutBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.sky);
+  rkStomachBag(0, 8, 0.42, 0);
+  for (const [dx, dy, k] of [[-58, -40, 0], [52, -46, 1]]) { const pts = []; for (let i = 0; i <= 6; i++) pts.push([dx - 16 + i * 5.5, dy + Math.sin(i * 1.6 + t * 10 + k) * 6]); line(pts, C.ink, 6); }
+  ctx.restore();
+}
+/** POKING HAND over a man()'s right hand (call after man, canvas px): a curled fist at (hx, hy) with the index finger reaching to
+ *  the fingertip (tx, ty), both edged in the darker skin tone so they read against the face, a pale nail at the tip and two
+ *  knuckle creases. s = scale (use the man's s). press 0..1 adds two small skin-shade dimple arcs round the tip */
+export function rkPokeHand(hx, hy, tx, ty, s = 1, { press = 1 } = {}) {
+  const a = Math.atan2(ty - hy, tx - hx), L = Math.hypot(tx - hx, ty - hy) / s;
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(a); ctx.scale(s, s); ctx.lineCap = 'round';
+  if (press > 0) { ctx.save(); ctx.globalAlpha = clamp(press); for (const k of [-1, 1]) { ctx.beginPath(); ctx.arc(L + 4, 0, 20, k * 1.0 - 0.45, k * 1.0 + 0.45); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 4; ctx.stroke(); } ctx.restore(); }
+  rr(4, -14, L - 2, 28, 14); ctx.fillStyle = C.skinShade; ctx.fill();
+  rr(7, -11, L - 8, 22, 11); ctx.fillStyle = C.skin; ctx.fill();
+  ell(L - 13, -3, 8, 6, '#F2CDB5');
+  line([[L * 0.45, -9], [L * 0.45, 9]], C.skinShade, 3.5);
+  for (const k of [0, 1, 2]) { circle(-22 + k * 17, 34, 13, C.skinShade); }
+  ell(-4, 8, 38, 32, C.skinShade);
+  for (const k of [0, 1, 2]) { circle(-22 + k * 17, 34, 10, C.skin); }
+  ell(-4, 8, 35, 29, C.skin);
+  for (const k of [0, 1]) line([[-14 + k * 17, 24], [-14 + k * 17, 40]], C.skinShade, 3.5);
+  rr(-30, -24, 46, 18, 9); ctx.fillStyle = C.skinShade; ctx.fill(); rr(-28, -22, 42, 14, 7); ctx.fillStyle = C.skin; ctx.fill();
+  ctx.restore();
+}
+// ═════════════════════════ END RANKING SET ═════════════════════════

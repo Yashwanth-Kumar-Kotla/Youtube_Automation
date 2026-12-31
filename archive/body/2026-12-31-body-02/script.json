@@ -1,0 +1,59 @@
+{
+ "title": "How Long Do Body Glitches Actually Last? (Ranked)",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic, 'Myokymia' (eyelid twitch; last updated 2025-02-14; full page opened 2026-12-31): 'Myokymia twitches usually last only seconds to minutes, but they can last hours for some people' (line 7 'Usually just seconds to minutes'); 'Most cases go away within days or weeks without any treatment' (line 8 answer 'Most cases fade within days, or weeks'; pays off the cold-air tease 'One can last weeks'); 'This condition is extremely common'; talk to an eye care specialist or primary care provider if it 'doesn't go away after a few weeks or it's disrupting your life' (line 9 'Past a few weeks? See a doctor.'). Triggers (tiredness, caffeine, stress, dry eyes) NOT voiced; no treatment voiced: https://my.clevelandclinic.org/health/diseases/myokymia",
+  "Cleveland Clinic, 'Sleep Paralysis' (last updated 2024-07-03; full page opened 2026-12-31): 'you're aware of your surroundings but can't move or speak' (line 3 'you wake up, and can't move'); may feel 'fear, panic, or helplessness' (line 4 'scary'); 'Sleep paralysis isn't dangerous' (line 4 'not dangerous'); 'An episode is temporary and only lasts for a few seconds to a couple of minutes', up to 20 minutes in some (line 4 'usually over in minutes', hedged 'usually'); 'An estimated 30% of people around the world experience at least one ... episode' (description only); 'If you have frequent sleep paralysis episodes, you should discuss them with your healthcare provider' (description only). No demons/hallucination imagery: https://my.clevelandclinic.org/health/diseases/21974-sleep-paralysis",
+  "BPS Research Digest, 'The natural history of the earworm' on Beaman CP & Williams TI, 'Earworms (stuck song syndrome): towards a natural history of intrusive thoughts', British Journal of Psychology 2010;101(Pt 4):637-653 (PMID 19948084; Europe PMC record checked 2026-12-31; digest page opened 2026-12-31): 'Approximately 27 minutes was the verdict from the diary study, and several hours was the survey result'; diary study of 12 people over four weeks, survey of just over 100 (line 6 'one diary study timed a typical earworm at about twenty-seven minutes'; 'one diary study' hedges the small sample; the survey's 'several hours' is why line 5 says 'all afternoon' feels plausible): https://bps.org.uk/research-digest/natural-history-earworm-song-wont-get-out-your-head",
+  "Cleveland Clinic Health Essentials, 'Why Do Songs Get Stuck in Your Head?' (2025-09-16, psychologist Kia-Rai Prewitt, PhD; opened 2026-12-31): 'a song that gets stuck on repeat mode in your head' (line 2 'a song stuck in your head'); 'Most earworms are just a portion of a song running 15 to 30 seconds' (rewatch detail); 'nearly 90% of people in one study saying they experience them at least once a week' (description); 'Earworms don't last forever, even if they feel like they do!' (gives no duration, so the number comes from Beaman & Williams): https://health.clevelandclinic.org/songs-get-stuck-head",
+  "UNSW Sydney Newsroom / The Conversation (Emery Schubert, 2025-10-09; opened 2026-12-31): 'reports of song fragments being stuck in people's heads for hours and even days' (cross-check: an earworm can outlast 27 minutes, but no source gives it weeks, so the eyelid's 'days or weeks' still ranks first): https://www.unsw.edu.au/newsroom/news/2025/10/why-do-some-songs-get-stuck-in-our-heads-so-easily-the-science-of-earworms",
+  "Tease (next video, BACKLOG #35 butterflies in your stomach): The Conversation, 'Why do I get butterflies in my stomach?' (Amy Loughman, University of Melbourne; 2026-02-11; opened 2026-12-31): 'your body reduces blood flow to your stomach and intestines, and pauses the constant digestive pulsing of the gut' (line 10 'Your gut hits pause'): https://theconversation.com/why-do-i-get-butterflies-in-my-stomach-269489"
+ ],
+ "lines": [
+  {
+   "text": "How long do body glitches actually last?",
+   "caps": "HOW *LONG | DO BODY *GLITCHES | ACTUALLY *LAST?"
+  },
+  {
+   "text": "Number one: a song stuck in your head, or a twitching eyelid?",
+   "caps": "NUMBER *ONE: | A *SONG | *STUCK IN | YOUR *HEAD, | OR A *TWITCHING | *EYELID?"
+  },
+  {
+   "text": "Number three: you wake up, and can't move.",
+   "caps": "NUMBER *THREE: | YOU *WAKE UP, | AND *CAN'T MOVE."
+  },
+  {
+   "text": "Sleep paralysis: scary, not dangerous, usually over in minutes.",
+   "caps": "SLEEP *PARALYSIS: | *SCARY, | NOT *DANGEROUS, | USUALLY *OVER | IN *MINUTES."
+  },
+  {
+   "text": "Ever had a chorus loop all afternoon?",
+   "caps": "*EVER HAD | A *CHORUS | *LOOP ALL | *AFTERNOON?"
+  },
+  {
+   "text": "But here's the twist: one study timed a typical earworm at about twenty-seven minutes.",
+   "caps": "*BUT HERE'S | THE *TWIST: | ONE *STUDY | *TIMED A | TYPICAL *EARWORM | AT *ABOUT | *TWENTY-SEVEN | *MINUTES."
+  },
+  {
+   "text": "And a single eyelid twitch? Usually just seconds to minutes.",
+   "caps": "AND A *SINGLE | *EYELID TWITCH? | USUALLY *JUST | *SECONDS | TO *MINUTES."
+  },
+  {
+   "text": "Number one: the eyelid. Most cases fade within days, or weeks.",
+   "caps": "NUMBER *ONE: THE | *EYELID. | MOST CASES *FADE | WITHIN *DAYS, | OR *WEEKS."
+  },
+  {
+   "text": "Past a few weeks? See a doctor.",
+   "caps": "*PAST A | FEW *WEEKS? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: stomach butterflies. Your gut hits pause.",
+   "caps": "NEXT BODY *FILE: | STOMACH *BUTTERFLIES. | YOUR *GUT HITS | *PAUSE."
+  }
+ ]
+}
