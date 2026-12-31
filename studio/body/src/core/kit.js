@@ -21976,3 +21976,369 @@ export function tlColdBadge(x, y, s = 1, sc = 1, t = 0) {
   ctx.restore();
 }
 // ═════════════════════════ END NUMB LEG SET ═════════════════════════
+
+// ═════════════════════════ COLD AIR RUN SET (2026-12-31-body-1 "why do winter runs burn your throat?", prefix ca) ═════════════════════════
+// A snowy dawn street (pale buildings, a lamp post carrying a round no-number water-drop gauge); a side-view JOGGER built on tlBody
+// (long sleeves, stride phase, near hand flat on the front of the neck via caFlatHand, caJoggerThroat for things drawn behind him),
+// opaque breath puffs (caPuff), a foreground snowbank that hides legs in close-ups; a flat red BURN mark at the throat; a side-view X-RAY
+// THROAT LENS (profile facing right: lips → mouth channel → throat → windpipe) whose lining can turn hot orange-red, dry and dull
+// with pale crackle ticks, carry water drops, and pass cold air dots that warm and pick up drops, or drops lifting off the lining;
+// a lens tail (navy wedge, draw it behind the hero); A/B icons (snowflake / slashed drop); cold-air and warm-air bubbles; a side x-ray
+// head with a nasal cavity (pink shelves adding mist) above a hard palate and an open mouth cavity over the tongue; a warm morning bedroom with a closed window; a glitch podium + next-topic badge (eyelid twitch).
+export const CA = { sky: '#BFE3F2', dawn: '#F8DCC8', sun: '#FFE7A0', bld: '#C9D7E3', bldD: '#B3C4D3', win: '#EAF1F6', snowD: '#D5E6EF',
+  post: '#4A5566', postD: '#363F4D', glass: '#FFF3B8', hot: '#F2643A', hotD: '#C8452A', dull: '#B9969A', dullD: '#9A7A7F',
+  lumen: '#3A1622', airC: '#9DD8F0', airW: '#FF9A3D', water: '#7CC6EC', waterD: '#3E8FC0', wall: '#F3D9C2', wallD: '#E2C0A3',
+  frame: '#FFFFFF', frameD: '#D9CFC2', rad: '#E9E4DC', radD: '#C9C2B5', grey: '#9AA0A8', greyD: '#737A83', mist: '#E8F6FC' };
+const caMix = (a, b, k) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], clamp(k))).toString(16).padStart(2, '0')).join(''); };
+const caEo = (k) => 1 - Math.pow(1 - clamp(k), 3);
+const caAlong = (P, u) => { const cum = [0]; for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const d = clamp(u) * cum[cum.length - 1]; let i = 1; while (i < cum.length - 1 && cum[i] < d) i++;
+  const f = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return [lerp(P[i - 1][0], P[i][0], f), lerp(P[i - 1][1], P[i][1], f)]; };
+
+/** WATER-DROP GAUGE (round dial, no numbers): ink rim, white face, a drop outline whose blue fill rises to `level` 0..1, four
+ *  tick marks. r = radius px. sc = pop */
+export function caGauge(x, y, r, level = 0.1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc * r / 100, sc * r / 100); ctx.lineCap = 'round';
+  circle(0, 0, 100, C.ink); circle(0, 0, 88, C.white);
+  for (let k = 0; k < 4; k++) { const a = -Math.PI / 2 + (k - 1.5) * 0.5; line([[Math.cos(a) * 70, Math.sin(a) * 70], [Math.cos(a) * 82, Math.sin(a) * 82]], C.gumEdge, 7); }
+  const P = () => { ctx.beginPath(); ctx.moveTo(0, -58); ctx.bezierCurveTo(20, -30, 40, -4, 40, 16); ctx.arc(0, 16, 40, 0, Math.PI); ctx.bezierCurveTo(-40, -4, -20, -30, 0, -58); ctx.closePath(); };
+  P(); ctx.fillStyle = '#EEF4F7'; ctx.fill();
+  ctx.save(); P(); ctx.clip(); const top = lerp(58, -60, clamp(level)); ctx.fillStyle = CA.water; ctx.fillRect(-50, top, 100, 120); ctx.restore();
+  P(); ctx.lineWidth = 9; ctx.strokeStyle = CA.waterD; ctx.stroke();
+  ctx.restore();
+}
+
+/** SNOWY DAWN STREET (real world, frame-1 framing): two flat bands of dawn sky, a pale low sun, pale snow-capped buildings with
+ *  plain windows, snow ground from `ground` down, and a street LAMP POST at lampX whose post carries the caGauge at y gaugeY
+ *  (level = gauge fill). lamp = false hides the post. Returns { gauge: [x, y] } */
+export function caStreet(t = 0, { ground = 1150, lampX = 930, gaugeY = 700, level = 0.1, lamp = true, sun = true } = {}) {
+  fillAll(CA.sky);
+  ctx.fillStyle = CA.dawn; ctx.fillRect(-300, ground - 330, W + 600, 340);
+  if (sun) circle(250, ground - 330, 90, CA.sun);
+  // buildings (flat, snow caps)
+  const B = [[-120, 520, 300], [190, 640, 220], [640, 560, 260], [910, 470, 300]];
+  for (const [x0, top, w] of B) {
+    rr(x0, top, w, ground - top + 10, 0); ctx.fillStyle = CA.bld; ctx.fill(); rr(x0 + w - 36, top, 36, ground - top + 10, 0); ctx.fillStyle = CA.bldD; ctx.fill();
+    rr(x0 - 10, top - 18, w + 20, 30, 14); ctx.fillStyle = C.white; ctx.fill();
+    for (let wy = top + 60; wy < ground - 120; wy += 110) for (let wx = x0 + 40; wx < x0 + w - 70; wx += 90) { rr(wx, wy, 46, 60, 6); ctx.fillStyle = CA.win; ctx.fill(); }
+  }
+  // snow ground
+  ctx.fillStyle = C.white; ctx.fillRect(-300, ground, W + 600, H + 300); ctx.fillStyle = CA.snowD; ctx.fillRect(-300, ground, W + 600, 12);
+  // lamp post + gauge
+  if (lamp) {
+    const ly = 380;
+    rr(lampX - 14, ly, 28, ground - ly + 6, 10); ctx.fillStyle = CA.post; ctx.fill(); rr(lampX - 14, ly, 10, ground - ly + 6, [10, 0, 0, 10]); ctx.fillStyle = CA.postD; ctx.fill();
+    rr(lampX - 30, ground - 24, 60, 30, 10); ctx.fillStyle = CA.postD; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(lampX - 50, ly); ctx.lineTo(lampX + 50, ly); ctx.lineTo(lampX + 34, ly - 60); ctx.lineTo(lampX - 34, ly - 60); ctx.closePath(); ctx.fillStyle = CA.glass; ctx.fill();
+    rr(lampX - 60, ly - 4, 120, 18, 8); ctx.fillStyle = CA.postD; ctx.fill(); rr(lampX - 40, ly - 78, 80, 22, 10); ctx.fillStyle = CA.postD; ctx.fill();
+    rr(lampX - 62, ly - 86, 124, 14, 7); ctx.fillStyle = C.white; ctx.fill();
+    caGauge(lampX, gaugeY, 62, level);
+  }
+  return { gauge: [lampX, gaugeY] };
+}
+
+/** FLAT HAND (back of the near hand, fingers together pointing "up" at rot = 0, thumb forward/right): a light touch, palm flat
+ *  on the body. (x, y) = palm centre, s = body scale */
+export function caFlatHand(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  const shape = (g) => { rr(-27 - g, -62 - g, 54 + 2 * g, 70 + 2 * g, 24 + g); ctx.fill(); ell(0, 2, 30 + g, 32 + g, ctx.fillStyle); };
+  ctx.fillStyle = C.skinShade; shape(4); ctx.fillStyle = C.skin; shape(0);
+  ell(27, 0, 12, 21, C.skinShade, 0.5); ell(26, -1, 10, 19, C.skin, 0.5);
+  for (const dx of [-9, 9]) line([[dx, -56], [dx, -26]], C.skinShade, 4);
+  ctx.restore();
+}
+
+/** THE JOGGER (side view, facing right) on tlBody: stride phase ph (rad; 2 strides per TAU), ground y, x = hip x, s, throat 0..1
+ *  (near hand moves from its swing to lie FLAT on the front of the lower neck, fingers up: a gentle touch, never a grip),
+ *  burn 0..1 (caBurn at the throat, drawn under the hand; ticks = its red zigzags on/off, burnS = size), face { eyes, mouth, brow, pinch }, still 0..1 blends the stride to a
+ *  stand, armAmp scales the arm swing. Returns tlBody points + throat: [x, y] (canvas) */
+export function caJogger({ x = 400, ground = 1150, s = 0.74, ph = 0, throat = 0, burn = 0, ticks = true, burnS = 1, armAmp = 1, eyes = 'n', mouth = 'o', brow = 0, pinch = 0, t = 0, still = 0, lean = 0.16 } = {}) {
+  const st = clamp(still), k = 1 - st, th = clamp(throat);
+  const bob = 14 * Math.abs(Math.sin(ph)) * k;
+  const leg = (p) => [170 * Math.sin(p) * k + 40 * st, 560 - 110 * Math.max(0, Math.cos(p)) ** 2 * k];
+  const arm = (p) => { const q = 0.5 + (0.5 * Math.sin(p)) * armAmp; return [lerp(lerp(0, 170, q), 30, st), lerp(lerp(-140, -120, q), 300, st)]; };
+  const ln = lerp(lean, 0.04, st), tq = tlR([46, -290], ln), sw = arm(ph + Math.PI);
+  const nh = [lerp(sw[0], tq[0], th), lerp(sw[1], tq[1], th)];
+  const y = ground - 590 * s - bob;
+  const R = tlBody({ x, y, s, lean: ln, nflex: 0, t, long: true, eyes, mouth, brow, pinch,
+    far: { ankle: leg(ph + Math.PI), foot: -0.2 * Math.sin(ph + Math.PI) * k, hand: arm(ph) },
+    near: { ankle: leg(ph), foot: -0.2 * Math.sin(ph) * k, hand: nh, elbow: -1 } });
+  const tp = tlR([30, -300], ln); R.throat = [x + tp[0] * s, y + tp[1] * s];
+  if (burn > 0) caBurn(R.throat[0] + 4 * s, R.throat[1], 0.85 * s * burnS, burn, t, 0.45, ticks);
+  if (th > 0.5) caFlatHand(R.hand[0], R.hand[1] + 4 * s, s, ln + 0.05);
+  return R;
+}
+
+/** where caJogger (same options) puts the throat, without drawing (for things drawn behind him) */
+export function caJoggerThroat({ x = 400, ground = 1150, s = 0.74, ph = 0, still = 0, lean = 0.16 } = {}) {
+  const st = clamp(still), bob = 14 * Math.abs(Math.sin(ph)) * (1 - st), ln = lerp(lean, 0.04, st), tp = tlR([30, -300], ln);
+  return [x + tp[0] * s, ground - 590 * s - bob + tp[1] * s];
+}
+
+/** SNOWBANK in the foreground: a white mound with soft bumps from y `top` down (hides legs in a close-up), pale shade band */
+export function caSnowbank(top = 1000) {
+  const bump = () => { ctx.beginPath(); ctx.moveTo(-300, H + 300); ctx.lineTo(-300, top + 30);
+    for (let x = -300; x <= W + 300; x += 20) ctx.lineTo(x, top + 22 * Math.sin(x * 0.012) + 12 * Math.sin(x * 0.031 + 1)); ctx.lineTo(W + 300, H + 300); ctx.closePath(); };
+  ctx.save(); ctx.translate(0, 14); bump(); ctx.fillStyle = CA.snowD; ctx.fill(); ctx.restore();
+  bump(); ctx.fillStyle = C.white; ctx.fill();
+}
+
+/** BURN MARK at the throat: a flat red patch with an orange core and three short red heat ticks fanning out toward dir (rad).
+ *  a = alpha, t pulses it. ~150 px at s = 1 */
+export function caBurn(x, y, s = 1, a = 1, t = 0, dir = 0.5, ticks = true) {
+  if (a <= 0) return;
+  const p = 1 + 0.06 * Math.sin(t * 9);
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.scale(s * p, s * p); ctx.lineCap = 'round';
+  ctx.save(); ctx.globalAlpha *= 0.55; ell(0, 0, 62, 48, C.red); ctx.restore();
+  ctx.save(); ctx.globalAlpha *= 0.8; ell(0, 0, 36, 28, CA.hot); ctx.restore();
+  ctx.rotate(dir);
+  if (ticks) for (const k of [-1, 0, 1]) { ctx.save(); ctx.rotate(k * 0.45); const j = 3 * Math.sin(t * 24 + k); const P = [[78, 0], [96, -10 + j], [114, 8], [132, -6 - j]]; line(P, C.ink, 15); line(P, C.red, 8); ctx.restore(); }
+  ctx.restore();
+}
+
+/** BREATH CLOUD (opaque flat white puff with a pale blue under-shade) leaving (x, y) toward dir, p 0..1 = travel (grows +
+ *  fades out near the end), s = scale */
+export function caPuff(x, y, p, dir = 1, s = 1) {
+  if (p <= 0 || p >= 1) return;
+  ctx.save(); ctx.globalAlpha = Math.min(1, (1 - p) * 3, p * 10);
+  const cx = x + dir * (40 + 120 * p) * s, cy = y - 16 * p * s, k = (0.55 + 0.75 * p) * s;
+  const B = [[0, 0, 36], [dir * 34, -16, 28], [dir * 30, 20, 24], [-dir * 26, 12, 24], [dir * 60, 4, 22]];
+  for (const [dx, dy, r] of B) circle(cx + dx * k, cy + dy * k + 5 * k, r * k, '#D8ECF5');
+  for (const [dx, dy, r] of B) circle(cx + dx * k, cy + dy * k, r * k, C.white);
+  ctx.restore();
+}
+
+/** LENS TAIL: a narrow wedge from the lens (cx, cy, r) to the target (tx, ty): ink edge, navy fill. Draw BEFORE the lens */
+export function caTail(cx, cy, r, tx, ty, a = 1, w = 0.26) {
+  if (a <= 0) return;
+  const ang = Math.atan2(ty - cy, tx - cx), b1 = [cx + Math.cos(ang - w) * r * 0.95, cy + Math.sin(ang - w) * r * 0.95], b2 = [cx + Math.cos(ang + w) * r * 0.95, cy + Math.sin(ang + w) * r * 0.95];
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(b1[0], b1[1]); ctx.lineTo(tx, ty); ctx.lineTo(b2[0], b2[1]); ctx.closePath(); ctx.lineWidth = 12; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.xnavy; ctx.fill();
+  ctx.restore();
+}
+
+// throat-lens geometry (local units, lens radius 300): air path from outside the lips down the windpipe
+const CA_AIR = [[400, -165], [250, -165], [40, -165], [-30, -140], [-50, -60], [-50, 360]];
+const CA_DROPS = [[150, -205, 0], [60, -205, 0], [-8, -112, 1], [-92, -20, 1], [-92, 110, 1], [-92, 240, 1], [-8, 60, -1], [-8, 190, -1], [190, -126, 2]];
+/** SIDE X-RAY THROAT LENS (profile facing RIGHT; shift / zoom place the anatomy so lips + chin show): navy round lens, cyan profile of lips / chin / neck front, faint spine, the tongue,
+ *  and the airway tube (lips → mouth channel → throat → windpipe with cyan rings). o: heat 0..1 (lining turns hot orange-red),
+ *  dry 0..1 (lining dull + no shine), crack 0..1 (pale crackle ticks on the lining), wet 0..1 (water drops sitting on the lining),
+ *  air = phase (-1 none) of air dots flowing in from the lips; warm 0..1 (dots turn orange as they go down), wetAir 0..1 (dots
+ *  pick up a drop on the way), lift = phase (-1 none) of drops lifting off the lining into the stream, n = dots, glow 0..1 =
+ *  yellow ring round the airway, t, sc. Returns { lips, mouth, throat, pipe } canvas points (at sc 1) */
+export function caThroatLens(x, y, r, { shift = [-120, 70], zoom = 0.82, heat = 0, dry = 0, crack = 0, wet = 0, air = -1, warm = 0, wetAir = 0, lift = -1, n = 6, glow = 0, t = 0, sc = 1, ring = C.ink } = {}) {
+  const k = r / 300, P = (px, py) => [x + (px * zoom + shift[0]) * k * sc, y + (py * zoom + shift[1]) * k * sc];
+  const out = { lips: P(250, -165), mouth: P(120, -165), throat: P(-50, -40), pipe: P(-50, 180) };
+  if (sc <= 0 || r <= 0) return out;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k * sc, k * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, 318, ring);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 300, 0, TAU); ctx.clip();
+  ctx.fillStyle = TL.out; ctx.fillRect(-320, -320, 640, 640);
+  ctx.translate(shift[0], shift[1]); ctx.scale(zoom, zoom);
+  // head + neck silhouette (profile to the right)
+  const prof = () => { ctx.beginPath(); ctx.moveTo(-340, -520); ctx.lineTo(230, -520); ctx.lineTo(230, -340); ctx.quadraticCurveTo(262, -300, 250, -262); ctx.quadraticCurveTo(278, -236, 262, -206);
+    ctx.lineTo(262, -128); ctx.quadraticCurveTo(282, -100, 258, -78); ctx.quadraticCurveTo(250, -20, 190, 2); ctx.quadraticCurveTo(120, 20, 96, 60); ctx.lineTo(88, 420); ctx.lineTo(-340, 420); ctx.closePath(); };
+  prof(); ctx.fillStyle = C.xnavy; ctx.fill(); prof(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 10; ctx.stroke();
+  ctx.save(); ctx.globalAlpha = 0.5; for (let yy = -40; yy < 340; yy += 50) { rr(-250, yy, 40, 38, 9); ctx.fillStyle = C.cyan; ctx.fill(); } ctx.restore();
+  // tongue
+  ctx.beginPath(); ctx.moveTo(236, -126); ctx.quadraticCurveTo(110, -130, 20, -96); ctx.quadraticCurveTo(-10, -40, 40, -20); ctx.quadraticCurveTo(170, -30, 236, -110); ctx.closePath(); ctx.fillStyle = C.pinkDark; ctx.fill();
+  // airway tube
+  const TUBE = [[270, -165], [40, -165], [-20, -150], [-50, -90], [-50, 360]];
+  const h = clamp(heat), d = clamp(dry);
+  const lin = caMix(caMix(C.pink, CA.hot, h), CA.dull, d * 0.8), linD = caMix(caMix(C.pinkDark, CA.hotD, h), CA.dullD, d * 0.8);
+  if (glow > 0) { ctx.save(); ctx.globalAlpha = clamp(glow); line(TUBE, C.yellow, 150); ctx.restore(); }
+  line(TUBE, linD, 126); line(TUBE, lin, 112);
+  if (d < 0.7) { ctx.save(); ctx.globalAlpha = 1 - d / 0.7; line([[230, -205], [50, -205]], C.pinkLight, 8); line([[-92, -70], [-92, 330]], caMix(C.pinkLight, '#FFC2A0', h), 8); ctx.restore(); }
+  line(TUBE, CA.lumen, 60);
+  // windpipe rings (cyan ticks on the outer wall, lower half)
+  for (let yy = 40; yy < 350; yy += 46) { line([[-118, yy], [-104, yy]], C.cyan, 9); line([[4, yy], [18, yy]], C.cyan, 9); }
+  // crackle ticks on the lining
+  const cr = clamp(crack);
+  if (cr > 0) { ctx.save(); ctx.globalAlpha = cr;
+    for (const [cx, cy, a] of [[180, -207, 0], [90, -205, 0], [10, -206, 0], [-92, -40, 1.57], [-92, 80, 1.57], [-92, 200, 1.57], [-8, 120, 1.57], [-8, 260, 1.57], [120, -124, 0]]) {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(a); line([[-16, 0], [-6, -5], [4, 4], [14, -3]], '#FBE3D6', 5); ctx.restore(); }
+    ctx.restore(); }
+  // drops sitting on the lining
+  const wt = clamp(wet);
+  if (wt > 0) CA_DROPS.forEach(([dx, dy, side], i) => { const q = clamp(wt * CA_DROPS.length - i); if (q > 0) drop(dx, dy, 0.42 * q, side === 1 ? -1.2 : side === -1 ? 1.2 : 0, 1, [CA.waterD, CA.water]); });
+  // drops lifting off into the passing air
+  if (lift >= 0) CA_DROPS.forEach(([dx, dy], i) => {
+    const u = ((lift * 0.7 + i * 0.37) % 1 + 1) % 1, cen = caAlong(CA_AIR, 0.25 + 0.75 * (i / CA_DROPS.length));
+    let p, a = 1;
+    if (u < 0.35) { const f = caEo(u / 0.35); p = [lerp(dx, cen[0], f), lerp(dy, cen[1], f)]; }
+    else { const f = (u - 0.35) / 0.65, base = 0.25 + 0.75 * (i / CA_DROPS.length); p = caAlong(CA_AIR, base + (1 - base) * f); a = 1 - f; }
+    drop(p[0], p[1], 0.36, 0, a, [CA.waterD, CA.water]);
+  });
+  // air dots
+  if (air >= 0) for (let i = 0; i < n; i++) {
+    const u = ((air * 0.45 + i / n) % 1 + 1) % 1, p = caAlong(CA_AIR, u), wk = clamp(warm) * clamp((u - 0.2) / 0.5);
+    const col = caMix(CA.airC, CA.airW, wk);
+    circle(p[0], p[1], 19, C.ink); circle(p[0], p[1], 14, col);
+    const wa = clamp(wetAir) * clamp((u - 0.3) / 0.3); if (wa > 0) drop(p[0] + 20, p[1] - 14, 0.3 * wa, 0, 1, [CA.waterD, CA.water]);
+  }
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(0, 0, 300, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = C.cyan; ctx.stroke();
+  ctx.restore();
+  return out;
+}
+
+/** A/B ICON in a disc (ink ring, white disc): 'cold' = a blue snowflake, 'dry' = a water drop with a red slash. ~150 px at s = 1 */
+export function caIcon(kind, x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 75, C.ink); circle(0, 0, 66, C.white);
+  if (kind === 'cold') { snowflake(0, 0, 44, CA.waterD, 15, 0.2 + t * 0.3); snowflake(0, 0, 44, CA.airC, 8, 0.2 + t * 0.3); }
+  else { drop(0, -2, 1.05, 0, 1, [CA.waterD, CA.water]); line([[-40, 40], [40, -40]], C.white, 26); line([[-40, 40], [40, -40]], C.red, 13); }
+  ctx.restore();
+}
+
+/** AIR BUBBLE (a sample of air): ink rim, kind 'cold' = icy pale-blue fill with two snowflakes and ONE tiny drop, 'warm' = pale
+ *  peach fill with many drops (bobbing with t). r = radius px, sc = pop, drops 0..1 = how many of its drops are shown */
+export function caAirBubble(x, y, r, kind = 'cold', { sc = 1, t = 0, drops = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc * r / 200, sc * r / 200);
+  circle(0, 0, 214, C.ink); circle(0, 0, 200, kind === 'cold' ? '#E3F3FA' : '#FCE6D6');
+  ell(-90, -110, 46, 22, C.white, -0.6);
+  if (kind === 'cold') {
+    snowflake(-70, 40, 40, CA.snowD, 12, t * 0.3); snowflake(-70, 40, 40, C.white, 6, t * 0.3);
+    snowflake(80, -60, 30, CA.snowD, 10, -t * 0.3); snowflake(80, -60, 30, C.white, 5, -t * 0.3);
+    if (drops > 0) drop(60, 90 + 6 * Math.sin(t * 3), 0.42 * clamp(drops), 0, 1, [CA.waterD, CA.water]);
+  } else {
+    const D = [[-110, -10], [-40, -100], [40, -130], [110, -60], [130, 40], [60, 20], [-20, 0], [-80, 90], [10, 100], [90, 120], [-130, -90]];
+    const m = Math.round(D.length * clamp(drops));
+    D.slice(0, m).forEach(([dx, dy], i) => drop(dx, dy + 6 * Math.sin(t * 3 + i), 0.5, 0, 1, [CA.waterD, CA.water]));
+  }
+  ctx.restore();
+}
+
+/** SIDE X-RAY HEAD (profile facing RIGHT, graphic on navy): cyan head outline, the NASAL CAVITY (nostril → three pink shelves →
+ *  back of the throat) above a cyan hard palate, the MOUTH cavity (open lips → over the tongue) and the throat tube going down. o: nose 0..1 (nose path
+ *  alpha; dims to grey), mist 0..1 (white mist curls off the shelves into the nose path), noseAir / mouthAir = phase (-1 none)
+ *  of air dots, cold 0..1 (mouth dots stay blue), hiN / hiM 0..1 = yellow ring on a path, t. ~640x820 at s = 1, origin = the
+ *  throat junction. Returns { nose, mouth, shelves, throat } canvas points */
+export function caHeadCut(x, y, s = 1, { nose = 1, mist = 0, noseAir = -1, mouthAir = -1, hiN = 0, hiM = 0, t = 0 } = {}) {
+  const G = (px, py) => [x + px * s, y + py * s];
+  const out = { nose: G(310, -125), mouth: G(300, 5), shelves: G(130, -190), throat: G(-70, 160) };
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const prof = () => { ctx.beginPath(); ctx.moveTo(-140, 560); ctx.lineTo(-150, 250); ctx.bezierCurveTo(-340, 200, -380, -170, -300, -360);
+    ctx.bezierCurveTo(-200, -580, 170, -580, 236, -370); ctx.quadraticCurveTo(254, -300, 246, -262); ctx.lineTo(326, -150); ctx.quadraticCurveTo(326, -118, 268, -114);
+    ctx.lineTo(268, -50); ctx.quadraticCurveTo(298, -30, 280, 0); ctx.quadraticCurveTo(300, 40, 280, 76); ctx.quadraticCurveTo(292, 160, 224, 190);
+    ctx.quadraticCurveTo(140, 214, 110, 236); ctx.lineTo(118, 560); };
+  prof(); ctx.fillStyle = C.xnavy; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = C.cyan; ctx.stroke();
+  ctx.save(); ctx.globalAlpha = 0.45; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(-50, -270, 250, Math.PI * 0.95, Math.PI * 2.02); ctx.stroke(); ctx.restore();
+  const nA = clamp(nose), nCol = caMix(CA.grey, C.pink, nA), nColD = caMix(CA.greyD, C.pinkDark, nA);
+  // nasal cavity (a rounded chamber from the nostril back to the top of the throat)
+  const nasal = () => { ctx.beginPath(); ctx.moveTo(300, -112); ctx.quadraticCurveTo(290, -200, 200, -236); ctx.quadraticCurveTo(80, -270, -10, -236);
+    ctx.quadraticCurveTo(-90, -200, -104, -110); ctx.lineTo(-56, -110); ctx.quadraticCurveTo(-30, -150, 60, -140); ctx.lineTo(220, -126); ctx.quadraticCurveTo(270, -116, 300, -112); ctx.closePath(); };
+  // mouth cavity (open lips → over the tongue → back of the throat)
+  const oral = () => { ctx.beginPath(); ctx.moveTo(296, -40); ctx.lineTo(296, 50); ctx.quadraticCurveTo(200, 70, 120, 90); ctx.quadraticCurveTo(-10, 120, -56, 150);
+    ctx.lineTo(-104, 150); ctx.lineTo(-104, -60); ctx.quadraticCurveTo(0, -80, 120, -66); ctx.quadraticCurveTo(220, -56, 296, -40); ctx.closePath(); };
+  if (hiN > 0) { ctx.save(); ctx.globalAlpha = clamp(hiN); nasal(); ctx.lineWidth = 34; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore(); }
+  if (hiM > 0) { ctx.save(); ctx.globalAlpha = clamp(hiM); oral(); ctx.lineWidth = 34; ctx.strokeStyle = C.yellow; ctx.stroke(); ctx.restore(); }
+  nasal(); ctx.lineWidth = 22; ctx.strokeStyle = nColD; ctx.stroke(); ctx.fillStyle = caMix(CA.greyD, C.pinkLight, nA); ctx.fill();
+  oral(); ctx.lineWidth = 22; ctx.strokeStyle = C.pinkDark; ctx.stroke(); ctx.fillStyle = CA.lumen; ctx.fill();
+  // throat tube down the neck
+  rr(-128, -120, 96, 700, 40); ctx.fillStyle = C.pinkDark; ctx.fill(); rr(-118, -110, 76, 690, 34); ctx.fillStyle = C.pink; ctx.fill(); rr(-98, -100, 36, 680, 18); ctx.fillStyle = CA.lumen; ctx.fill();
+  // hard palate between nose and mouth
+  line([[280, -84], [130, -98], [-40, -96]], C.cyan, 12);
+  // curly shelves hanging in the nasal cavity
+  for (let i = 0; i < 3; i++) { const sx = 200 - i * 80, sy = -196 + i * 4;
+    ell(sx, sy, 40, 19, nColD, -0.12); ell(sx - 2, sy - 3, 34, 13, nCol, -0.12); }
+  // tongue on the mouth floor
+  ctx.beginPath(); ctx.moveTo(270, 48); ctx.quadraticCurveTo(150, 0, 40, 40); ctx.quadraticCurveTo(-30, 80, -50, 150); ctx.lineTo(120, 150); ctx.quadraticCurveTo(230, 110, 270, 48); ctx.closePath(); ctx.fillStyle = C.pinkDark; ctx.fill();
+  // mist curls off the shelves
+  const ms = clamp(mist) * nA;
+  if (ms > 0) for (let i = 0; i < 6; i++) { const u = ((t * 0.8 + i / 6) % 1), px = lerp(230, -20, u) - (i % 3) * 16, py = -160 + Math.sin(u * 9 + i) * 10;
+    ctx.save(); ctx.globalAlpha = ms * Math.sin(u * Math.PI); circle(px, py, 13, C.white); circle(px + 10, py - 6, 9, C.white); ctx.restore(); }
+  const NP = [[300, -120], [220, -170], [80, -190], [-40, -160], [-80, -80], [-80, 160], [-80, 560]];
+  const MP = [[288, -2], [150, -20], [20, -20], [-80, 20], [-80, 160]];
+  const dots = (Pth, ph, colFn, nn = 4) => { for (let i = 0; i < nn; i++) { const u = ((ph * 0.5 + i / nn) % 1 + 1) % 1, p = caAlong(Pth, u); circle(p[0], p[1], 17, C.ink); circle(p[0], p[1], 12, colFn(u)); } };
+  if (noseAir >= 0) dots([[420, -110], ...NP.slice(0, 7)], noseAir, (u) => caMix(CA.airC, CA.airW, clamp((u - 0.25) * 2)));
+  if (mouthAir >= 0) dots([[420, 30], ...MP, [-70, 560]], mouthAir, () => CA.airC, 5);
+  ctx.restore();
+  return out;
+}
+
+/** WARM MORNING BEDROOM (real world): warm cream wall, a CLOSED window (white frame, shut panes, latch, pale morning sky, a sun
+ *  patch), a radiator under it, floor band from floorY. win = [x, y, w, h] */
+export function caBedroom(t = 0, { floorY = 1160, win = [560, 250, 380, 420] } = {}) {
+  fillAll(CA.wall);
+  ctx.fillStyle = CA.wallD; ctx.fillRect(-300, floorY - 36, W + 600, 36);
+  ctx.fillStyle = C.floor; ctx.fillRect(-300, floorY, W + 600, H);
+  const [wx, wy, ww, wh] = win;
+  rr(wx - 20, wy - 20, ww + 40, wh + 40, 14); ctx.fillStyle = CA.frameD; ctx.fill(); rr(wx - 16, wy - 16, ww + 32, wh + 32, 12); ctx.fillStyle = CA.frame; ctx.fill();
+  rr(wx, wy, ww, wh, 6); ctx.fillStyle = CA.sky; ctx.fill();
+  circle(wx + ww * 0.72, wy + wh * 0.3, 46, CA.sun);
+  ctx.fillStyle = CA.frame; ctx.fillRect(wx + ww / 2 - 9, wy, 18, wh); ctx.fillRect(wx, wy + wh / 2 - 9, ww, 18);
+  rr(wx + ww / 2 + 14, wy + wh / 2 + 16, 18, 40, 6); ctx.fillStyle = CA.frameD; ctx.fill();
+  rr(wx - 30, wy + wh + 14, ww + 60, 26, 8); ctx.fillStyle = CA.frame; ctx.fill(); rr(wx - 30, wy + wh + 30, ww + 60, 10, [0, 0, 8, 8]); ctx.fillStyle = CA.frameD; ctx.fill();
+  // radiator
+  const rx0 = wx + 10, ry0 = wy + wh + 70, rw = ww - 20, rh = Math.min(200, floorY - 60 - ry0);
+  if (rh > 60) { for (let i = 0; i < 8; i++) { rr(rx0 + i * rw / 8 + 4, ry0, rw / 8 - 8, rh, 12); ctx.fillStyle = CA.rad; ctx.fill(); rr(rx0 + i * rw / 8 + rw / 8 - 16, ry0, 8, rh, 4); ctx.fillStyle = CA.radD; ctx.fill(); }
+    rr(rx0, ry0 + rh * 0.45, rw, 16, 8); ctx.fillStyle = CA.radD; ctx.fill(); }
+}
+
+/** TWITCHING EYE icon: a white almond eye (ink rim, brown iris), the upper lid flicking with t, two short twitch ticks. ~180 px at s = 1 */
+export function caTwitchEye(x, y, s = 1, t = 0, sc = 1) {
+  if (sc <= 0) return;
+  const f = 0.5 + 0.5 * Math.sin(t * 22);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const almond = () => { ctx.beginPath(); ctx.moveTo(-80, 0); ctx.quadraticCurveTo(0, -70, 80, 0); ctx.quadraticCurveTo(0, 70, -80, 0); ctx.closePath(); };
+  almond(); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); almond(); ctx.clip(); circle(0, 4, 30, '#7A5A3A'); circle(0, 4, 15, C.ink); circle(8, -4, 6, C.white);
+  ctx.beginPath(); ctx.moveTo(-90, -60); ctx.lineTo(90, -60); ctx.lineTo(90, -30 + 18 * f); ctx.quadraticCurveTo(0, -60 + 30 * f, -90, -30 + 18 * f); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore();
+  almond(); ctx.lineWidth = 10; ctx.strokeStyle = C.ink; ctx.stroke();
+  for (const a of [-2.3, -1.9]) line([[Math.cos(a) * 92, Math.sin(a) * 70 - 6], [Math.cos(a) * 122, Math.sin(a) * 92 - 6]], C.ink, 9);
+  line([[96, -52], [118, -70]], C.ink, 9);
+  ctx.restore();
+}
+
+/** HICCUP BUBBLE icon: a white speech bubble (ink rim) with an abstract yellow zigzag jolt inside. ~200x150 px at s = 1 */
+export function caHiccup(x, y, s = 1, t = 0, sc = 1) {
+  if (sc <= 0) return;
+  const j = Math.sin(t * 14) * 4;
+  ctx.save(); ctx.translate(x, y + j); ctx.scale(s * sc, s * sc); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const b = () => { ctx.beginPath(); ctx.roundRect(-96, -66, 192, 120, 50); ctx.moveTo(-40, 50); ctx.lineTo(-62, 92); ctx.lineTo(-6, 52); };
+  b(); ctx.lineWidth = 18; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.white; ctx.fill();
+  const Z = [[-56, 6], [-26, -24], [0, 16], [26, -24], [56, 6]]; line(Z, C.ink, 22); line(Z, C.yellow, 11);
+  ctx.restore();
+}
+
+/** small CALENDAR icon (no digits): ink rim, red header with two rings, a grid of grey day dots. ~110x110 px at s = 1 */
+export function caCalendar(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  rr(-58, -52, 116, 110, 14); ctx.fillStyle = C.ink; ctx.fill(); rr(-50, -44, 100, 94, 9); ctx.fillStyle = C.white; ctx.fill();
+  rr(-50, -44, 100, 26, [9, 9, 0, 0]); ctx.fillStyle = C.red; ctx.fill();
+  for (const dx of [-24, 24]) { rr(dx - 5, -62, 10, 26, 5); ctx.fillStyle = C.ink; ctx.fill(); }
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) circle(-33 + c * 22, -2 + r * 22, 6, r === 2 && c > 1 ? C.white : CA.grey);
+  ctx.restore();
+}
+
+/** GLITCH LINE-UP (the tease, no order or durations): three equal white blocks (ink rim) with a "?" each, icons on top: a hiccup
+ *  bubble, a twitching eye + small calendar, and a pale "?" card. pop = [a, b, c] 0..1 per block. Origin = middle block's top centre */
+export function caGlitchRow(x, y, s = 1, { pop = [1, 1, 1], t = 0 } = {}) {
+  const X = [-300, 0, 300];
+  X.forEach((dx, i) => {
+    const p = pop[i] ?? 1; if (p <= 0) return;
+    ctx.save(); ctx.translate(x + dx * s, y); ctx.scale(s * p, s * p);
+    rr(-120, 0, 240, 200, 18); ctx.fillStyle = C.ink; ctx.fill(); rr(-110, 10, 220, 180, 12); ctx.fillStyle = C.white; ctx.fill();
+    bigText('?', 0, 100, 110, C.yellow, 0, 1);
+    if (i === 0) caHiccup(0, -110, 0.9, t);
+    else if (i === 1) { caTwitchEye(-6, -96, 0.85, t); }
+    else { rr(-70, -190, 140, 160, 16); ctx.fillStyle = C.ink; ctx.fill(); rr(-62, -182, 124, 144, 11); ctx.fillStyle = C.sky; ctx.fill(); bigText('?', 0, -110, 100, C.white, 0, 1); }
+    ctx.restore();
+  });
+}
+
+/** NEXT-TOPIC BADGE (body glitches, ranked): ink ring, sky disc, a twitching eye with a small calendar. ~190 px at s = 1 */
+export function caGlitchBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.sky);
+  bigText('?', 0, 4, 112, C.yellow, 0, 1);
+  ctx.restore();
+}
+// ═════════════════════════ END COLD AIR RUN SET ═════════════════════════

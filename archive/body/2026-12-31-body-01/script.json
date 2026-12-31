@@ -1,0 +1,60 @@
+{
+ "title": "Why Does Cold Air Burn Your Throat When You Run?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Ohio State Wexner Medical Center, 'Why exercising in cold weather hurts your chest' (Jonathan Parsons, MD, MSc, pulmonologist; 2018-01-16; full page opened 2026-12-31): 'When you breathe in air, your lungs humidify it and heat it as it goes into your body' (line 3); cold air makes 'your airways ... become narrow and irritated by the cold' (why line 8 says 'mostly', not 'only'); 'When it's cold, there's virtually no moisture in the air' (line 6 'cold air holds almost no moisture'); it's easy to dry out your throat and lungs (line 7; 'crack and bleed' NOT voiced); 'you're likely going to experience some chest pain or a burning sensation in your lungs during your winter run' (premise); 'if your chest tightness is still bad after you stop exercising ... you may want to seek medical attention' (line 9 'Chest still tight after you stop? See a doctor.'). Mask/scarf and asthma-inhaler advice NOT voiced: https://health.osu.edu/wellness/exercise-and-nutrition/why-exercising-in-the-cold-hurts-your-lungs",
+  "American College of Allergy, Asthma and Immunology (ACAAI), 'Exercise-Induced Bronchoconstriction (EIB)' (no date shown, (c)2026; full page opened 2026-12-31): 'While it was thought for years that breathing cold air makes EIB worse, more recent studies indicate that the dryness of the air, rather than the temperature, is more likely the trigger' (line 8 answer 'Dryness, mostly, studies suggest'); 'Cold air typically contains less moisture than warm air' (line 6 cross-check); 'quickly breathing dry air dehydrates the bronchial tubes' (line 7); symptoms listed include 'Sore throat' and 'Tightness in the chest'. EIB/asthma itself NOT named in the voice (no diagnosis claims): https://acaai.org/asthma/types-asthma/exercise-induced-bronchoconstriction-eib",
+  "Cleveland Clinic Health Essentials, 'Nose Breathing vs. Mouth Breathing: Which Is Better?' (2024-07-25, pulmonologist Jason Turowski, MD; opened 2026-12-31): 'winter runners who breathe deeply through their noses get warmed air without sending a chill to their lungs, versus those who breathe with their mouths'; 'the passages in your nose are specifically designed to humidify the air you breathe. Your mouth isn't.' (line 4); 'That's part of the reason you occasionally wake up with a dry mouth or a sore throat' after mouth-breathing at night (line 5 relatable): https://health.clevelandclinic.org/breathe-mouth-nose/",
+  "Edwards DA, Chung KF, 'Mouth breathing, dry air, and low water permeation promote inflammation, and activate neural pathways, by osmotic stresses acting on airway lining mucus', QRB Discovery 2023 (PMC10392678; opened 2026-12-31): mouth breathing, heavy breathing on sustained exercise and cold dry inhaled air 'all contribute to drying out of the upper airways'; exercise ventilation 'generally through the mouth' (line 4); humidifying inhaled air needs 'a steady draw of water ... from within the airway lining fluid' (line 7 'your throat gives up its own water'): https://pmc.ncbi.nlm.nih.gov/articles/PMC10392678/",
+  "Simpson AJ, Romer LM, Kippelen P, J Appl Physiol 2017;122(5):1329-1335 (PMC5451531; opened 2026-12-31): 'Local airway water loss is the main physiological trigger for exercise-induced bronchoconstriction' (line 8 cross-check): https://pmc.ncbi.nlm.nih.gov/articles/PMC5451531/",
+  "Cleveland Clinic, 'Exercise-Induced Asthma' (last updated 2024-06-10; opened 2026-12-31): 'Symptoms can be worse when the air is cold and dry'; 'If you or your child has severe shortness of breath or trouble breathing, seek immediate medical attention' (description only; no asthma claim voiced): https://my.clevelandclinic.org/health/diseases/4174-exercise-induced-asthma",
+  "Tease (next video, BACKLOG #33 ranking body glitches by how long they last): Cleveland Clinic, 'Myokymia' (eyelid twitch; last updated 2025-02-14; opened 2026-12-31): 'Most cases go away within days or weeks without any treatment'; see a provider if it 'doesn't go away after a few weeks' (line 10 'One can last weeks'; the eyelid twitch must be in the ranking): https://my.clevelandclinic.org/health/diseases/myokymia"
+ ],
+ "lines": [
+  {
+   "text": "Why do winter runs burn your throat?",
+   "caps": "WHY DO *WINTER | RUNS *BURN | YOUR *THROAT?"
+  },
+  {
+   "text": "That burn you feel: the cold, or the dryness?",
+   "caps": "THAT *BURN | YOU *FEEL: | THE *COLD, | OR THE *DRYNESS?"
+  },
+  {
+   "text": "On every breath, your airways have to warm and wet the air.",
+   "caps": "ON EVERY *BREATH, | YOUR *AIRWAYS | HAVE TO *WARM | AND *WET | THE *AIR."
+  },
+  {
+   "text": "Running, you breathe through your mouth, which can't humidify like your nose.",
+   "caps": "*RUNNING, YOU | *BREATHE THROUGH | YOUR *MOUTH, | WHICH *CAN'T | *HUMIDIFY | LIKE YOUR *NOSE."
+  },
+  {
+   "text": "Ever woken up with a sore throat after sleeping with your mouth open?",
+   "caps": "*EVER WOKEN UP | WITH A *SORE | *THROAT AFTER | *SLEEPING WITH | YOUR MOUTH *OPEN?"
+  },
+  {
+   "text": "But here's the twist: cold air holds almost no moisture.",
+   "caps": "*BUT HERE'S | THE *TWIST: | *COLD AIR | HOLDS *ALMOST | NO *MOISTURE."
+  },
+  {
+   "text": "So your throat gives up its own water, breath after breath.",
+   "caps": "SO YOUR *THROAT | *GIVES UP | ITS OWN *WATER, | BREATH AFTER *BREATH."
+  },
+  {
+   "text": "Cold or dryness? Dryness, mostly, studies suggest.",
+   "caps": "*COLD OR | *DRYNESS? | *DRYNESS, MOSTLY, | STUDIES *SUGGEST."
+  },
+  {
+   "text": "Chest still tight after you stop? See a doctor.",
+   "caps": "*CHEST STILL | *TIGHT AFTER | YOU *STOP? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: body glitches, ranked. One can last weeks.",
+   "caps": "NEXT BODY *FILE: | BODY *GLITCHES, RANKED. | *ONE CAN | LAST *WEEKS."
+  }
+ ]
+}
