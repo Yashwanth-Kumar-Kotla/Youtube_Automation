@@ -1,0 +1,58 @@
+{
+ "title": "Why Do You Get Butterflies in Your Stomach?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "The Conversation, 'Why do I get butterflies in my stomach?' (Amy Loughman, Senior Lecturer in Psychology, University of Melbourne; 2026-02-11; full page opened 2027-01-01): butterflies are 'one part of the fight-or-flight response that can kick in if you're excited or afraid' (line 8 'can treat excitement like danger', line 5 relatable); 'your body reduces blood flow to your stomach and intestines' (line 3) 'and pauses the constant digestive pulsing of the gut' (line 4; pays off the ranking video's tease 'Your gut hits pause'); 'There isn't direct evidence to explain which part of this cascade leads to the feeling of butterflies', 'it is likely to be related to how the autonomic nervous system pauses the pulsing of the gut' (line 4 hedged 'Most likely, that's the flutter'; line 6 'Your nerves ... did'); adrenal glands 'send the chemical messengers adrenaline and noradrenaline into the bloodstream' (line 6 'adrenaline'); threat information 'is sent to the brain's amygdala region for emotional processing' (line 8 'alarm center'); the gut communicates 'back and forth with the brain' (why 'gut' is a fair wrong option A). Psychologist pointer if anxiety 'is more frequent or is getting in the way' (description only): https://theconversation.com/why-do-i-get-butterflies-in-my-stomach-269489",
+  "Harvard Health Publishing, 'Understanding the stress response' (2024-04-03, reviewed by Howard E. LeWine, MD; full page opened 2027-01-01 at harvardhealth.org after the 301 from health.harvard.edu): 'the eyes or ears (or both) send the information to the amygdala'; 'When it perceives danger, it instantly sends a distress signal to the hypothalamus' (line 8 'Brain. Its alarm center ... danger'); 'The hypothalamus is a bit like a command center' (line 7 'one command center, higher up'); it activates the sympathetic nervous system 'by sending signals through the autonomic nerves to the adrenal glands' (line 7 'Both take orders': the nerves and the adrenaline both answer to the brain). The senses/adrenaline wording of the 12-15 jump-scare video is NOT reused: https://www.harvardhealth.org/staying-healthy/understanding-the-stress-response",
+  "Cleveland Clinic Health Essentials, 'What Happens to Your Body During the Fight-or-Flight Response?' (2024-07-22, Natacha Duke, RP; full page opened 2027-01-01): 'digestion, reproductive and growth hormone production, and tissue repair are all temporarily halted' (cross-check for lines 3-4); can be set off by non-dangerous situations like 'giving a big presentation' (line 5 relatable 'before a big speech'); 'Typically, it takes 20 to 30 minutes for your body to return to normal and calm down' (description + rewatch detail only); if stress affects your quality of life you 'may benefit from talking to a healthcare provider' (line 9 'Stress hurting daily life? Talk to a doctor.'): https://health.clevelandclinic.org/what-happens-to-your-body-during-the-fight-or-flight-response",
+  "Cleveland Clinic, 'Adrenal Glands' (search summary of the official my.clevelandclinic.org page, cross-check only, not voiced): glands on top of each kidney; the adrenal medulla releases adrenaline and noradrenaline: https://my.clevelandclinic.org/health/body/23005-adrenal-gland",
+  "Tease (next video, BACKLOG #36 fingers white in the cold): NHS, 'Raynaud's' (last reviewed 2023-07-20; full page opened 2027-01-01): skin may turn 'white or a lighter colour as blood flow is restricted', sometimes blue, 'red as blood flow returns'; triggered when 'cold, anxious or stressed'; 'common' (line 10 'cold fingers that go white, then red'): https://www.nhs.uk/conditions/raynauds/"
+ ],
+ "lines": [
+  {
+   "text": "Why do you get stomach butterflies?",
+   "caps": "*WHY DO | YOU GET *STOMACH | *BUTTERFLIES?"
+  },
+  {
+   "text": "Do they start in your gut, or your brain?",
+   "caps": "DO THEY *START | IN YOUR *GUT, | OR YOUR *BRAIN?"
+  },
+  {
+   "text": "Inside, blood flow to your stomach and intestines suddenly drops,",
+   "caps": "*INSIDE, | BLOOD *FLOW | TO YOUR *STOMACH | AND *INTESTINES | SUDDENLY *DROPS,"
+  },
+  {
+   "text": "and the gut's constant pulsing pauses. Most likely, that's the flutter.",
+   "caps": "AND THE *GUT'S | CONSTANT *PULSING | *PAUSES. | MOST *LIKELY, | THAT'S THE *FLUTTER."
+  },
+  {
+   "text": "Ever felt it before a big speech, or a first day back?",
+   "caps": "*EVER FELT IT | BEFORE A *BIG | *SPEECH, | OR A *FIRST | DAY *BACK?"
+  },
+  {
+   "text": "But your gut didn't hit pause alone. Your nerves and adrenaline did.",
+   "caps": "*BUT YOUR GUT | DIDN'T HIT *PAUSE | *ALONE. | YOUR *NERVES | AND *ADRENALINE DID."
+  },
+  {
+   "text": "Both take orders from one command center, higher up.",
+   "caps": "*BOTH TAKE | *ORDERS FROM | ONE *COMMAND CENTER, | HIGHER *UP."
+  },
+  {
+   "text": "Brain. Its alarm center can treat excitement like danger.",
+   "caps": "*BRAIN. | ITS *ALARM CENTER | CAN *TREAT | *EXCITEMENT | LIKE *DANGER."
+  },
+  {
+   "text": "Stress hurting daily life? Talk to a doctor.",
+   "caps": "*STRESS HURTING | *DAILY LIFE? | *TALK TO | A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: cold fingers that go white, then red.",
+   "caps": "NEXT BODY *FILE: | *COLD FINGERS | THAT GO *WHITE, | THEN *RED."
+  }
+ ]
+}

@@ -22545,3 +22545,321 @@ export function rkPokeHand(hx, hy, tx, ty, s = 1, { press = 1 } = {}) {
   ctx.restore();
 }
 // ═════════════════════════ END RANKING SET ═════════════════════════
+
+// ═════════════════════════ BUTTERFLIES SET (2027-01-01-body-1 "why do you get butterflies in your stomach?", prefix bf) ═════════════════════════
+// Backstage (dark wall, red curtains, warm stage opening, a road case that hides the legs), abstract belly flutter strokes (no
+// insects), the ranking set's bag-shaped stomach re-exported as bfStomachBag, a FRONT X-RAY TORSO (spine, ribs, bag stomach, a
+// coiled small intestine inside the large-intestine frame, red vessels with flowing cells that thin out, nerve lines that light up
+// with signals, a spinal cord carrying signals DOWN, kidneys with adrenal glands squirting adrenaline drops), an x-ray head with
+// the brain + alarm bell, a gut-pulse monitor, a pause badge, a lectern, a front door, a party popper, a cold hand whose fingertips
+// go white / red, A/B icons (stomach / brain) and the next-topic finger badge.
+const bfEo = (t) => 1 - Math.pow(1 - t, 3), bfEob = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const BF = { wall: '#2A2F3D', wallD: '#232734', cur: '#B02335', curD: '#8E1B2A', curL: '#C8394B', stage: '#FFE3A3', stageD: '#F2CF80',
+  floor: '#3B3444', floorD: '#2E2836', case: '#2B2B31', caseD: '#202026', metal: '#A9B2BC', metalD: '#7D8792',
+  body: '#102C46', vessel: '#D23A50', vesselD: '#7A1824', vesselP: '#A8566A', cell: '#FF8A96', nerve: '#CFF7FF', nerveD: '#2A8FA8',
+  gutL: '#D4637C', white: '#F7F5F0', flush: '#E8646A', wood: '#B5653F', woodD: '#9A5333', door: '#4A6FA5', doorD: '#3B5A88',
+  grey: '#9AA0A8', coat: '#C8734A', coatD: '#A95E3A', screen: '#14202E', grid: '#22344A' };
+
+/** the ranking set's bag-shaped stomach (esophagus top-left, outlet bottom-left), pink with a darker rim. ~260x260 px at s = 1 */
+export function bfStomachBag(x, y, s = 1, pulse = 0) { rkStomachBag(x, y, s, pulse); }
+
+/** polyline walker: returns at(u) → [x, y] for u 0..1 along pts */
+function bfPath(pts) {
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const len = cum[cum.length - 1] || 1;
+  return (u) => { const d = clamp(u) * len; let i = 1; while (i < cum.length - 1 && cum[i] < d) i++; const a = pts[i - 1], b = pts[i], k = (d - cum[i - 1]) / ((cum[i] - cum[i - 1]) || 1); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; };
+}
+function bfPart(pts, drawn) { const at = bfPath(pts), out = [], n = 40; for (let i = 0; i <= n * clamp(drawn); i++) out.push(at(i / n)); return out; }
+
+/** BACKSTAGE (real world, behind the curtain): dark panelled wall, a red curtain on the left and a curtain leg at curR with the
+ *  bright warm stage opening beyond it, a flat translucent light spill across the floor, a red top valance, floor from floorY. */
+export function bfBackstage(t = 0, { floorY = 1150, curL = 130, curR = 880, spill = 0 } = {}) {
+  fillAll(BF.wall);
+  for (let x = -290; x < W + 300; x += 190) { ctx.fillStyle = BF.wallD; ctx.fillRect(x, -300, 16, floorY + 300); }
+  ctx.fillStyle = BF.stage; ctx.fillRect(curR + 60, -300, W + 400, floorY + 300);
+  ctx.fillStyle = BF.stageD; ctx.fillRect(curR + 60, floorY - 40, W + 400, 40);
+  ctx.fillStyle = BF.floorD; ctx.fillRect(-300, floorY, W + 600, H); ctx.fillStyle = BF.floor; ctx.fillRect(-300, floorY, W + 600, 16);
+  if (spill > 0) { ctx.save(); ctx.globalAlpha = 0.13 * clamp(spill); ctx.beginPath(); ctx.moveTo(curR + 60, 120); ctx.lineTo(curR + 60, floorY); ctx.lineTo(curR - 620, floorY); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore(); }
+  const curtain = (x0, x1, sway) => {
+    rr(x0, -300, x1 - x0, floorY + 300 - 6, 0); ctx.fillStyle = BF.cur; ctx.fill();
+    for (let x = x0 + 30; x < x1 - 10; x += 64) { const dx = Math.sin(t * 0.9 + x * 0.05) * 4 * sway; rr(x + dx, -300, 22, floorY + 290, 11); ctx.fillStyle = BF.curD; ctx.fill(); rr(x + 34 + dx, -300, 8, floorY + 290, 4); ctx.fillStyle = BF.curL; ctx.fill(); }
+  };
+  curtain(-300, curL, 1); curtain(curR - 40, curR + 60, 1);
+  rr(-300, -300, W + 600, 360, 0); ctx.fillStyle = BF.cur; ctx.fill();
+  for (let x = -280; x < W + 300; x += 120) { ell(x + 60, 60, 64, 26, BF.cur); ell(x + 60, 66, 40, 12, BF.curD); }
+}
+
+/** STAGE (real world, front view, lit): dark backdrop, a red top valance, two flat translucent spotlight beams onto the lectern
+ *  area (beat 0..1 brightens them), dark stage floor from floorY. No bulbs (keeps the top corners clear for the tracker) */
+export function bfStage(t = 0, { beat = 0, floorY = 1150 } = {}) {
+  fillAll('#1E1E26');
+  for (const [bx, ang] of [[120, 0.42], [960, -0.42]]) {
+    ctx.save(); ctx.translate(bx, -40); ctx.rotate(ang + Math.sin(t * 1.2 + bx) * 0.03); ctx.globalAlpha = 0.12 + 0.12 * clamp(beat);
+    ctx.beginPath(); ctx.moveTo(-40, 0); ctx.lineTo(40, 0); ctx.lineTo(300, 1400); ctx.lineTo(-300, 1400); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore();
+  }
+  ctx.fillStyle = BF.floorD; ctx.fillRect(-300, floorY, W + 600, H); ctx.fillStyle = BF.floor; ctx.fillRect(-300, floorY, W + 600, 16);
+  rr(-300, -300, W + 600, 330, 0); ctx.fillStyle = BF.cur; ctx.fill();
+  for (let x = -280; x < W + 300; x += 120) { ell(x + 60, 30, 64, 26, BF.cur); ell(x + 60, 36, 40, 12, BF.curD); }
+}
+
+/** ROAD CASE (foreground, hides legs): black flight case with aluminium edges, ball corners and a latch. x0, top = top-left */
+export function bfRoadCase(x0, top, w, h) {
+  rr(x0, top, w, h, 14); ctx.fillStyle = BF.case; ctx.fill();
+  rr(x0 + 26, top + 30, w - 52, h - 56, 8); ctx.fillStyle = BF.caseD; ctx.fill();
+  for (const y of [top, top + h - 20]) { rr(x0, y, w, 20, 8); ctx.fillStyle = BF.metal; ctx.fill(); }
+  for (const x of [x0, x0 + w - 20]) { rr(x, top, 20, h, 8); ctx.fillStyle = BF.metal; ctx.fill(); }
+  for (const [cx, cy] of [[x0 + 14, top + 14], [x0 + w - 14, top + 14], [x0 + 14, top + h - 14], [x0 + w - 14, top + h - 14]]) { circle(cx, cy, 20, BF.metalD); circle(cx, cy, 14, BF.metal); }
+  rr(x0 + w / 2 - 40, top + 14, 80, 40, 8); ctx.fillStyle = BF.metalD; ctx.fill(); rr(x0 + w / 2 - 30, top + 20, 60, 24, 6); ctx.fillStyle = BF.metal; ctx.fill();
+}
+
+/** FLUTTER STROKES (abstract, no insects): n short wavy ink strokes on a ring of radius R round (x, y), each rippling with t.
+ *  col = stroke colour (C.cyan inside an x-ray view), a = alpha, fast = speed */
+export function bfFlutter(x, y, R = 120, t = 0, a = 1, { n = 4, col = C.ink, w = 9, L = 60, amp = 9, fast = 1, a0 = -2.4 } = {}) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a);
+  for (let i = 0; i < n; i++) {
+    const an = a0 + i * (TAU / Math.max(n, 5)) * 1.0, cx = x + Math.cos(an) * R, cy = y + Math.sin(an) * R, tx = -Math.sin(an), ty = Math.cos(an), pts = [];
+    const ph = t * 16 * fast + i * 1.9, bob = Math.sin(t * 7 * fast + i * 2.3) * 6;
+    for (let k = 0; k <= 8; k++) { const u = k / 8 - 0.5, wv = Math.sin(u * 9 + ph) * amp; pts.push([cx + tx * u * L + Math.cos(an) * (wv + bob), cy + ty * u * L + Math.sin(an) * (wv + bob)]); }
+    line(pts, col, w);
+  }
+  ctx.restore();
+}
+
+/** PAUSE BADGE: ink ring, white disc, two ink bars. ~130 px at s = 1. sc = pop */
+export function bfPauseBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 66, C.ink); circle(0, 0, 56, C.white);
+  rr(-24, -26, 16, 52, 6); ctx.fillStyle = C.ink; ctx.fill(); rr(8, -26, 16, 52, 6); ctx.fill();
+  ctx.restore();
+}
+
+// torso geometry (local, s = 1): aorta x, vessel branches (aorta → organ), nerve branches (spine → organ), small-intestine rows
+const BF_AX = -46;
+const BF_BR = [[[BF_AX, -10], [60, 0], [180, -30]], [[BF_AX, -70], [90, -80], [205, -115]], [[BF_AX, 118], [-115, 180], [-150, 262]],
+  [[BF_AX, 140], [-20, 240], [40, 322]], [[BF_AX, 104], [80, 170], [150, 262]], [[BF_AX, 86], [-180, 110], [-228, 220]]];
+const BF_NV = [[[0, -250], [70, -225], [150, -150]], [[0, -40], [110, -10], [205, -30]], [[0, 160], [-80, 205], [-118, 300]],
+  [[0, 180], [90, 235], [118, 330]], [[0, 96], [-160, 140], [-225, 270]]];
+const BF_ADL = [[-252, -96], [BF_AX, -60], [BF_AX, 104], [80, 170], [150, 262]], BF_ADR = [[252, -60], [BF_AX, -20], [BF_AX, 140], [-20, 240], [40, 322]];
+function bfSmallGut(t, wob) {
+  const rows = [160, 235, 310, 385], pts = [[-59, 36], [-120, 70], [-165, rows[0]]];
+  rows.forEach((ry, r) => {
+    const l2r = r % 2 === 0;
+    for (let k = 0; k <= 20; k++) { const x = l2r ? -165 + k * 16.5 : 165 - k * 16.5; pts.push([x, ry + Math.sin(x * 0.05 - t * 6 + r * 1.3) * 8 * wob]); }
+    if (r < rows.length - 1) { const sx = l2r ? 165 : -165, sd = l2r ? 1 : -1; for (let k = 1; k < 8; k++) { const a = -Math.PI / 2 + k / 8 * Math.PI; pts.push([sx + sd * Math.cos(a) * 37.5, ry + 37.5 + Math.sin(a) * 37.5]); } }
+  });
+  pts.push([-200, 410], [-235, 395]);
+  line(pts, C.pinkDark, 50); line(pts, C.pink, 38); line(pts.map(([px, py]) => [px - 4, py - 9]), C.pinkLight, 7);
+}
+/** FRONT X-RAY TORSO (inside-body view on the x-ray film; no arms, the neck runs up off the top). Origin = mid-belly; at s = 1
+ *  the shoulders are at y -490, the hips at +520 (bottom edge), width ~680. o = { t, blood 0..1 (vessel branches grow in),
+ *  flow 0..1 (1 = full red flow with cells, 0 = thin pale trickle), pulse 0..1 (gut + stomach pulsing), pause 0..1 (freezes it),
+ *  nerves 0..1 (nerve lines grow in), sig 0..1 (signal blips run along them), cord 0..1 (spinal cord lights, blips run DOWN),
+ *  glands 0..1 (kidneys + adrenal glands pop), adren 0..1 (yellow adrenaline drops ride the blood into the gut),
+ *  hiS / hiG 0..1 (yellow rings round stomach / intestines), neckTop (local y where the neck column ends, default -1000: put
+ *  bfXHead(x, y - 1130 s, s) on top for a whole x-ray body) }.
+ *  Returns canvas px anchors { stomach, gut, gutL (left colon), neck, glandL, glandR, spine(yLocal) } */
+export function bfTorso(x, y, s = 1, o = {}) {
+  const { t = 0, blood = 1, flow = 1, pulse = 1, pause = 0, nerves = 0, sig = 0, cord = 0, glands = 0, adren = 0, hiS = 0, hiG = 0 } = o;
+  const P = (px, py) => [x + px * s, y + py * s];
+  const out = { stomach: P(100, -110), gut: P(0, 272), gutL: P(-235, 250), neck: P(0, -560), glandL: P(-252, -110), glandR: P(252, -74), spine: (ly) => P(0, ly) };
+  const wob = clamp(pulse) * (1 - clamp(pause)), fw = lerp(0.42, 1, clamp(flow)), vcol = mixHex(BF.vesselP, BF.vessel, clamp(flow));
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const NT = o.neckTop ?? -1000;
+  const body = () => { ctx.beginPath(); ctx.moveTo(-84, NT); ctx.lineTo(-84, -560); ctx.quadraticCurveTo(-92, -505, -190, -495); ctx.quadraticCurveTo(-330, -485, -340, -380);
+    ctx.lineTo(-292, 300); ctx.quadraticCurveTo(-322, 420, -312, 520); ctx.lineTo(312, 520); ctx.quadraticCurveTo(322, 420, 292, 300); ctx.lineTo(340, -380);
+    ctx.quadraticCurveTo(330, -485, 190, -495); ctx.quadraticCurveTo(92, -505, 84, -560); ctx.lineTo(84, NT); ctx.closePath(); };
+  body(); ctx.fillStyle = BF.body; ctx.fill();
+  ctx.save(); body(); ctx.clip();
+  for (let yy = NT; yy < 500; yy += 46) { rr(-22, yy, 44, 34, 9); ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.8; ctx.fill(); }
+  ctx.globalAlpha = 1;
+  line([[BF_AX, NT], [BF_AX, 520]], BF.vesselD, 44 * fw + 8); line([[BF_AX, NT], [BF_AX, 520]], vcol, 44 * fw);
+  ctx.strokeStyle = C.cyan; ctx.globalAlpha = 0.85;
+  for (const sd of [-1, 1]) {
+    ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(sd * 40, -470); ctx.quadraticCurveTo(sd * 160, -500, sd * 300, -455); ctx.stroke();
+    for (let i = 0; i < 7; i++) { const y0 = -420 + i * 50; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(sd * 26, y0); ctx.quadraticCurveTo(sd * 310, y0 - 50, sd * 240, y0 + 110); ctx.stroke(); }
+    ctx.lineWidth = 20; ctx.beginPath(); ctx.ellipse(sd * 150, 520, 150, 90, 0, Math.PI, TAU); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  line([[44, NT], [40, -480], [58, -300]], C.pinkDark, 42); line([[44, NT], [40, -480], [58, -300]], C.pink, 30);
+  if (cord > 0) {
+    ctx.save(); ctx.globalAlpha = clamp(cord); line([[0, 480], [0, NT]], BF.nerveD, 18); line([[0, 480], [0, NT]], BF.nerve, 8);
+    for (let k = 0; k < 7; k++) { const yy = NT + ((t * 700 + k * 300) % (480 - NT)); circle(0, yy, 20, C.ink); circle(0, yy, 14, C.yellow); } ctx.restore();
+  }
+  // large intestine frame, then the small-intestine coil, then the stomach
+  const colon = [[60, 452], [180, 440], [236, 380], [236, 110], [200, 76], [-200, 76], [-236, 110], [-236, 400]];
+  line(colon, C.pinkDark, 86); line(colon, BF.gutL, 72); line(colon.map(([px, py]) => [px - 6, py - 12]), C.pinkLight, 8);
+  ctx.save(); ctx.translate(0, 272); ctx.scale(1 + 0.02 * wob * Math.sin(t * 5), 1 - 0.02 * wob * Math.sin(t * 5)); ctx.translate(0, -272); bfSmallGut(t, wob); ctx.restore();
+  rkStomachBag(100, -110, 1.35, wob * 0.5 * (0.5 + 0.5 * Math.sin(t * 6)));
+  // vessel branches over the organs (blood feeds them), cells flowing aorta → organ
+  if (blood > 0) for (let b = 0; b < BF_BR.length; b++) {
+    const pts = bfPart(BF_BR[b], blood); if (pts.length < 2) continue;
+    line(pts, BF.vesselD, 20 * fw + 7); line(pts, vcol, 20 * fw);
+    if (flow > 0.15) { const at = bfPath(BF_BR[b]); for (let k = 0; k < 3; k++) { const u = (t * lerp(0.25, 0.9, flow) + k / 3 + b * 0.13) % 1; if (u > blood) continue; const q = at(u); circle(q[0], q[1], 8 * fw, BF.cell); } }
+  }
+  if (blood > 0 && flow > 0.15) for (let k = 0; k < 6; k++) { const yy = -600 + ((t * lerp(120, 420, flow) + k * 190) % 1120); circle(BF_AX, yy, 12 * fw, BF.cell); }
+  // nerves: grow in from the spine, signal blips run spine → organ
+  if (nerves > 0) for (let n = 0; n < BF_NV.length; n++) {
+    const pts = bfPart(BF_NV[n], nerves); if (pts.length < 2) continue;
+    line(pts, BF.nerveD, 16); line(pts, BF.nerve, 7);
+    if (sig > 0 && nerves > 0.95) { const at = bfPath(BF_NV[n]), u = (t * 1.3 + n * 0.21) % 1, q = at(u); ctx.save(); ctx.globalAlpha = clamp(sig); circle(q[0], q[1], 17, C.ink); circle(q[0], q[1], 11, C.yellow); ctx.restore(); }
+  }
+  if (nerves > 0) { circle(0, -250, 14, BF.nerve); circle(0, -40, 14, BF.nerve); circle(0, 96, 14, BF.nerve); circle(0, 170, 14, BF.nerve); }
+  ctx.restore();
+  body(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 9; ctx.stroke();
+  // kidneys + adrenal glands (drawn over the organs so they read) and the adrenaline riding the blood into the gut
+  if (glands > 0) {
+    const g = bfEob(clamp(glands));
+    for (const [kx, ky, fl] of [[-252, -20, false], [252, 16, true]]) {
+      ctx.save(); ctx.translate(kx, ky); ctx.scale(g, g); kidney(0, 0, 0.34, fl); hgAdrenal(0, -58, 0.5, adren > 0 ? 0.6 + 0.4 * Math.sin(t * 10) : 0, fl ? 0.2 : -0.2); ctx.restore();
+    }
+  }
+  if (adren > 0) for (const path of [BF_ADL, BF_ADR]) {
+    const at = bfPath(path);
+    for (let k = 0; k < 6; k++) { const u = (t * 0.55 + k / 6 + (path === BF_ADR ? 0.08 : 0)) % 1; if (u > adren * 1.2) continue; const q = at(u); drop(q[0], q[1] + 8, 0.42, 0, Math.min(1, u * 8, (1 - u) * 6), [JS_ADREN_D, C.yellow]); }
+  }
+  if (hiS > 0) hiRing(100, -112, 235, 200, clamp(hiS));
+  if (hiG > 0) hiRing(0, 268, 305, 225, clamp(hiG));
+  ctx.restore();
+  return out;
+}
+
+/** X-RAY HEAD (inside view on the film): cyan head outline (front: dome, ears, jaw, chin at local y 386), the pink brain inside
+ *  (side view), optional own neck + spinal cord down to neckY (local, > 270 to draw it). bell 0..1 pops the amygdala alarm bell
+ *  deep in the brain, ring 0..1 rings it, brainOn 0 hides the brain. Origin = head centre, ~680x750 px at s = 1. Returns { bell } */
+export function bfXHead(x, y, s = 1, { bell = 0, ring = 0, t = 0, neckY = 0, cord = 1, brainOn = 1 } = {}) {
+  const BELL = [-40, 0];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (neckY > 270) {
+    rr(-84, 250, 168, neckY - 250, 30); ctx.fillStyle = BF.body; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = C.cyan; ctx.stroke();
+    for (let yy = 320; yy < neckY - 20; yy += 46) { rr(-22, yy, 44, 34, 9); ctx.fillStyle = C.cyan; ctx.globalAlpha = 0.8; ctx.fill(); ctx.globalAlpha = 1; }
+    if (cord > 0) { line([[0, 240], [0, neckY - 10]], BF.nerveD, 18); line([[0, 240], [0, neckY - 10]], BF.nerve, 8); }
+  }
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * 298, 30, 42, 74, 0, 0, TAU); ctx.fillStyle = BF.body; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  const hp = () => { ctx.beginPath(); ctx.moveTo(-300, 40); ctx.bezierCurveTo(-312, -250, -180, -362, 0, -362); ctx.bezierCurveTo(180, -362, 312, -250, 300, 40);
+    ctx.quadraticCurveTo(290, 200, 170, 310); ctx.quadraticCurveTo(80, 384, 0, 386); ctx.quadraticCurveTo(-80, 384, -170, 310); ctx.quadraticCurveTo(-290, 200, -300, 40); ctx.closePath(); };
+  hp(); ctx.fillStyle = BF.body; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = C.cyan; ctx.stroke();
+  if (brainOn) {
+    brain(-8, -30, 0.9, { t, wob: ring > 0 ? 0.6 : 0 });
+    if (ring > 0) { ctx.save(); ctx.globalAlpha = 0.4 * clamp(ring); circle(BELL[0], BELL[1], 100 + 12 * Math.sin(t * 30), C.yellow); ctx.restore(); }
+    jsBell(BELL[0], BELL[1], 0.85, { ring, t, sc: bell, arcCol: C.white });
+  }
+  ctx.restore();
+  return { bell: [x + BELL[0] * s, y + BELL[1] * s] };
+}
+
+/** GUT-PULSE MONITOR (graphic): ink frame, dark screen with a faint grid and a slow yellow wave (the gut's constant pulsing);
+ *  flat 0..1 flattens it into a line. label 0..1 pops a white "PULSING: PAUSED" pill under it. Origin = screen centre */
+export function bfGutMonitor(x, y, w, h, { t = 0, flat = 0, sc = 1, label = 0, labelSize = 38 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2 - 16, -h / 2 - 16, w + 32, h + 32, 26); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, 14); ctx.fillStyle = BF.screen; ctx.fill();
+  ctx.save(); rr(-w / 2, -h / 2, w, h, 14); ctx.clip();
+  for (let gx = -w / 2 + 40; gx < w / 2; gx += 60) line([[gx, -h / 2], [gx, h / 2]], BF.grid, 3);
+  for (let gy = -h / 2 + 30; gy < h / 2; gy += 50) line([[-w / 2, gy], [w / 2, gy]], BF.grid, 3);
+  const pts = [], amp = h * 0.3 * (1 - clamp(flat));
+  for (let i = 0; i <= w - 40; i += 6) { const px = -w / 2 + 20 + i; pts.push([px, Math.sin(i / (w - 40) * TAU * 2 - t * 5) * amp]); }
+  line(pts, C.yellow, 11);
+  ctx.restore();
+  ctx.restore();
+  if (label > 0) pill('PULSING: PAUSED', x, y + (h / 2 + 16 + labelSize * 1.2) * sc, labelSize, C.white, C.ink, label);
+}
+
+/** LECTERN (front view, wood) with a mic on a gooseneck toward the speaker's side (mic = -1 left / 1 right) and two speech cards
+ *  on top. Origin = bottom centre; top edge at base - 330 s; ~380 px wide */
+export function bfLectern(x, base, s = 1, { mic = -1, glow = 0 } = {}) {
+  ctx.save(); ctx.translate(x, base); ctx.scale(s, s); ctx.lineCap = 'round';
+  if (mic) {
+  line([[mic * 120, -340], [mic * 150, -420], [mic * 100, -470]], C.ink, 12);
+  rr(mic * 100 - 22, -500, 44, 56, 20); ctx.fillStyle = '#3A3A42'; ctx.fill(); rr(mic * 100 - 14, -494, 12, 40, 6); ctx.fillStyle = '#5A5A64'; ctx.fill();
+  if (glow > 0) { ctx.save(); ctx.globalAlpha = clamp(glow); circle(mic * 100, -520, 10, C.red); ctx.restore(); }
+  }
+  ctx.beginPath(); ctx.moveTo(-190, -330); ctx.lineTo(190, -330); ctx.lineTo(150, 0); ctx.lineTo(-150, 0); ctx.closePath(); ctx.fillStyle = BF.wood; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(110, -330); ctx.lineTo(190, -330); ctx.lineTo(150, 0); ctx.lineTo(80, 0); ctx.closePath(); ctx.fillStyle = BF.woodD; ctx.fill();
+  rr(-100, -250, 200, 150, 12); ctx.fillStyle = BF.woodD; ctx.fill();
+  rr(-215, -356, 430, 40, 12); ctx.fillStyle = BF.woodD; ctx.fill(); rr(-215, -362, 430, 26, 10); ctx.fillStyle = BF.wood; ctx.fill();
+  ctx.save(); ctx.translate(-30, -372); ctx.rotate(-0.06); rr(-80, -14, 160, 20, 4); ctx.fillStyle = C.white; ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(40, -376); ctx.rotate(0.08); rr(-70, -12, 140, 18, 4); ctx.fillStyle = '#EFEAE0'; ctx.fill(); ctx.restore();
+  ctx.restore();
+}
+
+/** FRONT DOOR on a wall (real world): white casing, blue door with a small window and a brass handle, a doormat. Origin = floor
+ *  centre; opening ~400x860 px at s = 1 */
+export function bfDoor(x, floor, s = 1) {
+  ctx.save(); ctx.translate(x, floor); ctx.scale(s, s);
+  rr(-236, -900, 472, 900, [18, 18, 0, 0]); ctx.fillStyle = C.white; ctx.fill();
+  rr(-200, -864, 400, 864, [8, 8, 0, 0]); ctx.fillStyle = BF.door; ctx.fill();
+  rr(110, -864, 90, 864, [0, 8, 0, 0]); ctx.fillStyle = BF.doorD; ctx.fill();
+  rr(-130, -780, 260, 200, 12); ctx.fillStyle = C.sky; ctx.fill(); line([[0, -780], [0, -580]], C.white, 10);
+  rr(-130, -480, 260, 360, 12); ctx.strokeStyle = BF.doorD; ctx.lineWidth = 10; ctx.stroke();
+  circle(150, -430, 22, '#C9A227'); circle(150, -430, 14, C.yellow);
+  rr(-250, -26, 500, 30, 10); ctx.fillStyle = '#7A5A3A'; ctx.fill();
+  ctx.restore();
+}
+
+/** PARTY POPPER (excitement): a striped cone pointing up-right with confetti + streamers bursting from its mouth (pop 0..1).
+ *  ~260 px at s = 1, origin = cone middle */
+export function bfPopper(x, y, s = 1, { pop = 0, t = 0, sc = 1, rot = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const p = clamp(pop), M = [70, -70];
+  if (p > 0) {
+    const cols = [C.yellow, C.pink, C.cyan, C.shirt, '#5BAE6A'];
+    for (let i = 0; i < 12; i++) { const an = -Math.PI / 4 + (rnd(i + 5) - 0.5) * 1.6, d = (60 + rnd(i) * 140) * bfEo(p), px = M[0] + Math.cos(an) * d, py = M[1] + Math.sin(an) * d + 20 * p * p;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(i + t * 3); rr(-10, -6, 20, 12, 3); ctx.fillStyle = cols[i % 5]; ctx.fill(); ctx.restore(); }
+    for (let k = 0; k < 3; k++) { const an = -Math.PI / 4 + (k - 1) * 0.45, pts = []; for (let j = 0; j <= 10; j++) { const d = j * 16 * bfEo(p); pts.push([M[0] + Math.cos(an) * d + Math.sin(j * 1.2 + t * 6) * 8, M[1] + Math.sin(an) * d + Math.cos(j * 1.2 + t * 6) * 8]); } line(pts, cols[k + 1], 8); }
+  }
+  const cone = () => { ctx.beginPath(); ctx.moveTo(-90, 90); ctx.lineTo(40, -100); ctx.lineTo(100, -40); ctx.closePath(); };
+  cone(); ctx.lineWidth = 12; ctx.strokeStyle = C.ink; ctx.stroke(); ctx.fillStyle = C.yellow; ctx.fill();
+  ctx.save(); cone(); ctx.clip(); for (let k = -3; k < 4; k++) { ctx.save(); ctx.translate(k * 44, -k * 44); ctx.rotate(Math.PI / 4); rr(-200, -11, 400, 22, 0); ctx.fillStyle = C.red; ctx.fill(); ctx.restore(); } ctx.restore();
+  ell(70, -70, 44, 16, C.ink, -Math.PI / 4);
+  ctx.restore();
+}
+
+const bfTipCol = (white, red) => (red > 0 ? mixHex(BF.white, BF.flush, clamp(red)) : mixHex(C.skin, BF.white, clamp(white)));
+/** COLD HAND: bathHand (palm side, fingers up) in a coat sleeve, the four fingertips + thumb tip turning pale white (white 0..1)
+ *  then flushing red (red 0..1). rot turns the whole arm (0 = forearm straight down). Origin = palm centre, s = 1 ~620 px wrist→tip */
+export function bfColdHand(x, y, s = 1, { white = 0, red = 0, rot = 0, arm = 1100, t = 0, shiver = 0 } = {}) {
+  const jx = Math.sin(t * 46) * 4 * clamp(shiver);
+  bathHand(x + jx, y, s, { rot, arm });
+  ctx.save(); ctx.translate(x + jx, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineCap = 'round';
+  rr(-140, 330, 280, arm, 40); ctx.fillStyle = BF.coat; ctx.fill(); rr(60, 330, 80, arm, [0, 40, 0, 0]); ctx.fillStyle = BF.coatD; ctx.fill();
+  rr(-150, 300, 300, 70, 30); ctx.fillStyle = BF.coatD; ctx.fill();
+  if (white > 0 || red > 0) {
+    const col = bfTipCol(white, red), k = Math.max(clamp(white), clamp(red));
+    ctx.save(); ctx.globalAlpha = k;
+    for (const f of FINGERS) { const p = fingerPts(f), a = [lerp(p[0][0], p[3][0], 0.62), lerp(p[0][1], p[3][1], 0.62)]; line([a, p[3]], col, 58); }
+    line([[-232, -30], [-245, -60]], col, 64);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/** NEXT-TOPIC BADGE (cold fingers): ink ring, sky disc, a small raised hand whose fingertips go white (white 0..1) then red (red 0..1). ~190 px */
+export function bfFingerBadge(x, y, s = 1, sc = 1, { white = 1, red = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, C.sky);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 84, 0, TAU); ctx.clip();
+  rr(-34, 40, 68, 80, 10); ctx.fillStyle = BF.coat; ctx.fill();
+  rr(-38, -10, 76, 64, 22); ctx.fillStyle = C.skin; ctx.fill();
+  const col = bfTipCol(white, red);
+  [[-27, -56], [-9, -64], [9, -62], [27, -50]].forEach(([fx, top]) => { rr(fx - 8, top, 16, 64, 8); ctx.fillStyle = C.skin; ctx.fill(); rr(fx - 8, top, 16, 24, 8); ctx.fillStyle = col; ctx.fill(); });
+  ctx.save(); ctx.translate(-40, 18); ctx.rotate(-0.7); rr(-8, -40, 16, 46, 8); ctx.fillStyle = C.skin; ctx.fill(); rr(-8, -40, 16, 18, 8); ctx.fillStyle = col; ctx.fill(); ctx.restore();
+  ctx.restore();
+  snowflake(58, -52, 16, C.white, 5, 0.3);
+  ctx.restore();
+}
+
+/** A/B ICON in a disc (ink ring, white disc): kind 'gut' (the bag stomach) or 'brain' (plain pink brain, not lit). ~150 px at s = 1 */
+export function bfIcon(kind, x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 76, C.ink); circle(0, 0, 67, C.white);
+  if (kind === 'gut') rkStomachBag(-6, 6, 0.38, 0);
+  else brain(4, 8, 0.2);
+  ctx.restore();
+}
+// ═════════════════════════ END BUTTERFLIES SET ═════════════════════════
