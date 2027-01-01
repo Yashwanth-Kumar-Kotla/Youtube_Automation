@@ -1,0 +1,58 @@
+{
+ "title": "Why Do Your Fingers Turn White in the Cold?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "NHS, 'Raynaud's' (page last reviewed 2023-07-20; full page opened 2027-01-01): 'Raynaud's phenomenon is where your blood stops flowing properly to your fingers and toes'; 'It's common and does not usually cause severe problems' (line 9 'Usually not serious'); 'When you're cold, anxious or stressed, your fingers and toes may change colour' (line 7 'Stress can set it off too'); 'The skin may turn white or a lighter colour as blood flow is restricted', 'Sometimes the skin turns blue as blood vessels react', 'The skin may turn red as blood flow returns' (line 6; pays off the butterflies video's tease 'white, then red'); other symptoms 'pain, numbness, and pins and needles' (line 3 'then numb'); symptoms 'may last from a few minutes to a few hours' (description only); see a GP if symptoms are 'very bad or getting worse' or 'only on 1 side of your body' (line 9 'Worse, or one side? See a doctor.'; full list in description); 'may make your fingertips appear paler if you have brown or black skin' (director note: pale, not only white): https://www.nhs.uk/conditions/raynauds/",
+  "Cleveland Clinic, 'Raynaud's Syndrome' (medically reviewed, last updated 2026-06-26; full page opened 2027-01-01): 'a blood flow problem from spasms in small blood vessels in your fingers and toes'; 'During a Raynaud's attack, the small blood vessels in your fingers and toes tighten more than they should' (line 5 'they clamp down way too hard'); 'As blood flow stops and then returns, your skin color may change from white to blue to red' (line 6 'White as blood's shut out. Red as it rushes back.'); 'Common triggers of Raynaud's attacks include cold weather and stress' (line 7); 'a common disorder'; 'A typical episode, or attack, lasts 20 minutes' (description + rewatch detail); 'Primary Raynaud's syndrome may disrupt some of your daily activities, but it's not dangerous' (line 9 cross-check): https://my.clevelandclinic.org/health/diseases/9849-raynauds-phenomenon",
+  "Harvard Health Publishing, 'Raynaud's phenomenon' (A-to-Z guide, 2024-01-22, reviewed by Robert H. Shmerling, MD; full page opened 2027-01-01 at harvardhealth.org after the 301 from health.harvard.edu): 'When healthy people are in a cold environment, the tiny blood vessels in their skin constrict, or narrow.' 'This is an effort by the body to conserve heat.' (line 4 'Your skin's tiny blood vessels narrowed'; line 8 answer 'Saving heat'); 'In people with Raynaud's phenomenon, that natural response to cold is exaggerated.' (line 8 'It's the normal cold response, exaggerated.'); 'The tiny blood vessels go into spasm, narrowing and reducing the blood flow to the affected areas' (line 5); 'the constriction also can occur in response to emotional stress' (line 7); 'The skin blanches, or turns white, then blue', 'When rewarmed, the skin flushes pink or red' (line 6): https://www.harvardhealth.org/a-to-z/raynauds-phenomenon-a-to-z",
+  "MedlinePlus (NIH, U.S. National Library of Medicine), 'Raynaud phenomenon' encyclopedia article (full page opened 2027-01-01; cross-check): cold or strong emotions cause the vessels to go into spasm, blocking blood flow (lines 5 and 7); skin turns white, then blue, then red as blood flow returns; fingers most often affected; contact a provider if fingers stay white or blue after warming, turn black, or a sore won't heal (description only): https://medlineplus.gov/ency/article/000412.htm",
+  "Tease (next video, BACKLOG #37 eyes in the dark): Cleveland Clinic, 'Night Vision' (medically reviewed, last updated 2025-07-22; full page opened 2027-01-01): 'When you're in low light, your pupils widen to let in more light'; rhodopsin 'starts to activate the rods'; 'This process takes about 30 minutes'; 'You may notice that you don't see colors when you're in low light' (line 10 'Colors vanish'): https://my.clevelandclinic.org/health/articles/24309-night-vision"
+ ],
+ "lines": [
+  {
+   "text": "Why do fingers turn white in the cold?",
+   "caps": "*WHY DO | FINGERS TURN *WHITE | IN THE *COLD?"
+  },
+  {
+   "text": "Is the cold damaging them, or is your body saving heat?",
+   "caps": "IS THE *COLD | *DAMAGING THEM, | *OR IS YOUR | BODY *SAVING HEAT?"
+  },
+  {
+   "text": "Have you seen this? Fingertips drained white, then numb.",
+   "caps": "HAVE YOU *SEEN | *THIS? | FINGERTIPS *DRAINED | *WHITE, | THEN *NUMB."
+  },
+  {
+   "text": "Ever had frozen hands scraping a windshield? Your skin's tiny blood vessels narrowed.",
+   "caps": "*EVER HAD | FROZEN *HANDS | SCRAPING A *WINDSHIELD? | YOUR *SKIN'S | TINY BLOOD *VESSELS | *NARROWED."
+  },
+  {
+   "text": "But in some people, they clamp down way too hard.",
+   "caps": "*BUT IN SOME | *PEOPLE, | THEY *CLAMP DOWN | WAY TOO *HARD."
+  },
+  {
+   "text": "White as blood's shut out. Red as it rushes back.",
+   "caps": "*WHITE AS | BLOOD'S SHUT *OUT. | *RED AS | IT RUSHES *BACK."
+  },
+  {
+   "text": "Clue: stress can set it off too.",
+   "caps": "CLUE: *STRESS CAN | SET IT *OFF | *TOO."
+  },
+  {
+   "text": "Saving heat. It's the normal cold response, exaggerated.",
+   "caps": "*SAVING HEAT. | IT'S THE *NORMAL | COLD *RESPONSE, | *EXAGGERATED."
+  },
+  {
+   "text": "Usually not serious. Worse, or one side? See a doctor.",
+   "caps": "USUALLY NOT *SERIOUS. | *WORSE, OR | ONE *SIDE? | SEE A *DOCTOR."
+  },
+  {
+   "text": "Next Body File: eyes in the dark. Colors vanish.",
+   "caps": "NEXT BODY *FILE: | *EYES IN | THE *DARK. | *COLORS VANISH."
+  }
+ ]
+}

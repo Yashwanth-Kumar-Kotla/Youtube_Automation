@@ -285,7 +285,7 @@ function torsoPath() {
   ctx.lineTo(120, 210); ctx.quadraticCurveTo(138, 210, 140, 192); ctx.lineTo(164, -120); ctx.bezierCurveTo(162, -196, 130, -214, 50, -214); ctx.closePath();
 }
 
-function skeletonTorso(pulse, lungSq = null, dia = null) {
+function skeletonTorso(pulse, lungSq = null, dia = null, noGut = false) {
   ctx.save(); torsoPath(); ctx.clip();
   ctx.fillStyle = C.xnavy; ctx.fillRect(-170, -220, 340, 440);
   if (lungSq != null) lungs(0, -40, 1, lungSq);
@@ -297,7 +297,7 @@ function skeletonTorso(pulse, lungSq = null, dia = null) {
     for (let i = 0; i < 6; i++) { const y = -150 + i * 37; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(sd * 18, y); ctx.quadraticCurveTo(sd * 152, y - 26, sd * 116, y + 56); ctx.stroke(); }
     ctx.lineWidth = 12; ctx.beginPath(); ctx.ellipse(sd * 72, 232, 74, 46, 0, Math.PI, TAU); ctx.stroke();
   }
-  if (lungSq == null) { line([[0, -205], [-4, -80]], C.pink, 22); stomach(20, 10, 0.8, pulse); }
+  if (lungSq == null && !noGut) { line([[0, -205], [-4, -80]], C.pink, 22); stomach(20, 10, 0.8, pulse); }
   ctx.restore();
   ctx.save(); ctx.globalAlpha = 0.8; torsoPath(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 7; ctx.stroke(); ctx.restore();
 }
@@ -500,7 +500,7 @@ export function man(o) {
     rr(-36, -250, 72, 60, 20); ctx.fillStyle = _sk; ctx.fill();
   }
   arm(-1, o.armL || ARM.down, null, XR);
-  if (XR) skeletonTorso(o.pulse || 0, o.lungs ?? (o.dia != null ? 0 : null), o.dia ?? null);
+  if (XR) skeletonTorso(o.pulse || 0, o.lungs ?? (o.dia != null ? 0 : null), o.dia ?? null, !!o.noGut);
   else {
     torsoPath(); ctx.fillStyle = _shirt[0]; ctx.fill();
     ctx.save(); torsoPath(); ctx.clip(); ctx.beginPath(); ctx.moveTo(95, -220); ctx.quadraticCurveTo(70, 0, 100, 220); ctx.lineTo(200, 220); ctx.lineTo(200, -220); ctx.closePath(); ctx.fillStyle = _shirt[1]; ctx.fill(); ctx.restore();
@@ -7302,7 +7302,7 @@ export function bathWater(waterY, t = 0, { ripple = null, foam = 1 } = {}) {
 /** palm-side right hand, fingers up, thumb on the left, bare forearm running down (for a hand rising out of water).
  *  prune 0..1 = wrinkly fingertip pads (same pattern every time), tips 0..1 = yellow rings on the four fingertips,
  *  drip 0..1 = water drops falling from the fingertips (t = film time). Origin = palm centre; ~620 px from wrist to fingertip at s = 1. */
-export function bathHand(x, y, s, { prune = 0, tips = 0, rot = 0, sc = 1, t = 0, drip = 0, arm = 900 } = {}) {
+export function bathHand(x, y, s, { prune = 0, tips = 0, rot = 0, sc = 1, t = 0, drip = 0, arm = 900, oneCrease = false } = {}) {
   if (sc <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
   line([[0, 120], [0, arm]], C.skin, 220); line([[86, 160], [86, arm]], C.skinShade, 40);
@@ -7311,7 +7311,7 @@ export function bathHand(x, y, s, { prune = 0, tips = 0, rot = 0, sc = 1, t = 0,
   for (const f of FINGERS) { const p = fingerPts(f); line([p[0], p[3]], C.skin, 66); }
   // palm lines + finger creases (palm side)
   ctx.save(); ctx.globalAlpha = 0.8;
-  line([[-120, -30], [-20, -50], [110, -20]], C.skinShade, 8); line([[-130, 40], [-30, 30], [60, 60]], C.skinShade, 8); line([[-95, 160], [-40, 60], [-60, -10]], C.skinShade, 8);
+  line([[-120, -30], [-20, -50], [110, -20]], C.skinShade, 8); if (!oneCrease) { line([[-130, 40], [-30, 30], [60, 60]], C.skinShade, 8); line([[-95, 160], [-40, 60], [-60, -10]], C.skinShade, 8); }
   ctx.restore();
   for (const f of FINGERS) { const p = fingerPts(f); line([[p[1][0] - 18, p[1][1]], [p[1][0] + 18, p[1][1]]], C.skinShade, 6); }
   // fingertip pads: tint + grooves (prune)
@@ -7425,7 +7425,7 @@ export function bathTyre(x, y, r = 200, rot = 0, sc = 1) {
  *  narrow 0..1 squeezes the vessel, buckle 0..1 folds the pad skin inward, nerve 0..1 lights the nerve (signals run up),
  *  ghost 0..1 = dashed yellow copy of the vessel (the second soak: same spot), hiV 0..1 = yellow ring round the vessel,
  *  pins 0..1 = pin icons fixing the vessel. Origin = fingertip centre; ~420 x 1100 px at s = 1. t = film time. */
-export function bathTipXray(x, y, s = 1, { t = 0, narrow = 0, buckle = 0, nerve = 0, ghost = 0, hiV = 0, pins = 0, sc = 1 } = {}) {
+export function bathTipXray(x, y, s = 1, { t = 0, narrow = 0, buckle = 0, nerve = 0, ghost = 0, hiV = 0, pins = 0, sc = 1, noNerve = false } = {}) {
   if (sc <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
   const hw = 210, top = -560, bot = 700, bk = clamp(buckle);
@@ -7455,7 +7455,7 @@ export function bathTipXray(x, y, s = 1, { t = 0, narrow = 0, buckle = 0, nerve 
   // nerve: pink cord up the middle-left, signals when lit
   const NP = [[-10, bot + 40], [-20, 300], [-40, 0], [-60, -300], [-110, top + 160]];
   if (nerve > 0) { ctx.save(); ctx.globalAlpha = clamp(nerve); line(NP, C.yellow, 34); ctx.restore(); }
-  line(NP, C.pinkDark, 20); line(NP, C.pink, 12);
+  if (!noNerve) { line(NP, C.pinkDark, 20); line(NP, C.pink, 12); }
   if (nerve > 0) for (let i = 0; i < 3; i++) { const u = ((t * 1.4 + i / 3) % 1), sp = 1 - u, seg_ = Math.min(NP.length - 2, Math.floor(sp * (NP.length - 1))), f = sp * (NP.length - 1) - seg_;
     const [ax, ay] = NP[seg_], [bx, by] = NP[seg_ + 1]; circle(lerp(ax, bx, f), lerp(ay, by, f), 16 * clamp(nerve * 2), C.ink); circle(lerp(ax, bx, f), lerp(ay, by, f), 11 * clamp(nerve * 2), C.yellow); }
   ctx.restore();
@@ -22863,3 +22863,321 @@ export function bfIcon(kind, x, y, s = 1, sc = 1) {
   ctx.restore();
 }
 // ═════════════════════════ END BUTTERFLIES SET ═════════════════════════
+
+// ═════════════════════════ WHITE FINGERS SET (2027-01-01-body-2 "why do fingers turn white in the cold?", prefix wf) ═════════════════════════
+// A frosty car WINDSHIELD close-up (slate car, frosted glass with a scraped clear band showing the dark interior, wipers, snowy
+// hood); a blue ICE SCRAPER; the hero's RIGHT HAND from the back pushing the scraper (fingers flat on the paddle, thumb along
+// its edge, handle in the palm, rust coat sleeve), fingertips drained white with a sharp line (or flushed red); a FINGERTIP X-RAY
+// LENS (bathTipXray inside a cyan-ringed lens: vessel narrow 0..1, blood stop); a FRONT-VIEW CAR with a frosted windshield; a
+// COLD RESPONSE gauge card (NORMAL / EXAGGERATED markers, pointer); an eye for the next topic (eyes in the dark) + its badge; A/B
+// icons (snowflake via caIcon / flame); stress zigzags; a phone notification dot; a grey "colours drain" overlay.
+// wfColdHand / wfFingerBadge are bfColdHand / bfFingerBadge from the BUTTERFLIES SET (2027-01-01-body-1) re-done under wf names.
+export const WF = { car: '#4A5566', carD: '#363F4D', carL: '#64708A', rubber: '#1F2530', inside: '#33465A', insideD: '#26364A', dash: '#1F2833',
+  frost: '#EAF4F9', frostD: '#C9DEEA', frostL: '#FFFFFF', snow: '#FFFFFF', snowD: '#D5E6EF', scr: '#3A7BD5', scrD: '#2F67BE', scrL: '#7FB0EE',
+  coat: '#C8734A', coatD: '#A85E3A', coatL: '#DE9468', white: '#F7F5F0', whiteD: '#DCD8CE', flush: '#E8646A', nail: '#F2CDB5',
+  iris: '#7A5A3A', night: '#0E1A2B', grey: '#9AA0A8', greyD: '#737A83', light: '#FFF3B8', card: '#FFFFFF', zone: '#D5E6EF' };
+const wfMix = (a, b, k) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return '#' + pa.map((v, i) => Math.round(lerp(v, pb[i], clamp(k))).toString(16).padStart(2, '0')).join(''); };
+const wfRot = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
+/** fingertip colour: white 0..1 drains skin to pale white, red 0..1 (wins when > 0) flushes it red */
+export const wfTipCol = (white = 0, red = 0) => (red > 0 ? wfMix(WF.white, WF.flush, clamp(red)) : wfMix(C.skin, WF.white, clamp(white)));
+
+/** frost texture inside the current clip: pale frost fill + feathery crystal strokes (deterministic) over x0..x1, y0..y1 */
+function wfFrostFill(x0, y0, x1, y1, a = 1) {
+  ctx.save(); ctx.globalAlpha *= clamp(a);
+  ctx.fillStyle = WF.frost; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  ctx.lineCap = 'round';
+  const n = Math.round((x1 - x0) * (y1 - y0) / 26000);
+  for (let i = 0; i < n; i++) {
+    const cx = lerp(x0, x1, rnd(i * 3 + 1)), cy = lerp(y0, y1, rnd(i * 3 + 2)), r = 26 + rnd(i * 3 + 5) * 44, a0 = rnd(i * 7) * TAU;
+    ctx.strokeStyle = WF.frostD; ctx.lineWidth = 5;
+    for (let k = 0; k < 3; k++) { const an = a0 + k * 2.1, ex = cx + Math.cos(an) * r, ey = cy + Math.sin(an) * r;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ex, ey);
+      for (const f of [0.4, 0.7]) { const bx = lerp(cx, ex, f), by = lerp(cy, ey, f), bl = r * 0.32 * (1 - f * 0.5);
+        ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(an + 0.7) * bl, by + Math.sin(an + 0.7) * bl); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(an - 0.7) * bl, by + Math.sin(an - 0.7) * bl); }
+      ctx.stroke(); }
+  }
+  for (let i = 0; i < n * 0.6; i++) circle(lerp(x0, x1, rnd(i * 5 + 40)), lerp(y0, y1, rnd(i * 5 + 41)), 5 + rnd(i + 90) * 6, WF.frostL);
+  ctx.restore();
+}
+
+/** WINDSHIELD CLOSE-UP (real world, fills the frame): slate roof with a snow cap (top), the glass from glassTop to glassBot between
+ *  two slanted dark pillars, seen-through interior (dark, a rear-view mirror, a steering-wheel arc, the dash), frost over the glass
+ *  except the scraped BAND (band = { a: [x, y], b: [x, y], w } : a cleared strip from a to b, w wide, frosty crumbs on its edges),
+ *  two wipers resting at the bottom, the snowy slate hood below. frost 0..1 = frost alpha */
+export function wfWindshield(t = 0, { glassTop = 170, glassBot = 1010, band = null, frost = 1 } = {}) {
+  fillAll(WF.car);
+  const gl = () => { ctx.beginPath(); ctx.moveTo(70, glassTop); ctx.lineTo(W - 70, glassTop); ctx.lineTo(W + 60, glassBot); ctx.lineTo(-60, glassBot); ctx.closePath(); };
+  // rubber seal + glass interior
+  ctx.save(); ctx.translate(0, 0); gl(); ctx.lineWidth = 34; ctx.strokeStyle = WF.rubber; ctx.stroke(); ctx.restore();
+  ctx.save(); gl(); ctx.clip();
+  ctx.fillStyle = WF.inside; ctx.fillRect(-300, glassTop, W + 600, glassBot - glassTop);
+  ctx.fillStyle = WF.insideD; ctx.fillRect(-300, glassTop, W + 600, 90);
+  rr(430, glassTop + 40, 220, 70, 30); ctx.fillStyle = WF.dash; ctx.fill(); rr(528, glassTop, 24, 50, 8); ctx.fill();   // rear-view mirror
+  ctx.beginPath(); ctx.arc(260, glassBot + 140, 330, Math.PI * 1.08, Math.PI * 1.92); ctx.lineWidth = 50; ctx.strokeStyle = WF.dash; ctx.stroke();   // steering wheel
+  ctx.fillStyle = WF.dash; ctx.fillRect(-300, glassBot - 110, W + 600, 120);   // dashboard
+  // reflection stripes
+  ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = C.white; for (const [x, w] of [[640, 70], [740, 26]]) { ctx.beginPath(); ctx.moveTo(x, glassTop); ctx.lineTo(x + w, glassTop); ctx.lineTo(x + w - 260, glassBot); ctx.lineTo(x - 260, glassBot); ctx.closePath(); ctx.fill(); } ctx.restore();
+  // frost with the band cut out
+  if (frost > 0) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-300, glassTop - 20, W + 600, glassBot - glassTop + 40);
+    let bp = null;
+    if (band) { const [ax, ay] = band.a, [bx, by] = band.b, L = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / L * band.w / 2, ny = (bx - ax) / L * band.w / 2;
+      bp = [[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]];
+      ctx.moveTo(bp[0][0], bp[0][1]); ctx.lineTo(bp[3][0], bp[3][1]); ctx.lineTo(bp[2][0], bp[2][1]); ctx.lineTo(bp[1][0], bp[1][1]); ctx.closePath(); }
+    ctx.clip('evenodd');
+    wfFrostFill(-300, glassTop - 20, W + 300, glassBot + 20, frost);
+    ctx.restore();
+    if (bp) { ctx.save(); ctx.globalAlpha = clamp(frost);   // frosty crumbs along both band edges
+      for (const [p, q] of [[bp[0], bp[1]], [bp[3], bp[2]]]) for (let i = 0; i <= 12; i++) { const u = i / 12; circle(lerp(p[0], q[0], u), lerp(p[1], q[1], u), 9 + rnd(i + (p === bp[0] ? 3 : 9)) * 9, WF.frost); }
+      ctx.restore(); }
+  }
+  ctx.restore();
+  // pillars (slanted, over the glass edge)
+  for (const sd of [-1, 1]) { ctx.beginPath(); const xt = sd < 0 ? 70 : W - 70, xb = sd < 0 ? -60 : W + 60;
+    ctx.moveTo(xt + sd * 24, glassTop - 20); ctx.lineTo(xt - sd * 90, glassTop - 20); ctx.lineTo(xb - sd * 90, glassBot + 20); ctx.lineTo(xb, glassBot + 20); ctx.closePath(); ctx.fillStyle = WF.carD; ctx.fill(); }
+  // roof + snow cap
+  ctx.fillStyle = WF.car; ctx.fillRect(-300, -300, W + 600, glassTop - 17 + 300);
+  rr(-300, glassTop - 60, W + 600, 30, 12); ctx.fillStyle = WF.carL; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-300, glassTop - 110); for (let x = -300; x <= W + 300; x += 30) ctx.lineTo(x, glassTop - 120 - 14 * Math.sin(x * 0.02) - 8 * Math.sin(x * 0.05)); ctx.lineTo(W + 300, -300); ctx.lineTo(-300, -300); ctx.closePath();
+  ctx.fillStyle = WF.car; ctx.fill();
+  // hood with snow
+  ctx.fillStyle = WF.car; ctx.fillRect(-300, glassBot + 16, W + 600, H);
+  ctx.fillStyle = WF.carL; ctx.fillRect(-300, glassBot + 16, W + 600, 20);
+  ctx.beginPath(); ctx.moveTo(-300, H + 300); ctx.lineTo(-300, glassBot + 90); for (let x = -300; x <= W + 300; x += 24) ctx.lineTo(x, glassBot + 80 + 10 * Math.sin(x * 0.015) + 6 * Math.sin(x * 0.043)); ctx.lineTo(W + 300, H + 300); ctx.closePath();
+  ctx.fillStyle = WF.snowD; ctx.fill(); ctx.save(); ctx.translate(0, 12); ctx.fillStyle = WF.snow; ctx.fill(); ctx.restore();
+  // wipers resting on the glass bottom
+  for (const [x0, x1] of [[90, 470], [560, 940]]) { line([[x0, glassBot - 8], [x1, glassBot - 40]], WF.rubber, 18); line([[x0 + 150, glassBot - 14], [x0 + 190, glassBot + 30]], WF.rubber, 14); }
+}
+
+/** ICE SCRAPER (blue plastic, local: blade edge up at y -520, paddle narrowing to the handle, handle down to y +hl). s, rot */
+export function wfScraper(x, y, s = 1, rot = 0, hl = 300) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineJoin = 'round';
+  const pad = () => { ctx.beginPath(); ctx.moveTo(-210, -520); ctx.lineTo(210, -520); ctx.lineTo(210, -470); ctx.lineTo(95, -250); ctx.lineTo(-95, -250); ctx.lineTo(-210, -470); ctx.closePath(); };
+  rr(-62, -290, 124, 290 + hl, 56); ctx.fillStyle = WF.scrD; ctx.fill(); rr(-52, -290, 104, 280 + hl, 50); ctx.fillStyle = WF.scr; ctx.fill();
+  circle(0, hl - 50, 18, WF.scrD);
+  pad(); ctx.lineWidth = 16; ctx.strokeStyle = WF.scrD; ctx.stroke(); ctx.fillStyle = WF.scr; ctx.fill();
+  rr(-214, -530, 428, 34, 10); ctx.fillStyle = WF.scrL; ctx.fill();
+  for (const dx of [-120, -60, 0, 60, 120]) line([[dx, -450], [dx * 0.5, -300]], WF.scrD, 8);
+  ctx.restore();
+}
+
+/** THE GRIP HAND: the hero's RIGHT hand from the back pushing a wfScraper (paddle under the flat fingers, handle in the palm, end
+ *  poking out under the thumb-side heel), thumb along the paddle edge, forearm + rust coat sleeve leaving at `wrist` rad from the
+ *  hand axis (toward the pinky side). (x, y) = palm centre, rot turns it all (0 = fingers up). white / red = fingertip colour
+ *  (sharp line at 62% of each finger), flex 0..1 = stiff finger curl, arm = sleeve length. Returns canvas points
+ *  { tips: [index..pinky], thumb, blade, palm } */
+export function wfGripHand(x, y, s = 1, { rot = 0, wrist = 0.55, white = 0, red = 0, flex = 0, arm = 1100, scraper = true, thumbTip = 0 } = {}) {
+  const P = (lx, ly) => { const r = wfRot([lx * s, ly * s], rot); return [x + r[0], y + r[1]]; };
+  const k = 1 - 0.07 * clamp(flex);
+  const F = FINGERS.map((f) => { const [kx, ky, len] = f; return [[kx, ky], [kx * 1.06, ky - len * 0.45 * k], [kx * 1.1, ky - len * 0.75 * k], [kx * 1.12, ky - len * k]]; });
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // forearm + sleeve (bent at the wrist toward the pinky side)
+  ctx.save(); ctx.translate(20, 170); ctx.rotate(-wrist);
+  line([[0, 0], [0, arm]], C.skin, 210); line([[80, 30], [80, arm]], C.skinShade, 40);
+  rr(-150, 190, 300, arm, 44); ctx.fillStyle = WF.coatD; ctx.fill(); rr(-140, 190, 250, arm, 40); ctx.fillStyle = WF.coat; ctx.fill();
+  rr(-110, 250, 26, arm, 13); ctx.fillStyle = WF.coatL; ctx.fill();
+  rr(-160, 150, 320, 80, 34); ctx.fillStyle = WF.coatD; ctx.fill();
+  ctx.restore();
+  if (scraper) wfScraper(-10, 40, 0.92, 0, 120);
+  // palm (back of the hand)
+  rr(-155, -125, 310, 330, 90); ctx.fillStyle = C.skin; ctx.fill();
+  rr(70, -110, 85, 300, [0, 90, 90, 0]); ctx.fillStyle = C.skinShade; ctx.fill(); rr(60, -118, 80, 300, [0, 80, 80, 0]); ctx.fillStyle = C.skin; ctx.fill();
+  // thumb along the paddle's left edge
+  line([[-118, 150], [-196, 40], [-226, -50]], C.skinShade, 80); line([[-118, 150], [-196, 40], [-226, -50]], C.skin, 70);
+  if (thumbTip > 0) { ctx.save(); ctx.globalAlpha = clamp(thumbTip); line([[-212, -20], [-226, -50]], wfTipCol(white, red), 70); ctx.restore(); }
+  // fingers
+  const col = wfTipCol(white, red), tk = Math.max(clamp(white), clamp(red));
+  F.forEach((p, i) => {
+    line([p[0], p[3]], C.skinShade, 72); line([p[0], p[3]], C.skin, 64);
+    if (tk > 0) { const a = [lerp(p[0][0], p[3][0], 0.62), lerp(p[0][1], p[3][1], 0.62)];
+      ctx.save(); ctx.globalAlpha = tk; ctx.lineCap = 'butt'; line([a, p[3]], col, 64); ctx.restore();
+      ctx.save(); ctx.globalAlpha = tk; circle(p[3][0], p[3][1], 32, col); ctx.restore();
+      ctx.save(); ctx.globalAlpha = tk * 0.8; ctx.translate(a[0], a[1]); ctx.rotate(Math.atan2(p[3][1] - a[1], p[3][0] - a[0]) + Math.PI / 2); line([[-30, 0], [30, 0]], red > 0 ? '#C9566E' : WF.whiteD, 5); ctx.restore(); }
+    // nail
+    const ang = Math.atan2(p[3][1] - p[2][1], p[3][0] - p[2][0]);
+    ctx.save(); ctx.translate(lerp(p[2][0], p[3][0], 0.55), lerp(p[2][1], p[3][1], 0.55)); ctx.rotate(ang + Math.PI / 2);
+    rr(-19, -26, 38, 46, 16); ctx.fillStyle = tk > 0 ? wfMix(WF.nail, C.white, tk) : WF.nail; ctx.fill(); ctx.restore();
+    // joint creases
+    for (const j of [1, 2]) { ctx.save(); ctx.translate(p[j][0], p[j][1]); ctx.rotate(ang + Math.PI / 2); line([[-14, 0], [14, 0]], tk > 0 && j === 2 ? WF.whiteD : C.skinShade, 5); ctx.restore(); }
+  });
+  ctx.restore();
+  return { tips: F.map((p) => P(p[3][0], p[3][1])), thumb: P(-226, -50), blade: P(-10, 40 - 520 * 0.92), palm: P(0, 40) };
+}
+
+/** FINGERTIP X-RAY LENS: ink ring + cyan ring, navy inside, bathTipXray (one fingertip pointing up: bone, nail, the red vessel
+ *  with capillary loops, pink nerve). narrow 0..1 squeezes the vessel, flow = blood phase (pass a frozen number to stop it),
+ *  empty 0..1 thins the red (blood shut out), thread 0..1 squeezes the middle of the vessel to a thread (clamped too hard), hiV 0..1 = yellow ring on the vessel, r = lens radius, sc = pop. Returns { vessel: [x, y] } */
+export function wfTipLens(x, y, r, { narrow = 0, flow = 0, empty = 0, hiV = 0, sc = 1, ring = C.ink, thread = 0 } = {}) {
+  const s = r / 330, vessel = [x + (-96 * s) * sc, y + (0.85 * r - 300 * s) * sc];
+  if (sc <= 0 || r <= 0) return { vessel };
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 18, ring); circle(0, 0, r + 8, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+  ctx.fillStyle = TL.out; ctx.fillRect(-r - 10, -r - 10, 2 * r + 20, 2 * r + 20);
+  ctx.save(); ctx.globalAlpha = 1; bathTipXray(0, 0.85 * r, s, { t: flow, narrow, hiV, noNerve: true }); ctx.restore();
+  if (empty > 0) { ctx.save(); ctx.globalAlpha = 0.6 * clamp(empty); const VP = []; for (let yy = 740; yy >= -440; yy -= 10) { const u = (yy + 440) / 1260, lp = Math.max(0, Math.sin(u * Math.PI * 7)) ** 2; VP.push([-90 - lp * 70 * (yy < 320 ? 1 : 0), yy]); }
+    ctx.translate(0, 0.85 * r); ctx.scale(s, s); line(VP, C.xnavy, lerp(30, 11, clamp(narrow)) - 2); ctx.restore(); }
+  if (thread > 0) { const th = clamp(thread), VP = []; for (let yy = 740; yy >= -440; yy -= 10) { const u = (yy + 440) / 1260, lp = Math.max(0, Math.sin(u * Math.PI * 7)) ** 2; VP.push([-90 - lp * 70 * (yy < 320 ? 1 : 0), yy]); }
+    ctx.save(); ctx.translate(0, 0.85 * r); ctx.scale(s, s); const vw = lerp(30, 11, clamp(narrow));
+    line(VP, C.xnavy, (vw + 12) * th + 2); line(VP, '#A81E2D', lerp(vw + 8, 9, th)); line(VP, C.red, lerp(vw, 4, th)); ctx.restore(); }
+  ctx.restore();
+  ctx.restore();
+  return { vessel };
+}
+
+/** FRONT-VIEW CAR (slate, snowy roof) standing on ground y at x: wheels, bumper, grille, headlights, a frosted windshield with a
+ *  scraped clear patch (band 0..1 grows it from the lower right, bx/by = blade position in local px), side mirrors.
+ *  ~840 px wide, ~780 px tall at s = 1. Returns { glass: [x0, y0, x1, y1] } canvas */
+export function wfCarFront(x, ground, s = 1, { band = 0, blade = [0, -560], frost = 1, t = 0 } = {}) {
+  ctx.save(); ctx.translate(x, ground); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  for (const sd of [-1, 1]) { rr(sd * 330 - 60, -130, 120, 130, 26); ctx.fillStyle = C.ink; ctx.fill(); }
+  // upper cabin + windshield
+  ctx.beginPath(); ctx.moveTo(-300, -790); ctx.lineTo(300, -790); ctx.lineTo(400, -400); ctx.lineTo(-400, -400); ctx.closePath(); ctx.fillStyle = WF.carD; ctx.fill();
+  const gl = () => { ctx.beginPath(); ctx.moveTo(-270, -755); ctx.lineTo(270, -755); ctx.lineTo(352, -420); ctx.lineTo(-352, -420); ctx.closePath(); };
+  gl(); ctx.fillStyle = WF.inside; ctx.fill();
+  ctx.save(); gl(); ctx.clip();
+  rr(-60, -755, 120, 40, 14); ctx.fillStyle = WF.dash; ctx.fill();
+  ctx.fillStyle = WF.dash; ctx.fillRect(-400, -480, 800, 80);
+  const bk = clamp(band);
+  ctx.beginPath(); ctx.rect(-420, -780, 840, 400);
+  if (bk > 0) { const ax = 340, ay = -430, bx = lerp(ax, blade[0], bk), by = lerp(ay, blade[1], bk), L = Math.hypot(bx - ax, by - ay) || 1, w = 110, nx = -(by - ay) / L * w / 2, ny = (bx - ax) / L * w / 2;
+    ctx.moveTo(ax + nx, ay + ny); ctx.lineTo(ax - nx, ay - ny); ctx.lineTo(bx - nx, by - ny); ctx.lineTo(bx + nx, by + ny); ctx.closePath(); }
+  ctx.clip('evenodd'); wfFrostFill(-420, -780, 420, -380, frost); ctx.restore();
+  gl(); ctx.lineWidth = 16; ctx.strokeStyle = WF.rubber; ctx.stroke();
+  // roof snow
+  ctx.beginPath(); ctx.moveTo(-320, -786); ctx.quadraticCurveTo(-300, -850, -200, -846); ctx.quadraticCurveTo(0, -870, 210, -848); ctx.quadraticCurveTo(310, -850, 322, -786); ctx.closePath(); ctx.fillStyle = WF.snow; ctx.fill();
+  // mirrors
+  for (const sd of [-1, 1]) { rr(sd * 420 - 45, -470, 90, 56, 18); ctx.fillStyle = WF.carD; ctx.fill(); }
+  // body
+  rr(-450, -420, 900, 330, 70); ctx.fillStyle = WF.car; ctx.fill();
+  rr(-450, -420, 900, 60, [70, 70, 0, 0]); ctx.fillStyle = WF.carL; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-420, -372); for (let xx = -420; xx <= 420; xx += 30) ctx.lineTo(xx, -392 - 8 * Math.sin(xx * 0.03)); ctx.lineTo(420, -372); ctx.closePath(); ctx.fillStyle = WF.snow; ctx.fill();
+  for (const sd of [-1, 1]) { rr(sd * 320 - 70, -320, 140, 70, 30); ctx.fillStyle = WF.carD; ctx.fill(); rr(sd * 320 - 60, -312, 120, 54, 24); ctx.fillStyle = WF.light; ctx.fill(); }
+  rr(-170, -320, 340, 90, 24); ctx.fillStyle = WF.carD; ctx.fill(); for (const yy of [-296, -266]) line([[-140, yy], [140, yy]], WF.car, 8);
+  rr(-470, -170, 940, 90, 36); ctx.fillStyle = WF.carD; ctx.fill(); rr(-110, -150, 220, 50, 10); ctx.fillStyle = C.white; ctx.fill();
+  ctx.restore();
+  return { glass: [x - 352 * s, ground - 755 * s, x + 352 * s, ground - 420 * s] };
+}
+
+/** COLD RESPONSE GAUGE card (white card, ink rim) x0..x1 from top y: title, a track (pale zone then a red zone from zoneAt), two
+ *  markers with labels under the track (NORMAL at aAt, EXAGGERATED at bAt; labA / labB 0..1 pop each), and an ink pointer above
+ *  the track at v 0..1 (shake 0..1 jiggles it). sc = pop. Card height 300 */
+export function wfGauge(x0, y, x1, { v = 0.3, zoneAt = 0.6, aAt = 0.3, bAt = 0.88, labA = 1, labB = 1, shake = 0, t = 0, sc = 1, title = 'COLD RESPONSE' } = {}) {
+  if (sc <= 0) return;
+  const cx = (x0 + x1) / 2, w = x1 - x0, h = 300;
+  ctx.save(); ctx.translate(cx, y + h / 2); ctx.scale(sc, sc); ctx.translate(-cx, -(y + h / 2)); ctx.lineCap = 'round';
+  rr(x0 - 8, y - 8, w + 16, h + 16, 34); ctx.fillStyle = C.ink; ctx.fill(); rr(x0, y, w, h, 28); ctx.fillStyle = WF.card; ctx.fill();
+  ctx.font = '900 46px Inter'; ctx.letterSpacing = '2px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.ink; ctx.fillText(title, cx, y + 54); ctx.letterSpacing = '0px';
+  const tx0 = x0 + 50, tx1 = x1 - 50, ty = y + 150, th = 44, X = (u) => lerp(tx0, tx1, u);
+  rr(tx0 - 6, ty - th / 2 - 6, tx1 - tx0 + 12, th + 12, th / 2 + 6); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.save(); rr(tx0, ty - th / 2, tx1 - tx0, th, th / 2); ctx.clip();
+  ctx.fillStyle = WF.zone; ctx.fillRect(tx0, ty - th / 2, tx1 - tx0, th); ctx.fillStyle = C.red; ctx.fillRect(X(zoneAt), ty - th / 2, tx1 - X(zoneAt), th); ctx.restore();
+  for (const [u, lab, k] of [[aAt, 'NORMAL', labA], [bAt, 'EXAGGERATED', labB]]) {
+    line([[X(u), ty + th / 2 + 4], [X(u), ty + th / 2 + 26]], C.ink, 8);
+    if (k > 0) { ctx.save(); ctx.translate(X(u), ty + 90); ctx.scale(clamp(k, 0, 1.2), clamp(k, 0, 1.2)); ctx.font = '900 40px Inter'; ctx.letterSpacing = '1px'; ctx.fillStyle = u === bAt ? C.red : C.ink; ctx.fillText(lab, 0, 0); ctx.letterSpacing = '0px'; ctx.restore(); }
+  }
+  const px = X(clamp(v)) + Math.sin(t * 60) * 6 * clamp(shake);
+  ctx.beginPath(); ctx.moveTo(px, ty - th / 2 - 2); ctx.lineTo(px - 24, ty - th / 2 - 42); ctx.lineTo(px + 24, ty - th / 2 - 42); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+  ctx.textAlign = 'left'; ctx.restore();
+}
+
+/** BIG EYE (next topic: eyes in the dark): white almond (ink rim), brown iris, ink pupil (pupil 0..1 widens it), glint; open 0..1
+ *  lifts the lids (skin). ~420x260 px at s = 1 */
+export function wfEye(x, y, s = 1, { open = 1, pupil = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const almond = () => { ctx.beginPath(); ctx.moveTo(-200, 0); ctx.quadraticCurveTo(0, -180, 200, 0); ctx.quadraticCurveTo(0, 180, -200, 0); ctx.closePath(); };
+  almond(); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); almond(); ctx.clip();
+  circle(0, 4, 74, WF.iris); circle(0, 4, lerp(26, 56, clamp(pupil)), C.ink); circle(22, -18, 13, C.white);
+  const o = clamp(open), lid = lerp(0, -95, o);
+  ctx.beginPath(); ctx.moveTo(-220, -200); ctx.lineTo(220, -200); ctx.lineTo(220, lid); ctx.quadraticCurveTo(0, lid - 40 * o, -220, lid); ctx.closePath(); ctx.fillStyle = C.skin; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-220, 200); ctx.lineTo(220, 200); ctx.lineTo(220, -lid * 0.9); ctx.quadraticCurveTo(0, -lid * 0.9 + 40 * o, -220, -lid * 0.9); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  almond(); ctx.lineWidth = 16; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.restore();
+}
+
+/** NEXT-TOPIC BADGE (eyes in the dark): ink ring, night disc with three star dots, a small eye with a wide pupil. ~190 px at s = 1 */
+export function wfEyeBadge(x, y, s = 1, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, WF.night);
+  for (const [dx, dy, r] of [[-44, -50, 6], [50, -44, 5], [36, 56, 4]]) circle(dx, dy, r, WF.light);
+  wfEye(0, 6, 0.3, { open: 1, pupil: 1 });
+  ctx.restore();
+}
+
+/** A/B ICON 'heat': a flame in a disc (ink ring, white disc; red flame, yellow core). ~150 px at s = 1. For 'cold' use caIcon */
+export function wfFlameIcon(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  const f = 1 + 0.04 * Math.sin(t * 9);
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 75, C.ink); circle(0, 0, 66, C.white);
+  const fl = (k) => { ctx.beginPath(); ctx.moveTo(0, -48 * k * f); ctx.bezierCurveTo(30 * k, -14 * k, 40 * k, 10 * k, 34 * k, 26 * k); ctx.arc(0, 26 * k, 34 * k, 0, Math.PI); ctx.bezierCurveTo(-40 * k, 4 * k, -14 * k, -16 * k, 0, -48 * k * f); ctx.closePath(); };
+  ctx.save(); ctx.translate(0, 2); fl(1.05); ctx.fillStyle = C.red; ctx.fill(); ctx.translate(0, 14); fl(0.55); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore();
+  ctx.restore();
+}
+
+/** STRESS marks: three short ink zigzags fanning out from a head centre (x, y), starting r0 px (unscaled) out (abstract, no text). a = alpha, t jiggles them */
+export function wfStress(x, y, s = 1, a = 1, t = 0, r0 = 0) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.scale(s, s);
+  for (const an of [-2.4, -Math.PI / 2, -0.75]) { ctx.save(); ctx.rotate(an + Math.PI / 2); ctx.translate(0, -r0); const j = 3 * Math.sin(t * 30 + an * 5);
+    line([[0, -10], [-12, -30 + j], [12, -50], [-12, -70 - j], [0, -86]], C.ink, 11); ctx.restore(); }
+  ctx.restore();
+}
+
+/** NOTIFICATION DOT: red disc (ink ring) with a white "!" (a symbol, no text). r px, sc = pop */
+export function wfNotif(x, y, r = 40, sc = 1) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 7, C.ink); circle(0, 0, r, C.red);
+  rr(-r * 0.12, -r * 0.6, r * 0.24, r * 0.75, r * 0.12); ctx.fillStyle = C.white; ctx.fill(); circle(0, r * 0.42, r * 0.14, C.white);
+  ctx.restore();
+}
+
+/** COLOURS DRAIN overlay (screen space, whole frame): k 0..1 desaturates everything drawn so far, dark 0..1 = night navy wash */
+export function wfDrain(k = 0, dark = 0) {
+  if (k > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'saturation'; ctx.globalAlpha = clamp(k); ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  if (dark > 0) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(dark); ctx.fillStyle = WF.night; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+}
+
+/** COLD HAND (palm side, fingers up) in a rust coat sleeve, fingertips + thumb tip drained white (white 0..1) then flushed red
+ *  (red 0..1) — bfColdHand under the wf name. rot turns the arm (0 = forearm straight down). Origin = palm centre */
+export function wfColdHand(x, y, s = 1, { white = 0, red = 0, rot = 0, arm = 1100, t = 0, shiver = 0 } = {}) {
+  const jx = Math.sin(t * 46) * 4 * clamp(shiver);
+  bathHand(x + jx, y, s, { rot, arm, oneCrease: true });
+  ctx.save(); ctx.translate(x + jx, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineCap = 'round';
+  rr(-140, 330, 280, arm, 40); ctx.fillStyle = WF.coat; ctx.fill(); rr(60, 330, 80, arm, [0, 40, 0, 0]); ctx.fillStyle = WF.coatD; ctx.fill();
+  rr(-150, 300, 300, 70, 30); ctx.fillStyle = WF.coatD; ctx.fill();
+  if (white > 0 || red > 0) {
+    const col = wfTipCol(white, red), k = Math.max(clamp(white), clamp(red));
+    if (red > 0) { ctx.save(); ctx.globalAlpha = 0.3 * clamp(red); for (const f of FINGERS) { const p = fingerPts(f); line([p[0], p[3]], WF.flush, 60); } line([[-120, 150], [-205, 30], [-245, -60]], WF.flush, 70); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = k;
+    for (const f of FINGERS) { const p = fingerPts(f), a = [lerp(p[0][0], p[3][0], 0.62), lerp(p[0][1], p[3][1], 0.62)]; ctx.lineCap = 'butt'; line([a, p[3]], col, 58); circle(p[3][0], p[3][1], 29, col); }
+    ctx.lineCap = 'round'; line([[-232, -30], [-245, -60]], col, 64);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+/** fingertip (pad end) of finger i (0 index .. 3 pinky) for wfColdHand at (x, y, s, rot) */
+export const wfColdTip = (x, y, s, rot, i) => { const p = fingerPts(FINGERS[i])[3], r = wfRot([p[0] * s, p[1] * s], rot); return [x + r[0], y + r[1]]; };
+
+/** small raised-hand badge (ink ring, sky disc): fingertips white (white 0..1) / red (red 0..1) — bfFingerBadge under the wf name. ~190 px */
+export function wfFingerBadge(x, y, s = 1, sc = 1, { white = 1, red = 0, bg = C.sky } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc);
+  circle(0, 0, 92, C.ink); circle(0, 0, 84, bg);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, 84, 0, TAU); ctx.clip();
+  rr(-34, 40, 68, 80, 10); ctx.fillStyle = WF.coat; ctx.fill();
+  rr(-38, -10, 76, 64, 22); ctx.fillStyle = C.skin; ctx.fill();
+  const col = wfTipCol(white, red);
+  [[-27, -56], [-9, -64], [9, -62], [27, -50]].forEach(([fx, top]) => { rr(fx - 8, top, 16, 64, 8); ctx.fillStyle = C.skin; ctx.fill(); rr(fx - 8, top, 16, 24, 8); ctx.fillStyle = col; ctx.fill(); });
+  ctx.save(); ctx.translate(-40, 18); ctx.rotate(-0.7); rr(-8, -40, 16, 46, 8); ctx.fillStyle = C.skin; ctx.fill(); ctx.restore();
+  ctx.restore();
+  ctx.restore();
+}
+// ═════════════════════════ END WHITE FINGERS SET ═════════════════════════
