@@ -8,6 +8,6 @@ Traceback (most recent call last):
           ^^^^^^^^^^^^^^^
   File "/home/runner/work/Youtube_Automation/Youtube_Automation/pipeline/tiktok.py", line 33, in _token
     raise RuntimeError(f"TikTok token refresh failed: {j}")
-RuntimeError: TikTok token refresh failed: {'error': 'invalid_grant', 'error_description': 'Refresh token is invalid or expired.', 'log_id': '20270101101003F2F07EA26528187E57B3'}
+RuntimeError: TikTok token refresh failed: {'error': 'invalid_grant', 'error_description': 'Refresh token is invalid or expired.', 'log_id': '20270101103022F44B0FFA583C2A811353'}
 stopped at 2026-12-26-body-01; the rest can be sent by re-running
 62 drafts recorded in state/tiktok_drafts.json
