@@ -23446,3 +23446,438 @@ export function adSunWindow(win, { open = 0, blast = 0, t = 0 } = {}) {
     ctx.restore(); }
 }
 // ═════════════════════════ END DARK ADAPT SET ═════════════════════════
+
+// ═════════════════════════ PHOTIC SNEEZE SET (2027-01-02-body-2 "why does sunshine make some people sneeze?", prefix ps) ═════════════════════════
+// A sunlit HOUSE FRONT with a dark open DOORWAY (dim hall inside) and flat yellow light beams from off-frame right (never a sun
+// disc); the dim HALL seen from inside with a bright open door; a sunny STREET; a side-view X-RAY HEAD with brain, eye, nose
+// cavity and two NERVES (eye nerve, nose nerve) + a yellow cross-talk ZAP; GLARE ticks; a TRIPOD CAMERA with a flash; a DESK
+// LAMP with a light cone; a dim PARTY wall; a car CABIN seen through the windshield (tunnel → daylight) + STEERING WHEEL; a
+// BRIGHTNESS METER (moon → light burst); A/B icons (heat thermometer, light burst); a SWIVEL CHAIR + back-of-head view for the
+// spinning tease, and the next-topic SPIN BADGE.
+export const PSX = { wall: '#F6E7C8', wallD: '#EAD6AE', wallDim: '#A79C86', hall: '#1C2B42', hallD: '#142034', hallF: '#18243A', hallL: '#24364F',
+  casing: '#FFFFFF', casingD: '#DCD6CB', step: '#CFC8BA', stepD: '#B9B09F', ground: '#D9C7A6', groundD: '#C9B591', wood: '#B5653F', woodD: '#9A5333',
+  cam: '#3A3F4B', camD: '#2A2E37', camL: '#5A6070', party: '#3B2E4C', partyD: '#30253F', cabin: '#2B3447', cabinD: '#222A3A', seat: '#3A3F4B',
+  bldg1: '#E8C9A8', bldg1D: '#D9B48E', bldg2: '#F2DDC2', road: '#8E8A84', glow: '#FFF3C4' };
+const psSeg = (t, a, b) => clamp((t - a) / ((b - a) || 1e-6));
+
+/** flat yellow LIGHT BEAMS slanting in from off-frame upper right (parallelogram bands, translucent). a = strength 0..1.
+ *  x0..x1 = horizontal span they cover, y0..y1 vertical. Never draws a sun disc */
+export function psBeams(a = 1, { x0 = 300, x1 = 1380, y0 = -200, y1 = 1300, n = 4, slant = 0.55, t = 0 } = {}) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = 0.2 * clamp(a);
+  for (let i = 0; i < n; i++) {
+    const bx = lerp(x0, x1, (i + 0.3) / n) + 10 * Math.sin(t * 0.8 + i), w = 70 + (i % 2) * 50, dx = (y1 - y0) * slant;
+    ctx.beginPath(); ctx.moveTo(bx, y0); ctx.lineTo(bx + w, y0); ctx.lineTo(bx + w - dx, y1); ctx.lineTo(bx - dx, y1); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** HOUSE FRONT in daylight (fills the frame): cream siding, a dark open DOORWAY (dim hall: far wall, runner, coat hook) in a white
+ *  casing, the open door leaf just inside, a doorstep and pavement from floorY, a potted plant (plant = x or null), light beams.
+ *  door = [x, top, w] (the dark opening). lit 0..1 (1 = bright daylight; lower = dusk-dim). beams 0..1. Returns { door } */
+export function psHouse(t = 0, { door = [60, 160, 640], floorY = 1200, lit = 1, beams = 1, plant = null, hall = 0 } = {}) {
+  const k = clamp(lit), [dx, dt, dw] = door;
+  fillAll(mixHex(PSX.wallDim, PSX.wall, k));
+  ctx.fillStyle = mixHex('#968B76', PSX.wallD, k);
+  for (let y = 40; y < floorY; y += 96) ctx.fillRect(-300, y, W + 600, 10);
+  // casing + opening
+  rr(dx - 44, dt - 44, dw + 88, floorY - dt + 44, [16, 16, 0, 0]); ctx.fillStyle = PSX.casingD; ctx.fill();
+  rr(dx - 44, dt - 44, dw + 80, floorY - dt + 44, [16, 16, 0, 0]); ctx.fillStyle = PSX.casing; ctx.fill();
+  ctx.fillStyle = mixHex(PSX.hall, PSX.hallL, clamp(hall)); ctx.fillRect(dx, dt, dw, floorY - dt);
+  ctx.save(); ctx.beginPath(); ctx.rect(dx, dt, dw, floorY - dt); ctx.clip();
+  // hall inside: far wall panel, floor, runner, a coat on a hook
+  const fy = dt + (floorY - dt) * 0.72;
+  ctx.fillStyle = PSX.hallD; ctx.fillRect(dx, fy, dw, floorY - fy);
+  ctx.beginPath(); ctx.moveTo(dx + dw * 0.36, fy); ctx.lineTo(dx + dw * 0.64, fy); ctx.lineTo(dx + dw * 0.8, floorY); ctx.lineTo(dx + dw * 0.2, floorY); ctx.closePath(); ctx.fillStyle = '#2B2238'; ctx.fill();
+  rr(dx + dw * 0.3, dt + (floorY - dt) * 0.12, dw * 0.4, fy - dt - (floorY - dt) * 0.12, 8); ctx.fillStyle = PSX.hallL; ctx.fill();
+  circle(dx + dw * 0.14, dt + (floorY - dt) * 0.22, 9, '#3A4A66');
+  rr(dx + dw * 0.08, dt + (floorY - dt) * 0.22, dw * 0.13, (floorY - dt) * 0.3, [30, 30, 10, 10]); ctx.fillStyle = '#2E3C58'; ctx.fill();
+  ctx.restore();
+  // door leaf swung inward (thin wood panel at the left inside edge)
+  ctx.beginPath(); ctx.moveTo(dx, dt); ctx.lineTo(dx + 70, dt + 40); ctx.lineTo(dx + 70, floorY - 30); ctx.lineTo(dx, floorY); ctx.closePath(); ctx.fillStyle = mixHex('#4A2E22', PSX.woodD, 0.6); ctx.fill();
+  // step + pavement
+  ctx.fillStyle = mixHex('#8D877C', PSX.ground, k); ctx.fillRect(-300, floorY, W + 600, H);
+  ctx.fillStyle = mixHex('#7D776C', PSX.groundD, k); for (let x = -200; x < W + 300; x += 260) ctx.fillRect(x, floorY + 20, 10, 400);
+  rr(dx - 70, floorY - 34, dw + 140, 34, [8, 8, 0, 0]); ctx.fillStyle = mixHex('#8F897E', PSX.step, k); ctx.fill(); ctx.fillStyle = mixHex('#7F796E', PSX.stepD, k); ctx.fillRect(dx - 70, floorY - 10, dw + 140, 10);
+  if (plant != null) {
+    for (const [lx, ly, r] of [[-40, -130, -0.5], [0, -160, 0], [40, -130, 0.5], [-20, -190, -0.2], [25, -195, 0.25]]) ell(plant + lx, floorY + ly, 30, 74, C.leaf, r);
+    rr(plant - 70, floorY - 116, 140, 116, [10, 10, 24, 24]); ctx.fillStyle = C.pot; ctx.fill(); rr(plant - 80, floorY - 120, 160, 26, 10); ctx.fillStyle = '#B5653F'; ctx.fill();
+  }
+  ctx.save(); ctx.beginPath(); ctx.rect(dx + dw + 40, -300, W + 600, floorY + 300); ctx.clip();
+  psBeams(beams * k, { x0: dx + dw + 60, x1: W + 900, t });
+  ctx.restore();
+  return { door };
+}
+
+/** DIM HALL from the inside (fills the frame): navy walls, floor from floorY, a bright OPEN DOOR at door = [x, top, w] (daylight:
+ *  sky, garden green, pavement) with light spilling onto the floor. flood 0..1 = the daylight pours into the hall (whole frame
+ *  warms + lightens, flat). dark 0..1 extra gloom */
+export function psHall(t = 0, { door = [700, 300, 300], floorY = 1160, flood = 0, dark = 0 } = {}) {
+  const f = clamp(flood), [dx, dt, dw] = door;
+  fillAll(mixHex(PSX.hall, '#C9B79A', 0.75 * f));
+  ctx.fillStyle = mixHex(PSX.hallD, '#B5A285', 0.75 * f); ctx.fillRect(-300, floorY - 30, W + 600, 30);
+  ctx.fillStyle = mixHex(PSX.hallF, '#A8977B', 0.75 * f); ctx.fillRect(-300, floorY, W + 600, H);
+  // picture frame on the wall
+  rr(150, 380, 200, 150, 8); ctx.fillStyle = mixHex('#2E3C58', '#9A8A70', f); ctx.fill(); rr(166, 396, 168, 118, 4); ctx.fillStyle = mixHex('#24364F', '#E8D9B8', f); ctx.fill();
+  // door opening with daylight
+  rr(dx - 26, dt - 26, dw + 52, floorY - dt + 26, [10, 10, 0, 0]); ctx.fillStyle = mixHex('#3A4A66', C.white, 0.5 + 0.5 * f); ctx.fill();
+  ctx.fillStyle = PSX.glow; ctx.fillRect(dx, dt, dw, floorY - dt);
+  ctx.fillStyle = C.sky; ctx.fillRect(dx, dt, dw, (floorY - dt) * 0.42);
+  ctx.fillStyle = C.leaf; ell(dx + dw * 0.3, dt + (floorY - dt) * 0.46, dw * 0.34, 50, C.leaf); ell(dx + dw * 0.8, dt + (floorY - dt) * 0.44, dw * 0.3, 40, '#4E9A5C');
+  ctx.fillStyle = PSX.ground; ctx.fillRect(dx, dt + (floorY - dt) * 0.5, dw, (floorY - dt) * 0.5);
+  // light spill on the floor (flat trapezoid)
+  ctx.save(); ctx.globalAlpha = 0.35 + 0.4 * f;
+  ctx.beginPath(); ctx.moveTo(dx, floorY); ctx.lineTo(dx + dw, floorY); ctx.lineTo(dx + dw - 120, H + 200); ctx.lineTo(dx - 520 - 300 * f, H + 200); ctx.closePath(); ctx.fillStyle = PSX.glow; ctx.fill();
+  ctx.restore();
+  if (dark > 0) { ctx.save(); ctx.globalAlpha = 0.4 * clamp(dark); ctx.fillStyle = '#05080F'; ctx.fillRect(-300, -300, dx + 300, H + 600); ctx.fillRect(dx + dw, -300, W + 600, H + 600); ctx.restore(); }
+}
+
+/** SUNNY STREET (fills the frame): sky, two flat buildings and a tree, pavement + curb from ground, light beams from the upper
+ *  right (off-frame: no sun disc). glare 0..1 = beams + a flat warm wash */
+export function psStreet(t = 0, { ground = 1160, glare = 0.6 } = {}) {
+  fillAll(C.sky);
+  rr(-40, 260, 420, ground, 0); ctx.fillStyle = PSX.bldg1; ctx.fill(); rr(300, 260, 80, ground, 0); ctx.fillStyle = PSX.bldg1D; ctx.fill();
+  for (const [wx, wy] of [[40, 340], [180, 340], [40, 560], [180, 560], [40, 780], [180, 780]]) { rr(wx, wy, 90, 130, 6); ctx.fillStyle = C.white; ctx.fill(); rr(wx + 8, wy + 8, 74, 114, 4); ctx.fillStyle = '#9FCBE0'; ctx.fill(); }
+  rr(700, 400, 440, ground, 0); ctx.fillStyle = PSX.bldg2; ctx.fill();
+  for (const [wx, wy] of [[760, 470], [900, 470], [760, 680], [900, 680]]) { rr(wx, wy, 90, 130, 6); ctx.fillStyle = C.white; ctx.fill(); rr(wx + 8, wy + 8, 74, 114, 4); ctx.fillStyle = '#9FCBE0'; ctx.fill(); }
+  rr(505, ground - 380, 34, 380, 10); ctx.fillStyle = PSX.woodD; ctx.fill();
+  for (const [cx, cy, r] of [[522, ground - 470, 110], [460, ground - 420, 80], [590, ground - 420, 86], [522, ground - 560, 80]]) circle(cx, cy, r, C.leaf);
+  ell(490, ground - 520, 40, 22, '#7CC48A', -0.4);
+  ctx.fillStyle = PSX.ground; ctx.fillRect(-300, ground, W + 600, H); ctx.fillStyle = PSX.groundD; ctx.fillRect(-300, ground, W + 600, 14);
+  for (let x = -200; x < W + 300; x += 240) ctx.fillRect(x, ground + 14, 10, 500);
+  psBeams(glare, { x0: 200, x1: W + 1100, y0: -200, y1: ground + 100, n: 5, t });
+  if (glare > 0) { ctx.save(); ctx.globalAlpha = 0.12 * clamp(glare); ctx.fillStyle = C.yellow; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore(); }
+}
+
+/** GLARE TICKS: three short yellow strokes (ink edge) fanning toward (x, y) from direction ang (light hitting the eyes). a =
+ *  alpha, t jitters them. ~90 px long at s = 1 */
+export function psGlare(x, y, s = 1, a = 1, t = 0, ang = 0) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
+  for (const k of [-1, 0, 1]) {
+    const an = k * 0.42, j = 6 * Math.sin(t * 17 + k * 2), r0 = 40 + j, r1 = 110 + j;
+    const p0 = [Math.cos(an) * r0, Math.sin(an) * r0], p1 = [Math.cos(an) * r1, Math.sin(an) * r1];
+    line([p0, p1], C.ink, 20); line([p0, p1], C.yellow, 10);
+  }
+  ctx.restore();
+}
+
+/** back of the hero's head over a man(o) (spinning tease, facing away): covers the face with hair. Call right after man(o) */
+export function psBackHead(o) {
+  const s = o.s || 1;
+  ctx.save(); ctx.translate(o.x, o.y - 350 * s); ctx.scale(s, s);
+  ell(0, 4, 108, 118, C.hair); ell(0, -30, 118, 96, C.hair);
+  ctx.beginPath(); ctx.moveTo(-50, -70); ctx.quadraticCurveTo(0, -92, 52, -68); ctx.strokeStyle = C.hairHi; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.stroke();
+  rr(-34, 96, 68, 24, 10); ctx.fillStyle = C.skinShade; ctx.fill();
+  ctx.restore();
+}
+
+/** SWIVEL CHAIR (front view, empty parts): backrest, seat, gas post, 5-star base. (x, floor) = floor point under the post.
+ *  part 'back' (draw before the hero) or 'base' (seat front + post + base, draw after the hero's legs). ~460 px wide at s = 1 */
+export function psChair(x, floor, s = 1, part = 'back') {
+  ctx.save(); ctx.translate(x, floor); ctx.scale(s, s);
+  const CH = '#6A7080', CHD = '#4A4F5C';
+  if (part === 'back') {
+    rr(-190, -820, 380, 470, 80); ctx.fillStyle = CHD; ctx.fill(); rr(-176, -806, 352, 440, 70); ctx.fillStyle = CH; ctx.fill();
+    rr(-24, -370, 48, 120, 10); ctx.fillStyle = '#9A9A9F'; ctx.fill();
+  } else {
+    rr(-220, -300, 440, 70, 32); ctx.fillStyle = CHD; ctx.fill(); rr(-210, -296, 420, 46, 24); ctx.fillStyle = CH; ctx.fill();
+    rr(-22, -232, 44, 170, 12); ctx.fillStyle = '#9A9A9F'; ctx.fill();
+    for (const [lx, ly] of [[-220, -14], [220, -14], [-110, 0], [110, 0]]) { ctx.beginPath(); ctx.moveTo(-14, -70); ctx.lineTo(lx, ly - 22); ctx.lineTo(lx, ly - 4); ctx.lineTo(14, -50); ctx.closePath(); ctx.fillStyle = '#4A4F5C'; ctx.fill(); circle(lx, ly, 18, C.ink); }
+  }
+  ctx.restore();
+}
+
+/** SIDE X-RAY HEAD (facing right, shoulders), the inside of the photic sneeze: navy body, cyan outline, faint skull + spine, pink
+ *  brain, the EYE (white ball, blue iris at the front), the NOSE CAVITY (pink airway with ridges) and two NERVES drawn as pink
+ *  cords: the EYE NERVE (back of the eye → brain underside) and the NOSE NERVE (nose cavity → brain underside), running side by
+ *  side. o: brainLit 0..1 (yellow halo + sparkles), brainRing, eyeN / noseN 0..1 (how much of each nerve is drawn), sigE / sigN
+ *  (-1 | 0..1: yellow signal blip along the eye / nose nerve, eye → brain and nose → brain), zap 0..1 (yellow cross-talk zap
+ *  jumping from the eye nerve to the nose nerve), noseRing 0..1, eyeRing 0..1, t. Returns screen points
+ *  { eye, nose, brain, eyeN, noseN, zap } (eyeN / noseN = middle of each nerve) */
+export function psXrayHead(x, y, s = 1, o = {}) {
+  const t = o.t || 0, P = (p) => [x + p[0] * s, y + p[1] * s];
+  const EYE = [210, -28], ER = 52, NOSE = [236, 66], BR = [-24, -96], BS = 0.68;
+  const EN = [[160, -20], [128, -8], [96, 4], [62, 8]], NN = [[196, 64], [150, 52], [112, 40], [66, 30]];
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const sh = dkHeadShapes();
+  for (const f of sh) { f(); ctx.lineWidth = 16; ctx.strokeStyle = C.cyan; ctx.stroke(); }
+  for (const f of sh) { f(); ctx.fillStyle = C.xnavy; ctx.fill(); }
+  ctx.save(); ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.ellipse(-30, -80, 240, 218, 0, Math.PI * 0.62, Math.PI * 2.22); ctx.strokeStyle = C.cyan; ctx.lineWidth = 10; ctx.stroke();
+  for (let vy = 250; vy < 520; vy += 46) { rr(-70, vy, 60, 34, 10); ctx.fillStyle = C.cyan; ctx.fill(); }
+  ctx.restore();
+  const bl = clamp(o.brainLit || 0);
+  if (bl > 0) psBrainGlow(BR[0], BR[1], BS, 1, { pad: 18 * bl });
+  ctx.save(); ctx.translate(BR[0], BR[1]); ctx.scale(-1, 1); brain(0, 0, BS, { t, wob: bl }); ctx.restore();
+  if ((o.brainRing || 0) > 0) hiRing(BR[0], BR[1] - 14, 212, 180, o.brainRing);
+  // nose cavity: pink airway under the eye, to the nostril
+  ctx.save(); ctx.translate(NOSE[0], NOSE[1]); ctx.rotate(-0.12);
+  ell(0, 0, 66, 28, C.pinkDark); ell(0, -2, 60, 22, C.pink);
+  for (const dy of [-8, 6]) line([[-44, dy], [34, dy - 4]], C.pinkDark, 5);
+  ctx.restore();
+  line([[282, 84], [296, 92]], C.pinkDark, 10);
+  if ((o.noseRing || 0) > 0) hiRing(NOSE[0], NOSE[1], 92, 54, o.noseRing, -0.12);
+  // eye
+  const [ex, ey] = EYE;
+  circle(ex, ey, ER + 6, C.ink); circle(ex, ey, ER, C.white);
+  ell(ex + ER - 8, ey, 10, 24, '#3A7BD5'); ell(ex + ER - 5, ey, 5, 12, C.ink);
+  if ((o.eyeRing || 0) > 0) hiRing(ex, ey, ER + 28, ER + 28, o.eyeRing);
+  ctx.restore();
+  const en = EN.map(P), nn = NN.map(P);
+  const atE = nerve(en, o.sigE ?? -1, clamp(o.eyeN ?? 0));
+  const atN = nerve(nn, o.sigN ?? -1, clamp(o.noseN ?? 0));
+  const zA = atE(0.45), zB = atN(0.45);
+  const z = clamp(o.zap || 0);
+  if (z > 0) psZap(zA, zB, t, Math.max(8, 10 * s / 1.6), z);
+  if (bl > 0.3) [[-190, -240], [130, -250], [-80, -305]].forEach(([sx, sy], i) => sparkle4(x + sx * s, y + sy * s, 16 * s, bl * (0.8 + 0.2 * Math.sin(t * 9 + i)), t + i));
+  return { eye: P(EYE), nose: P(NOSE), brain: P([BR[0], BR[1] - 14]), eyeN: atE(0.5), noseN: atN(0.5), zap: [(zA[0] + zB[0]) / 2, (zA[1] + zB[1]) / 2], noseTip: P([316, 64]) };
+}
+
+/** yellow ZAP (cross-talk spark) from a to b: ink edge, yellow zigzag, white core, + a small burst at b. a = alpha / grow */
+export function psZap(a, b, t = 0, w = 12, k = 1) {
+  if (k <= 0) return;
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, pts = [a], n = 5, amp = Math.min(22, L * 0.22);
+  for (let i = 1; i < n; i++) { const u = i / n * clamp(k * 1.4), o = (i % 2 ? 1 : -1) * amp * (0.7 + 0.3 * Math.sin(t * 40 + i)); pts.push([a[0] + dx * u + nx * o, a[1] + dy * u + ny * o]); }
+  pts.push([a[0] + dx * clamp(k * 1.4), a[1] + dy * clamp(k * 1.4)]);
+  line(pts, C.ink, w + 10); line(pts, C.yellow, w); line(pts, C.white, Math.max(2, w * 0.3));
+  if (k > 0.7) sparkle4(b[0], b[1], 22 + 8 * Math.sin(t * 20), 1, t * 3);
+}
+
+/** TRIPOD CAMERA (side view, lens facing RIGHT): dark body, grip, lens barrel, a flash head on top with a small yellow bolt
+ *  sticker (the rewatch clue: flash, no sun), tripod. flash 0..1 = the flash fires (white burst from the flash window).
+ *  Origin = body centre, body ~240x150 px at s = 1, tripod feet at legs px below. Returns the flash window point */
+export function psCamera(x, y, s = 1, { flash = 0, legs = 520, t = 0 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  for (const [fx, w] of [[-170, 16], [170, 16], [40, 18]]) line([[0, 80], [fx, legs]], '#4A4F5C', w);
+  rr(-14, 60, 28, 90, 8); ctx.fillStyle = '#4A4F5C'; ctx.fill(); rr(-40, 66, 80, 22, 8); ctx.fillStyle = PSX.camD; ctx.fill();
+  rr(-120, -72, 240, 144, 24); ctx.fillStyle = PSX.cam; ctx.fill(); rr(-120, 20, 240, 52, [0, 0, 24, 24]); ctx.fillStyle = PSX.camD; ctx.fill();
+  rr(-136, -60, 40, 124, 18); ctx.fillStyle = PSX.camD; ctx.fill();
+  rr(110, -56, 100, 112, 14); ctx.fillStyle = PSX.camD; ctx.fill(); rr(120, -48, 80, 14, 6); ctx.fillStyle = PSX.camL; ctx.fill();
+  rr(204, -46, 16, 92, 6); ctx.fillStyle = '#9FCBE0'; ctx.fill();
+  rr(-20, -96, 60, 28, 8); ctx.fillStyle = PSX.camD; ctx.fill();
+  rr(-50, -190, 130, 96, 14); ctx.fillStyle = '#E8E2D6'; ctx.fill(); rr(30, -190, 50, 96, [0, 14, 14, 0]); ctx.fillStyle = '#CFC8BA'; ctx.fill();
+  const fl = clamp(flash);
+  rr(72, -180, 18, 76, 6); ctx.fillStyle = fl > 0 ? mixHex('#F4F1EA', C.white, fl) : '#F4F1EA'; ctx.fill();
+  // bolt sticker
+  ctx.beginPath(); ctx.moveTo(-2, -176); ctx.lineTo(-24, -140); ctx.lineTo(-8, -140); ctx.lineTo(-18, -108); ctx.lineTo(12, -150); ctx.lineTo(-4, -150); ctx.lineTo(8, -176); ctx.closePath();
+  ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.ink; ctx.stroke();
+  circle(-80, -86, 12, C.red);
+  if (fl > 0) {
+    ctx.save(); ctx.translate(94, -142); ctx.globalAlpha = Math.min(1, fl * 1.5);
+    ctx.beginPath(); for (let i = 0; i < 16; i++) { const an = -Math.PI / 2 + i * Math.PI / 8, r = (i % 2 ? 60 : 170) * (0.6 + 0.4 * fl); i ? ctx.lineTo(Math.cos(an) * r + 30, Math.sin(an) * r) : ctx.moveTo(Math.cos(an) * r + 30, Math.sin(an) * r); }
+    ctx.closePath(); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.beginPath(); for (let i = 0; i < 16; i++) { const an = -Math.PI / 2 + Math.PI / 16 + i * Math.PI / 8, r = (i % 2 ? 30 : 90) * (0.6 + 0.4 * fl); i ? ctx.lineTo(Math.cos(an) * r + 30, Math.sin(an) * r) : ctx.moveTo(Math.cos(an) * r + 30, Math.sin(an) * r); }
+    ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+  return [x + 94 * s, y - 142 * s];
+}
+
+/** DESK LAMP (flat, orange shade): base on the desk at (x, y), two arm segments, the shade aimed down-right. on 0..1 = bulb lit +
+ *  a flat translucent light cone of length len toward ang (rad, 0 = right). click 0..1 = yellow click ticks at the base switch.
+ *  ~300x420 px at s = 1 */
+export function psLamp(x, y, s = 1, { on = 0, click = 0, ang = 0.75, len = 520, spread = 0.36 } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineCap = 'round';
+  const J = [-40, -250], M = [110, -390];
+  const o = clamp(on);
+  if (o > 0) {
+    const mx = M[0] + Math.cos(ang) * 60, my = M[1] + Math.sin(ang) * 60;
+    ctx.save(); ctx.globalAlpha = 0.32 * o;
+    ctx.beginPath(); ctx.moveTo(mx + Math.cos(ang - 1.57) * 56, my + Math.sin(ang - 1.57) * 56);
+    ctx.lineTo(mx + Math.cos(ang - spread) * len, my + Math.sin(ang - spread) * len); ctx.lineTo(mx + Math.cos(ang + spread) * len, my + Math.sin(ang + spread) * len);
+    ctx.lineTo(mx + Math.cos(ang + 1.57) * 56, my + Math.sin(ang + 1.57) * 56); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore();
+  }
+  ell(0, 0, 100, 24, '#9A5333'); rr(-100, -26, 200, 26, 12); ctx.fillStyle = C.pot; ctx.fill();
+  line([[0, -20], J], '#4A4F5C', 20); line([J, M], '#4A4F5C', 18); circle(J[0], J[1], 18, '#2A2E37'); circle(0, -20, 14, '#2A2E37');
+  ctx.save(); ctx.translate(M[0], M[1]); ctx.rotate(ang);
+  ctx.beginPath(); ctx.moveTo(-20, -30); ctx.lineTo(70, -80); ctx.lineTo(70, 80); ctx.lineTo(-20, 30); ctx.closePath(); ctx.fillStyle = C.pot; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-20, 10); ctx.lineTo(70, 30); ctx.lineTo(70, 80); ctx.lineTo(-20, 30); ctx.closePath(); ctx.fillStyle = '#A85E3A'; ctx.fill();
+  ell(70, 0, 16, 80, o > 0 ? mixHex('#5A4030', C.yellow, o) : '#5A4030');
+  if (o > 0) circle(62, 0, 34, mixHex('#F4F1EA', '#FFF3C4', o));
+  circle(-20, 0, 24, '#2A2E37');
+  ctx.restore();
+  rr(50, -20, 36, 14, 6); ctx.fillStyle = '#2A2E37'; ctx.fill();
+  if (click > 0) { ctx.globalAlpha = clamp(click); for (const an of [-2.2, -1.6, -1.0]) line([[68 + Math.cos(an) * 40, -14 + Math.sin(an) * 40], [68 + Math.cos(an) * 80, -14 + Math.sin(an) * 80]], C.yellow, 10); ctx.globalAlpha = 1; }
+  ctx.restore();
+  return { mouth: [x + (M[0] + Math.cos(ang) * 70) * s, y + (M[1] + Math.sin(ang) * 70) * s] };
+}
+
+/** simple DESK (front view): wood top at y (top edge), front panel down to the floor. x0..x1 */
+export function psDesk(x0, x1, y, floor = 1400) {
+  rr(x0, y, x1 - x0, 44, 10); ctx.fillStyle = PSX.wood; ctx.fill(); ctx.fillStyle = PSX.woodD; ctx.fillRect(x0, y + 30, x1 - x0, 14);
+  ctx.fillStyle = PSX.woodD; ctx.fillRect(x0 + 30, y + 44, x1 - x0 - 60, floor - y - 44);
+  ctx.fillStyle = '#86472B'; ctx.fillRect(x0 + 30, y + 44, x1 - x0 - 60, 16);
+}
+
+/** DIM PARTY WALL (fills the frame): plum wall, a string of bunting flags (yellow / pink / blue) and two balloons, floor from
+ *  floorY. flash 0..1 = a flat white wash (the camera flash lighting the room) */
+export function psParty(t = 0, { floorY = 1160, flash = 0 } = {}) {
+  fillAll(PSX.party);
+  ctx.fillStyle = PSX.partyD; ctx.fillRect(-300, floorY, W + 600, H);
+  ctx.beginPath(); ctx.moveTo(-60, 200); ctx.quadraticCurveTo(540, 360, 1140, 200); ctx.strokeStyle = '#8E86A0'; ctx.lineWidth = 5; ctx.stroke();
+  const cols = [C.yellow, C.pink, C.shirt];
+  for (let i = 0; i < 11; i++) {
+    const u = (i + 0.5) / 11, bx = lerp(-60, 1140, u), by = 200 + 2 * (1 - u) * u * 160;
+    ctx.beginPath(); ctx.moveTo(bx - 36, by); ctx.lineTo(bx + 36, by); ctx.lineTo(bx, by + 70 + 4 * Math.sin(t * 3 + i)); ctx.closePath(); ctx.fillStyle = cols[i % 3]; ctx.fill();
+  }
+  for (const [bx, by, col] of [[120, 560, C.pink], [960, 520, C.yellow]]) {
+    line([[bx, by + 90], [bx + 10 * Math.sin(t * 2), by + 360]], '#8E86A0', 4);
+    ell(bx, by, 74, 90, col); ell(bx - 24, by - 34, 18, 10, C.white + '88', -0.6);
+  }
+  if (flash > 0) { ctx.save(); ctx.globalAlpha = 0.55 * clamp(flash); ctx.fillStyle = C.white; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore(); }
+}
+
+/** CAR CABIN seen through the windshield (fills the frame): cabin interior behind the driver, rear window (tunnel: dark with
+ *  orange lamps streaming / daylight: sky), a side window on the right, seat back + headrest at (seatX, seatY). tunnel 1 → 0 =
+ *  inside the tunnel → out in daylight; flood 0..1 = daylight pours in from the right (flat yellow wedge + warm lift) */
+export function psCabin(t = 0, { tunnel = 1, flood = 0, seatX = 540, seatY = 360 } = {}) {
+  const tn = clamp(tunnel), f = clamp(flood);
+  fillAll(mixHex(PSX.cabin, '#7D7468', 0.5 * f));
+  // rear window
+  rr(240, 150, 600, 250, 60); ctx.fillStyle = mixHex(C.sky, '#1A1A22', tn); ctx.fill();
+  ctx.save(); rr(240, 150, 600, 250, 60); ctx.clip();
+  if (tn > 0.05) { ctx.globalAlpha = tn; for (let i = 0; i < 6; i++) { const u = ((t * 1.4 + i / 6) % 1), lx = lerp(240, 840, u); ell(lx, 200, 30, 10, '#F0A35E'); } ctx.globalAlpha = 1; }
+  ctx.restore();
+  // side window right
+  ctx.beginPath(); ctx.moveTo(900, 180); ctx.lineTo(1200, 140); ctx.lineTo(1200, 820); ctx.lineTo(900, 760); ctx.closePath(); ctx.fillStyle = mixHex(C.sky, '#1A1A22', tn); ctx.fill();
+  if (tn > 0.05) { ctx.save(); ctx.beginPath(); ctx.moveTo(900, 180); ctx.lineTo(1200, 140); ctx.lineTo(1200, 820); ctx.lineTo(900, 760); ctx.closePath(); ctx.clip(); ctx.globalAlpha = tn;
+    for (let i = 0; i < 4; i++) { const u = ((t * 1.8 + i / 4) % 1); ell(lerp(1200, 880, u), 260, 36, 12, '#F0A35E'); } ctx.restore(); }
+  // seat back + headrest
+  rr(seatX - 250, seatY + 120, 500, 900, 70); ctx.fillStyle = PSX.seat; ctx.fill();
+  rr(seatX - 130, seatY - 60, 260, 170, 50); ctx.fillStyle = PSX.seat; ctx.fill(); rr(seatX - 40, seatY + 100, 80, 40, 10); ctx.fillStyle = '#9A9A9F'; ctx.fill();
+  if (f > 0) {
+    ctx.save(); ctx.globalAlpha = 0.34 * f;
+    ctx.beginPath(); ctx.moveTo(1200, 100); ctx.lineTo(1200, 900); ctx.lineTo(-100, 1300); ctx.lineTo(-100, 600); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); ctx.restore();
+  }
+}
+
+/** windshield FRAME + DASHBOARD in front of the driver (draw AFTER the hero): A-pillars at the frame edges, the roof edge at
+ *  the top, the dashboard from dashY down. Keeps clear of the middle */
+export function psDash(dashY = 1060) {
+  ctx.fillStyle = '#1E2430';
+  ctx.beginPath(); ctx.moveTo(-300, -300); ctx.lineTo(80, -300); ctx.lineTo(40, dashY); ctx.lineTo(-300, dashY); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W + 300, -300); ctx.lineTo(W - 80, -300); ctx.lineTo(W - 40, dashY); ctx.lineTo(W + 300, dashY); ctx.closePath(); ctx.fill();
+  ctx.fillRect(-300, -300, W + 600, 330);
+  rr(-300, dashY, W + 600, 900, 40); ctx.fillStyle = '#2A2E37'; ctx.fill(); ctx.fillStyle = '#3A3F4B'; ctx.fillRect(-300, dashY, W + 600, 26);
+}
+
+/** STEERING WHEEL (front view): dark rim, three spokes, hub. r = rim radius (px at s = 1 is r). rot turns it */
+export function psWheel(x, y, r = 150, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.lineCap = 'round';
+  for (const an of [Math.PI / 2, Math.PI * 7 / 6 + 0.35, -Math.PI / 6 - 0.35]) line([[0, 0], [Math.cos(an) * r, Math.sin(an) * r]], '#2A2E37', r * 0.16);
+  ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.strokeStyle = '#1A1D24'; ctx.lineWidth = r * 0.2; ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, r, -2.6, -1.0); ctx.strokeStyle = '#3A3F4B'; ctx.lineWidth = r * 0.06; ctx.stroke();
+  circle(0, 0, r * 0.3, '#2A2E37'); circle(0, 0, r * 0.18, '#3A3F4B');
+  ctx.restore();
+}
+
+/** A/B icon in a disc (ink ring, white disc), ~150 px at s = 1: 'heat' = small thermometer + red heat waves, 'bright' = a yellow
+ *  light burst (4-point sparkle + two small ones: a flash of light, NOT a sun disc), 'moon' = crescent (dark) */
+export function psIcon(kind, x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 75, C.ink); circle(0, 0, 66, C.white);
+  if (kind === 'heat') {
+    rr(-30, -46, 28, 70, 14); ctx.fillStyle = C.ink; ctx.fill(); rr(-24, -40, 16, 60, 8); ctx.fillStyle = C.white; ctx.fill();
+    circle(-16, 30, 18, C.ink); circle(-16, 30, 12, C.red); rr(-20, -24, 8, 50, 4); ctx.fillStyle = C.red; ctx.fill();
+    for (const dx of [18, 38]) { const P = []; for (let k = 0; k <= 6; k++) P.push([dx + 6 * Math.sin(k * 1.3 + t * 5), 30 - k * 12]); line(P, C.red, 6); }
+  } else if (kind === 'bright') {
+    sparkle4(0, 0, 44, 1, 0.78); sparkle4(34, -34, 16, 1); sparkle4(-36, 30, 13, 1);
+  } else if (kind === 'moon') {
+    circle(0, 0, 40, '#3B4A6B'); circle(18, -12, 36, C.white);
+  }
+  ctx.restore();
+}
+
+/** BRIGHTNESS METER (graphic): ink pill track from a moon icon (left, dark) to a light-burst icon (right), with a white track
+ *  that fills yellow up to v 0..1 and a round marker. x = centre, w = track length. hiL / hiR 0..1 bounce the end icons */
+export function psMeter(x, y, w, { v = 0, sc = 1, hiL = 0, hiR = 0, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  rr(-w / 2 - 8, -34, w + 16, 68, 34); ctx.fillStyle = C.ink; ctx.fill();
+  rr(-w / 2, -26, w, 52, 26); ctx.fillStyle = '#3B4A6B'; ctx.fill();
+  const fv = clamp(v);
+  if (fv > 0.02) { rr(-w / 2, -26, Math.max(52, w * fv), 52, 26); ctx.fillStyle = C.yellow; ctx.fill(); }
+  const mx = -w / 2 + 26 + (w - 52) * fv; circle(mx, 0, 38, C.ink); circle(mx, 0, 30, C.white);
+  psIcon('moon', -w / 2 - 70, 0, 0.75 * (1 + 0.15 * Math.sin(Math.PI * clamp(hiL))), 1, t);
+  psIcon('bright', w / 2 + 70, 0, 0.75 * (1 + 0.15 * Math.sin(Math.PI * clamp(hiR))), 1, t);
+  ctx.restore();
+}
+
+/** NEXT-TOPIC BADGE (dizzy after spinning): ink ring, white disc, a small grey swivel chair with two yellow curved spin arrows
+ *  chasing round it (rotating with t). ~300 px at s = 1 */
+export function psSpinBadge(x, y, s = 1, sc = 1, t = 0) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  circle(0, 0, 150, C.ink); circle(0, 0, 134, C.white);
+  rr(-46, -86, 92, 92, 24); ctx.fillStyle = '#4A4F5C'; ctx.fill(); rr(-40, -80, 80, 82, 20); ctx.fillStyle = '#6A7080'; ctx.fill();
+  rr(-58, 10, 116, 22, 10); ctx.fillStyle = '#4A4F5C'; ctx.fill(); rr(-7, 32, 14, 40, 5); ctx.fillStyle = '#9A9A9F'; ctx.fill();
+  for (const lx of [-54, 54, -24, 24]) { line([[0, 74], [lx, 86]], '#4A4F5C', 9); circle(lx, 88, 6, C.ink); }
+  for (const k of [0, Math.PI]) {
+    const a0 = k + t * 2.4;
+    ctx.beginPath(); ctx.arc(0, 0, 108, a0, a0 + 1.9); ctx.strokeStyle = C.ink; ctx.lineWidth = 20; ctx.stroke(); ctx.strokeStyle = C.yellow; ctx.lineWidth = 11; ctx.stroke();
+    const ae = a0 + 1.9, hx = Math.cos(ae) * 108, hy = Math.sin(ae) * 108, tx = -Math.sin(ae), ty = Math.cos(ae);
+    ctx.beginPath(); ctx.moveTo(hx + tx * 26, hy + ty * 26); ctx.lineTo(hx + Math.cos(ae) * 22, hy + Math.sin(ae) * 22); ctx.lineTo(hx - Math.cos(ae) * 22, hy - Math.sin(ae) * 22); ctx.closePath();
+    ctx.fillStyle = C.yellow; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+  }
+  ctx.restore();
+}
+/** X-RAY NERVE MAP (fills the frame, screen coords, a close-up inside the head facing RIGHT): navy film, darker outside the
+ *  cyan face profile (forehead, eye socket, nose, lips, chin) on the right, faint skull arc, the pink BRAIN (left), the EYE
+ *  (white ball, blue iris facing right, upper right), the NOSE CAVITY (pink airway with ridges, lower right, open to the
+ *  nostril) and two NERVES: eye → brain front and nose → brain underside, ~250 px apart. o: eyeN / noseN 0..1 (drawn),
+ *  sigE / sigN (-1 | 0..1 signal blips toward the brain), zap 0..1 (yellow cross-talk zap eye nerve → nose nerve), brainLit,
+ *  eyeHi / noseHi 0..1 (bounce), t. Returns { eyeN, noseN, zap, eye, nose } (nerve midpoints for tags) */
+export function psNerveMap(o = {}) {
+  const t = o.t || 0;
+  fillAll(C.xnavy);
+  const prof = () => { ctx.beginPath(); ctx.moveTo(880, -300); ctx.lineTo(900, 120); ctx.quadraticCurveTo(935, 300, 945, 430); ctx.quadraticCurveTo(912, 500, 918, 580);
+    ctx.quadraticCurveTo(950, 680, 1010, 820); ctx.quadraticCurveTo(1018, 846, 990, 858); ctx.lineTo(958, 870); ctx.quadraticCurveTo(985, 900, 978, 930);
+    ctx.quadraticCurveTo(968, 960, 980, 990); ctx.quadraticCurveTo(984, 1030, 958, 1050); ctx.quadraticCurveTo(980, 1120, 950, 1170); ctx.lineTo(940, 2300); };
+  prof(); ctx.lineTo(W + 400, 2300); ctx.lineTo(W + 400, -300); ctx.closePath(); ctx.fillStyle = '#071526'; ctx.fill();
+  prof(); ctx.strokeStyle = C.cyan; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.save(); ctx.globalAlpha = 0.3; ctx.beginPath(); ctx.ellipse(330, 640, 360, 350, 0, Math.PI * 0.95, Math.PI * 1.75); ctx.strokeStyle = C.cyan; ctx.lineWidth = 12; ctx.stroke(); ctx.restore();
+  const bl = clamp(o.brainLit || 0);
+  if (bl > 0) psBrainGlow(230, 620, 0.7, 1, { pad: 16 * bl });
+  ctx.save(); ctx.translate(230, 620); ctx.scale(-1, 1); brain(0, 0, 0.7, { t, wob: bl }); ctx.restore();
+  // eye
+  const eh = 1 + 0.08 * Math.sin(Math.PI * clamp(o.eyeHi || 0)), ex = 790, ey = 520, R = 100 * eh;
+  circle(ex, ey, R + 8, C.ink); circle(ex, ey, R, C.white);
+  ell(ex + R - 14, ey, 18, 44, '#3A7BD5'); ell(ex + R - 8, ey, 9, 22, C.ink); ell(ex - 20, ey - 40, 22, 10, '#E8F4F8', -0.4);
+  // nose cavity
+  const nh = 1 + 0.08 * Math.sin(Math.PI * clamp(o.noseHi || 0));
+  ctx.save(); ctx.translate(830, 865); ctx.rotate(-0.1); ctx.scale(nh, nh);
+  ell(0, 0, 116, 48, C.pinkDark); ell(0, -3, 106, 38, C.pink);
+  for (const dy of [-14, 10]) line([[-76, dy], [60, dy - 6]], C.pinkDark, 7);
+  ctx.restore();
+  line([[930, 880], [975, 866]], C.pinkDark, 18); line([[930, 880], [975, 866]], C.pink, 8);
+  const EN = [[688, 532], [600, 556], [512, 580], [436, 598]], NN = [[716, 852], [610, 826], [494, 790], [372, 742]];
+  const atE = nerve(EN, o.sigE ?? -1, clamp(o.eyeN ?? 0)), atN = nerve(NN, o.sigN ?? -1, clamp(o.noseN ?? 0));
+  const zA = atE(0.42), zB = atN(0.36);
+  if ((o.zap || 0) > 0) psZap(zA, zB, t, 14, clamp(o.zap));
+  if (bl > 0.3) for (let i = 0; i < 3; i++) sparkle4(120 + i * 110, 380 + (i % 2) * 50, 22, bl * (0.8 + 0.2 * Math.sin(t * 9 + i)), t + i);
+  return { eyeN: atE(0.5), noseN: atN(0.5), zap: [(zA[0] + zB[0]) / 2, (zA[1] + zB[1]) / 2], eye: [ex, ey], nose: [830, 865] };
+}
+/** TAKEAWAY COFFEE CUP (white paper cup, brown sleeve, white lid with a dark rim), upright at rot 0. Origin = cup centre,
+ *  ~110x170 px at s = 1. Draw the holding hand over its side afterwards */
+export function psCup(x, y, s = 1, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-52, -62); ctx.lineTo(52, -62); ctx.lineTo(40, 84); ctx.lineTo(-40, 84); ctx.closePath(); ctx.fillStyle = C.white; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(22, -62); ctx.lineTo(52, -62); ctx.lineTo(40, 84); ctx.lineTo(16, 84); ctx.closePath(); ctx.fillStyle = '#E4DCCB'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-50, -20); ctx.lineTo(50, -20); ctx.lineTo(45, 40); ctx.lineTo(-45, 40); ctx.closePath(); ctx.fillStyle = PSX.wood; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(20, -20); ctx.lineTo(50, -20); ctx.lineTo(45, 40); ctx.lineTo(17, 40); ctx.closePath(); ctx.fillStyle = PSX.woodD; ctx.fill();
+  rr(-62, -84, 124, 26, 10); ctx.fillStyle = '#3A3F4B'; ctx.fill(); rr(-46, -100, 92, 20, 8); ctx.fillStyle = C.white; ctx.fill();
+  ctx.restore();
+}
+/** flat yellow GLOW SILHOUETTE behind a brain() drawn at (x, y, s) (flip = drawn mirrored, front to the right): the brain's
+ *  lobes enlarged by pad px, solid yellow (no blur). Draw BEFORE the brain. a = alpha / pop */
+export function psBrainGlow(x, y, s, a = 1, { flip = true, pad = 26 } = {}) {
+  if (a <= 0) return;
+  const B = [[-170, -10, 110], [-90, -110, 120], [40, -130, 125], [160, -50, 115], [120, 50, 105], [0, 40, 120], [-130, 60, 100]];
+  ctx.save(); ctx.globalAlpha = clamp(a); ctx.fillStyle = C.yellow; ctx.beginPath();
+  for (const [bx, by, r] of B) { const cx = x + (flip ? -bx : bx) * s, cy = y + by * s, rr2 = (r + 12) * s + pad; ctx.moveTo(cx + rr2, cy); ctx.arc(cx, cy, rr2, 0, TAU); }
+  ctx.fill(); ctx.restore();
+}
+// ═════════════════════════ END PHOTIC SNEEZE SET ═════════════════════════

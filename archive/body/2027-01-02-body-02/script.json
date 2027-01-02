@@ -1,0 +1,57 @@
+{
+ "title": "Why Does the Sun Make Some People Sneeze?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "PBS NewsHour, 'Why looking at the sun can make you sneeze' (Julia Griffin, 2017-03-20; full page opened 2027-01-02; URL slug 'does-the-sun-make-you-sneeze'): 'An estimated 10 to 35 percent of the population has a photic sneeze reflex' (line 3, voiced exactly as 'An estimated ten to thirty-five percent'); prevalence higher with a family history, suspected genetic autosomal dominant trait, one affected parent is enough (line 3 'It runs in families'); sunlight, light bulbs and camera flashes can all trigger it in a dark-adapted person (line 5, line 8 'a sudden jump from dark to light'); the most prevalent theory: signals crossed between the trigeminal nerve (facial sensation) and the optic nerve (line 7, voiced as 'Leading theory', a theory, not a fact); large in-depth studies lacking (why it is hedged); a 'harmless disorder' (line 9 'Harmless'): https://www.pbs.org/newshour/science/does-the-sun-make-you-sneeze",
+  "Cleveland Clinic Health Essentials, 'ACHOO Syndrome: Why You Sneeze When You Look at the Sun' (Dylan Timberlake, MD, allergist; 2026-05-08; full page opened 2027-01-02): a person sneezes 'once or a few times when suddenly exposed to bright light' (line 4 'then sneezed again'); triggers include camera flashes and bright indoor lights (line 5); the trigger is a change in light intensity, most common 'when moving from a darker to a lighter environment' (line 8, the answer 'Brightness: a sudden jump from dark to light'; option A 'the sun's heat' is ruled out by flashes and lamps); a sun-driven sneeze 'originates in your brain', unlike typical sneezes that respond to nasal irritation (line 6 re-hook 'it starts in your brain, not your nose'); nerve circuits around the eyes and nose 'cross-talk' (line 7); 'a dominant genetic trait' (line 3); not inherently dangerous, but uncontrolled sneezing is 'especially risky behind the wheel' (line 9 'Harmless, but risky behind the wheel.'). Its 18%-35% estimate is NOT voiced (PBS's 10-35 percent is voiced; both sources say numbers are debated). NOT voiced: sunglasses, philtrum pressure, hay fever, anesthesia: https://health.clevelandclinic.org/why-does-bright-light-make-me-sneeze/",
+  "Langer, Beeli & Jancke 2010, 'When the Sun Prickles Your Nose: An EEG Study Identifying Neural Bases of Photic Sneezing', PLoS One 5(2): e9208 (NIH PMC, full page opened 2027-01-02): 10 photic sneezers vs 10 controls; enhanced visual-cortex excitability; the reflex is 'not a classical reflex that occurs only at a brainstem or spinal cord level' but 'involves also specific cortical areas' (cross-check for line 6 'it starts in your brain'); optical-trigeminal summation (crosstalk) named as 'one possible explanation' (cross-check for line 7 hedge); cites a Swedish study at about 24% (not voiced): https://pmc.ncbi.nlm.nih.gov/articles/PMC2821404/",
+  "Tease (next video, dizzy after spinning): Indiana Public Media, A Moment of Science, 'Going for a spin and getting dizzy' (Sara Loy, reviewed by Erin G. Piker, James Madison University; 2024-01-18; full page opened 2027-01-02): after you stop, the brain 'thinks I'm spinning and standing still all at once' (line 10 'stop spinning, and you still feel like you're turning'); the cause (semicircular-canal fluid 'still sloshing about, tugging at those tiny hairs') is NOT voiced, it is the next video's answer: https://www.ipm.org/show/amomentofscience/2024-01-18/going-for-a-spin-and-getting-dizzy"
+ ],
+ "lines": [
+  {
+   "text": "Why does sunshine make some people sneeze?",
+   "caps": "*WHY DOES | *SUNSHINE MAKE | *SOME PEOPLE | *SNEEZE?"
+  },
+  {
+   "text": "Do you? Guess: the sun's heat, or the brightness?",
+   "caps": "DO YOU? *GUESS: | THE SUN'S *HEAT, | OR THE *BRIGHTNESS?"
+  },
+  {
+   "text": "An estimated ten to thirty-five percent do. It runs in families.",
+   "caps": "AN *ESTIMATED | *TEN TO | *THIRTY-FIVE | *PERCENT DO. | IT *RUNS | IN *FAMILIES."
+  },
+  {
+   "text": "Ever squinted into sunshine and sneezed, then sneezed again?",
+   "caps": "*EVER SQUINTED | INTO *SUNSHINE | AND *SNEEZED, | THEN SNEEZED *AGAIN?"
+  },
+  {
+   "text": "Camera flashes and bright lamps set some people off too.",
+   "caps": "CAMERA *FLASHES | AND BRIGHT *LAMPS | *SET SOME | PEOPLE OFF *TOO."
+  },
+  {
+   "text": "But here's the weird part: it starts in your brain, not your nose.",
+   "caps": "*BUT HERE'S | THE *WEIRD PART: | IT *STARTS | IN YOUR *BRAIN, | NOT YOUR *NOSE."
+  },
+  {
+   "text": "Leading theory: eye and nose nerves get their signals crossed.",
+   "caps": "*LEADING THEORY: | *EYE AND NOSE | *NERVES GET | THEIR SIGNALS *CROSSED."
+  },
+  {
+   "text": "The trigger? Brightness: a sudden jump from dark to light.",
+   "caps": "THE *TRIGGER? | *BRIGHTNESS: | A *SUDDEN JUMP | FROM *DARK | TO *LIGHT."
+  },
+  {
+   "text": "Harmless, but risky behind the wheel.",
+   "caps": "*HARMLESS, | BUT *RISKY | BEHIND THE *WHEEL."
+  },
+  {
+   "text": "Next Body File: stop spinning, and you still feel like you're turning.",
+   "caps": "NEXT BODY *FILE: | STOP *SPINNING, | AND YOU *STILL | *FEEL LIKE | YOU'RE *TURNING."
+  }
+ ]
+}
