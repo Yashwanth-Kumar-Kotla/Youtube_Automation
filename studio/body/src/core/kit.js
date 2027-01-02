@@ -23181,3 +23181,268 @@ export function wfFingerBadge(x, y, s = 1, sc = 1, { white = 1, red = 0, bg = C.
   ctx.restore();
 }
 // ═════════════════════════ END WHITE FINGERS SET ═════════════════════════
+
+// ═════════════════════════ DARK ADAPT SET (2027-01-02-body-1 "how do your eyes adjust to the dark?", prefix ad) ═════════════════════════
+// A bedroom wall that switches between lit (warm cream) and dark (navy); a wall LIGHT SWITCH (rocker, yellow click ticks);
+// the hero's big WIDE STRAINING EYES (drawn over man() eyes, pupils wide, darting); an OPEN GROPING HAND; a cyan x-ray PUPIL
+// LENS (front view of the eye: iris + pupil opening 0..1); short / long HOURGLASS icons for the A/B pills; a dark MOVIE
+// THEATER (glowing screen, seat rows, aisle step lights); a RETINA LENS (photoreceptor row: fat CONES with red/green/blue
+// tips, slim grey RODS with disc stripes; cones flicker on, rods wake; pink RHODOPSIN blobs dock into the rods); a big
+// MINUTE CLOCK (minute hand + pale wedge, no digits); a sunny WINDOW whose blinds roll up (sun blast) for the tease.
+export const AD = { dark: '#1C2B42', darkD: '#142034', darkF: '#18243A', lit: '#F1E4CC', litD: '#E2D0B0', litF: '#D9C7A6',
+  plate: '#F4F1EA', plateD: '#CFC8BA', night: '#0F1A2C', iris: '#3A7BD5', irisD: '#2A5CA8', sclera: '#E8F4F8',
+  seat: '#6A2634', seatD: '#4E1A26', seatL: '#833245', screen: '#C9D8EA', screenD: '#9FB3CC', thDark: '#121826', thFloor: '#1A2133',
+  rod: '#8391A6', rodD: '#5F6C80', rodLit: '#DDF6FB', rodLitD: '#7FD9EA', cone: '#A9B4C4', coneD: '#7E8A9C', rhodo: '#E57A8A', rhodoD: '#B8506A',
+  memb: '#C9566E', glassSky: '#BFE3F2', blind: '#F4F1EA', blindD: '#D6CFC0', sand: '#FFD43B', sandD: '#E0A91F', wood: '#B5653F', woodD: '#9A5333' };
+const adSeg = (t, a, b) => clamp((t - a) / ((b - a) || 1e-6));
+const adEo = (t) => 1 - Math.pow(1 - t, 3);
+
+/** BEDROOM WALL (fills the frame): lit 0..1 blends navy night wall → warm cream; skirting + floor from floorY. A window with
+ *  curtains + a moon at win = [x, y, w, h] (null = none); a bed (headboard + blanket) from bed = [x, w] on the floor (null = none) */
+export function adRoom(lit = 0, { floorY = 1160, win = null, bed = null, t = 0 } = {}) {
+  const k = clamp(lit);
+  fillAll(mixHex(AD.dark, AD.lit, k));
+  ctx.fillStyle = mixHex(AD.darkD, AD.litD, k); ctx.fillRect(-300, floorY - 36, W + 600, 36);
+  ctx.fillStyle = mixHex(AD.darkF, AD.litF, k); ctx.fillRect(-300, floorY, W + 600, H);
+  if (win) {
+    const [x, y, w, h] = win;
+    rr(x - 14, y - 14, w + 28, h + 28, 14); ctx.fillStyle = mixHex('#2C3D58', C.white, k); ctx.fill();
+    rr(x, y, w, h, 6); ctx.fillStyle = mixHex(AD.night, C.sky, k); ctx.fill();
+    ctx.save(); rr(x, y, w, h, 6); ctx.clip();
+    if (k < 0.99) { ctx.globalAlpha = 1 - k; circle(x + w * 0.66, y + h * 0.3, 44, '#F4EBC8'); circle(x + w * 0.66 + 20, y + h * 0.3 - 12, 40, AD.night);
+      for (const [dx, dy] of [[0.2, 0.2], [0.35, 0.62], [0.8, 0.75]]) circle(x + w * dx, y + h * dy, 5, '#F4EBC8'); ctx.globalAlpha = 1; }
+    ctx.restore();
+    line([[x + w / 2, y], [x + w / 2, y + h]], mixHex('#2C3D58', C.white, k), 14);
+    for (const sd of [0, 1]) { const cx = sd ? x + w - 10 : x - 60; rr(cx, y - 40, 70, h + 90, 20); ctx.fillStyle = mixHex('#3B2E4C', '#C8734A', k); ctx.fill(); }
+    rr(x - 90, y - 52, w + 180, 18, 9); ctx.fillStyle = mixHex('#2C3D58', AD.woodD, k); ctx.fill();
+  }
+  if (bed) {
+    const [x, w] = bed;
+    rr(x, floorY - 330, 60, 330, [20, 20, 0, 0]); ctx.fillStyle = mixHex('#2A2230', AD.woodD, k); ctx.fill();
+    rr(x + 40, floorY - 190, w - 40, 150, 24); ctx.fillStyle = mixHex('#2B3A5A', '#5BAE6A', k); ctx.fill();
+    rr(x + 40, floorY - 190, w - 40, 40, [24, 24, 0, 0]); ctx.fillStyle = mixHex('#34466A', '#7CC48A', k); ctx.fill();
+    ell(x + 130, floorY - 200, 70, 30, mixHex('#3A4868', C.white, k));
+    rr(x + 40, floorY - 44, w - 40, 44, 0); ctx.fillStyle = mixHex('#2A2230', AD.wood, k); ctx.fill();
+  }
+}
+
+/** WALL LIGHT SWITCH (rocker): plate ~120x180 px at s = 1, origin = centre. on 0..1 = rocker up (light on) → down (off);
+ *  click 0..1 = three short yellow click ticks fanning out at its upper right (alpha); glow 0..1 = faint pale plate (in the dark) */
+export function adSwitch(x, y, s = 1, { on = 0, click = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round';
+  rr(-62, -92, 124, 184, 18); ctx.fillStyle = AD.plateD; ctx.fill(); rr(-62, -92, 116, 178, 18); ctx.fillStyle = AD.plate; ctx.fill();
+  rr(-30, -56, 60, 112, 12); ctx.fillStyle = AD.plateD; ctx.fill();
+  const o = clamp(on);
+  rr(-24, -50, 48, 100, 10); ctx.fillStyle = '#E8E2D6'; ctx.fill();
+  // the pressed half is darker
+  rr(-24, o > 0.5 ? -50 : 0, 48, 50, o > 0.5 ? [10, 10, 0, 0] : [0, 0, 10, 10]); ctx.fillStyle = '#C2BAAA'; ctx.fill();
+  for (const sy of [-74, 74]) circle(0, sy, 6, AD.plateD);
+  if (click > 0) { ctx.globalAlpha = clamp(click);
+    for (const an of [-1.25, -0.65, -0.05]) line([[Math.cos(an) * 104, Math.sin(an) * 104 - 40], [Math.cos(an) * 150, Math.sin(an) * 150 - 40]], C.yellow, 12);
+    ctx.globalAlpha = 1; }
+  ctx.restore();
+}
+
+/** BIG WIDE STRAINING EYES over a man() (call right after man(o), any eyes mode): two larger white eyes (ink rim) with wide dark
+ *  pupils (pupil 0..1 = size) and a highlight; look / lookY -1..1 dart the pupils. Head-local, so it follows o.x/o.y/o.s */
+export function adStrainEyes(o, { pupil = 1, look = 0, lookY = 0 } = {}) {
+  const s = o.s || 1;
+  ctx.save(); ctx.translate(o.x, o.y - 350 * s); ctx.scale(s, s);
+  for (const sd of [-1, 1]) {
+    ell(sd * 40, 4, 33, 37, C.ink); ell(sd * 40, 4, 28, 32, C.white);
+    const px = sd * 40 + look * 9, py = 6 + lookY * 9, pr = lerp(11, 17, clamp(pupil));
+    circle(px, py, pr + 4, AD.irisD); circle(px, py, pr, C.ink); circle(px + 5, py - 6, 5, C.white);
+  }
+  ctx.restore();
+}
+
+/** OPEN GROPING HAND (palm toward the viewer, fingers spread, thumb out to the left, wrist at the bottom). Origin = palm centre,
+ *  ~230x300 px at s = 1. rot turns it; wig 0..1 wiggles the fingers (feeling around) with t. flip mirrors it (thumb right) */
+export function adOpenHand(x, y, s = 1, { rot = 0, t = 0, wig = 1, flip = false, col = C.skin } = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(flip ? -s : s, s);
+  const F = [[-52, -0.32, 118], [-18, -0.1, 136], [18, 0.08, 130], [50, 0.28, 106]];
+  F.forEach(([fx, an, len], i) => { const a = an + 0.07 * clamp(wig) * Math.sin(t * 9 + i * 1.7);
+    ctx.save(); ctx.translate(fx, -40); ctx.rotate(a); rr(-17, -len, 34, len + 20, 17); ctx.fillStyle = col; ctx.fill(); ctx.restore(); });
+  ctx.save(); ctx.translate(-66, 24); ctx.rotate(-0.95 + 0.05 * Math.sin(t * 7)); rr(-18, -96, 36, 104, 18); ctx.fillStyle = col; ctx.fill(); ctx.restore();
+  ell(0, 10, 80, 86, col); rr(-46, 60, 92, 90, 30); ctx.fillStyle = col; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-34, -6); ctx.quadraticCurveTo(0, 30, 34, -14); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.restore();
+}
+
+/** X-RAY PUPIL LENS: cyan-rimmed round window on the x-ray navy, the eye seen from the front: pale sclera, blue iris with
+ *  radial muscle strokes, a black pupil that opens with pupil 0..1 (0 = small dot, 1 = wide open), highlight. r = radius.
+ *  rays 0..1 = three yellow light beams pouring into the pupil from the upper right. sc = pop-in */
+export function adPupilLens(x, y, r, { pupil = 1, rays = 0, sc = 1, t = 0 } = {}) {
+  if (sc <= 0 || r <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 14, C.ink); circle(0, 0, r + 4, C.cyan);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r - 4, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.xnavy; ctx.fillRect(-r, -r, 2 * r, 2 * r);
+  const k = r / 100;
+  ctx.beginPath(); ctx.moveTo(-96 * k, 0); ctx.quadraticCurveTo(0, -92 * k, 96 * k, 0); ctx.quadraticCurveTo(0, 92 * k, -96 * k, 0); ctx.closePath(); ctx.fillStyle = AD.sclera; ctx.fill();
+  const ir = 46 * k, pr = lerp(12, 34, clamp(pupil)) * k;
+  circle(0, 0, ir, AD.irisD); circle(0, 0, ir - 5 * k, AD.iris);
+  for (let i = 0; i < 16; i++) { const an = i * TAU / 16; line([[Math.cos(an) * (pr + 3 * k), Math.sin(an) * (pr + 3 * k)], [Math.cos(an) * (ir - 8 * k), Math.sin(an) * (ir - 8 * k)]], AD.irisD, 3.5 * k); }
+  circle(0, 0, pr, C.ink); circle(-pr * 0.35 - 6 * k, -pr * 0.4 - 6 * k, 7 * k, C.white);
+  const ry = clamp(rays);
+  if (ry > 0) { ctx.globalAlpha = 0.9 * ry;
+    for (const i of [-1, 0, 1]) { const a0 = -0.8 + i * 0.3, L = 140 * k, nx = -Math.sin(a0), ny = Math.cos(a0), wd = 12 * k;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a0) * L + nx * wd, Math.sin(a0) * L + ny * wd); ctx.lineTo(nx * pr * 0.3, ny * pr * 0.3); ctx.lineTo(-nx * pr * 0.3, -ny * pr * 0.3); ctx.lineTo(Math.cos(a0) * L - nx * wd, Math.sin(a0) * L - ny * wd); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); }
+    ctx.globalAlpha = 1; }
+  ctx.restore();
+  ctx.restore();
+}
+
+/** A/B ICON: HOURGLASS in a disc (ink ring, white disc). long = false → a short squat glass (a few minutes), true → a tall
+ *  one (a long wait). Yellow sand runs with t. ~150 px at s = 1 */
+export function adHourglass(x, y, s = 1, { long = false, sc = 1, t = 0 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  circle(0, 0, 75, C.ink); circle(0, 0, 66, C.white);
+  const h = long ? 48 : 26, w = long ? 24 : 30;
+  rr(-w - 10, -h - 12, 2 * w + 20, 10, 5); ctx.fillStyle = AD.woodD; ctx.fill(); rr(-w - 10, h + 2, 2 * w + 20, 10, 5); ctx.fill();
+  const glass = () => { ctx.beginPath(); ctx.moveTo(-w, -h); ctx.lineTo(w, -h); ctx.lineTo(4, 0); ctx.lineTo(w, h); ctx.lineTo(-w, h); ctx.lineTo(-4, 0); ctx.closePath(); };
+  glass(); ctx.fillStyle = '#E6F4FA'; ctx.fill();
+  ctx.save(); glass(); ctx.clip();
+  const ph = (t * 0.35) % 1, top = lerp(0.25, 0.85, ph), bot = lerp(0.75, 0.2, ph);
+  ctx.fillStyle = AD.sand; ctx.fillRect(-w, -h * (1 - top), 2 * w, h * (1 - top)); ctx.fillRect(-w, h * bot, 2 * w, h * (1 - bot));
+  line([[0, -2], [0, h]], AD.sand, 4);
+  ctx.restore();
+  glass(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.restore();
+}
+
+/** DARK MOVIE THEATER (fills the frame): near-black room, a pale glowing screen up top (screenY top, screenH tall), a dark aisle
+ *  down the middle with small yellow step lights, rows of maroon seat backs on both sides (front rows bigger). light 0..1 lifts
+ *  the gloom (eyes adapting: seats read clearer). Returns { aisle: x } */
+export function adTheater(t = 0, { light = 0, screenY = 150, screenH = 300, floorY = 1160 } = {}) {
+  const L = clamp(light);
+  fillAll(mixHex(AD.thDark, '#2A3350', L));
+  // screen + faint glow
+  ctx.save(); ctx.globalAlpha = 0.18; ell(540, screenY + screenH / 2, 560, screenH * 0.95, AD.screen); ctx.restore();
+  rr(120, screenY, 840, screenH, 10); ctx.fillStyle = AD.screenD; ctx.fill(); rr(132, screenY + 12, 816, screenH - 24, 6); ctx.fillStyle = AD.screen; ctx.fill();
+  // aisle floor wedge
+  ctx.beginPath(); ctx.moveTo(470, screenY + screenH + 40); ctx.lineTo(610, screenY + screenH + 40); ctx.lineTo(800, floorY + 400); ctx.lineTo(280, floorY + 400); ctx.closePath();
+  ctx.fillStyle = mixHex(AD.thFloor, '#39435F', L); ctx.fill();
+  // seat rows: y, height, inner edge offset
+  const rows = [[500, 56, 90], [585, 70, 110], [685, 86, 135], [800, 104, 165], [935, 124, 200]];   // last row bottom ~1096
+  rows.forEach(([y, h, off], ri) => {
+    const sw = h * 0.95, gap = h * 0.12;
+    for (const sd of [-1, 1]) {
+      const inner = 540 + sd * off;
+      for (let k = 0; k < 8; k++) {
+        const cx = inner + sd * (sw / 2 + k * (sw + gap));
+        if (cx < -sw || cx > W + sw) continue;
+        rr(cx - sw / 2, y, sw, h * 1.3, [h * 0.35, h * 0.35, 8, 8]); ctx.fillStyle = mixHex(AD.seatD, AD.seat, 0.4 + 0.6 * L); ctx.fill();
+        rr(cx - sw / 2 + 8, y + 8, sw - 16, h * 0.4, h * 0.25); ctx.fillStyle = mixHex(AD.seat, AD.seatL, L); ctx.fill();
+      }
+      // step light on the aisle edge
+      circle(540 + sd * (off - 30), y + h * 1.2, 6 + ri * 1.5, C.yellow);
+    }
+  });
+  return { aisle: 540 };
+}
+
+/** RETINA LENS (x-ray inside view, graphic): a round navy window, a row of photoreceptors standing on a pink base layer.
+ *  pattern = string of 'c' (cone: shorter, tapered top, coloured tip red/green/blue in turn) and 'r' (rod: slim, tall, grey,
+ *  disc stripes). coneLit 0..1 = cone tips glow in colour (else dull grey), flick 0..1 = they flicker (with t), coneGrey 0..1 =
+ *  cones dim back to grey; rodLit 0..1 = rods wake (pale glowing, cyan stripes); rhodo 0..1 = pink rhodopsin blobs drift down
+ *  and dock into the rods one by one (middle rods first, then outward); hiC / hiR 0..1 = bounce the cones / rods. r = lens radius. Returns { cone: [x, y],
+ *  rod: [x, y] } screen points on the top of a middle cone / rod (for tag leaders) */
+export function adRetinaLens(x, y, r, { pattern = 'rcrrcrrcr', coneLit = 0, flick = 0, coneGrey = 0, rodLit = 0, rhodo = 0, hiC = 0, hiR = 0, t = 0, sc = 1, ring = C.cyan } = {}) {
+  const n = pattern.length, pitch = (2 * r * 0.86) / n, x0 = -r * 0.86 + pitch / 2, base = r * 0.5;
+  const out = { cone: null, rod: null };
+  const mid = (n - 1) / 2; let bestC = 1e9, bestR = 1e9;
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + i * pitch, isC = pattern[i] === 'c', hgt = isC ? r * 0.62 : r * 0.98, d = Math.abs(i - mid);
+    const bo = (isC ? hiC : hiR) * 0.06 * Math.sin(Math.PI * clamp(isC ? hiC : hiR));
+    const tip = [x + (cx) * sc, y + (base - hgt * (1 + bo)) * sc];
+    if (isC && d < bestC) { bestC = d; out.cone = tip; }
+    if (!isC && d < bestR) { bestR = d; out.rod = tip; }
+  }
+  if (sc <= 0) return out;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 16, C.ink); circle(0, 0, r + 6, ring);
+  ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r - 2, 0, TAU); ctx.clip();
+  ctx.fillStyle = C.xnavy; ctx.fillRect(-r, -r, 2 * r, 2 * r);
+  // base layer
+  ctx.fillStyle = AD.memb; ctx.fillRect(-r, base + 30, 2 * r, r); ctx.fillStyle = C.pinkDark; ctx.fillRect(-r, base + 30, 2 * r, 14);
+  const cols = [C.red, '#5BAE6A', AD.iris];
+  let ci = 0, ri = 0;
+  const rodsDocked = clamp(rhodo);
+  const nRods = [...pattern].filter((c) => c === 'r').length;
+  // docking order: middle rods first, then outward (adOrd[rod #] = its turn)
+  const rodIdx = [...pattern].map((c, i) => (c === 'r' ? i : -1)).filter((i) => i >= 0);
+  const turn = rodIdx.map((i, k) => [k, Math.abs(i - (n - 1) / 2) + i * 1e-3]).sort((p, q) => p[1] - q[1]);
+  const adOrd = []; turn.forEach(([k], j) => { adOrd[k] = j; });
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + i * pitch, isC = pattern[i] === 'c';
+    if (isC) {
+      const hgt = r * 0.62 * (1 + (hiC > 0 ? 0.06 * Math.sin(Math.PI * clamp(hiC)) : 0)), w = pitch * 0.62, col = cols[ci % 3]; ci++;
+      let lit = clamp(coneLit) * (1 - clamp(coneGrey));
+      if (flick > 0) lit *= 1 - clamp(flick) * 0.6 * (0.5 + 0.5 * Math.sin(t * 23 + i * 2.1));
+      // inner segment (body) + nucleus
+      rr(cx - w / 2, base - hgt * 0.45, w, hgt * 0.45 + 30, w * 0.4); ctx.fillStyle = AD.coneD; ctx.fill();
+      rr(cx - w / 2 + 4, base - hgt * 0.45 + 4, w - 8, hgt * 0.45 + 22, w * 0.36); ctx.fillStyle = AD.cone; ctx.fill();
+      circle(cx, base - hgt * 0.15, w * 0.2, AD.coneD);
+      // tapered outer segment (the cone)
+      ctx.beginPath(); ctx.moveTo(cx - w / 2 + 4, base - hgt * 0.45); ctx.lineTo(cx - 6, base - hgt); ctx.quadraticCurveTo(cx, base - hgt - 10, cx + 6, base - hgt); ctx.lineTo(cx + w / 2 - 4, base - hgt * 0.45); ctx.closePath();
+      ctx.fillStyle = mixHex(AD.coneD, col, lit); ctx.fill();
+      if (lit > 0.3) { ctx.save(); ctx.globalAlpha = 0.35 * lit; circle(cx, base - hgt * 0.72, w * 0.75, col); ctx.restore(); }
+    } else {
+      const hgt = r * 0.98 * (1 + (hiR > 0 ? 0.06 * Math.sin(Math.PI * clamp(hiR)) : 0)), w = pitch * 0.36;
+      const docked = rodsDocked * nRods > adOrd[ri] + 0.5; const lit = clamp(rodLit) * (docked || rodsDocked <= 0 ? 1 : 0.15); ri++;
+      rr(cx - w / 2 - 3, base - hgt - 3, w + 6, hgt + 36, w / 2 + 3); ctx.fillStyle = mixHex(AD.rodD, AD.rodLitD, lit); ctx.fill();
+      rr(cx - w / 2, base - hgt, w, hgt + 30, w / 2); ctx.fillStyle = mixHex(AD.rod, AD.rodLit, lit); ctx.fill();
+      for (let k = 1; k < 9; k++) { const yy = base - hgt + k * hgt * 0.06; line([[cx - w / 2 + 5, yy], [cx + w / 2 - 5, yy]], mixHex(AD.rodD, AD.rodLitD, lit), 3); }
+      circle(cx, base - hgt * 0.18, w * 0.28, mixHex(AD.rodD, AD.rodLitD, lit));
+      if (docked) { const yy = base - hgt * 0.72; circle(cx - 3, yy - 4, 12, AD.rhodoD); circle(cx + 4, yy + 8, 11, AD.rhodoD); circle(cx - 3, yy - 4, 8.5, AD.rhodo); circle(cx + 4, yy + 8, 7.5, AD.rhodo); }
+    }
+  }
+  // rhodopsin blobs in flight (next rod to be docked)
+  if (rodsDocked > 0 && rodsDocked < 1) {
+    const kk = rodsDocked * nRods, idx = Math.floor(kk), f = kk - idx; const kr = adOrd.indexOf(idx), rc = kr >= 0 ? rodIdx[kr] : -1;
+    if (rc >= 0) { const cx = x0 + rc * pitch, hgt = r * 0.98, yy = lerp(-r * 0.95, base - hgt * 0.72, adEo(f));
+      circle(cx - 4, yy, 11, AD.rhodoD); circle(cx + 6, yy + 7, 10, AD.rhodoD); circle(cx - 4, yy, 8, AD.rhodo); circle(cx + 6, yy + 7, 7, AD.rhodo); }
+  }
+  ctx.restore();
+  ctx.restore();
+  return out;
+}
+
+/** BIG MINUTE CLOCK (graphic, no digits): ink rim, white face, 12 ticks, a pale-blue wedge from 12 to the minute hand,
+ *  one red minute hand at min minutes (0..60) (timer style: no hour hand). r = face radius. sc = pop-in */
+export function adMinuteClock(x, y, r, { min = 0, sc = 1 } = {}) {
+  if (sc <= 0) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  circle(0, 0, r + 20, C.ink); circle(0, 0, r + 6, C.watch); circle(0, 0, r, C.white);
+  const a1 = min / 60 * TAU - Math.PI / 2;
+  if (min > 0.2) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r * 0.88, -Math.PI / 2, a1); ctx.closePath(); ctx.fillStyle = C.sky; ctx.fill(); }
+  for (let i = 0; i < 12; i++) { ctx.save(); ctx.rotate(i * TAU / 12); rr(-6, -r + 12, 12, i % 3 === 0 ? r * 0.2 : r * 0.11, 6); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore(); }
+  ctx.save(); ctx.rotate(min / 60 * TAU); rr(-8, -r * 0.8, 16, r * 0.9, 8); ctx.fillStyle = C.red; ctx.fill(); ctx.restore();
+  circle(0, 0, r * 0.09, C.ink); circle(0, 0, r * 0.04, C.white);
+  ctx.restore();
+}
+
+/** SUNNY WINDOW with roller blinds (real world): white frame, sky + sun behind the glass, blinds (horizontal slats) that roll
+ *  up with open 0..1; blast 0..1 = yellow sun rays burst out of the window + a warm wash on the room. win = [x, y, w, h] */
+export function adSunWindow(win, { open = 0, blast = 0, t = 0 } = {}) {
+  const [x, y, w, h] = win, o = clamp(open);
+  rr(x - 18, y - 18, w + 36, h + 36, 16); ctx.fillStyle = C.white; ctx.fill();
+  ctx.save(); rr(x, y, w, h, 6); ctx.clip();
+  ctx.fillStyle = AD.glassSky; ctx.fillRect(x, y, w, h);
+  sun(x + w * 0.62, y + h * 0.42, 0.9, t);
+  // blinds (slats) from the top down to the unrolled edge
+  const edge = y + h * (1 - o) ;
+  for (let yy = y; yy < edge; yy += 34) { rr(x - 4, yy, w + 8, 30, 6); ctx.fillStyle = AD.blind; ctx.fill(); rr(x - 4, yy + 22, w + 8, 8, 4); ctx.fillStyle = AD.blindD; ctx.fill(); }
+  ctx.restore();
+  rr(x - 30, y - 30, w + 60, 26, 10); ctx.fillStyle = AD.blindD; ctx.fill();
+  line([[x + w / 2, y], [x + w / 2, y + h]], C.white, 14);
+  const b = clamp(blast);
+  if (b > 0) { ctx.save(); ctx.globalAlpha = 0.55 * b;
+    for (let i = 0; i < 7; i++) { const an = -2.6 + i * 0.75 + 0.04 * Math.sin(t * 3 + i), L0 = Math.max(w, h) * 0.62, L1 = L0 + 260 * b, cx = x + w / 2, cy = y + h / 2;
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(an - 0.08) * L0, cy + Math.sin(an - 0.08) * L0); ctx.lineTo(cx + Math.cos(an) * L1, cy + Math.sin(an) * L1); ctx.lineTo(cx + Math.cos(an + 0.08) * L0, cy + Math.sin(an + 0.08) * L0); ctx.closePath(); ctx.fillStyle = C.yellow; ctx.fill(); }
+    ctx.restore(); }
+}
+// ═════════════════════════ END DARK ADAPT SET ═════════════════════════

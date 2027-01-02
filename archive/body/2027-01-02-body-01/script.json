@@ -1,0 +1,57 @@
+{
+ "title": "How Do Your Eyes Adjust to the Dark?",
+ "voice": "am_michael",
+ "speed": 1.15,
+ "lead": 0.4,
+ "outro": 0.9,
+ "gap": 0.24,
+ "music": "bed",
+ "sources": [
+  "Cleveland Clinic, 'Night Vision' (medically reviewed, last updated 2025-07-22; full page opened 2027-01-02): 'When you're in low light, your pupils widen to let in more light' (line 3); 'Your rods detect low light' (line 6); 'After a few minutes, a protein receptor called rhodopsin starts to activate the rods in your retina' (line 7); 'This process takes about 30 minutes' (line 8, the answer; the ONLY timing voiced, hedged 'about'); 'You may notice that you don't see colors when you're in low light. That's because rods don't detect and process colors.' (line 7 'rods can't see color'; pays off the white-fingers tease 'Colors vanish'): https://my.clevelandclinic.org/health/articles/24309-night-vision",
+  "Scientific American, 'Why does it take so long for our vision to adjust to a darkened theater after we come in from bright sunlight?' (Rafael Caruso, investigator at the National Eye Institute, 2007-08-13; full page opened 2027-01-02): 'Cones adapt faster, so the first few minutes of adaptation reflect cone-mediated vision' (line 5; option A 'a few minutes' is the cone stage); 'Rods work slower, but since they can perform at much lower levels of illumination' they take over (line 6 'real night vision belongs to your slower rods'); human cones carry three opsin types with different spectral sensitivities, i.e. the colour cells (line 5 'the color cells'); the darkened-theater framing (line 4 relatable): https://www.scientificamerican.com/article/experts-eyes-adjust-to-darkness/",
+  "Cleveland Clinic, 'Night Blindness (Nyctalopia)' (last updated 2023-12-19; full page opened 2027-01-02): night blindness 'is when you have trouble seeing in dim or dark settings'; 'If you notice it happening, it's always a reason to see an eye care specialist' (line 9 'Always struggling in dim light? See an eye doctor.'; no diagnosis, no vitamin A or driving advice voiced): https://my.clevelandclinic.org/health/symptoms/10118-night-blindness-nyctalopia",
+  "Tease (next video, photic sneeze): PBS NewsHour, 'Does the sun make you sneeze?' (Julia Griffin, 2017-03-20; full page opened 2027-01-02): 'An estimated 10 to 35 percent of the population has a photic sneeze reflex' (line 10 'some people sneeze'); leading theory crossed signals between the trigeminal and optic nerves, large studies lacking (NOT voiced: that is the next video's answer): https://www.pbs.org/newshour/science/does-the-sun-make-you-sneeze"
+ ],
+ "lines": [
+  {
+   "text": "How do your eyes adjust to the dark?",
+   "caps": "HOW DO YOUR *EYES | *ADJUST TO | THE *DARK?"
+  },
+  {
+   "text": "Lights off tonight: fully adjusted in a few minutes, or thirty minutes?",
+   "caps": "LIGHTS *OFF TONIGHT: | FULLY *ADJUSTED | IN A *FEW MINUTES, | OR *THIRTY MINUTES?"
+  },
+  {
+   "text": "First, your pupils widen to let in more light.",
+   "caps": "*FIRST, YOUR | *PUPILS WIDEN | TO *LET IN | MORE *LIGHT."
+  },
+  {
+   "text": "Ever walked into a dark movie theater, totally blind?",
+   "caps": "*EVER WALKED | INTO A *DARK | MOVIE *THEATER, | TOTALLY *BLIND?"
+  },
+  {
+   "text": "Your cones, the color cells, adapt over the first few minutes.",
+   "caps": "YOUR *CONES, | THE *COLOR CELLS, | *ADAPT OVER THE | *FIRST FEW | *MINUTES."
+  },
+  {
+   "text": "But here's the twist: real night vision belongs to your slower rods.",
+   "caps": "*BUT HERE'S | THE *TWIST: | REAL *NIGHT VISION | *BELONGS TO | YOUR SLOWER *RODS."
+  },
+  {
+   "text": "A protein, rhodopsin, switches them on. But rods can't see color.",
+   "caps": "A *PROTEIN, | *RHODOPSIN, | *SWITCHES THEM ON. | BUT *RODS | CAN'T SEE *COLOR."
+  },
+  {
+   "text": "About thirty minutes to fully adjust.",
+   "caps": "ABOUT *THIRTY MINUTES | TO FULLY *ADJUST."
+  },
+  {
+   "text": "Always struggling in dim light? See an eye doctor.",
+   "caps": "*ALWAYS STRUGGLING | IN *DIM LIGHT? | *SEE AN | EYE *DOCTOR."
+  },
+  {
+   "text": "Next Body File: step into sunshine, and some people sneeze.",
+   "caps": "NEXT BODY *FILE: | STEP INTO *SUNSHINE, | AND SOME *PEOPLE | *SNEEZE."
+  }
+ ]
+}

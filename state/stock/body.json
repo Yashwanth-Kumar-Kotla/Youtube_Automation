@@ -4883,6 +4883,54 @@
    "branch": "stock/body/2027-01-01-body-02",
    "history": [],
    "description": "In the cold, everyone's skin blood vessels narrow to conserve heat; in Raynaud's that natural response is exaggerated, so the small vessels in the fingers tighten more than they should and the skin turns white as blood flow is restricted, then red as it returns. Stress can trigger it too (Harvard Health, Cleveland Clinic, NHS). It's common, a typical attack lasts about 20 minutes (Cleveland Clinic), and it does not usually cause severe problems (NHS). See a GP/doctor if symptoms are very bad or getting worse, affect daily life, are only on one side of your body, come with joint pain, skin rashes or muscle weakness, start for the first time after age 30, or appear in a child under 12 (NHS); contact a provider if fingers stay white or blue after warming, or a sore won't heal (MedlinePlus).\nNext Body File: how your eyes adjust to the dark, and why colors vanish.\nFollow Body Files for a new one every day.\n#bodyfiles #raynauds #coldhands #humanbody #shorts\n\nSources:\nNHS, Raynaud's: https://www.nhs.uk/conditions/raynauds/\nCleveland Clinic, Raynaud's Syndrome: https://my.clevelandclinic.org/health/diseases/9849-raynauds-phenomenon\nHarvard Health, Raynaud's phenomenon: https://www.harvardhealth.org/a-to-z/raynauds-phenomenon-a-to-z\nMedlinePlus, Raynaud phenomenon: https://medlineplus.gov/ency/article/000412.htm\nCleveland Clinic, Night Vision (next video): https://my.clevelandclinic.org/health/articles/24309-night-vision"
+  },
+  "2027-01-02-body-01": {
+   "title": "How Do Your Eyes Adjust to the Dark?",
+   "hashtags": [
+    "#bodyfiles",
+    "#nightvision",
+    "#eyes",
+    "#humanbody",
+    "#shorts"
+   ],
+   "pinned_comment": "Try it tonight: lights off, how many seconds until you can spot your own hand? Give a number. And your guess before the reveal: do your eyes fully adjust in A) a few minutes, or B) about thirty minutes?",
+   "series": "Body Files",
+   "onscreen_hook": "CAN YOU SEE YET?",
+   "onscreen_hook_note": "Owner directive 2026-12-25: 'CAN YOU SEE YET?' pill sits beside (never over) the eyes from frame 1 through the first 2 s, big and TV-readable. Frame 1 = the sensation big: the instant the bedroom light clicks off, the hero's hand still on the switch, the room gone near-black, his face close and lit only by a faint blue rim, eyes wide and straining, hand groping forward; a small cyan x-ray window on one eye shows the pupil wide open. Eyes/face fill about a third of the frame or more. No A/B pills, no timer, no anatomy label (no 'RODS'/'CONES' text), no '30' anywhere on screen. Continues the white-fingers video's last shot (night drains the scene to grey).",
+   "exp_arm": "none",
+   "experiment_arm": "none (TEST 14 complete at 8 A / 8 B; no silent end question) + no share line + no MYTH stamp + non-verdict (white fingers was the verdict) + self-check timing A/B about the viewer's own eyes (the tease's 'colors vanish' is paid off in line 7, not used as the guess) + search-phrased title + owner 2026-12-25 on-screen question 'CAN YOU SEE YET?' in the first 2 s + len-33-35 + loop-close",
+   "experiment_note": "No arm. The optional ~1 s 'COMMENT A OR B' pill during the reveal (line 8) is allowed, never voiced, never in the first 3 s.",
+   "comment_ab_note": "Owner 2026-12-25: make the A/B unmissable. Line 2: two BIG same-size, same-colour pills pop on their spoken words: 'A  A FEW MINUTES' (on 'few minutes', small short-hourglass icon) and 'B  THIRTY MINUTES' (on 'thirty minutes', small long-hourglass icon), beside the face, off the eyes. After line 2 they shrink into a small persistent A/B tracker in a top corner (TV-safe) and stay unchanged until line 8. Lines 3-7 narrow toward B (pupils are only the first step; cones finish in the first few minutes but are not the night vision; the slower rods need rhodopsin) but never show a check, a clock reading, or the number 30. Line 8 starts on 'About thirty': the B pill gets a big check exactly on 'thirty', A greys out; the optional 'COMMENT A OR B' pill flashes for about 1 s. Never reveal early via caption, tracker, timer or clock graphic.",
+   "teases": "Why do some people sneeze when they look at bright light?",
+   "topic": "How do your eyes adjust to the dark? (in low light the pupils widen to let in more light; cones, the colour cells, adapt first, over the first few minutes; the rods see in much dimmer light but work slower; after a few minutes the protein rhodopsin starts to activate the rods, a process that takes about 30 minutes; rods don't detect colour, so colours fade in low light; trouble seeing in dim or dark settings is always a reason to see an eye care specialist)",
+   "topic_cluster": "eyes",
+   "topic_source": "backlog #37 (promised): mandatory (next_topic_must_be), promised by the white-fingers video (work/2027-01-01-body-2) with 'Next Body File: eyes in the dark. Colors vanish.'; 'colors vanish' is paid off in line 7 and NOT used as the guess (the guess is a self-check timing: a few minutes vs about thirty). bin/episode.sh room could not be run by the writer (no shell tool); topic given as mandatory by the caller.",
+   "hook_pattern": "question+self-check-timing-guess",
+   "format": "lights-off relay (one lights-off moment replayed stage by stage: pupils, the theater blindness, the fast cone shift, the slow rod night shift switched on by rhodopsin, colours draining, then the clock reveal)",
+   "first_frame": "object-closeup",
+   "structure_note": "Frame 1: light clicks off, close on the hero's wide straining eyes in the dark, hand on the switch, x-ray pupil window, 'CAN YOU SEE YET?' pill. Line 2: A A FEW MINUTES / B THIRTY MINUTES pills. Line 3: macro of the iris, the pupil opening wide on 'widen', a cone of light pouring in. Line 4 (relatable): smash-cut to a dark movie theater, hero shuffling down the aisle, arms out, popcorn tipping (no injury). Line 5: x-ray retina: bright cone cells flicker on in red/green/blue, then dim out, settling (a small 'FIRST FEW MIN' tick). Line 6 (re-hook, clear visual change): zoom deeper into the retina: slim grey rod cells, many more of them, sleeping. Line 7: glowing protein molecules click into the rods one by one; the scene around the hero drains to greyscale on 'can't see color'. Line 8 (answer, past 70%): B check on 'thirty'; the bedroom now readable in grey shapes. Follow pill during lines 8-9. Line 9 (safety): plain card 'ALWAYS STRUGGLING IN DIM LIGHT? SEE AN EYE DOCTOR.' beside the hero, no medical imagery. Line 10 (tease + loop): hero opens the blinds, sunlight blasts in, he squints and sneezes, then the light clicks off: cut to the exact frame 1.",
+   "safety": "No diagnosis: no eye disease named in the voice track (no cataract, vitamin A, retinitis pigmentosa). Line 9 = Cleveland Clinic Night Blindness 'trouble seeing in dim or dark settings' + 'always a reason to see an eye care specialist', voiced as 'Always struggling in dim light? See an eye doctor.' NOT voiced or shown: any timing beyond Cleveland Clinic's 'about 30 minutes' (Webvision ~40 min and other sources disagree), red-light/night-driving/vitamin/supplement advice, dark-adaptation tricks (pirate eye patch), percentages. Both options and the answer are sourced: A 'a few minutes' (Scientific American/Caruso NEI: the first few minutes are the cone stage; Cleveland Clinic: rhodopsin starts 'after a few minutes'), B 'about thirty minutes' (Cleveland Clinic 'This process takes about 30 minutes', the answer). The narrator is a curious friend, never a doctor. The tease names the next topic plus one sourced detail (PBS: 10 to 35 percent have a photic sneeze reflex, voiced only as 'some people'); it does not give the next video's answer (crossed trigeminal/optic nerve signals).",
+   "engagement": {
+    "guess": "Lights off: do your eyes fully adjust in A) a few minutes vs B) about thirty minutes (answer: B: Cleveland Clinic, rhodopsin starts to activate the rods after a few minutes and 'This process takes about 30 minutes'; the few-minutes stage is only the cones (Scientific American, Caruso, NEI)).",
+    "relatable": "Ever walked into a dark movie theater, totally blind?",
+    "rehook_line": 6,
+    "answer_line": 8,
+    "answer_word_position": "97 words, 10 lines. Answer line 8 starts on 'About thirty' at word 73 = 74.2% (72/97 before it). After it: line 9 safety, line 10 tease. Re-hook line 6 starts at word 50 (50.5%). Relatable line 4 at word 30. 'thirty' occurs only in line 2 (option B) and line 8 (answer chunk 'ABOUT *THIRTY' starts the line); 'few minutes' in line 5 is the cone stage (narrows A away, not the answer).",
+    "rewatch_detail": "Dim rods sit in the background of the cone shot before they take over; the grey colour drain in line 6 previews the answer.",
+    "loop": "The tease ends on 'sneeze' as the sun-blinded hero sneezes at the window and the light clicks off: cut to the exact frame 1 darkness, so the replay's 'How do your eyes adjust to the dark?' lands on the same wide, straining eyes."
+   },
+   "id": "2027-01-02-body-01",
+   "channel": "body",
+   "made_at": "2027-01-02T04:00-06:00",
+   "made_week": "2026-W53",
+   "playbook_version": "pb-a52e05f2",
+   "research_file": "research/2026-W52.md",
+   "length": 34.4,
+   "confidence": 0.7,
+   "status": "ready",
+   "branch": "stock/body/2027-01-02-body-01",
+   "history": [],
+   "description": "In low light your pupils widen first, your cones (the colour cells) adapt in the first few minutes, then a protein called rhodopsin switches on your rods, which see in much dimmer light but not in colour. That rod stage takes about 30 minutes (Cleveland Clinic; NEI investigator Rafael Caruso in Scientific American). If you have trouble seeing in dim or dark settings, Cleveland Clinic says it's always a reason to see an eye care specialist.\nNext Body File: why stepping into sunshine makes some people sneeze.\nFollow Body Files for a new one every day.\n#bodyfiles #nightvision #eyes #humanbody #shorts\n\nSources:\nCleveland Clinic, Night Vision: https://my.clevelandclinic.org/health/articles/24309-night-vision\nScientific American (Caruso, NEI), Why does it take so long for our vision to adjust to a darkened theater?: https://www.scientificamerican.com/article/experts-eyes-adjust-to-darkness/\nCleveland Clinic, Night Blindness (Nyctalopia): https://my.clevelandclinic.org/health/symptoms/10118-night-blindness-nyctalopia\nPBS NewsHour, Does the sun make you sneeze? (next video): https://www.pbs.org/newshour/science/does-the-sun-make-you-sneeze"
   }
  }
 }
